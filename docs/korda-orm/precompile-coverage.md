@@ -587,7 +587,14 @@ throws `InvalidOperationException` for a nonliteral offset. Internal payload add
 one literal or expression representation is active. The frame factory merges
 each bound's captures in source order. Offset expressions must have a nonnullable
 integral SQL descriptor. A runtime Param's explicit value is checked when bound;
-an SQL expression's validity remains a database expression rule. A literal-only
+the direct scalar occurrence carries C03's NonNegativeInt64 constraint, with the
+same shared pure validator on runtime and compiled paths. This is a use-site
+constraint: the parameter inside an SQL arithmetic offset retains None, because
+its sign does not determine the result's sign. Fixed ListParam shapes, including
+zero arity with no occurrences, use C03's explicit ListParameters metadata and
+C07's opaque frozen-token/original-Bind protocol. No SQL text scan supplies either
+missing metadata field.
+An SQL expression's validity remains a database expression rule. A literal-only
 profile rejects an expression offset explicitly. This addition does not change
 the earlier literal constructor's immediate nonnegative validation.
 

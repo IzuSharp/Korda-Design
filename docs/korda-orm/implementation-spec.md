@@ -310,18 +310,31 @@ public sealed class RenderShape
     public static RenderShape Empty { get; } = new();
     public RenderShape WithList<T>(ListParam<T> slot, int count) => throw new NotImplementedException();
 }
+public enum ParameterValueConstraint { None = 0, NonNegativeInt64 = 1 }
 public sealed record ParameterOccurrence(SlotId Slot, int ElementIndex, int Ordinal,
-    string Name, SqlTypeDescriptor Type);
+    string Name, SqlTypeDescriptor Type)
+{
+    public ParameterValueConstraint Constraint { get; init; }
+}
+public sealed record ListParameterShape(SlotId Slot,
+    SqlTypeDescriptor ElementType, int Count);
 public sealed class RenderedTemplate<TRow>
 {
     public TemplateId Id { get; }
     public string Sql { get; }
     public SqlProfile Profile { get; }
     public ImmutableArray<ParameterOccurrence> Parameters { get; }
+    public ImmutableArray<ListParameterShape> ListParameters { get; }
     public ResultShape Result { get; }
     internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
         ImmutableArray<ParameterOccurrence> parameters, ResultShape result)
-        => (Id, Sql, Profile, Parameters, Result) = (id, sql, profile, parameters, result);
+        : this(id, sql, profile, parameters,
+            ImmutableArray<ListParameterShape>.Empty, result) { }
+    internal RenderedTemplate(TemplateId id, string sql, SqlProfile profile,
+        ImmutableArray<ParameterOccurrence> parameters,
+        ImmutableArray<ListParameterShape> listParameters, ResultShape result)
+        => (Id, Sql, Profile, Parameters, ListParameters, Result) =
+            (id, sql, profile, parameters, listParameters, result);
 }
 public static class TemplateBindingExtensions
 {
@@ -429,7 +442,9 @@ UpdateBuilder and DeleteBuilder derive from it. ReturningMutation<T> is separate
 and carries Projection<T>. SqlRenderer.Render(Mutation,profile,shape) returns
 RenderedMutationTemplate; RenderAndBind returns BoundMutation. Corresponding
 ReturningMutation<T> overloads return the existing typed template/command.
-RenderedMutationTemplate exposes Id/Sql/Profile/Parameters and Bind(values);
+RenderedMutationTemplate exposes Id/Sql/Profile/Parameters/ListParameters and
+Bind(values); its old internal constructor delegates an empty list-shape array
+to the new constructor carrying the same ListParameterShape data as a query template;
 BoundMutation holds it, values and the same private single-consumption state.
 Mutation/BoundMutation Execute/ExecuteAsync return int/Task<int> through Dapper's
 nonquery endpoint. ReturningMutation<T> uses ToList/ToListAsync/StreamAsync through
@@ -440,12 +455,25 @@ The independent explicit SQL entry is fixed in Rendering:
 ImmutableArray<ParameterOccurrence> parameters, ResultShape result)` returns
 RenderedTemplate<T>; `DeclareMutation(string sql, SqlProfile profile,
 ImmutableArray<ParameterOccurrence> parameters)` returns RenderedMutationTemplate.
-Validate nonempty SQL, profile, contiguous ordinals/names, slot/type consistency,
+Keep these scalar-only overloads and add exact overloads:
+
+```csharp
+public static RenderedTemplate<T> Declare<T>(string sql, SqlProfile profile,
+    ImmutableArray<ParameterOccurrence> parameters,
+    ImmutableArray<ListParameterShape> listParameters, ResultShape result);
+public static RenderedMutationTemplate DeclareMutation(string sql, SqlProfile profile,
+    ImmutableArray<ParameterOccurrence> parameters,
+    ImmutableArray<ListParameterShape> listParameters);
+```
+
+The original overloads pass ImmutableArray<ListParameterShape>.Empty. An expanded
+list occurrence requires the matching explicit shape entry; it cannot infer zero
+arity or a logical list count from the SQL text. Validate nonempty SQL, profile, contiguous ordinals/names, slot/type consistency,
 result ranges and declared limits. Do not parse SQL or claim the factory proves
 placeholder correspondence, statement semantics or safe interpolation: the caller
 explicitly owns those declarations. The executor still validates values/mapping/
-provider/lifetime. Fingerprint domain declared-sql-v1 includes exact SQL plus its
-profile/layout/result. This permits SQL + typed parameters + handwritten static
+provider/lifetime. Fingerprint domain declared-sql-v2 includes exact SQL plus its
+profile/layout/list shapes/occurrence constraints/result. This permits SQL + typed parameters + handwritten static
 mapping without constructing a Fluent query or requiring a generator.
 
 ## 4. Values, snapshots and structural lists
@@ -622,7 +650,9 @@ Foundation declares those records; Language Expansion and dialect owners impleme
 its one generated capability model, never a parallel renderer/compiler registry.
 ISqlWriter exposes SqlProfile Profile {get;}, void Write(string),
 void Visit(SqlNode,int), void VisitCore(SqlNode,int), string Quote(SqlName), and
-string NextParameter(SlotId,int,SqlTypeDescriptor). RenderContext implements it.
+string NextParameter(SlotId,int,SqlTypeDescriptor), plus
+string NextParameter(SlotId,int,SqlTypeDescriptor,ParameterValueConstraint).
+The old overload forwards Constraint=None. RenderContext implements both.
 Each Profile.Create() attaches its immutable static rules instance directly to
 SqlProfile.Rules. Rendering consumes that interface and has no project reference
 to any concrete dialect or Nested implementation. There is no assembly scan,
@@ -679,6 +709,66 @@ GetHashCode, dictionary iteration order or debug SQL. It is diagnostic/compatibi
 identity, not permission to bind another query's SlotIds. The baseline has no global
 cross-query template cache. A caller explicitly holds one template and supplies its
 declared slots for each invocation.
+
+### Occurrence constraints and logical list shapes
+
+A direct scalar ParameterNode used as the complete window offset carries
+Constraint=NonNegativeInt64 on that occurrence. A parameter reused in an ordinary
+predicate has Constraint=None there. Do not constrain a parameter merely because
+it occurs inside SQL arithmetic: n=-2 in n+5 can be a legal offset. SQL-computed
+offset results retain the database's validation. Literal offsets keep their
+existing immediate constructor guard. The constraint never becomes a global
+facet or mutation of the logical Param descriptor.
+
+Render/Declare/FromCompiled reject unknown enum values or a NonNegativeInt64
+occurrence unless ElementIndex=-1 and its type is the nonnullable CLR long carrier
+with the integral SQL descriptor; invalid metadata is KORM-BIND-002. Encode the
+constraint's stable Int32 value after the occurrence type in both version-2
+fingerprints and carry it explicitly through compiler manifests/generated source.
+
+Before lowering, enumerate the final logical query's actually referenced ListParam
+nodes in deterministic semantic preorder. Record each distinct logical slot once
+as ListParameterShape with its element descriptor and requested RenderShape count.
+Count must be nonnegative. This includes Count=0 and entries whose SQL occurrences
+are removed by a lowering. A clause already replaced in the immutable source
+query is not part of that final logical graph. Bind validates all listed slots in
+this order before physical occurrences: missing frozen list is KORM-BIND-001,
+non-list/wrong descriptor or closed T is KORM-BIND-002, wrong count is KORM-BIND-003.
+An empty declared list still requires a frozen empty list; missing is not empty.
+No current list value is enumerated or snapshotted during this check.
+
+Store that array in both template kinds. Each expanded-list physical occurrence
+must reference an entry with the same element descriptor and an index in
+[0,Count). Scalar occurrences cannot alias one of those logical list slots. An
+entry may have zero surviving physical occurrences, but duplicate/conflicting
+entries are invalid. A zero-count entry cannot have any physical element. Compare
+and hash the complete array; do not reconstruct it from final parameter strings.
+Shape-v2 first assigns logical slot ordinals during the existing node traversal,
+then appends previously unseen list-shape slots in the array's semantic order.
+Encode normalized slot, portable element type and Count for every entry. The same
+identity map is used by SQL layout, list shapes and explicit-token bindings.
+
+Contracts owns internal ParameterConstraintValidator.Validate<T>(SqlType<T> type,
+T value, ParameterOccurrence occurrence). None performs no value check;
+NonNegativeInt64 first validates the metadata, then rejects a negative long with
+KORM-BIND-005. The generated closed long branch uses a proven typeof(T)==typeof(long)
+check before Unsafe.As<T,long>(ref value); it performs no boxing, reflection or
+unchecked cross-type access. Public ParameterCapture.Validate<T>(in
+CapturedParameter<T> value,ParameterOccurrence occurrence) checks initialized token
+and exact descriptor, then calls that helper. It neither snapshots nor resolves a
+provider. Runtime Bind's typed visitor, normal execution preflight and the compiled
+writer use this same validator; provider codecs retain their separate validation.
+The original explicit Bind/RenderAndBind boundary remains observable. A rewritten
+bind must perform these pure checks there, before later session/token arguments.
+
+ParameterValues' public GetCaptured/GetCapturedElement/ValidateCapturedList
+infrastructure is fixed in compile-time-design section5.4. Internal
+ValidateListShapes(ImmutableArray<ListParameterShape>) uses the existing frozen
+list-cell descriptor/count and per-slot lookup to implement the non-generic Bind
+pass. It does not discover CLR types or copy list elements. Compiled explicit-value
+sites retrieve opaque typed tokens through the original runtime Param handle,
+then attach them to generated local layout ordinals; a normalized ordinal is
+never used as a lookup key in the caller's ParameterValues.
 
 ## 7. Execution facade and state transitions
 

@@ -279,10 +279,13 @@ same nodes and `SqlProfile`; only runtime values are absent during compilation.
 
 Template fingerprint format becomes `korda-sql-shape-v2`, using the portable type
 identity instead of CLR process identity. Compile/runtime parity compares canonical
-SQL/layout/result bytes; incidental runtime RelationId/SlotId allocation numbers
+SQL/layout/list-shape/occurrence-constraint/result bytes; incidental runtime RelationId/SlotId allocation numbers
 are alpha-renamed in deterministic preorder before hashing. Within an invocation,
 logical identity and repeated-slot relationships remain exact; a matching hash
 still does not authorize binding another invocation's unrelated slots.
+ListParameterShape entries whose occurrences disappear during lowering still
+participate. Assign any as-yet unseen list slot after the node traversal, in that
+array's original semantic order, then use one identity map for every output.
 
 ## 4. ORM-C07: exact compiler models and stages
 
@@ -321,17 +324,69 @@ hashes and spans, never Roslyn objects or runtime request data.
 | `QuerySite` | SiteId, source logical path/checksum, UTF-16 TextSpan, terminal symbol ID, result symbol, policy, original IOperation root |
 | `BoundOperation` | binding ID, receiver, arguments in evaluation order, parameter-ordinal map, C# conversions, result type, original span |
 | `CaptureSlot` | zero-based ordinal, exact closed C# type, SqlTypeDescriptor, source expression, originating operation/argument, snapshot symbol, capture guard, evaluation-step index |
-| `EvaluationStep` | ordinal, kind (`SchemaBarrier`, `Value`, `Capture`, `Guard`, `Selector`, `TerminalArgument`), source span, preceding dependencies and typed result |
+| `ExplicitParameterInput` | zero-based InputId, BindingBoundaryId, SourceKind (`Scalar`, `ListShape`, `ListElement`), compiler-local LogicalSlot, exact closed ValueType and Descriptor, original HandleOperation/HandleSourceSpan/HandleStepOrdinal, original ValuesOperation/ValuesSourceSpan/ValuesStepOrdinal, ElementIndex (`-1` for scalar/list shape), ExpectedCount (null for scalar, exact nonnegative count for a list), ResultTokenOrdinal (null only for ListShape) |
+| `BindingBoundaryPlan` | zero-based BoundaryId, Kind (`ExplicitBind`, `ExplicitRenderAndBind`, `TerminalInternalBind`), original BoundOperation and SourceSpan, ordered InputStepOrdinals, BindingStartStepOrdinal, optional ProfileInputStepOrdinal, ValuesInputStepOrdinal, ordered ExplicitInputIds, per-variant/profile ListShapeInputIds and OccurrenceTokenMap, original InvocationOriginId, RegionSpan, TerminalSiteId, OwnershipProof (`SingleUseRegion`) and RequiresValidationMarker |
+| `OccurrenceTokenBinding` | physical OccurrenceOrdinal, compiler-local LogicalSlot, ElementIndex, SourceKind (`CaptureSlot`, `ExplicitParameterInput`), SourceId and ResultTokenOrdinal |
+| `EvaluationStep` | ordinal, kind (`SchemaBarrier`, `Value`, `Capture`, `Binding`, `Guard`, `Selector`, `TerminalArgument`), source span, preceding dependencies and typed result |
 | `EvaluationGroupInput` | zero-based InputIndex, EvaluationStepOrdinal, Kind (`RawValue`, `NestedResult`, `ExistingCapture`, `Barrier`), exact emitted parameter type, original source expression/span, original C# conversion, destination ParameterOrdinal (`-1` for receiver/barrier), optional ExpandedElementIndex, optional NestedGroupId or existing CaptureOrdinal |
 | `EvaluationGroup` | zero-based GroupId, originating BoundOperation, original invocation SourceSpan, optional ParentGroupId, Inputs in original evaluation order, EvaluationRecipeId, ordered PostInputStepOrdinals, GroupResult |
 | `GroupResultSlot` | zero-based ResultOrdinal, original CaptureOrdinal, exact closed value type T and SqlTypeDescriptor; the emitted field type is CapturedParameter<T> |
 | `GroupResult` | owning GroupId, stable GeneratedTypeName, ordered immutable Slots; no runtime AST/query value or request-value object bag |
 | `VariantPlan` | selector decision path, dense variant index, immutable shared SQL root, used capture ordinals, profile-to-rendered-template map |
-| `CompiledSitePlan` | QuerySite, ordered evaluation steps, evaluation groups and their result mappings, variants, generated argument type, result shape/mapping identity, required runtime validation and generated entrypoint |
+| `CompiledSitePlan` | QuerySite, ordered evaluation steps, evaluation groups and their result mappings, explicit parameter inputs, binding boundaries, variants, generated argument type, result shape/mapping identity, required runtime validation and generated entrypoint |
 
 `EvaluationStep` describes execution that must remain. It is not serialized into
 a runtime interpreter. Emission writes direct typed C# expressions/statements.
 SQL operation nodes exist only in the build host for a compiled site.
+
+`CaptureSlot` identifies a new source capture. `ExplicitParameterInput` instead
+identifies an already frozen value supplied through the original ParameterValues;
+it has no snapshot expression or new capture event. Its two source origins are
+separate: HandleOperation is the original Param<T>/ListParam<T> identity, and
+ValuesOperation is the original immutable values argument. Their evaluation-step
+references point to retained typed temporaries. Reusing such a temporary requires
+the same ordinary definition/use proof as other source expressions; never re-run
+a property getter or invent a value expression for a Param. Source logical slots
+are mapped as follows:
+
+`LogicalSlot -> retained original Param/ListParam handle -> GetCaptured token -> ResultTokenOrdinal -> fixed physical OccurrenceOrdinal`.
+
+The generated template's normalized SlotId belongs only to that template. It is
+never used to look up an original ParameterValues cell. The original handle's Id
+performs that lookup, after which the generated typed token mapping supplies every
+physical occurrence. Repeated physical occurrences can share that one token;
+distinct source Param identities must not merge because their names or values match.
+Every explicit expanded list also has one ListShape input, including an empty
+list with no ListElement input. A native SQL array/JSON value is a scalar input,
+not an expanded list. ListShapeInputIds follow the selected template's explicit
+ListParameters array, which retains required lists eliminated by SQL lowering.
+Validate those shapes before visiting physical occurrences. ResultTokenOrdinal
+is dense among the boundary's scalar/element results and absent on shape-only inputs.
+
+Each BindingBoundaryPlan denotes one original method-body entry after all of that
+invocation's receiver/arguments have been evaluated and converted. Its input-step
+order comes from the original IOperation, not parameter ordinals. ExplicitBind
+covers the existing template.Bind(values) contracts; ExplicitRenderAndBind covers
+the query/mutation/DDL overloads with explicitValues. TerminalInternalBind denotes
+only binding already performed inside an existing terminal, never a new public
+terminal overload. The per-variant/profile map is keyed by the existing variant
+index and configured profile name, and lists OccurrenceTokenBinding in ascending
+physical occurrence order. It preserves the shared Bind validation order and each
+occurrence's constraint; token extraction does not run a provider codec.
+RequiresValidationMarker is true when an explicit binding boundary produces no
+tokens. Its successful helper sets the private generated
+BindingValidated_<BoundaryId> flag; default/unvalidated Args fail BIND-001 in the
+generated factory. An ordinary zero-parameter query with no explicit binding has
+no such flag requirement.
+
+InvocationOriginId identifies the source Bind invocation/SSA definition, not a
+fresh execution call. OwnershipProof is present only when the complete region is
+proved not to expose, inspect, alias to an escaping location or consume its
+BoundCommand/BoundMutation more than once. A reusable immutable template may have
+several independent Bind invocations; each has its own origin and proof. An escaped
+or possibly multiply consumed bound invocation retains its original runtime
+ownership and receives the existing unproved-region diagnostic. Generating a
+fresh compiled invocation for each use would violate its single-use contract.
 
 An EvaluationGroup is the original method-entry boundary. Its inputs contain the
 retained receiver/argument evaluations, including a completed nested group's
@@ -372,7 +427,7 @@ passed the existing bounded Native AOT prototype.
 1. Construct the analysis Compilation from the actual compiler inputs and exact
    references/options. Add physically emitted Korda schema declarations before
    binding. Preserve the original SemanticModel for all later rewrite decisions.
-2. Locate exact terminal symbols and explicit Render calls. Build the complete
+2. Locate exact terminal symbols and explicit Render, Bind and RenderAndBind calls. Build the complete
    invocation dependency graph, including nested predicates, sort terms, CTEs,
    derived queries, projections, functions and correlated subqueries.
 3. Resolve metadata/structural inputs without executing user code. Resolve source
@@ -390,10 +445,22 @@ passed the existing bounded Native AOT prototype.
    GroupResult mappings. Check that every capture runs once and every nested group
    occurs at its original argument position. Do not flatten a multi-input method
    into independent eagerly captured arguments.
+   Represent values read from ParameterValues as ExplicitParameterInput rather
+   than CaptureSlot. Retain the original parameter handle and values input in
+   their original evaluation positions, and create a BindingBoundaryPlan at the
+   original Bind/RenderAndBind entry. Missing/type/arity/occurrence checks remain
+   there; later terminal session/token expressions cannot move before them.
+   Require the complete single-use region proof before removing a bound invocation.
 6. For every admitted variant/profile, run the ordinary shared validate/lower/
    render/fingerprint pipeline. A profile semantic rejection remains a precise
    compile-time diagnostic, not a less faithful SQL substitute.
-7. Bind physical occurrences to capture ordinals and typed writers. Derive the
+7. Bind physical occurrences to capture ordinals or explicit-input token ordinals
+   and typed writers. For an explicit values source, use its original Param Id
+   only in the frozen-token API; normalized template SlotIds never index that
+   source. Emit binding validation in the selected layout's original order,
+   before later source expressions, and reuse each successfully extracted token.
+   Do not classify fixed-shape Param SQL as dynamic merely because its value is
+   supplied through ParameterValues. Derive the
    result mapping from the declared DTO/row and common result metadata, preserving
    the existing normal mapping generator and final-consumer roots.
 8. Emit generated static plan, typed argument carrier and execution wiring.
@@ -588,6 +655,19 @@ public static class ParameterCapture
     public static CapturedParameter<T> Capture<T>(SqlType<T> type, T value);
     public static CapturedParameter<int> NonNegativeInt32(
         SqlType<int> type, int value, string parameterName);
+    public static void Validate<T>(in CapturedParameter<T> value,
+        ParameterOccurrence occurrence);
+}
+
+// Add these members to the existing ParameterValues class; retain its other APIs.
+public sealed class ParameterValues
+{
+    public CapturedParameter<T> GetCaptured<T>(Param<T> slot);
+    public CapturedParameter<T> GetCapturedElement<T>(ListParam<T> slot,
+        int expectedCount, int elementIndex);
+    public void ValidateCapturedList<T>(ListParam<T> slot, int expectedCount);
+    public void ValidateCapturedList<T>(ListParam<T> slot,
+        ListParameterShape shape);
 }
 ```
 
@@ -597,6 +677,53 @@ NULL bypasses the snapshot. Missing/throwing snapshot remains BIND-005, required
 NULL BIND-004. NonNegativeInt32 performs the original Limit/Offset range check at
 the original operation point and then the same capture. Default tokens fail
 BIND-001 before a command is created. Freeze/merge/bind/execute never recapture.
+
+GetCaptured is a frozen-cell read, not Capture. Validate the nonnull handle, look
+up its actual Id in this immutable ParameterValues, and require the scalar cell's
+exact closed T and descriptor to agree with slot.Type. Missing slot is BIND-001;
+a scalar/list-kind, closed-type or descriptor conflict is BIND-002. Return its
+already stored initialized token, or construct the opaque token from that cell's
+already private type/value through the internal constructor. Neither form calls
+Snapshot, clones the value, invokes a conversion or exposes T. Use an invariant
+closed typed-cell cast; no reflection, dynamic binding or MakeGenericType.
+
+GetCapturedElement uses the same rule for a frozen list and slot.ElementType.
+Validate expectedCount >= 0 and 0 <= elementIndex < expectedCount as public
+argument invariants. Check the actual frozen count against expectedCount before
+reading an element; a mismatch is BIND-003. Return the existing element token
+without re-enumeration or snapshot. Repeated reads of the same frozen cell are
+side-effect-free. These APIs do not apply an occurrence-specific constraint by
+themselves: a Param can be valid in one SQL use and constrained in another.
+The original Bind boundary applies the selected occurrence metadata as specified
+in section 5.4. Source ParameterValues dictionary lookup is allowed only for this
+explicit-values route, not inserted into direct source captures.
+
+ValidateCapturedList checks the nonnull ListParam handle, nonnegative expectedCount,
+presence, exact list-kind/closed T/element descriptor, and frozen count, returning
+void. Missing/type/count errors are BIND-001/002/003 respectively. It reads no
+element and invokes no callback. For expectedCount=0 the caller must supply the
+frozen empty list; an absent slot is not an empty list. The generated binding
+helper calls this once for every retained list shape before any scalar/element
+occurrence validation. GetCapturedElement still validates defensively when called
+as public infrastructure. There is no sentinel elementIndex returning a default
+token as a substitute for list-shape validation.
+
+The ListParameterShape overload is the generated binding entry. It additionally
+compares shape.ElementType with both the original handle's element descriptor and
+the frozen cell's descriptor, including exact closed T, and validates shape.Count.
+Its lookup key is still slot.Id: shape.Slot belongs to the generated template and
+must never be used to index the original values. The int overload uses the
+handle's own descriptor as the expected descriptor. Both overloads share one
+internal implementation and apply descriptor/count validation even when Count=0.
+
+ParameterCapture.Validate checks token initialization and exact descriptor
+compatibility, then calls the one internal
+ParameterConstraintValidator.Validate<T>(SqlType<T>, T, ParameterOccurrence).
+It is a pure token/occurrence check with no snapshot, provider codec, conversion or
+raw-value return. The helper permits generated code to enforce the exact
+Constraint metadata at the original Bind boundary before a session/provider is
+available. It neither calls Capture nor repeats its copy policy. The internal
+validator is also used by the ordinary typed Bind visitor and execution preflight.
 
 For a DSL method with several raw value arguments, these helpers execute only
 after that method's complete raw argument list has been evaluated, in the
@@ -608,10 +735,12 @@ inner capture boundaries. This rule applies to Between, VALUES, row construction
 and other multi-value operations as well as expanded params.
 
 The generated readonly `Args_<site>` struct has one CapturedParameter<T> field per
-logical captured value and typed fields for the terminal's own arguments where
-needed. Repeated SQL occurrences read the same token; separate source captures
-remain separate even when their source text looks equal. No object[] or runtime
-SlotId dictionary is needed for this path.
+logical captured or explicitly extracted value and typed fields for the terminal's
+own arguments where needed. Repeated SQL occurrences read the same token; separate
+source captures remain separate even when their source text looks equal. Direct
+source captures require no object[] or runtime SlotId dictionary. Explicit-values
+inputs use the frozen-cell API at their original binding boundary, then the same
+direct token fields; template-local SlotIds never replace the caller's Param Ids.
 
 ### 5.2 Execution-owned generated-code interface
 
@@ -621,6 +750,9 @@ System.Threading, System.Threading.Tasks and Korda.Orm. All TArgs are readonly
 generated structs; the runtime generic constraints require `struct`.
 
 ```csharp
+public delegate void CompiledArgumentValidator<TArgs>(in TArgs args)
+    where TArgs : struct;
+
 public sealed class PreparedParameterWriter<T>
 {
     internal PreparedParameterWriter(SqlType<T> type, IProviderWriteCodec<T> codec);
@@ -651,6 +783,7 @@ public abstract class CompiledArgumentFactory<TArgs> : Dapper.CommandFactory<TAr
 public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
 {
     public CompiledQuery(RenderedTemplate<TResult> template,
+        CompiledArgumentValidator<TArgs> validateArguments,
         Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory,
         CompiledMapping<TResult>? mapping = null);
     public List<TResult> ToList(OrmSession session, in TArgs args);
@@ -663,6 +796,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
 public sealed class CompiledCommand<TArgs> where TArgs : struct
 {
     public CompiledCommand(RenderedMutationTemplate template,
+        CompiledArgumentValidator<TArgs> validateArguments,
         Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory);
     public int Execute(OrmSession session, in TArgs args);
     public Task<int> ExecuteAsync(OrmSession session, TArgs args,
@@ -674,15 +808,20 @@ ProviderServices.PrepareWriter resolves exactly the existing closed
 IProviderWriteCodec<T>, validates its descriptor and returns the immutable writer.
 Unknown/mismatched T or missing input codec retains BIND-005. The writer rejects an
 uninitialized token with BIND-001 and a different SQL descriptor with BIND-002,
-then calls the codec's ValidateValue with the fixed occurrence. Add creates and
+enforces the occurrence's Constraint through ParameterCapture.Validate and the
+shared internal ParameterConstraintValidator, then calls the codec's ValidateValue
+with the fixed occurrence. This is the same direct-parameter rule used by ordinary
+Bind; a provider does not reinterpret or independently implement it. Add creates and
 adds exactly one parameter through that same codec; it never snapshots again.
 All writer Validate calls happen before admission/CreateCommand. Provider Create
 may still validate, preserving the existing codec contract and early cleanup.
 
 Generated factories prepare one writer for each distinct closed descriptor;
 Validate and Add contain direct calls in physical occurrence order. A slot used
-twice has two physical calls over the same frozen token. No SlotId dictionary,
-SQL scanner, value-dependent visitor or runtime generic construction participates.
+twice has two physical calls over the same frozen token. These factory calls have
+no SlotId dictionary, SQL scanner, value-dependent visitor or runtime generic
+construction. An explicit-values binding boundary may already have used the
+source ParameterValues lookup to obtain those tokens; direct captures bypass it.
 
 The base GetCommand uses the same local-command cleanup algorithm as
 LayoutCommandFactory, calling its protected Add(DbCommand, in args). It never
@@ -719,6 +858,20 @@ drops the table. There is no global query cache, dictionary keyed by System.Type
 or key derived solely from TArgs. The lock protects metadata preparation only and
 does not queue database operations or weaken the existing concurrent-session error.
 
+Each plan stores one required CompiledArgumentValidator<TArgs>, supplied as a
+static generated method group with no captured request state. There is no legacy
+constructor that omits it. The validator performs only the already defined pure
+binding/token/occurrence checks and required zero-token binding-marker checks;
+it never snapshots, invokes a provider codec or creates a writer/mapper. Invocation
+order is fixed: validate public arguments, disposed session and pre-cancellation;
+select and validate the matching static profile/basic template metadata; call
+validateArguments(in args); then prepare or retrieve the session's writer/mapping
+entry; call the factory's codec-aware Validate(in args); finally acquire admission.
+Thus a missing codec cannot overtake an earlier pure Bind failure. Explicit source
+Bind helpers have already run their checks at the earlier source boundary; the
+terminal may repeat these pure checks without callbacks or another snapshot.
+Streaming runs this sequence on the first MoveNext, as specified below.
+
 MySQL/Maria profiles carry `command_transport=mysqlconnector.text` in their full
 immutable Settings. Existing profile metadata/fingerprints transmit this requirement
 through every RenderedTemplate/FromCompiled call. The common preflight validates it
@@ -726,9 +879,9 @@ against the selected provider's fresh-command, CanPrepare=false policy; missing 
 altered transport fails KORM-EXEC-001 before admission. There is no extra public
 execution-contract-ID property, runtime driver-type discovery or SQL rerendering.
 
-Each compiled endpoint validates public arguments/disposed session/cancellation,
-profile/layout, prepared writer values and result mapping before acquiring the
-same session lease. It then calls the ordinary Dapper runtime endpoint and releases
+Each compiled endpoint follows that ordered pure-validation, preparation and
+codec-validation sequence before acquiring the same session lease. It then calls
+the ordinary Dapper runtime endpoint and releases
 the lease using the shared execution helper. Buffered calls create a fresh private
 invocation each time; reusing a value Args struct for another call is allowed, just
 as binding the same reusable template again is allowed. StreamAsync freezes its
@@ -761,20 +914,102 @@ startup must not reconstruct an AST to compute it again.
 ```csharp
 public static RenderedTemplate<T> FromCompiled<T>(TemplateId id, string sql,
     SqlProfile profile, ImmutableArray<ParameterOccurrence> parameters,
-    ResultShape result, string semanticVersion);
+    ImmutableArray<ListParameterShape> listParameters, ResultShape result,
+    string semanticVersion);
 public static RenderedMutationTemplate FromCompiledCommand(TemplateId id,
     string sql, SqlProfile profile,
-    ImmutableArray<ParameterOccurrence> parameters, string semanticVersion);
+    ImmutableArray<ParameterOccurrence> parameters,
+    ImmutableArray<ListParameterShape> listParameters, string semanticVersion);
 ```
 
 These are public static methods on `Korda.Orm.SqlTemplates`, implemented in
 Rendering. Accept semanticVersion exactly `0.3.0`; validate ID syntax, nonempty SQL,
-profile, contiguous occurrence/name/type relationships, result ranges and declared
+profile, contiguous occurrence/name/type/constraint relationships, exact logical
+list-shape metadata including zero arity, result ranges and declared
 limits once. They do not parse SQL or claim to authenticate a handwritten caller's
 semantic correspondence, just as Declare does not. Generated code carries the
 reviewed compiler-produced ID and full runtime descriptors with typeof(T), while
 the compiler validation gate proves correspondence. TemplateId is not a security
 capability. No request values are stored in these static plans.
+Pass an initialized empty list-shape array for a query with no expanded lists.
+The shared C03 validation and version-2 fingerprint rules in implementation-spec
+section6 apply unchanged; the generated host never reconstructs list arity from
+the final SQL occurrences.
+
+### 5.4 Explicit values and original binding boundaries
+
+Fixed SQL using Param<T> or a fixed/finite-arity ListParam<T> is a compiled route.
+An opaque ParameterValues input does not make its SQL structure dynamic. Preserve
+the original Param/ListParam handles and ParameterValues expressions as runtime
+data, evaluate each original expression exactly once at its original source
+position, and retain the immutable values object. In particular, preserve the
+original With/Add/WithList/AddList/Build execution and its capture callbacks; the
+compiler never interprets them or calls Capture again when reading their cells.
+
+For each accepted BindingBoundaryPlan, emit a private typed binding helper and
+readonly result carrying its tokens. Its inputs are the retained source handles,
+values, already captured tokens and original profile input in original evaluation
+order. All receiver/argument expressions and target conversions finish before
+the helper body begins. Preserve the source API's null/default behavior: the
+optional null explicitValues of RenderAndBind means its original empty explicit
+values input; Bind(values) does not gain that optional-null behavior.
+
+The helper executes the following fixed sequence at the source Bind boundary:
+
+1. Perform the original public-argument/profile checks and select the already
+   generated variant/profile template. No SQL is rendered at runtime.
+2. In the selected template's ListParameters order, call
+   values.ValidateCapturedList(originalListHandle, listShape) for each explicit
+   list. This includes Count=0 and lists removed by SQL lowering. A zero-length
+   shape requires a present, correctly typed frozen empty list. Already captured
+   lists retain their original capture/shape validation; no second enumeration
+   or copy is introduced.
+3. In physical occurrence order, obtain each required explicit scalar or element
+   token on its first use with GetCaptured or GetCapturedElement. Map the original
+   handle's actual Id to the compiler's ResultTokenOrdinal; never use the
+   template's normalized SlotId for the source lookup. Existing direct captures
+   enter through their original tokens. Cache these results only in the helper's
+   typed locals/readonly result, with no per-call remapping dictionary.
+4. At every occurrence, immediately call ParameterCapture.Validate(in token,
+   occurrence), retaining the ordinary Bind failure order. Repeated physical
+   uses reuse the same token but keep their individual Constraint metadata. A
+   direct window-offset Param can require NonNegativeInt64 while an ordinary
+   occurrence of that same Param has None. Arithmetic offset expressions leave
+   their child parameters unconstrained and their result validation to the database.
+5. Return the frozen typed result only after all checks succeed. If an explicit
+   boundary has no token results, set its private readonly
+   BindingValidated_<BoundaryId> marker only here. The generated pure argument
+   validator rejects default/unvalidated Args with BIND-001. An ordinary
+   zero-parameter query without an explicit Bind needs no marker.
+
+Token extraction is at the original binding boundary, not at query construction
+or a convenient later execution point. For
+RenderAndBind(query, profile, values).ToListAsync(sessionExpression, tokenExpression),
+the complete binding helper runs before either later terminal expression. If
+binding fails, those expressions do not run. If the bound invocation is kept in
+a local before a later statement, the helper stays at that definition. Only
+binding that originally occurred inside a terminal stays after its existing
+session/disposed/pre-cancellation checks; the required pure validator runs before
+writer/mapper preparation. Streaming retains both an earlier explicit Bind and
+its separate lazy first-MoveNext admission boundary.
+
+The compiler can remove a BoundCommand/BoundMutation object only within a complete
+proved single-use region. InvocationOriginId denotes the original Bind result;
+all aliases and terminal uses must belong to that proof. Escape, external
+inspection, possible multiple consumption, an unknown alias or an unproved region
+is ORMPC003: Auto keeps the original runtime path and ownership, while Require
+reports the defined error. It is forbidden to replace repeated uses of one bound
+invocation with fresh CompiledQuery/CompiledCommand calls. Independent Bind calls
+on one reusable immutable template remain independent invocations. The private
+typed result and marker are compiler infrastructure, not a publicly copyable
+replacement for the source single-use command.
+
+Source dictionary lookup is confined to reading explicit ParameterValues through
+the fixed public token APIs. After that boundary, generated Args and factories
+use direct typed fields. There is no alternate runtime binder/remapping protocol,
+AST, renderer, parameter-name discovery, layout reconstruction or value getter.
+These added protocol cases are required implementation fixtures; the earlier
+bounded Native AOT prototype does not establish that they have already passed.
 
 ## 6. Profiles, variants, dynamic queries and diagnostics
 

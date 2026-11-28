@@ -160,9 +160,10 @@ before sending; no truncation or automatic literal inlining is permitted.
 
 | Type | Exact content and ownership |
 | --- | --- |
-| RenderedTemplate<T> | Id, SQL, immutable profile, ordered ParameterOccurrence array, ResultShape; internal constructor, reusable, value-free |
+| RenderedTemplate<T> | Id, SQL, immutable profile, ordered ParameterOccurrence array, logical ListParameterShape array, ResultShape; internal constructor, reusable, value-free |
 | RenderedMutationTemplate | Same command data without row-result mapping; nonquery affected-row endpoint only |
-| ParameterOccurrence | Logical SlotId, element index (-1 scalar), contiguous zero-based ordinal, physical name, exact SQL type descriptor |
+| ParameterOccurrence | Existing five positional fields plus init Constraint (None or NonNegativeInt64); use-site semantics, never a global slot facet |
+| ListParameterShape | Logical SlotId, exact element SQL descriptor and nonnegative Count; retained even when Count=0 produces no physical parameters |
 | ResultShape.Columns | Actual physical output columns in order, with alias, SQL/CLR descriptor, nullability and conversion |
 | ResultShape.Members | Logical DTO members with name, first physical ordinal, width, scalar/required-row/optional-row/collection kind, logical type and optional nested descriptor |
 | BoundCommand<T>/BoundMutation | One template, frozen values and a private atomic invocation state; sealed classes, not publicly copyable records |
@@ -173,6 +174,18 @@ logical slots keep the same value identity but have separate physical parameters
 Distinct slots with the same diagnostic label do not merge. Bind validates all
 required slots/types/nullability/facets and exact list lengths. Typed NULL retains
 its declared SQL type. The executor never appends placeholders or expands lists.
+
+The exact declarations and algorithms are in implementation-spec section6.
+ListParameters is collected from the final logical graph before lowering and
+validated before physical occurrences. Missing/type/count failures are BIND-001,
+002 and 003; missing is not an empty list. The direct frame-offset occurrence uses
+NonNegativeInt64, while the same slot in an ordinary predicate or arithmetic child
+retains None. Negative direct values fail BIND-005 through the one Contracts
+validator at the original Bind boundary. Both new metadata forms enter shape-v2
+and declared-sql-v2 fingerprints and the FromCompiled/template protocol.
+Opaque typed token extraction from ParameterValues preserves existing snapshots
+and original Param identity without exposing private T values or inventing a
+runtime SQL-layout pass. See compile-time-design section5.4.
 
 A logical scalar has physical width1. Nested required/optional rows can span
 several columns; optional presence precedes payload. Collections occupy one JSON

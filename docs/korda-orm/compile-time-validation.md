@@ -39,7 +39,7 @@ maintained in [compile-time-sources](compile-time-sources.md),
 The compiler did not load or execute the application assembly, expression lambdas,
 business parameter methods, custom user snapshots or database queries at build time.
 
-A separate signature-only compilation checked the exact proposed private-value
+A separate signature-only compilation checked the then-proposed private-value
 capture token, PreparedParameterWriter, sealed CompiledArgumentFactory overrides,
 CompiledQuery/CompiledCommand and a consumer-derived typed factory against the
 original Dapper.AOT assembly. Both compilations succeeded. Direct csc reported
@@ -47,6 +47,11 @@ only the stated net10-to-net11 CS1701 reference-unification warnings (two for th
 contract assembly and one for the consumer), left visible rather than suppressed.
 This is API signature evidence, not native behavior or performance evidence for
 the full proposed session adapter.
+That check predates the final explicit-value/list-shape protocol and required
+CompiledArgumentValidator constructor argument in compile-time-design section5.
+Those later declarations and ordering rules received cross-contract review and
+named implementation fixtures; they were not rerun through the signature harness
+or the 210-assertion Native AOT prototype in this research delivery.
 
 ## 2. Actual construction and execution boundaries
 
