@@ -19,6 +19,17 @@ results, limits and reproduction methods rather than raw execution material.
 
 ## 2. Reopened mature-reuse evidence
 
+The third-round compiler results are maintained in
+[compile-time-validation](compile-time-validation.md), with their pinned source
+analysis in [compile-time-sources](compile-time-sources.md) and full required
+catalogue in [precompile-coverage](precompile-coverage.md). They include 210 native
+assertions, 26 compiled sites, shared-renderer equivalence for 12 queries,
+evaluation/exception controls, real SDK mode-switch invalidation and two bounded
+matched performance campaigns. These are a new distinct suite, not additions to
+the second-round counts below. The selected compiler does not claim complete
+jOOQ implementation, the final public session wrapper or all package/IDE/profile
+gates from that prototype.
+
 The continuation preserved the first study's correct language/oracle findings and
 reopened its premature own-executor decision. The following are actual executed
 research paths. Their detailed inputs, source symbols, commands, fixtures and
@@ -281,7 +292,7 @@ composition. The typed protocol, mature runtime choice, generator integration an
 representative four-provider/native/advanced/nested paths now have direct evidence.
 Remaining product gates are the complete immutable implementation and semantic
 corpus, every advertised profile cell, strict nested generator/codec coverage,
-lifecycle races, exact seven packages/analyzer hosting, other platforms and the
+lifecycle races, exact eight packages/analyzer/build-host hosting, other platforms and the
 fixed complete-public-path performance campaign.
 
 The reviewed jOOQ public tree does not expose the complete upstream integration

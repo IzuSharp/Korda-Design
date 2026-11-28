@@ -1,7 +1,8 @@
 # Architecture and decisions
 
-Status: **proposed, version 0.2.0**. The reopened research selects mature runtime
-reuse and supersedes the first delivery's own Binder/Projector default. This is a
+Status: **proposed, version 0.3.0**. The third round retains mature runtime reuse
+and adds complete-expression Fluent SQL precompilation with jOOQ-wide coverage.
+The earlier own Binder/Projector default remains superseded. This is a
 reviewable implementation specification, not an installed product or permission
 to implement, release, migrate, retire or merge. The Plan graph pins this Design
 revision; every product task remains `planned_candidate`.
@@ -11,7 +12,13 @@ revision; every product task remains `planned_candidate`.
 Use a source-translated jOOQ SQL language in modern C#, the unmodified Dapper.AOT
 1.1.0 runtime for command/reader execution, generated derived RowFactory<T>
 implementations, a small typed-layout CommandFactory adapter and mature .NET
-drivers. The original Dapper.AOT interceptor plus controlled explicit
+drivers. Ordinary fixed Fluent source is analyzed by a separate Roslyn build host,
+lowered through the same SQL semantics/renderers, and replaced in intermediate
+C# copies with SQL, typed capture and generated execution wiring before final
+compilation. [The compiler contract](compile-time-design.md) fixes the exact
+stages, evaluation rules, diagnostics and local NuGet build protocol;
+[coverage](precompile-coverage.md) defines the full required jOOQ inventory.
+The original Dapper.AOT interceptor plus controlled explicit
 DynamicParameters route also works; it remains a compatibility/reference route.
 It is no longer used as an untested reason to build a replacement executor.
 
@@ -24,6 +31,9 @@ options](java-execution-options.md) records the successful C# Native AOT to Graa
 native JDBC path and source-level jOOQ mapping inheritance. Those results support
 research stop condition A: this combination merits formal implementation. They do
 not establish complete product correctness or production performance parity.
+[Third-round validation](compile-time-validation.md) adds an actual complete Fluent
+to native database path, evaluation/fault fixtures and separate costs. Its bounded
+examples do not establish that every catalog operation is already implemented.
 
 ## Product and dependency boundary
 
@@ -31,21 +41,23 @@ Korda.Orm expresses SQL, including runtime optional predicates and dynamic list
 cardinality, without driver I/O or runtime code generation. SQL type/field/parameter
 identities remain known. Rendering exports SQL, ordered typed occurrences and a
 logical/physical result shape atomically. The executor consumes that boundary; it
-never visits an AST or reparses SQL to discover parameter names. Query extension
-terminals are a thin facade which calls the renderer before entering execution.
+never visits an AST or reparses SQL to discover parameter names. Uncompiled dynamic
+terminals call that renderer before execution. Accepted compiled sites remove the
+entire original construction, retain only source-ordered value/guard events and
+call generated closed factories with fixed SQL/layout/result metadata.
 
 ```mermaid
 flowchart TD
-    App["C# application"] --> Language["Typed SQL language"]
-    Language --> Contracts["Immutable contracts and nodes"]
-    Render["Rendering and dialect rules"] --> Contracts
-    App --> Render
-    Render --> Template["SQL, layout and result shape"]
-    Execute["Small execution adapters"] --> Template
-    Execute --> Runtime["Dapper.AOT runtime"]
-    Runtime --> Driver["Mature .NET driver"]
-    Generate["Offline incremental generator"] --> Factory["Static row factories"]
-    Execute --> Factory
+    Source["Ordinary C# Fluent"] --> Host["Roslyn build host"]
+    Host --> Shared["Shared SQL semantics and renderer"]
+    Shared --> Code["SQL and typed generated code"]
+    Code --> Native["C# compiler and Native AOT"]
+    Native --> Fixed["Compiled invocation"]
+    Native --> Dynamic["Explicit dynamic Fluent path"]
+    Dynamic --> Same["Same SQL semantics and renderer"]
+    Same --> Execute["Shared execution contract"]
+    Fixed --> Execute
+    Execute --> Runtime["Dapper.AOT Runtime and driver"]
 ```
 
 The exact assembly/file map is fixed in [implementation-spec](implementation-spec.md).
@@ -58,6 +70,13 @@ facade and metadata contracts but introduces Dapper/ADO.NET only on its own side
 The standalone execution API also accepts explicitly declared SQL/templates and
 static factories; it does not require a Fluent query or Source Generator.
 
+The compiler references the same pure semantic implementation assemblies, without
+loading business assemblies or requiring source-defined CLR types to exist in its
+process. SqlTypeDescriptor carries a portable ClrIdentity plus an optional runtime
+Type payload. Runtime wrappers and the compiler use one non-generic
+SqlSemanticBuilder and the same renderer. The netstandard analyzer does not load
+net11 runtime DLLs; the isolated net11 host owns that work.
+
 | Component | Fixed responsibility | Mature implementation retained |
 | --- | --- | --- |
 | Contracts/types | SQL identity/facets/nullability, logical slots, immutable values, scopes, result shape | jOOQ DataType/Param/Field/Record semantic distinctions |
@@ -68,6 +87,7 @@ static factories; it does not require a Fluent query or Source Generator.
 | Execution | Admission/ownership facade and direct calls to runtime sync/async/buffer/stream endpoints | Dapper reader loops, token storage, command/reader cleanup |
 | Providers | Closed parameter/read codecs and explicit server/metadata validation | Npgsql, Microsoft.Data.Sqlite, MySqlConnector transport/pooling/cancellation |
 | Schema/generation | Deterministic offline metadata, normal Roslyn host integration | jOOQ metadata semantics adapted to the selected provider catalogs |
+| Precompilation | Exact symbol binding, ordered typed capture, whole-expression replacement and local build integration | Inspected EF/Roslyn analysis/build mechanisms, RDG symbol/model discipline and ComputeSharp operation adapters; SQL-specific adaptation explicitly owned by Korda |
 
 No Korda connection pool, scheduler, worker thread, automatic retry, protocol,
 reader loop, dynamic IL mapper or Java runtime is part of the selected product.
@@ -89,7 +109,11 @@ The previous open choices are now fixed: record node layout, explicit NodeKind
 visitor, typed cells, occurrence policy, project ownership and public operations.
 No task chooses an alternative AST, binder architecture, template identity or
 visitor during implementation. [Language research](language-model.md) remains
-valid; the exact surface and algorithms are in implementation-spec and the packets.
+valid; the initial surface is in implementation-spec/language-surface, and the
+mandatory expansion, node/catalog recipes and profile cases are in
+precompile-coverage and ORM-LANGUAGE-EXPANSION. The initial subset is not a scope
+ceiling. Scalar/aggregate/table functions, advanced relational SQL and DDL are
+covered through the shared catalog/model rather than compiler-specific SQL text.
 
 ### ORM-ADR-02: export a value-free template and explicit invocation
 
@@ -166,10 +190,12 @@ selection, closed scalar/row registration, analyzer hosting and failure diagnost
 
 ### ORM-ADR-06: use ordinary C# development and preserve isolation
 
-The product baseline is .NET 11.0.0 / SDK 11.0.100 / C#15. The generator is portable
-netstandard2.0 with the fixed Roslyn/private dependency closure. Experimental
-PreCompilation APIs and a two-stage build are tested alternatives, not default
-production requirements. Schema acquisition is an explicit tool action; normal
+The product baseline is .NET 11.0.0 / SDK 11.0.100 / C#15. The mapping generator is
+portable netstandard2.0 with its fixed private dependency closure. The optional
+Precompile package adds an isolated net11 compiler host before ordinary CoreCompile;
+it shares Korda's schema emitter and leaves normal DTO/registrar generation intact.
+Experimental Roslyn PreCompilation APIs are not required. Schema acquisition is
+an explicit tool action; normal
 compilation never opens a database. AOT publication executes native consumers and
 forbids silent reflective/dynamic-IL fallbacks.
 
@@ -178,7 +204,24 @@ consider a separately authorized migration and retirement. Existing product code
 C++ execution, historical tasks and released package identities remain outside this
 research change. No compatibility wrapper through the old executor is required.
 
-## Seven fixed public packages
+### ORM-ADR-07: compile the complete known query and preserve C# observations
+
+Use the exact compiler contract, diagnostics and output manifest. Terminal-only
+interception cannot establish AST elimination. Actual multi-operation interception
+is a feasible alternative with additional opaque carrier requirements; the chosen
+source replacement removes the complete accepted query while preserving original
+runtime value, snapshot, guard, initialization and caller-information behavior.
+Static SQL does not authorize changing exception order or evaluating another branch.
+
+Require complete catalog binding closure for supported SQL operations. Distinguish
+fixed SQL structure, bounded structural alternatives and genuinely dynamic C#.
+There is no silent fallback from a claimed compiled site, unbounded variant cache
+or build-time execution of user business code. Unsupported dialect semantics and
+unavailable commercial implementation remain precise availability entries, not
+permission to abandon whole SQL families. Parser/schema acquisition/migration
+orchestration are separate services; SQL DDL itself is mandatory language scope.
+
+## Eight fixed public packages
 
 | Package | Contents and dependency contract |
 | --- | --- |
@@ -188,6 +231,7 @@ research change. No compatibility wrapper through the old executor is required.
 | Korda.Orm.Sqlite | SQLite adapter/metadata plus Execution and Microsoft.Data.Sqlite/native closure only |
 | Korda.Orm.MySql | MySqlConnector adapter with separately validated MySQL/MariaDB profiles |
 | Korda.Orm.Generators | Analyzer/build assets and private host dependencies; no runtime DLL injection |
+| Korda.Orm.Precompile | Independent net11 compiler host, lightweight MSBuild task and buildTransitive assets; no application lib assembly, runtime Roslyn/EF or implicit driver closure |
 | Korda.Orm.Schema | Explicit framework-dependent schema CLI with the declared discovery adapters |
 
 These are proposed products, not currently installable release claims. Do not

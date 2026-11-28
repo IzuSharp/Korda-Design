@@ -16,6 +16,8 @@ documentation repository.
 | Metadata/codegen attribution | [jOOQ-meta/NOTICE.txt](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ-meta/NOTICE.txt), [jOOQ-codegen/NOTICE.txt](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ-codegen/NOTICE.txt) |
 | Reviewed semantic mapping | [Language model](language-model.md); [dialects and generation](dialects-and-generation.md) |
 | Other dependency baselines | [Execution and AOT](execution-aot.md), including Dapper.AOT, Dapper and the selected .NET drivers |
+| Compiler baselines | [Compile-time sources](compile-time-sources.md), including exact EF Core 11, SDK/Roslyn, ASP.NET Core, ComputeSharp and MSBuild source/license pins |
+| SQL coverage denominator | [Precompile coverage](precompile-coverage.md), with complete DSL names, QOM/public API/renderer inventories, source gaps and operation-family ownership |
 
 The official [download archive](https://www.jooq.org/download/versions) confirms
 the release series. A later patch or a mutable website is not an implicit source
@@ -39,6 +41,12 @@ contain usable dialect-specific lowerings. Documentation of a transformation or
 an empty generated branch is not its implementation. Such a capability must be
 explicitly deferred, or implemented independently from SQL/database specifications
 with its own evidence and tests. Record that distinction in its provenance entry.
+
+An unavailable body does not automatically remove an otherwise required SQL
+operation from scope. The full coverage catalogue identifies permitted independent
+implementations, such as QUALIFY, and distinguishes profile limitations from
+commercial-source availability. Every selected replacement needs its named SQL
+semantics, checked preconditions and oracle tests before acceptance.
 
 Do not fetch commercial/trial source to fill public-source gaps. A future proposal
 to use separately licensed material requires a distinct rights decision before
@@ -142,3 +150,32 @@ escape TreatWarningsAsErrors. Keep the actual negative native tests and generate
 coverage checks. Do not silently substitute source inspiration for a promised
 runtime dependency, or promise upstream semantics that a strict local wrapper
 intentionally changes.
+
+## Compiler adaptation and coverage updates
+
+The compiler is a separate build-time product. Its precise source manifest is
+maintained in compile-time-sources; the following adaptations must remain distinct
+in the product provenance records:
+
+| Mechanism | Reused source responsibility | Korda-specific responsibility |
+| --- | --- | --- |
+| EF query location and precompilation | Exact-symbol candidate discovery, staged diagnostics and build-time query pipeline reasoning | Registered Fluent operation catalogue and complete SQL lowering; no EF model/tracking/provider dependency, runtime expression compilation or nullable-parameter cap |
+| Roslyn semantic analysis and rewriting | Actual IOperation, conversion/data-flow, source locations and compilation APIs | Evaluation groups, immutable query-region proof, portable CLR identity and preservation checks for transformed business C# |
+| Request-delegate generation and ComputeSharp | Small semantic models, generated plan/emission boundaries and validated source translation mechanisms | No claim that either source already supplies the selected whole-Fluent source transformation |
+| MSBuild/SDK integration | Reference inputs, compiler-input cache, editorconfig ordering, Build-lifetime task registry and FileWrites cleanup behavior | Versioned request/result protocol, verified output-root lease, atomic immutable generations and the Off/On compilation-state stamp |
+| Shared SQL semantics | Reviewed jOOQ operation families and available dialect implementations | One pure C# semantic builder/renderer for both runtime construction and compiler lowering; independent replacements explicitly identified |
+
+Inspect the exact licenses of compiler-host runtime dependencies and build assets
+as well as analyzer dependencies. Keep compiler Roslyn 5.12 assets private to its
+tool directory and the normal analyzer's 4.14 baseline independent; neither is an
+application runtime dependency. Source adaptations preserve their actual MIT or
+Apache attribution according to the pinned file, not an umbrella product label.
+Database grammar inspection is evidence for capability decisions and does not
+license copying server implementation code into this product.
+
+For every jOOQ upgrade, regenerate the catalogue against the complete public
+declarations, QOM and additional renderers before accepting the new pin. A newly
+discovered required operation must receive a binding, shared semantic recipe,
+profile disposition and owned tests. A removed/renamed source member needs an
+explicit reviewed reconciliation. No coverage percentage may silently shrink its
+denominator to the operations already implemented by the compiler.

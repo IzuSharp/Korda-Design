@@ -1,33 +1,37 @@
 # Implementation specification
 
-Version: **0.2.0 proposed**. This specification fixes the choices left open by the
+Version: **0.3.0 proposed**. This specification fixes the choices left open by the
 first research delivery. It is an implementation input, not an installed product.
 The implementation packets in Plan must follow these decisions; a discovered
 contradiction is returned to the contract owner rather than silently redesigned.
-The shared declarations below are compiled as a disposable specification check.
+The second-round shared declarations were compiled as a disposable specification check.
 Throw-only bodies in that check stand for the algorithms specified here and in the
 owning packet; they are not product implementations or acceptable shipping stubs.
 The companion language-surface declarations and exact Types snapshot/conversion
-helpers also passed separate assembly/public-consumer compilation. These checks
-establish type/accessibility consistency, not execution of the specified algorithms.
+helpers also passed separate assembly/public-consumer compilation. Those checks
+establish type/accessibility consistency within the recorded earlier surface, not
+execution of the specified algorithms. Third-round new signature and native checks
+are reported separately in [compile-time-validation](compile-time-validation.md).
+The exact compiler/type/capture/build additions are in [compile-time-design](compile-time-design.md),
+and mandatory full SQL/API extensions are in [precompile-coverage](precompile-coverage.md).
 
 ## 1. Decisions that implementers must not reopen
 
 | Subject | Fixed implementation |
 | --- | --- |
 | Language model | Immutable C# record nodes and immutable arrays; one explicit node-tag dispatch visitor; no generated Java-style grammar-step interface hierarchy |
-| Public query | `Query<TRow>` plus `Projection<TRow>`; typed fields and parameters; typed row arities 1–8, with a separate declared `DynamicRecord` for runtime-selected fields |
+| Public query | `Query<TRow>` plus `Projection<TRow>`; typed fields and parameters; typed row arities 1–22 plus explicit N shapes under precompile-coverage, with a separate declared `DynamicRecord` for runtime-selected fields |
 | Runtime SQL | Any supported runtime combination of the defined nodes; values are parameters by default, including `Eq(value)` convenience calls |
-| Invocation values | Typed `BoundValue<T>` cells behind an immutable `ParameterValues` collection; no reflection, runtime type synthesis or required `object[]` argument protocol |
+| Invocation values | Runtime uses typed BoundValue cells/ParameterValues; compiled sites use CapturedParameter<T> fields in readonly Args, sharing the same capture primitive; no reflection or object[] protocol |
 | Template | `RenderedTemplate<TRow>` has SQL, profile, occurrence layout and result shape, but no request values or reader factories |
 | Physical parameters | Allocate one physical parameter per final emitted occurrence; repeated logical slots keep the same value identity; PG uses `$1` onward, the other three profiles `@p0` onward |
 | Execution | Pinned, unmodified Dapper.AOT runtime; derived command and row factories; no Korda reader loop, scheduler, connection pool or retry engine |
 | Mapping discovery | `[DbRow]` plus generated public registrar with a unique static constructor; declaring and final-consumer generators call EnsureRegistered; one generic static slot, no runtime member inspection |
-| Generator composition | One normal incremental generator writes explicit Dapper factory subclasses; no dependency on generator-to-generator interception, preview Roslyn APIs or an extra default build stage |
+| Generator composition | Normal incremental generation writes mapping factories; optional Precompile adds the shared-schema/Roslyn host stage before CoreCompile, with no generator-to-generator interception or preview API requirement |
 | Strict mapping | Validate declared projection compatibility before dispatch and actual columns before materializing the first row; empty results follow the mature runtime's no-Tokenize behavior |
 | Command initialization | Small `GetCommand` override disposes if local property assignment/binding fails before factory return; later upstream setters retain their documented preconditions |
 | Timeout | `null` retains driver default by passing -1 to Dapper; explicit 0 is unlimited; positive integers are seconds; negative public input is invalid |
-| Reuse/cache | Explicitly reusable templates; no global shape cache, command cache/recycling, speculative preparation or pooled invocation values in this baseline |
+| Reuse/cache | Explicit templates and per-live-session weak-key prepared compiled plans; no global shape cache, command recycling, speculative preparation or pooled invocation values |
 | Packages | Independently usable pure `Korda.Orm`, shared `Korda.Orm.Execution`, three provider products, analyzer product and explicit schema tool; no duplicated Execution DLL in provider packages |
 
 The original Dapper.AOT + controlled explicit `DynamicParameters` route remains a
@@ -78,7 +82,9 @@ The exact implementation friends are Korda.Orm.Types, Korda.Orm.Language,
 Korda.Orm.Rendering, Korda.Orm.Execution, Korda.Orm.Dialects.PostgreSql,
 Korda.Orm.Dialects.Sqlite, Korda.Orm.Dialects.MySql, Korda.Orm.Dialects.MariaDb,
 Korda.Orm.AdvancedTypes, Korda.Orm.Nested, Korda.Orm.Parser,
-Korda.Orm.SchemaModel, Korda.Orm.PostgreSql, Korda.Orm.Sqlite and Korda.Orm.MySql.
+Korda.Orm.SchemaModel, Korda.Orm.PostgreSql, Korda.Orm.Sqlite, Korda.Orm.MySql
+and Korda.Orm.Compiler. The compiler friendship admits only reviewed pure
+metadata/node factories; no consumer assembly receives friendship.
 Add only explicitly named test assemblies for the described internal fake tests;
 never wildcard access. Generators emit public infrastructure calls and need no
 friend access from consumer-generated code.
@@ -105,8 +111,23 @@ public readonly record struct TemplateId(string Value);
 public sealed record SqlName(ImmutableArray<string> Segments);
 public sealed record TypeFacets(int? Length = null, int? Precision = null,
     int? Scale = null, SqlTypeId? ElementType = null, string? Domain = null);
-public sealed record SqlTypeDescriptor(SqlTypeId Id, Type ClrType,
-    SqlNullability Nullability, TypeFacets Facets);
+// Full body/equality/portable identity protocol is fixed in compile-time-design.
+public sealed record SqlTypeDescriptor
+{
+    public SqlTypeId Id { get; init; }
+    public SqlNullability Nullability { get; init; }
+    public TypeFacets Facets { get; init; }
+    public ClrTypeIdentity ClrIdentity { get; }
+    public Type ClrType { get; }
+    internal Type? RuntimeClrType { get; }
+    public SqlTypeDescriptor(SqlTypeId id, Type clrType,
+        SqlNullability nullability, TypeFacets facets);
+    internal static SqlTypeDescriptor FromMetadata(SqlTypeId id,
+        ClrTypeIdentity clrIdentity, SqlNullability nullability, TypeFacets facets);
+    public bool Equals(SqlTypeDescriptor? other);
+    public override int GetHashCode();
+    public override string ToString();
+}
 public sealed class SqlType<T>
 {
     public SqlTypeDescriptor Descriptor { get; }
@@ -355,7 +376,7 @@ The generic overload patterns are fixed, not left for invention: `Ne`, `Lt`, `Le
 `Gt`, `Ge`, `IsDistinctFrom`, `IsNotDistinctFrom` each have `(T)`, `(Param<T>)`,
 `(Field<T>)` forms. Numeric arithmetic is in `NumericFields` with concrete numeric
 overloads; text matching/concatenation is in `TextFields`. No unconstrained generic
-operator silently converts text to numeric SQL. Row arities 1–8 use the shown
+operator silently converts text to numeric SQL. Row arities 1–22 use the shown
 `Row<T1,...,TN>` / `Select` pattern and generated tuple-member factories. The
 expressions packet enumerates the exact initial operation set and type rules.
 
@@ -368,7 +389,7 @@ codec/snapshot contract. `Nullable` preserves ID/facets and changes CLR type to 
 
 Scalar Select returns Query<T>. Execution supplies fixed BCL scalar mappings; one
 result column is required and its declared alias is used unchanged. Closed Row
-arities 1–8 use consumer-generator registrations: the generated module initializer
+arities 1–22 use consumer-generator registrations: the generated module initializer
 calls RowMappings<T1,...,TN>.EnsureRegistered(), whose unique closed generic static
 constructor registers one RowCompiledMapping instance. Multiple assemblies can
 request the same registration safely. An assembly-level DbCompileRow attribute
@@ -584,9 +605,21 @@ an explicitly Double-cast approximation. Do not silently cast/clamp a wide sum.
 
 ## 6. Rendering algorithm and identity
 
-The assembly seam is fixed in Contracts: internal IDialectRules has
-`SqlNode Lower(SqlNode root, SqlProfile profile)` and
-`void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)`.
+The assembly seam is fixed in Contracts:
+
+```csharp
+internal interface IDialectRules
+{
+    DialectCapabilitySet DescribeCapabilities(SqlProfile profile);
+    SqlNode Lower(SqlNode root, SqlProfile profile);
+    void Write(SqlNode node, ISqlWriter writer, int parentPrecedence);
+}
+```
+
+The exact DialectCapabilitySet/entry/enums, shared catalogue hash/validator IDs
+and immutable profile/transport rules are in precompile-coverage section3.3.
+Foundation declares those records; Language Expansion and dialect owners implement
+its one generated capability model, never a parallel renderer/compiler registry.
 ISqlWriter exposes SqlProfile Profile {get;}, void Write(string),
 void Visit(SqlNode,int), void VisitCore(SqlNode,int), string Quote(SqlName), and
 string NextParameter(SlotId,int,SqlTypeDescriptor). RenderContext implements it.
@@ -596,12 +629,19 @@ to any concrete dialect or Nested implementation. There is no assembly scan,
 module initializer or global registration race. A metadata-only profile created
 through its public record constructor can be used with declared SQL; Fluent Render
 requires Rules and otherwise fails KORM-DIALECT-001 with the profile factory name.
-Rules validate their family and fixed rules_version=0.2.0 setting. A dialect handles a special node
+Rules validate their family and fixed rules_version=0.3.0 setting. A dialect handles a special node
 or calls VisitCore, which dispatches the common writer without calling that same
 dialect method again. Recursive children use Visit and therefore regain dialect
 dispatch. All shared interfaces/nodes live in Contracts; dialect projects never
-reference Rendering. Each dialect Lower first invokes NestedLowering(root,profile),
-a pure transform in Nested, then its own lowering. Nested accepts no RenderContext
+reference Rendering. The common renderer validates the original graph and obtains
+DescribeCapabilities once. ExpansionLowering.BeforeDialect resolves named windows,
+QUALIFY before DISTINCT ON, and the declared join/quantifier/aggregate/scalar
+rules in the exact order from precompile-coverage section3.3. Each dialect Lower
+then invokes NestedLowering(root,profile), a pure transform in Nested, followed
+by its own lowering. ExpansionLowering.AfterDialect handles only its declared
+new-node closure; it cannot reintroduce a Nested or dialect-specific node requiring
+an already completed stage. Revalidate before the single SQL/layout traversal.
+A violated stage invariant fails; do not iterate arbitrary rewrites to a fixed point. Nested accepts no RenderContext
 and owns no connection. Templates copy profile metadata with Rules cleared; rules
 instances are not retained by the execution boundary. These directions prevent
 Rendering/Dialect/Nested reference cycles and allow renderer acceptance with a
@@ -642,7 +682,13 @@ declared slots for each invocation.
 
 ## 7. Execution facade and state transitions
 
-The public execution namespace is `Korda.Orm.Execution`. ProviderServices adds
+The public execution namespace is `Korda.Orm.Execution`. Before admission or
+command creation, the common facade compares complete template/session profiles,
+including rules_version and the MySQL/Maria command_transport=mysqlconnector.text
+setting. Provider services validate their fixed fresh-command/non-Prepare transport;
+a missing or altered setting is KORM-EXEC-001. Runtime and compiled factories both
+return CanPrepare=false, so this check introduces no runtime AST or dialect lookup.
+ProviderServices adds
 ValidateConnection(DbConnection,DbTransaction?), ValidateValue<T>(SqlType<T>,T,
 ParameterOccurrence), BindReader<T>(SqlTypeDescriptor,string?) returning
 Func<DbDataReader,int,T>, ValidateReaderColumn(DbDataReader,int,ResultColumn,RowMember),
@@ -834,3 +880,41 @@ A new requirement returns through a reviewed contract-version change and affecte
 packet update. Internal optimization may change storage only after measured evidence
 and without changing these public/semantic contracts; no packet requires speculative
 pooling or a new execution loop to pass its initial correctness gate.
+
+
+## 11. Third-round compiler integration
+
+ORM-C07/ORM-C08 and compile-time-design are normative additions to this shared
+surface. Add Contracts/Compilation portable identity, CapturedParameter<T>,
+ParameterCapture and SqlPrecompileAttribute; Language/Semantics non-generic shared
+construction; Rendering FromCompiled/FromCompiledCommand; Execution/Compiled
+PreparedParameterWriter, CompiledArgumentFactory, CompiledQuery and
+CompiledCommand; and Compiler/Precompile.Build projects. The precise declarations,
+fields, input/output protocol, diagnostics and stage ordering are fixed there.
+
+The runtime Fluent implementation uses the same capture helper and semantic
+builder as compile-time lowering. The compiler host never constructs unknown
+Field<T> through reflection or executes application initializers. Shared SQL
+validation/equality/rendering use portable CLR identity, not RuntimeClrType.
+Template canonicalization is korda-sql-shape-v2 with deterministic alpha-renamed
+relation/slot identities and preserved repeated-slot relationships.
+
+Normal and compiled buffered async facades have a non-async outer preflight/
+admission method and a shared async completion/cleanup helper. This fixes the
+synchronous throw boundary on both paths. Streaming retains lazy admission on
+first MoveNext and the existing single-use state machine. Generated factories
+validate values before admission and command creation; they never weaken strict
+mapping, profile, custom codec or ownership checks.
+
+The precompile-coverage extensions are required scope: broad scalar/aggregate/table
+functions, row1–22/N, window inheritance/frames, additional relational constructs,
+DDL and source-backed dialect emulations. DdlCommand has its own pure node/handle
+and DdlExecutionExtensions; it reuses the existing nonrow RenderedMutationTemplate /
+BoundMutation naming and preserves the driver's returned nonquery result. Optional
+Parser and migration orchestration remain separate from mandatory SQL syntax.
+
+Foundation must compile the complete combined declarations before consumers start.
+Its declaration scaffolding is not implementation; real shared construction,
+rendering, runtime integration and full catalog conformance are separate acceptance
+edges. No owner invents a private descriptor, SQL renderer or generated-code API
+because an earlier compact excerpt omitted a third-round addition.

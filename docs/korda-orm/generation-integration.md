@@ -1,6 +1,6 @@
 # Generator integration and executable implementation specification
 
-Status: proposed revision for the reopened `Korda-Orm-01` study. This document
+Status: proposed 0.3 revision for the reopened `Korda-Orm-01` study. This document
 fixes the generator, mapping-discovery and offline-schema mechanisms for subsequent
 implementation; it does not authorize product work. The shared names and session
 boundary in [contracts.md](contracts.md) and
@@ -32,6 +32,25 @@ mapping automatically. The pure query and projection types have no Dapper or
 provider dependency.
 
 ### Fixed mapping discovery
+
+Revision 0.3 adds the optional `Korda.Orm.Precompile` build package, selected for
+ordinary statically known Fluent query sites. Its whole-expression transformation
+and exact runtime contracts are fixed in [compile-time-design](compile-time-design.md).
+The build host invokes the same neutral schema emitter before semantic analysis,
+then supplies physical schema and plan sources to normal Csc. It suppresses only
+those schema AdditionalFiles with `KordaOrmGeneration=None` before editorconfig
+generation. The normal incremental generator still emits attributed DTO mappings
+and final-consumer registrar roots. It is not replaced or recursively rerun.
+
+Compiled query arguments contain already captured typed values and use direct
+generated `CompiledArgumentFactory<TArgs>` calls. Runtime dynamic queries retain
+`LayoutCommandFactory<BoundArguments>`. Both enter the same OrmSession lifecycle
+and unchanged Dapper.AOT reader/runtime. Schema/reference metadata, ordered
+capture groups, caller information, source maps, SDK invalidation and output-root
+leases are C07/C08 requirements; the old shape-manifest experiment is not their
+complete implementation. No user schema getter or business assembly executes in
+the build host. See [compiler sources](compile-time-sources.md) and
+[actual compiler validation](compile-time-validation.md).
 
 - `[DbRow]` is an execution-domain attribute in `Korda.Orm.Execution`. It applies
   directly to a concrete class or struct declared in the consuming compilation.
@@ -105,8 +124,9 @@ exercised in EXP-GEN-RUNTIME below.
 | --- | --- | --- |
 | Original Dapper call in ordinary source | The pinned generator recognizes supported `Dapper.SqlMapper` extension-method symbols and emits runtime factories/interceptors. Dynamic SQL and an explicit `DynamicParameters` bag were separately exercised. | Supported direct-use alternative; do not confuse a Korda method name with a recognized Dapper symbol. |
 | Korda SG emits a Dapper call through ordinary `RegisterSourceOutput` | An actual Roslyn driver run produced zero Dapper interceptors for the generated call, while the final C# compilation had no errors. | Not a complete AOT integration. An apparently successful C# build does not prove interception. |
-| One SG emits runtime factories directly | An actual incremental generator emitted row factories, a command factory and module initialization; the resulting whole path ran as a native executable. | Selected default. One compilation, no generator ordering and no custom interceptor protocol. |
-| Physical source generation before `CoreCompile` | A local C# tool read a shape manifest and generated a DTO plus concrete Fluent terminal into `obj`; unmodified Dapper.AOT generated an interceptor and the native program executed both query shapes. | Feasible stable alternative when reusing the original Dapper frontend is more valuable than the additional build stage. Not required by the selected default. |
+| One SG emits runtime factories directly | An actual incremental generator emitted row factories, a command factory and module initialization; the resulting whole path ran as a native executable. | Selected normal DTO/mapping generation. No dependency on another ordinary generator seeing its output. |
+| Physical wrapper generation before `CoreCompile` | A local C# tool read a shape manifest and generated a DTO plus concrete Fluent terminal into `obj`; unmodified Dapper.AOT generated an interceptor and the native program executed both query shapes. | Preserved second-round alternative for the original Dapper frontend; distinct from the selected whole-Fluent compiler below. |
+| Whole-Fluent analysis and physical source transformation | The third-round host uses actual Roslyn symbols, shared semantics/rendering, typed captures and direct runtime factories; a Linux Native AOT consumer passed 210 assertions across 26 compiled sites. | Selected build-time route. C07/C08 fix schema staging, evaluation, manifests, incremental invalidation and the unchanged normal SG pass. |
 | Explicit two-pass Roslyn driver / separate assembly compilation | Pass 1 output can be fed into a new compilation before running the second generator; concrete calls in a referenced assembly are handled while that assembly is built. The physical-input driver case and separate-model-assembly runtime case were exercised. | Feasible composition rule. Do not recursively run arbitrary generators from inside another generator; use an explicit build/tool boundary if adopted. |
 | `RegisterPostInitializationOutput` | Fixed declarations are visible before normal generation, but this callback has no schema/source inputs. | Use only for fixed helper declarations, not input-dependent DTO/SQL generation. |
 | `RegisterPreCompilationSourceOutput` | SDK 11.0.100's Roslyn assembly reports version 5.12.0.0 and marks this API `RSEXPERIMENTAL007`. An actual AdditionalFiles-based run made the call visible and produced one Dapper interceptor. Compilation/syntax-dependent inputs are forbidden in that phase. | Technically viable experiment; not a production prerequisite. It does not solve arbitrary C#-symbol-dependent generator ordering. |

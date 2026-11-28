@@ -1,9 +1,11 @@
 # Korda.Orm execution, generation and Native AOT
 
-Status: **proposed0.2.0, reopened research completed for architectural selection**.
+Status: **proposed 0.3.0, execution and Fluent precompilation routes selected**.
 The selected route reuses Dapper.AOT's mature runtime and normal generated factory
 subclasses. This replaces the first delivery's own Binder/Projector default.
-Product implementation/acceptance remains unauthorized and unexecuted.
+The third round adds shared-semantics build-time Fluent compilation and generated
+typed argument factories. Product implementation/acceptance remains unauthorized
+and unexecuted.
 
 ## 1. Selected route and evidence authority
 
@@ -15,7 +17,7 @@ manual static mapping also work without Fluent or a generator. Exact declaration
 ownership and algorithms are in [contracts](contracts.md) and
 [implementation-spec](implementation-spec.md).
 
-The substantive evidence is maintained in three focused documents:
+The substantive evidence is maintained in these focused documents:
 
 - [Mature execution reuse](mature-execution.md): original-library DynamicParameters,
   runtime factories, initialization faults, typed values, four databases and fair
@@ -26,6 +28,10 @@ The substantive evidence is maintained in three focused documents:
 - [Java/jOOQ execution options](java-execution-options.md): concrete Binding/Converter/
   Records.mapping inheritance and an actually executed C#/Graal/JDBC native path,
   including ownership, threads, deployment and boundary-cost evidence.
+- [Compile-time validation](compile-time-validation.md): whole-Fluent source
+  transformation, actual Native AOT execution, preserved C# evaluation, build
+  invalidation and matched controls. [Compile-time design](compile-time-design.md)
+  fixes the generated execution surface and its shared session lifecycle.
 
 A clean AOT publish alone is insufficient: the object-template parameter control
 published without warnings and failed when run. Conversely, 'DynamicParameters'
@@ -104,7 +110,7 @@ are separate cases. Korda's supported path cannot fall back to the latter two.
 | Route | Source-backed mechanism and actual evidence | Decision |
 | --- | --- | --- |
 | A Original Dapper.AOT | IsDynamicBag generates AddParameters; explicit typed bags/custom parameters plus known DTO callsites execute natively; open generic wrappers are not intercepted | Viable controlled compatibility/reference route; arbitrary caller bags/templates are excluded |
-| B Generator integration | Normal SG writes explicit factories; physical prebuild-generated wrappers are also intercepted; experimental PreCompilation works in its restricted probe | Select ordinary SG to runtime factories; no preview API or second default build phase |
+| B Generator integration | Normal SG writes explicit factories; physical wrapper generation and experimental PreCompilation remain separate demonstrated alternatives | Keep normal DTO/registrar generation; add the separately specified whole-Fluent build host from C07/C08, without an experimental generator-ordering API |
 | C Mature runtime/source reuse | Public Command/CommandFactory/RowFactory, buffered/async/stream loops and disposal run representative DSL/known-DTO paths, plus supplemental typed-cell closures on four databases | Selected unmodified runtime with a small layout/strictness adapter; pin/upgrade tests contain API risk |
 | D jOOQ execution source translation | DefaultBindContext, Binding/Converter, DefaultRecordMapper branches, Records.mapping and nested presence/JSON algorithms have concrete C# targets | Combine their type/conversion/constructor/nesting semantics with Dapper runtime; do not port JDBC execution loops unnecessarily |
 | E Java AOT backend | C# Fluent to Graal shared library to real SQLite JDBC to known C# DTO passed27 native assertions, including cursor/transaction/thread ownership | Technically viable; no demonstrated advantage that warrants dual GC/ABI/deployment/async-cancel burden in this product |
@@ -221,11 +227,22 @@ inside provider leaves. Nested ordered SQL/MariaDB budget guards and SQLite scal
 RETURNING boundaries have focused actual SQL evidence in java-execution-options.
 
 Product acceptance still requires full immutable-model/strict-factory integration,
-all promised operation/profile cells, lifecycle races, exact seven packages,
+all promised operation/profile cells, lifecycle races, exact eight packages,
 portable analyzer/IDE hosting, documented API/XML and preregistered public-path
 performance budgets. The research measurements compare finite representative paths
 and disclose missing final wrappers; they do not establish production parity or
 zero framework GC. [Validation](validation.md) separates these evidence levels.
+
+Compiled sites add typed `CapturedParameter<T>` and unrolled factory calls, not a
+second execution engine. Capture groups preserve original C# argument/conversion
+and method-body snapshot timing. Generated templates contain shared semantic
+fingerprints and no request values; per-session metadata preparation caches bind
+only immutable plans and closed codecs. ORM-C04 admission, ownership, cancellation,
+strict mapping, lazy streams and early-command cleanup apply to both paths.
+The exact public signatures and native proof limits are in compile-time-design
+sections 4–5 and compile-time-validation. Repeated parameter occurrences still
+create the renderer-declared physical parameters. Provider wire serialization
+does not authorize rerendering a query AST at runtime.
 
 ## 7. Source maintenance and distribution
 

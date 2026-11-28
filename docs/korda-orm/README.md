@@ -8,14 +8,22 @@ its historical acceptance records remain separate.
 C# expression of jOOQ's mature SQL language and semantics. A driver-free query
 model and renderer export SQL, typed binding layout and result metadata to an
 independent execution layer that reuses Dapper.AOT Runtime and mature .NET drivers.
-The reopened0.2 selection supersedes the earlier own Binder/Projector default.
+The 0.2 selection superseded the earlier own Binder/Projector default. Revision
+0.3 adds build-time compilation of ordinary strongly typed Fluent SQL through the
+same semantic model and renderer. Generated typed captures, static SQL/layouts
+and factories remove query construction/rendering from accepted runtime sites.
+Dynamic construction retains the explicit runtime path and reported coverage.
 
 | Document | Authority and purpose |
 | --- | --- |
 | [Architecture](architecture.md) | Module dependencies, package proposal, decisions and migration boundary |
 | [Shared contracts](contracts.md) | Versioned semantic interfaces for parallel implementation |
 | [Implementation specification](implementation-spec.md) | Fixed declarations, algorithms, lifecycle, diagnostics and shared fixtures |
-| [Fixed language surface](language-surface.md) | Complete finite Fluent overloads, relational/mutation policies, exact node payloads and conversion lineage |
+| [Fixed language surface](language-surface.md) | Exact foundational Fluent overloads, relational/mutation policies, node payloads and conversion lineage; extended by the full coverage catalogue |
+| [Compile-time design](compile-time-design.md) | Selected source transformation, shared SQL/type model, exact capture/evaluation protocol, generated execution, profiles and local build contract |
+| [Compiler source research](compile-time-sources.md) | Pinned EF Core, Roslyn, request-delegate generation, ComputeSharp and MSBuild mechanisms, adaptations and limits |
+| [Full precompilation coverage](precompile-coverage.md) | jOOQ DSL/public API/QOM/renderer union, 62 families, exact source inventories, profile lowerings and completeness gates |
+| [Compile-time validation](compile-time-validation.md) | Actual full-chain Native AOT proof, C# semantics, build invalidation, driver transport and comparable measured costs |
 | [Mature execution reuse](mature-execution.md) | Original/runtime AOT paths, four databases, faults and performance evidence |
 | [Generator integration](generation-integration.md) | Normal SG, portable host, static registration and build alternatives |
 | [Java/jOOQ execution options](java-execution-options.md) | Execution-source translation, actual Graal/JDBC native route and tradeoffs |
@@ -30,6 +38,13 @@ owns the independent implementation graph, task packets, progress and the single
 [Linux handoff](https://github.com/IzuSharp/Plan/blob/task/Korda-Orm-01-linux/ledger/evidence/batches/Korda-Orm-01/handoff-linux.md).
 Its graph pins an immutable Design revision before implementation starts; links
 to a moving branch here are navigation, not acceptance pins.
+
+The required SQL scope is the reviewed jOOQ surface, with an explicit disposition
+for every public declaration and relevant implementation family. A missing
+compiler binding for an available required SQL operation is a defect, not a
+dynamic-query opt-out. Profile limitations and unavailable commercial source are
+classified separately. The native prototype proves an extensible route; it does
+not claim that the complete catalogue or final public product is implemented.
 
 No existing R/D/A/B task, native ABI, C++ execution path or historical Rust mandate
 is an implementation prerequisite. Existing engineering conventions for naming,

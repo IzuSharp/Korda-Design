@@ -128,7 +128,10 @@ specialization may increase Native AOT binary size.
 ### Fixed public API and implementation boundary
 
 The earlier illustrative surface is superseded by the exact declarations and
-algorithms in [implementation-spec](implementation-spec.md) and contracts0.2.0.
+algorithms in [implementation-spec](implementation-spec.md) and contracts 0.3.0.
+The full extension catalogue and exact profile dispositions are in
+[precompile-coverage](precompile-coverage.md); the compiler uses those same SQL
+nodes, semantic builders and renderers under [ORM-C07](compile-time-design.md).
 The declaration consumer compiles the split assembly surface, natural optional
 predicates, scalar/nullable/reference subqueries, mutations and windows; a mismatched
 Param<string>/Field<long> fails compilation. Reference-only bodies do not implement
@@ -159,7 +162,8 @@ Explicit Eq/And/Or retain SQL truth semantics. One Query<T> snapshot supports
 optional composition; no Java grammar-step interface hierarchy is generated.
 The source reason is also visible in jOOQ's
 [SelectSelectStep guidance](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/SelectSelectStep.java).
-Typed rows use fixed arities1–8, scalar Select uses Query<T>, and runtime-selected
+Typed rows cover arities 1–22 plus the explicit N-row path; the earlier 1–8
+declarations remain the foundational subset. Scalar Select uses Query<T>, and runtime-selected
 scalar fields use explicit DynamicRecord with typed cells. Unknown projections
 do not create CLR classes or acquire the guarantees of a known generated DTO.
 
@@ -189,8 +193,11 @@ documentation change. The broader differential/database strategy is in
 
 This study settles the semantic and ownership direction, identifies concrete
 upstream implementation anchors and specifies tests for the subsequent product
-work. It does not equate jOOQ's full API with the first release scope. Advanced
-query families, dialect lowerings, parser and schema generation require their
-own source-linked implementation slices. An operation is complete only when its
-semantic cases, AOT behavior and declared database profiles pass; adding a
-Fluent method name alone is insufficient.
+work. The third-round scope requires the reviewed jOOQ SQL surface and its
+precompilation path, with the complete dispositions in precompile-coverage.
+Advanced query families, dialect lowerings and schema generation have named
+source-linked owners; the free-form SQL parser remains optional. Available
+required operations cannot be removed from acceptance merely because the first
+prototype or earlier foundational API omitted them. An operation is complete
+only when its semantic cases, compile/runtime equivalence, AOT behavior and
+declared database profiles pass; adding a Fluent method name alone is insufficient.

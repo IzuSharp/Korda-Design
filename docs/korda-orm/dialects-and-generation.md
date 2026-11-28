@@ -5,6 +5,14 @@ implemented or accepted by this document. The shared command and type boundaries
 are owned by [the contracts](contracts.md). This direction does not inherit the
 old native compiler or execution architecture.
 
+Revision 0.3's complete required SQL inventory and operation/profile decisions
+are in [precompile-coverage](precompile-coverage.md). That catalogue extends the
+foundational slices below and is authoritative for DISTINCT ON/QUALIFY, locking,
+window frames, MERGE, DDL and the remaining jOOQ-derived families. The same
+capability rules and SQL renderers serve runtime and build-time construction;
+[compile-time-design](compile-time-design.md) defines the compiler seam. A
+profile's unavailable SQL capability is distinct from a missing compiler binding.
+
 ## Source baseline and transfer method
 
 The inspected upstream is jOOQ **3.21.10**, tag `version-3.21.10`, commit
@@ -33,7 +41,7 @@ families; merely updating a version number is insufficient.
 | [UpdateQueryImpl][update] and [DeleteQueryImpl][delete]: `accept1`, limit/from/using support sets | Joined modifications, limits, and target-table references differ; some cases require a subquery rewrite. | Implement only proven equivalents. Test multi-match joins, row identity, ordering, and self-reference restrictions before enabling a rewrite. |
 | [AbstractDMLQuery][dml]: `toSQLReturning`, `prepare0`, `executeReturningGeneratedKeysFetchAdditionalRows` | Some RETURNING behavior needs JDBC generated keys and follow-up reads; it is absent from the SQL string. | A single SQL command supports native RETURNING only. A future multi-command feature needs a separate execution-plan contract and concurrency/transaction proof. |
 | [JSONArray][jsonarray], [Multiset][multiset]: `accept0`, JSON/XML emulation helpers | JSON NULL/ABSENT behavior and nested collections involve type-preserving dialect rewrites, aggregation, ordering, and nested result representation. | Build advanced SQL families on the same AST. Define SQL NULL versus JSON null, empty collections, duplicates, ordering, and generated nested mapping together. |
-| [Transformations][transforms]: `transform`; [SelectQueryImpl][select]: QUALIFY branch | Named configurable SQL transformations call `requireCommercial`; corresponding commercial bodies are absent from the open tree. | Do not claim those implementations were inherited. Unsupported transformations fail explicitly; independent future work must use permitted sources and its own semantic tests. |
+| [Transformations][transforms]: `transform`; [SelectQueryImpl][select]: QUALIFY branch | Named configurable SQL transformations call `requireCommercial`; corresponding commercial bodies are absent from the open tree. | Do not claim those implementations were inherited. Revision 0.3 specifies independent QUALIFY lowering with explicit evaluation/precondition tests; other unavailable transformations retain individual dispositions. |
 | [ParserImpl.java][parser]: `ParserImpl` parse entry points and `DefaultParseContext.parseDialect/requireProEdition/requireUnsupportedSyntax` | A substantial parser is available, but dialect interpretation, metadata lookup, unsupported syntax, and commercial paths are distinct. | Keep parsing optional and downstream of the AST contract. It must not be required to interpret the framework's own Fluent output. |
 | [Database][database], [GenerationTool][generation], [JavaGenerator][generator] | Metadata acquisition and source generation are modules; generator configuration can still open JDBC connections and instantiate Java classes reflectively. | Keep acquisition tooling, neutral schema metadata, Roslyn generation, and runtime DSL separate. Do not port reflective tool startup into the AOT runtime. |
 
@@ -127,7 +135,8 @@ announcement][maria13]; it must not be projected backwards onto the 11.8 profile
 | Modifications | INSERT/UPDATE/DELETE, multi-row values and insert-select, explicit conflict intent, native RETURNING, default/generated columns. Rewrites that need several commands are excluded from the single-command contract. |
 | Advanced types | JSON/JSONB, arrays, enums, domain types, precision/time-zone-sensitive values. A profile's SQL capability and the driver's typed codec capability are both required. |
 | Nested results | Row projections and MULTISET-style collections with a documented wire/result representation and generated decoder. JSON encoding is not automatically equivalent for every SQL value. |
-| Optional language tools | Parser and translator, DDL/schema diff, richer schema acquisition, and additional dialects. Separate modules and acceptance gates; no dependency from ordinary Fluent query construction. |
+| DDL language | Required typed DDL commands from the reviewed jOOQ surface, with operation-specific profile support and the existing single-command execution boundary. DDL compilation does not authorize running a schema migration during a build. |
+| Optional language tools | Free-form parser/translator, automated schema diff/migration orchestration, richer acquisition and additional dialects. These have separate modules/gates and are not prerequisites for ordinary Fluent construction. |
 
 This progression keeps the mature language model as the design reference while
 making delivered support measurable. A family is not accepted because another
@@ -162,10 +171,12 @@ supported by a particular release.
    lowering policy has been selected. Parameter budgets belong to the target
    profile, not an unversioned constant copied from upstream.
 5. **Commercial transformation bodies are not available implementations.** The
-   open-source QUALIFY gate can throw before producing SQL for PostgreSQL. A
-   future Korda equivalent needs independent permitted evidence and proof. This
-   does not prohibit copying eligible open-source dialect rewrites that actually
-   exist in `accept` implementations; the source/license review distinguishes them.
+   open-source QUALIFY gate can throw before producing SQL for PostgreSQL. The
+   required Korda equivalent is independently specified in precompile-coverage,
+   including projection lifting, stage order and volatile-expression limits; it
+   is not attributed as a port of an absent body. Eligible open-source dialect
+   rewrites actually present in `accept` implementations retain their own
+   source/license attribution.
 6. **SQL equivalence includes evaluation behavior.** A rewrite that duplicates a
    volatile expression, changes NULL handling, changes a bag to a set, or reads
    rows in an additional statement can change results. Such rewrites need a

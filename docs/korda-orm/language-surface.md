@@ -1,11 +1,15 @@
 # Fixed language surface completion
 
-Version: **0.2.0 proposed**, paired with [implementation-spec.md](implementation-spec.md).
+Version: **0.3.0 proposed**, paired with [implementation-spec.md](implementation-spec.md).
 These are deliberate C# representation/API decisions derived from the pinned
 [source mapping](language-model.md) and [dialect mapping](dialects-and-generation.md),
 not a claim of identical Java generic return types or an unchanged jOOQ object model.
 
-This is the normative completion of the compact common declarations. The existing
+This is the initial normative completion of the compact common declarations.
+[Precompile coverage](precompile-coverage.md) now adds mandatory full SQL families,
+row1–22/N and exact node/API extensions; this initial subset is not the total scope.
+[The compiler contract](compile-time-design.md) fixes shared semantic construction
+and compile-time handling of every registered operation. The existing
 single-field `Sql.Select<T>(Field<T>) -> Query<T>`, `LimitLiteral(int)`, Mutation /
 ReturningMutation<T> split and Language-owned extension-class names remain unchanged.
 All data handles/enums/nodes are Contracts; all factories/operators are Language.
@@ -128,9 +132,12 @@ internal sealed record ScalarSubqueryNode(QueryNode Query,
 Materialization defaults to Default; Materialize returns a new snapshot of the same
 CteId. Explicit hints are supported only for SELECT-body PG/SQLite CTEs. GROUPS and
 EXCLUDE are PG/SQLite only; explicit NoOthers remains a capability-bearing clause.
-Groups requires ORDER; RANGE offsets require one numeric ORDER key. Frame offsets
-are nonnegative Int64 literals; compare conceptual signed positions without integer
-overflow. Frame builders reset the exclusion; Exclude requires a frame. Ranking
+Groups requires ORDER; RANGE offsets require one numeric ORDER key. The original
+long offsets remain nonnegative literals; Param/Field extensions and exact profile
+restrictions are fixed in precompile-coverage section4.2. Validate bound-kind order,
+not the absolute order of offsets within one kind: preceding1 to preceding2 is a
+legal empty frame on all four verified engines. Frame builders reset the exclusion;
+Exclude requires a frame. Ranking
 functions require OVER and reject explicit frames in this bounded surface.
 Over preserves aggregate result conversion IDs. Cte/derived Column<U> copies the
 selected ResultColumn.ConversionId into its ColumnNode.

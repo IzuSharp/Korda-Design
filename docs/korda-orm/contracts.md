@@ -1,7 +1,8 @@
 # Shared contracts for parallel implementation
 
-Version: **0.2.0 proposed; review pending**. This revision supersedes the first
-own-executor proposal. No historical acceptance authorizes product work. The
+Version: **0.3.0 proposed; review pending**. This revision retains mature execution
+and adds the shared compiler/coverage/build contracts. The first own-executor
+proposal remains superseded. No historical acceptance authorizes product work. The
 implementation graph pins one immutable Design revision; changes to these
 interfaces require a versioned contract/affected-packet update before integration.
 
@@ -21,6 +22,8 @@ combined surface and must not invent different signatures or representation.
 | ORM-C04 | Execution/providers | Mature runtime factories, strict mapping, admission, lifetime and errors |
 | ORM-C05 | Schema/generation | Offline schema model, normal SG, closed static mapping and diagnostics |
 | ORM-C06 | Verification/packages | Source traceability, native/database/package evidence and independent CI |
+| ORM-C07 | Compile frontend/emission | Portable type identity, complete operation binding, ordered capture, generated factories and verified whole-query replacement |
+| ORM-C08 | Coverage/build | jOOQ-wide catalog closure, finite variants, diagnostics, schema stages, manifests and ordinary local NuGet compilation |
 
 These are semantic dependencies, not a demand to finish all downstream code before
 parallel work begins. Contracts holds the immutable shared data; task owners hold
@@ -93,25 +96,53 @@ Mixed widths require an explicit Cast. Explicit int16/int32 Cast results carry
 cast.int16.checked/cast.int32.checked through aliases, derived/CTE outputs and
 nested leaves; strict ordinary readers are not relaxed to accommodate those casts.
 
+SqlTypeDescriptor also has the portable ClrIdentity fixed in
+[the compiler contract](compile-time-design.md). Metadata-only descriptors use the
+same SQL model in the build host without loading source-defined application types.
+Runtime Type is a non-semantic optional payload; shared validation/rendering/
+equality/fingerprints never require its getter. Runtime generated descriptors
+restore exact typeof(T). The common SqlSemanticBuilder serves both Fluent wrappers
+and compile-time lowering, with no second SQL rule set.
+
+ParameterCapture.Capture<T> and CapturedParameter<T> are the shared primitive used
+by runtime cells and generated typed Args. Capture checks and snapshots remain at
+the original source operation; generated execution never recaptures them. A default
+token is a missing value (BIND-001); a conflicting descriptor is BIND-002.
+
 ## ORM-C02 — pure rendering and capability contract
 
 Input is immutable query/mutation, explicit family/version/settings profile and
 structural list cardinalities. Output is one complete template or a diagnostic.
 No connection, driver, scheduling or runtime code generation is required.
 
-Pass order is descriptor/scope validation, semantic degree/context validation,
-pure nested lowering, checked dialect lowering, revalidation, one traversal for
+Pass order is descriptor/scope and semantic degree/context validation, one
+validated capability snapshot, common BeforeDialect expansion, pure nested and
+checked dialect lowering, admitted AfterDialect expansion, revalidation, one traversal for
 SQL/occurrences/result shape, then limit/fingerprint/freeze. Unknown nodes never
 fall back to ToString. An emitter cannot publish a partially valid SQL/layout pair.
 Each profile classifies a requested operation as native, equivalent under recorded
 preconditions, unsupported or planned/unverified. Only the first two execute.
 
-IDialectRules and ISqlWriter live in Contracts. Dialects depend inward on pure
+IDialectRules and ISqlWriter live in Contracts. The exact
+DescribeCapabilities(SqlProfile):DialectCapabilitySet declaration and immutable
+capability records are fixed in precompile-coverage section3.3. They are generated
+from the same operation/profile catalogue; no renderer-specific registry exists.
+Dialect tables and closed rule dispatch use the same catalogue hash/version.
+Dialects depend inward on pure
 contracts/types/language, and Profile.Create attaches the static implementation
 through an internal Contracts interface. Rendering has no concrete dialect reference. Nested
 lowering is pure and cannot depend back on RenderContext. Precedence, name quoting,
 clause scopes, returning contexts and exact occurrence order are fixed in the
 Rendering packet. One identifier segment containing a dot stays one segment.
+
+MySQL/Maria profiles require `command_transport=mysqlconnector.text` in their
+complete immutable Settings. That setting and rules_version=0.3.0 carry the fixed
+execution assumption through rendered/compiled template metadata and fingerprints;
+no extra undocumented template field is implied. Missing/invalid transport is
+KORM-DIALECT-001 during pure rendering, ORMPC006 during build configuration and
+KORM-EXEC-001 at runtime execution preflight. The selected C04 path uses fresh
+commands and CanPrepare=false. Pure SQL export retains the setting for its
+consumer; future prepared transport requires a reviewed profile/contract change.
 
 No requested RETURNING, locking, ordering, materialization or conflict target is
 silently removed. Volatile expressions cannot be duplicated by an equivalent
@@ -151,7 +182,7 @@ Logical child non-nullability is checked only when its presence discriminator is
 [The nested packet](https://github.com/IzuSharp/Plan/blob/task/Korda-Orm-01-linux/docs/korda-orm/tasks/ORM-NESTED.md)
 fixes the descriptor and bounded JSON decoder protocol.
 
-Template identity is SHA-256 over a versioned canonical binary shape including
+Template identity is SHA-256 over the `korda-sql-shape-v2` canonical binary shape including
 literal bytes, profile/settings, list arities, types/facets, lowerings and complete
 result shape. Bound request values are excluded. Same hash does not substitute
 slot identity. Initial reuse is explicit: no global unbounded cache or command
@@ -267,7 +298,7 @@ available mature test algorithms; do not claim private jOOQ suites or unavailabl
 commercial transformations. Preserve license/NOTICE obligations for source
 translation and actual package/native dependencies; see upstream-policy.
 
-The fixed seven packages are listed in architecture. Each must be independently
+The fixed eight packages are listed in architecture. Each must be independently
 restored from the exact candidate nupkg with an isolated cache and run through its
 appropriate native/host consumer. One Execution DLL is shared by provider products.
 No driver/Dapper/Roslyn dependency leaks into pure Korda.Orm. XML/API/default/
@@ -284,3 +315,56 @@ mature-execution, generation-integration and java-execution-options. Full produc
 implementation, complete feature conformance, shipping packages, cross-platform
 hosting and final public-path performance budgets remain future acceptance. A
 positive research decision does not silently mark those gates passed.
+
+## ORM-C07 — complete Fluent compilation and ordered typed execution
+
+[The compiler contract](compile-time-design.md) is the exact declaration and
+algorithm authority for portable CLR identity, shared non-generic semantic
+construction, MethodBinding, QuerySite/CompiledSitePlan, evaluation steps, frozen
+typed captures, CompiledArgumentFactory/CompiledQuery/CompiledCommand and verified
+source replacement. [Compiler sources](compile-time-sources.md) identifies actual
+upstream mechanisms, adaptation ownership and license obligations.
+
+Every accepted query's entire invocation graph is compiled, including its nested
+predicates/order/projection/subqueries. Runtime data, conversions, snapshots,
+guards, schema initialization, caller information and terminal arguments preserve
+their original order and single evaluation. Compiled plans retain no runtime AST
+or expression interpreter. Source-defined types are represented by the portable
+identity in the build host and exact typeof(T) in generated runtime descriptors.
+
+Generated factories validate all typed values before the common session admission
+and create parameters in physical SQL order, which can differ from source capture
+order. Static plans and live-session prepared writers/mappers contain no request
+values. Profile/layout and provider-services/catalog identity are part of cache
+ownership; TArgs alone is never a key. Normal and compiled async facades share the
+same synchronous preflight and asynchronous completion/cleanup boundary.
+
+The independent runtime DSL and explicit SQL/template entry remain. Known SQL
+operations cannot silently lose compiler support. Genuinely dynamic C# is a named
+manifest classification; a claimed compiled site never rerenders after failure.
+
+## ORM-C08 — complete coverage, diagnostics and local build ownership
+
+[Precompile coverage](precompile-coverage.md) combines the pinned jOOQ DSL, public
+Step interfaces, QOM and concrete rendering bodies. QOM alone is not a complete
+denominator. Its exhaustive name/interface partitions, family recipes, node/API
+extensions and profile cases are mandatory implementation inputs. The earlier
+finite declarations are the initial construction sequence, not the total scope.
+Row1–22 plus N shapes, broad scalar/aggregate/table functions, advanced relational
+syntax and DDL have explicit owners. Unavailable commercial bodies are not claimed
+as inherited implementation; any specified equivalent uses its declared provenance
+and semantic constraints.
+
+The optional Precompile package runs the same staged host on ordinary local build
+and publish. It uses actual SDK compiler/reference/options inputs, the shared
+schema emitter, source-preserving intermediate outputs, manifest hashes and atomic
+output selection. It does not depend on CI, execute business assemblies or open a
+database. The existing normal DTO/registrar generator remains active and does not
+consume another ordinary generator's output implicitly.
+
+ORMPC001–025, Auto/Require/Off policy, explicit runtime reasons, finite control-flow
+subset, variant/SQL-byte limits, source mapping, incremental invalidation and stale
+output failure are fixed in the compiler contract. The Plan graph adds distinct
+language expansion, coverage, frontend, emission, build and verification owners.
+Document CI validates their structure/dependencies; real native/database/package
+acceptance remains a future product implementation gate.
