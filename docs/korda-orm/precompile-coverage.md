@@ -1429,8 +1429,10 @@ require 41 payload bytes between the brackets. A session limit of 41 preserved
 both strings. A limit of 40 returned a 17-character final string. A limit of 32
 returned nine characters and warning 1260. The server source closes the cut string.
 `JSON_VALID`, element count and ordinary JSON decoding all succeed on that result.
-An object aggregate with two 4,000-character values returned all 8,018 bytes at a
-limit of 4 on the pinned engine. Its implementation appends complete entries.
+A direct JSON_OBJECTAGG result with two 4,000-character values returned all 8,018
+bytes at a limit of 4. The same result selected from a materialized CTE returned
+four bytes and failed JSON_VALID. The accumulator appends complete entries, but
+its declared result width can truncate a subsequent physical row.
 [MariaDB 11.8.10 aggregate implementations](https://github.com/MariaDB/server/blob/mariadb-11.8.10/sql/item_jsonfunc.cc#L4512-L4690)
 
 For ordinary E13 arrays the renderer may use the single-command guard below
@@ -1446,15 +1448,21 @@ only when it can prove these conditions.
    documents and SQL NULL encoded as JSON null participate in this calculation.
 2. A zero-row ordinary aggregate yields SQL NULL. A zero-row query constructor
    yields an empty JSON array. Explicit omission of SQL NULL, filtering and
-   DISTINCT require the same effective rows in both calculations. DISTINCT
-   over complete encoded values and ordering by the original SQL sort, including
-   direction and NULL placement, require a dedicated checked input relation.
-   Summing distinct byte lengths does not identify distinct input values.
+   DISTINCT require the same effective rows in both calculations. DISTINCT uses
+   the database input equality, including SQL type, collation, NULL treatment and
+   choice of representative. Under utf8mb4_general_ci, A and a form one DISTINCT
+   input and the pinned aggregate returned ["A"]. Binary encoding yields two.
+   Preserve the exact representative and its position under the full declared
+   ordering, direction and NULL placement, or reject the variant. Distinct byte
+   lengths or distinct serialized JSON values cannot establish this proof.
 3. Repeated evaluation is permitted only for expressions proved repeatable by
    the shared effect analysis. A volatile or exception-sensitive value needs
    one materialized evaluation per source row, then both consumers reference
    that stored cell. Ordered query constructors retain source ordering and limits.
-   A query proved to yield at most one row can use `JSON_ARRAY(v)` directly.
+   A query proved to yield at most one row can use a scalar SELECT of JSON_ARRAY(v)
+   with an outer empty-result fallback. Without an omission clause, prove zero
+   rows yields [] and one SQL NULL row yields [null]. With ABSENT ON NULL it yields
+   [] for both. These cases require a row-presence distinction.
 4. If the payload exceeds the session limit, fail the statement before returning
    user data. One verified MariaDB implementation places a scalar two-row
    subquery in the overflow arm of CASE. MariaDB raises error 1242, SQLSTATE
@@ -1464,8 +1472,14 @@ only when it can prove these conditions.
 
 A variant without an exact size, effective-input and evaluation proof fails
 before rendering with `KORM-DIALECT-001` and a specific capability reason.
-`JSON_OBJECTAGG` has separate fixtures, including empty input, SQL NULL values,
-nested JSON and output larger than the session limit. The positional ORM-NESTED
+MariaDB JSON_OBJECTAGG requires its own exact result-width proof throughout
+direct selection, derived table and CTE materialization, projection, and use by
+an outer aggregate. A direct success gives no admission for the other placements.
+Preserve duplicate key entries, skip SQL NULL keys, retain SQL NULL values as JSON
+null, and preserve first-key JSON_VALUE lookup for duplicate names. Test output
+larger than the session limit in every placement, including trailing cell content.
+Until the whole path proves integrity, reject the unproved shape before rendering.
+The positional ORM-NESTED
 budget and its private decoder contract continue to apply to nested collection
 results.
 
