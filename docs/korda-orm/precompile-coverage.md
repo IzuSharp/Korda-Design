@@ -1645,6 +1645,53 @@ The union contributes 20 names absent from core DSL: `aesDecrypt`, `aesEncrypt`,
 `sha1`, `sha2`, `uncompress`, `uncompressedLength`. An alias sharing a name with core
 DSL still needs its own owner/signature binding and semantic checks.
 
+### E04 vendor binary-string source adaptation
+
+Nine MySQLDSL and MariaDBDSL operations pass byte sequences through the
+database. Their pinned Java APIs also declare 33 convenience overloads with
+`String` or `Field<String>` operands. The counts below include both source
+owners, preserve each full identity, and exclude generic `Field<T>` and
+explicit `byte[]` overloads already covered by the binary ABI.
+
+| Source name | Java string overloads | Korda result SQL identity |
+| --- | ---: | --- |
+| aesEncrypt, aesDecrypt | 3 each | binary |
+| compress, uncompress | 3 each | binary |
+| encode, decode | 3 each | binary |
+| desEncrypt, desDecrypt | 6 each | binary |
+| uncompressedLength | 3 | int32 |
+
+Map each listed source signature to its corresponding existing Korda binary
+method, preserving the order, arity and raw-value versus field roles. Public
+C# operands for these signatures are `byte[]` or `Field<byte[]>` (with the
+declared nullable variants). Raw arrays take one defensive capture at the
+original source argument. Field operands retain their SQL binary identity and
+frozen values. The result has the SQL identity in the table, with the native
+NULL rule for that operation and operand set. Two source rows may share a
+C# method identity and fixture while remaining distinct entries in the
+denominator.
+
+For textual plaintext or a human-readable key the caller performs its chosen
+encoding explicitly before construction, or supplies a binary SQL expression
+with a separately declared conversion. The binary API never guesses the
+connection character set. A caller can round-trip arbitrary ciphertext and
+compressed payloads, including embedded zeroes and invalid UTF-8. The
+`sha1`, `sha2` and `password` source text overloads remain distinct.
+They return ASCII digest text. A declared binary digest form reads the ASCII
+bytes with an explicit SQL binary result conversion.
+
+Use a payload containing `00 FF` and a nonempty binary key. Require exact
+recovery through compression/decompression and each supported encode/decode
+or encrypt/decrypt pair. Verify binary length, SQL NULL versus empty binary,
+and the defensive copy by mutating the caller's input after statement
+construction. Preserve the checked server version and mode for AES, the
+compression capability and applicable legacy method availability. Unsupported
+profiles report KORM-DIALECT-001 before dispatch. Compiler and driver acceptance
+still requires the ordered binds and actual binary result reader.
+[MySQL encryption and compression functions](https://dev.mysql.com/doc/refman/8.4/en/encryption-functions.html),
+[MariaDB AES_ENCRYPT](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/encryption-hashing-and-compression-functions/aes_encrypt)
+and [MariaDB COMPRESS](https://mariadb.com/docs/server/reference/sql-functions/secondary-functions/encryption-hashing-and-compression-functions/compress).
+
 ## Appendix D. Complete additional renderer-candidate index
 
 The fixed `impl` directory contains 505 files declaring an
