@@ -656,7 +656,7 @@ both facts explicitly. A missing name requires `IsUnnamed`; a generated
 placeholder name may coexist with `IsUnnamed=true`. A defaulted argument retains
 its declared SQL type and nullability. The model stores no default SQL, CLR
 value or executable supplier. Reject an invalid mode, missing type, invalid
-ordinal null metadata entry or uninitialized collection with KORM-TYPE-001.
+ordinal, null metadata entry or uninitialized collection with KORM-TYPE-001.
 
 Copy the parameter list in registration order. Input/output lists contain
 strictly increasing, in-range zero-based ordinals. Every ordinal belongs to
@@ -748,7 +748,10 @@ caller transaction, or missing savepoint capability yields KORM-EXEC-001 before
 lease acquisition, invocation consumption or DbCommand creation. A completed
 or wrong-connection transaction retains the same existing diagnostic. A
 pre-cancelled async call keeps the existing cancellation precedence. Carry the
-same fact on the execution entry of `AsCommand`; its conversion has no session.
+same fact on the execution entry of `AsCommand`. Conversion keeps its existing
+session-less ownership transfer: a successfully converted bound invocation is
+consumed and the resulting execution entry is Fresh. Admission checks later
+apply to that entry.
 Collection/pipeline preflight checks every entry before consuming any or starting
 a batch-owned transaction. A batch-created transaction cannot satisfy a caller
 transaction requirement. This also covers direct bound and generated terminals.
