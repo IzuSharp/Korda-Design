@@ -8,6 +8,14 @@ and final delivery conclusions.
 
 ## Start here
 
+The independent [Korda.Orm architecture study](docs/korda-orm/README.md) proposes a
+jOOQ-derived pure C# SQL language with automatic Fluent precompilation/static
+mapping, natural Raw SQL, mature provider batching and typed multiple results
+under Native AOT. The [fourth-round evidence](docs/korda-orm/fourth-round-validation.md)
+records actual Linux native execution and the remaining product gates.
+It is under review and is not the currently implemented C++ product. Its design,
+contracts and implementation plan do not inherit historical task dependencies.
+
 | Document | Purpose |
 | --- | --- |
 | [Current phase](CURRENT-PHASE.md) | Current design and measured experiment boundaries |
