@@ -433,7 +433,14 @@ outer-join projection can be SQL NULL and requires a nullable read declaration.
 SQLite's ordinary rowid tables instead expose a signed SQLite INTEGER, with
 explicit physical table-kind and spelling-specific shadowing evidence.
 SQLiteDSL.rowid() spells the unqualified `_rowid_`; the qualified Table
-form spells `rowid`. MySQL and MariaDB have no corresponding implicit field.
+form spells `rowid`. For the unqualified spelling, check the complete visible
+FROM scope at its use site. The initial admission requires exactly one physical
+SQLite rowid relation with complete column metadata and no case-insensitive
+`_rowid_` shadow. Reject joins with a competing source, ambiguous lookup and
+unproven scopes before writing SQL. In SQLite 3.45.3, if a second joined
+table declares a TEXT `_rowid_`, its value can win over the first table’s
+implicit integer. For qualified `rowid`, verify the bound table and its own
+`rowid` shadow only. MySQL and MariaDB have no corresponding implicit field.
 The separate PostgreSQL `oid(table)` source refers to the table's declared
 four-byte `oid` column and returns an unsigned value widened to Int64.
 Require evidence for that column on the actual table, including system
