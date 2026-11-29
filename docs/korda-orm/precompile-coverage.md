@@ -1475,9 +1475,12 @@ emission. Additional options remain candidates until verified for their
 profile. [CreateTableImpl](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/CreateTableImpl.java#L339)
 
 `SqlTemplatePart.List` snapshots an ordered collection or parameter array of
-typed parts. The writer visits each part once per list occurrence, with a
-comma between adjacent parts. An empty list emits no tokens. A nested list
-retains its own order. Declarations provide the grammatical context where a
+typed parts. The writer visits rendering children in order once per list
+occurrence and separates them with commas. An immediate empty list reports
+no content and consumes neither a separator nor a slot. A collection
+containing only immediate empty lists emits no tokens. Preserve the pin's
+immediate-list content check when lists nest. Test `List(a,List(),b)` as
+`a, b` and `List(List(),List())` as an empty rendering. Declarations provide the grammatical context where a
 list is meaningful. `Sql.Raw(profile, text)` preserves trusted fixed text
 literally, including ordinary braces and operator punctuation. It adds zero
 holes. The literal-only mode uses the same profile-aware quoting, comments
