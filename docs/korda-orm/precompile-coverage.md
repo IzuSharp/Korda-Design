@@ -133,25 +133,46 @@ representation. [Java OffsetTime](https://docs.oracle.com/en/java/javase/25/docs
 and [PostgreSQL 18 temporal types](https://www.postgresql.org/docs/18/datatype-datetime.html).
 
 Types supplies `SqlTypes.OffsetTime` and `NullableOffsetTime` with default
-precision 6. A `timetz` descriptor permits precision 0–9. Capture and structural
-literals require the value to fit the selected precision exactly. Excess
-fractional digits carrying a nonzero value fail KORM-BIND-005. Portable literal
-identity stores the two signed integers in that order using the existing
-little-endian scalar encoding. The constructor rejects out-of-range components
-with KORM-TYPE-001. The identity snapshot copies the value.
+precision 6. The former explicitly registers its immutable identity snapshot
+policy and the latter uses the existing nullable lift. `SqlTypeRules.Define`
+requires the `SqlOffsetTime` carrier (or its nullable lift), rejects precision
+outside 0–9, and rejects any scale or length on a `timetz` descriptor with
+KORM-TYPE-001. An omitted precision means 6. For each non-NULL value,
+`ParameterCapture.ValidateValue` checks before and after snapshot that
+`NanosecondsOfDay` is a multiple of `10^(9-precision)`. Structural literal
+construction applies the same rule. A precision mismatch fails KORM-BIND-005.
+The constructor rejects out-of-range components with KORM-TYPE-001.
+
+Add the closed literal case `TypedLiteral.OffsetTimeValue(SqlOffsetTime Value)`.
+Its canonical bytes are exactly the one-byte tag 15, followed by the
+little-endian signed Int64 nanoseconds of day and little-endian signed Int32
+offset seconds. The 13-byte encoding of midnight UTC is
+`0f000000000000000000000000`. Midnight at offset −00:00:01 is
+`0f0000000000000000ffffffff`. SQL NULL retains the single byte `00`.
+Portable structural fingerprints use this tagged payload with the exact SQL
+descriptor. Bound parameter values stay outside the structural fingerprint.
 
 Language exposes `Sql.CurrentOffsetTime()` returning `Field<SqlOffsetTime>`
 and `Sql.OffsetTime` overloads for `SqlOffsetTime`, `string` and
 `Field<SqlOffsetTime>` returning that same field type. The current time is a
 server expression, stable at PostgreSQL's transaction time. The value overload
-captures one typed parameter. The string overload parses an invariant local
-clock with a mandatory numeric offset or Z and then captures the value at the
-original source call. Accept HH:mm, optional :ss and optional 1–9 fractional
-second digits after seconds. Numeric offsets use ±HH:mm with optional :ss.
-Reject invalid ranges and a nonzero component after 24 hours. The field overload
-preserves its existing captures and exact descriptor. Existing nullable-field
-conventions apply to the corresponding SQL NULL path. These operations never
-consult the host clock, culture, calendar date or zone database.
+captures one parameter against the default precision-6 descriptor. The string
+overload parses an invariant local clock with a mandatory numeric offset or Z
+and captures against that same descriptor at the original source call.
+Accept HH:mm, optional :ss and optional 1–9 fractional second digits after
+seconds. Numeric offsets use ±HH:mm with optional :ss. Reject invalid ranges
+and a nonzero component after 24 hours. An otherwise valid value with nonzero
+sub-microsecond digits therefore fails KORM-BIND-005 on either convenience
+overload. Callers can capture or construct a structural literal at precision 9
+through an explicitly declared neutral descriptor.
+
+The field overload requires the exact portable `timetz` SQL identity and
+valid facets, and preserves the field's captures, descriptor precision and
+nullability. A custom SQL ID or domain using the same CLR type requires a
+separately reviewed explicit cast into `timetz`. Passing that foreign field
+directly fails KORM-TYPE-001. Existing nullable-field conventions apply.
+These operations never consult the host clock, culture, calendar date or zone
+database.
 
 The PostgreSQL 18 capability requires a closed, lossless provider codec. Admit
 precisions 0–6 and absolute offsets below 57,600 seconds. The unit check and
