@@ -95,6 +95,20 @@ make that row `accepted`. For all four profiles the profile state is exactly one
 of `native`, `emulated(ruleId)`, `unsupported(reasonId)`, or `unimplemented`; an
 unimplemented row is an outstanding task, not an unsupported database feature.
 Unregistered profiles are `unknown-profile` and fail before rendering/execution.
+A profile absent only from the compiler's optimization candidate set is different:
+Auto may use a proved frozen-capture replay with a semantically valid actual
+provider profile. Invalid family/version/settings or an unsupported actual SQL
+operation still fails before execution. Opportunistic candidates can be omitted
+for capability reasons; explicit required candidates cannot silently disappear.
+
+Application Auto policy and catalogue completeness are independent gates. An
+available operation whose compiler binding is missing may leave the whole source
+site unchanged with ORMPC002/RuntimeMissingBinding, preserving an AOT-safe runtime
+path. The internal completeness check remains failed and final product acceptance
+cannot mark that operation accepted. Ambiguous/wrong binding, invalid semantics,
+corrupt generated code and changed C# meaning are errors. Require still rejects
+unproved sites. No fallback shrinks the 62-family/complete declaration denominator.
+
 
 The acceptance tool checks set equality in both directions: every public language
 method resolves to a ledger row, and every binding resolves to the intended
@@ -108,7 +122,7 @@ The maintained input root is `src/Orm/Language/Catalog/`. Its exact file layout 
 
 | Relative file | Fixed contents |
 | --- | --- |
-| `catalog.json` | FormatVersion=1, Kind=`source`, ContractVersion=`0.3.0`, RulesVersion=`0.3.0`, the upstream pin and an ordinally sorted explicit `Files` list of relative path/SHA-256 pairs; the manifest excludes itself |
+| `catalog.json` | FormatVersion=1, Kind=`source`, ContractVersion=`0.4.0`, RulesVersion=`0.3.0`, the upstream pin and an ordinally sorted explicit `Files` list of relative path/SHA-256 pairs; the manifest excludes itself |
 | `operations/<familyId>.json` | Exactly one file for each of the 62 family IDs in section 6; ordered operation definitions, full-signature rows and source-disposition rows. Empty accepted-operation sets still retain their source-gap/service rows. |
 | `profiles/postgresql-18.json`, `profiles/sqlite-3.45.json`, `profiles/mysql-8.4.json`, `profiles/mariadb-11.8.json` | Each profile's exact family/version/settings conditions and per-operation availability, rule, validator, codec and transport metadata. Filenames identify maintained rule sets; they are not consumer profile aliases. |
 
@@ -146,8 +160,8 @@ contract's fields and coverage-manifest uses section 2.1's dispositions/cases.
 Do not introduce another package-specific ledger. The build embeds the validated
 source CatalogHash in generated closed dispatch tables; it does not hash its own
 generated assembly recursively. Host startup verifies the package manifest,
-source-data hash, generated-table hash identity and exact contract/rules versions
-`0.3.0` before
+source-data hash, generated-table hash identity and exact ContractVersion `0.4.0` /
+RulesVersion `0.3.0` before
 using any row. Reconstruct the source manifest by retaining its 66 source payload
 entries, setting Kind=source and omitting package-only SourceCatalogHash; its
 canonical hash must reproduce SourceCatalogHash. No upstream Java source, audit script, raw probe output or user
@@ -305,7 +319,7 @@ RequiredCodecIds are exact closed codec identities, not instructions to discover
 or instantiate codecs. A non-Any transport requirement constrains the complete
 SqlProfile metadata already preserved in the frozen plan.
 
-For contract 0.3, MySqlConnectorText is statically satisfied by the selected
+For contract 0.4 (retaining SQL rules 0.3), MySqlConnectorText is statically satisfied by the selected
 ORM-C04 execution implementation: CanPrepare=false, fresh commands and no public
 Prepare-mode toggle. Rendering never references Execution and never detects this
 policy from request values, first-row behavior or loaded driver types. MySQL and

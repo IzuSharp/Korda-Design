@@ -1,7 +1,8 @@
 # Shared contracts for parallel implementation
 
-Version: **0.3.0 proposed; review pending**. This revision retains mature execution
-and adds the shared compiler/coverage/build contracts. The first own-executor
+Version: **0.4.0 proposed; review pending**. This revision retains mature execution
+and full compiler/coverage contracts, adding transparent optimization, automatic
+mapping and typed Batch/multiple-result/Raw execution. The first own-executor
 proposal remains superseded. No historical acceptance authorizes product work. The
 implementation graph pins one immutable Design revision; changes to these
 interfaces require a versioned contract/affected-packet update before integration.
@@ -24,6 +25,7 @@ combined surface and must not invent different signatures or representation.
 | ORM-C06 | Verification/packages | Source traceability, native/database/package evidence and independent CI |
 | ORM-C07 | Compile frontend/emission | Portable type identity, complete operation binding, ordered capture, generated factories and verified whole-query replacement |
 | ORM-C08 | Coverage/build | jOOQ-wide catalog closure, finite variants, diagnostics, schema stages, manifests and ordinary local NuGet compilation |
+| ORM-C09 | Execution extensions | Shared frozen command entries and parameter targets; explicit Batch transport/transaction/counts; typed grid ownership; natural Raw binding and metadata mapping |
 
 These are semantic dependencies, not a demand to finish all downstream code before
 parallel work begins. Contracts holds the immutable shared data; task owners hold
@@ -210,8 +212,10 @@ If initialization fails inside LayoutCommandFactory.GetCommand before factory
 return, it disposes its local command; a cleanup failure is attached to the primary exception and does not replace
 its stack. The later upstream connection/transaction/timeout setters are outside that catch;
 selected providers validate legal values/association first, with no concurrent
-mutation of borrowed resources. No replacement reader loop/pool/scheduler/retry
-machinery is added.
+mutation of borrowed resources. Single-result iteration remains in that unmodified Runtime. C09 permits only the
+source-attributed typed grid navigation/reader adapter and heterogeneous DbBatch
+orchestration in [execution extensions](execution-batch-results.md). No replacement
+general executor, pool, scheduler or retry machinery is added.
 
 CompiledMapping<T> holds immutable logical RowMember metadata. Bind(ResultShape,
 ProviderServices) validates logical compatibility and creates a projection-bound
@@ -242,11 +246,17 @@ A required DBNull fails KORM-MAP-003; a known checked conversion failure is
 KORM-TYPE-005. Both identify ordinal/alias/type and retain any underlying cause. Empty results skip upstream Tokenize and return empty;
 no empty-schema mismatch guarantee, hidden schema query or runtime fork is implied.
 
-Mapping<T>.Register uses a generic static slot and rejects a second registration.
+Mapping<T>.Register uses a generic static slot and rejects a second manual
+registration. RegisterGenerated(mapping,mappingIdentity) admits identical generated
+registrations idempotently and rejects different identities. Producer-marker
+precedence and identity bytes are fixed in generation-integration; there is no
+last-writer-wins mapping.
 Fixed BCL scalars have explicit registrations. Closed Row combinations use a unique
 RowMappings<T...> static constructor plus EnsureRegistered; consumer SG discovers
-or explicitly roots them. No Type dictionary, assembly scan or dynamic generic
-construction fills a missing mapper. A deliberate handwritten CompiledMapping can
+or explicitly roots them. No assembly scan, reflection member discovery or dynamic generic construction
+fills a missing mapper. C09 permits a generated RuntimeTypeHandle-to-parameter
+binder table selecting only emitted closed implementations; it never discovers
+members or constructs missing mappings. A deliberate handwritten CompiledMapping can
 be passed to the manual terminal overload.
 
 OrmSession.Borrow never disposes a caller connection/transaction. Own disposes its
@@ -289,8 +299,10 @@ Dapper RowFactory subclasses and module-initializer registration. It does not ne
 generator-to-generator interception, experimental Roslyn PreCompilation output,
 network access, live metadata discovery or a second production build stage.
 
-DbRow, DbConstructor, DbColumn, DbIgnore, DbNested, DbCompileRow and CompiledRow
-attributes have fixed owners/targets/diagnostics. Known public record constructors
+Closed types in recognized query/projection/Raw/grid calls are automatically
+discovered, including accessible referenced DTOs. DbRow is an optional producer
+generation root; DbCompileRow roots otherwise undiscoverable closed types. The
+remaining mapping attributes retain explicit rules and diagnostics. Known public record constructors
 and init members compile into direct calls. Unsupported/inaccessible/ambiguous
 members fail ORMGEN diagnostics, not runtime reflection. Nested parent factories
 construct known children explicitly; only the outer factory tokenizes a reader.
@@ -352,9 +364,18 @@ values. Profile/layout and provider-services/catalog identity are part of cache
 ownership; TArgs alone is never a key. Normal and compiled async facades share the
 same synchronous preflight and asynchronous completion/cleanup boundary.
 
-The independent runtime DSL and explicit SQL/template entry remain. Known SQL
-operations cannot silently lose compiler support. Genuinely dynamic C# is a named
-manifest classification; a claimed compiled site never rerenders after failure.
+The independent runtime DSL and explicit SQL/template entry remain. Auto is an
+optimization policy, not an AOT eligibility switch. Legal unknown structure/profile
+and missing optimization bindings retain the normal AOT runtime path with precise
+manifest reasons. A missing required binding still fails Korda coverage/product
+gates; it is not unsupported SQL. Invalid programs, actual unsupported capabilities,
+incompatible installed components and corrupt generated/build state remain errors
+under the compiler diagnostic table.
+
+Profile dispatch precedes execution. A missing static template can use only proven
+frozen-capture replay; otherwise retain the whole original source query. Never
+recapture values, repeat user code or retry a driver failure on another route. An
+explicit already-rendered template remains a strict profile assertion.
 
 ## ORM-C08 — complete coverage, diagnostics and local build ownership
 
@@ -368,16 +389,75 @@ syntax and DDL have explicit owners. Unavailable commercial bodies are not claim
 as inherited implementation; any specified equivalent uses its declared provenance
 and semantic constraints.
 
-The optional Precompile package runs the same staged host on ordinary local build
-and publish. It uses actual SDK compiler/reference/options inputs, the shared
+The independent Precompile package runs the same staged host on ordinary local
+build and publish. Provider products automatically import private compiler and
+generator build assets through the buildTransitive contract. Ordinary consumers
+need no profile file, custom build phase or optimization-mode selection. Explicit
+low-level/manual composition remains available. It uses actual SDK compiler/reference/options inputs, the shared
 schema emitter, source-preserving intermediate outputs, manifest hashes and atomic
 output selection. It does not depend on CI, execute business assemblies or open a
 database. The existing normal DTO/registrar generator remains active and does not
 consume another ordinary generator's output implicitly.
 
-ORMPC001–025, Auto/Require/Off policy, explicit runtime reasons, finite control-flow
+ORMPC001–027, Auto/Require/Off policy, explicit runtime reasons, finite control-flow
 subset, variant/SQL-byte limits, source mapping, incremental invalidation and stale
 output failure are fixed in the compiler contract. The Plan graph adds distinct
 language expansion, coverage, frontend, emission, build and verification owners.
 Document CI validates their structure/dependencies; real native/database/package
 acceptance remains a future product implementation gate.
+
+## ORM-C09 — command entries, Batch, typed grids and Raw SQL
+
+[Execution extensions](execution-batch-results.md) and [Raw SQL](raw-sql.md) own the
+complete signatures, algorithms, sources and provider matrices. These additions
+are execution-side contracts; no ADO.NET/Dapper type enters pure Contracts. The
+eight product identities remain unchanged. SQL rules_version=0.3.0 is retained
+until a SQL semantic rule actually changes; contract version 0.4.0 is independent.
+
+`ExecutionCommand` is the single frozen entry for composing Fluent, compiled and
+Raw work. It carries SQL, full profile, command type/options, typed arguments,
+an explicit UnknownRaw/NonQuery/DeclaredSingle result discriminator, optional
+closed declared-result binding and a single-use invocation. It never enters a
+static plan cache. Bound `AsCommand` transfers the original invocation by a final
+CAS, so the original and entry cannot both execute. Compiled-plan AsCommand
+creates a fresh entry from frozen args only after pure validation; lowering can
+use it only for a proved single-use original bound region. An escaped/reused
+bound invocation keeps its original ownership path. The typed result carrier
+preserves an explicit mapping instead of silently selecting Mapping<T>.Get.
+Ordinary single-query fast paths need
+no entry allocation. `ParameterTarget` addresses either a DbCommand or a
+DbBatchCommand and keeps every statement's parameter collection isolated. Closed
+codecs create parameters without internal UnifiedCommand construction or a
+temporary command whose parameters are transferred elsewhere.
+
+Batch distinguishes repeated arguments, heterogeneous DbBatch, sequential commands,
+multi-statement text, multirow INSERT and provider bulk import. Requested and
+actual transport are separate. NativeRequired rejects unavailable capabilities
+before dispatch; Auto may use a reported sequential route. DbBatch availability
+alone does not prove a single wire round trip. Explicit transaction modes retain
+caller ownership. Atomic with an existing transaction is rejected; it cannot
+silently borrow or commit that transaction. Unknown per-command counts and
+ambiguous failure/commit outcomes remain unknown. No dispatched work is retried.
+
+Typed grids use one reader with NextResult/NextResultAsync and one active result
+or stream. Each result has its own RowFactory metadata plan. Declared Fluent shapes
+remain strict; Raw mapping uses statically generated BindRaw against actual reader
+metadata. Empty results retain the documented no-Tokenize boundary. Fixed-arity
+conveniences detect missing/extra results. Early disposal cleans up but does not
+claim complete arity/schema/output validation. Primary exceptions survive secondary
+navigation/disposal faults inside the new owned grid lease and every owned
+resource is released exactly once. The unchanged original single-result Runtime
+retains its own recorded exception-precedence boundary.
+Command count is never a substitute for result-set count; the extension contract
+states when a mixed batch has reliable result provenance.
+
+Natural Raw SQL is text plus generated typed parameter capture and a closed result
+mapping, without Fluent AST construction or a new SQL parser. Anonymous/record/
+struct arguments use emitted bindings; unknown CLR objects are not reflected.
+Truly dynamic shapes use explicit typed RawParameters and DynamicRecord. Provider
+parsers retain their placeholder rules. Korda never substitutes values or applies
+textual list-expansion regex to arbitrary SQL. Native arrays and Fluent expanded
+lists remain distinct. Procedure/output conveniences and supported typed RETURNING
+follow their explicit provider/completion contracts. Provider-specific key
+extraction, follow-up key SELECT and bulk import remain separately scoped future
+extensions, not implicit behavior or a Batch claim.

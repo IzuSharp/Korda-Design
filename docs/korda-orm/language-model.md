@@ -128,7 +128,7 @@ specialization may increase Native AOT binary size.
 ### Fixed public API and implementation boundary
 
 The earlier illustrative surface is superseded by the exact declarations and
-algorithms in [implementation-spec](implementation-spec.md) and contracts 0.3.0.
+algorithms in [implementation-spec](implementation-spec.md) and contracts 0.4.0.
 The full extension catalogue and exact profile dispositions are in
 [precompile-coverage](precompile-coverage.md); the compiler uses those same SQL
 nodes, semantic builders and renderers under [ORM-C07](compile-time-design.md).

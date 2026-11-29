@@ -1,6 +1,6 @@
 # Implementation specification
 
-Version: **0.3.0 proposed**. This specification fixes the choices left open by the
+Version: **0.4.0 proposed**. This specification fixes the choices left open by the
 first research delivery. It is an implementation input, not an installed product.
 The implementation packets in Plan must follow these decisions; a discovered
 contradiction is returned to the contract owner rather than silently redesigned.
@@ -14,6 +14,10 @@ execution of the specified algorithms. Third-round new signature and native chec
 are reported separately in [compile-time-validation](compile-time-validation.md).
 The exact compiler/type/capture/build additions are in [compile-time-design](compile-time-design.md),
 and mandatory full SQL/API extensions are in [precompile-coverage](precompile-coverage.md).
+Fourth-round automatic optimization, natural Raw SQL and execution extensions are
+normative additions, with their bounded native evidence kept separate from product
+acceptance. Contract version 0.4.0 does not rename the retained SQL rules_version
+0.3.0 or invalidate its reviewed SQL scope.
 
 ## 1. Decisions that implementers must not reopen
 
@@ -25,14 +29,14 @@ and mandatory full SQL/API extensions are in [precompile-coverage](precompile-co
 | Invocation values | Runtime uses typed BoundValue cells/ParameterValues; compiled sites use CapturedParameter<T> fields in readonly Args, sharing the same capture primitive; no reflection or object[] protocol |
 | Template | `RenderedTemplate<TRow>` has SQL, profile, occurrence layout and result shape, but no request values or reader factories |
 | Physical parameters | Allocate one physical parameter per final emitted occurrence; repeated logical slots keep the same value identity; PG uses `$1` onward, the other three profiles `@p0` onward |
-| Execution | Pinned, unmodified Dapper.AOT runtime; derived command and row factories; no Korda reader loop, scheduler, connection pool or retry engine |
-| Mapping discovery | `[DbRow]` plus generated public registrar with a unique static constructor; declaring and final-consumer generators call EnsureRegistered; one generic static slot, no runtime member inspection |
-| Generator composition | Normal incremental generation writes mapping factories; optional Precompile adds the shared-schema/Roslyn host stage before CoreCompile, with no generator-to-generator interception or preview API requirement |
+| Execution | Pinned, unmodified Dapper.AOT single-result runtime; small source-attributed DbBatch orchestration and typed GridReader adaptation for the additional operations; no general executor, scheduler, connection pool or retry engine |
+| Mapping discovery | Closed result types at Fluent/Raw/grid sites generate direct constructors/readers automatically; optional DbRow/DbCompileRow roots, producer markers and final-consumer registrar calls; one generic static slot, no runtime member inspection |
+| Generator composition | Provider build assets activate ordinary mapping generation and Auto precompilation; the independent host shares schema/SQL semantics before CoreCompile; no user profile file, direct tool reference or preview API requirement |
 | Strict mapping | Validate declared projection compatibility before dispatch and actual columns before materializing the first row; empty results follow the mature runtime's no-Tokenize behavior |
 | Command initialization | Small `GetCommand` override disposes if local property assignment/binding fails before factory return; later upstream setters retain their documented preconditions |
 | Timeout | `null` retains driver default by passing -1 to Dapper; explicit 0 is unlimited; positive integers are seconds; negative public input is invalid |
 | Reuse/cache | Explicit templates and per-live-session weak-key prepared compiled plans; no global shape cache, command recycling, speculative preparation or pooled invocation values |
-| Packages | Independently usable pure `Korda.Orm`, shared `Korda.Orm.Execution`, three provider products, analyzer product and explicit schema tool; no duplicated Execution DLL in provider packages |
+| Packages | Eight products: pure `Korda.Orm`, shared `Korda.Orm.Execution`, three providers, Generators, Schema and Precompile; provider build assets import the exact private tools automatically; no duplicated Execution DLL or runtime Roslyn |
 
 The original Dapper.AOT + controlled explicit `DynamicParameters` route remains a
 verified compatibility route and benchmark control. The default factory consumes
@@ -58,6 +62,9 @@ the analyzer is the specific netstandard2.0 exception in the generation design.
 | `src/Orm/Dialects/{PostgreSql,Sqlite,MySql,MariaDb}/` | one project each, `Profile.cs`, `CapabilityTable.cs`, `Lowering.cs`, `TypeNames.cs` | Contracts, Types, Language, AdvancedTypes, Nested; never Rendering or provider drivers |
 | `src/Orm/Schema/Korda.Orm.SchemaModel.csproj` | `Model/`, `Format/`, `Generation/` files fixed in ORM-SCHEMA | Contracts, Types |
 | `src/Orm/Execution/` | `OrmSession.cs`, `QueryExecutionExtensions.cs`, `Mapping.cs`, `LayoutCommandFactory.cs`, `InvocationLease.cs`, `CommandOptions.cs`, `ProviderCodecCatalog.cs`, `ProviderCodecCatalogBuilder.cs`, `ProviderCodecs.cs`, `AssemblyInfo.cs`, `Metadata/ISchemaCatalogReader.cs` | Contracts, Types, Language, Rendering, SchemaModel, Dapper.AOT 1.1.0 |
+| `src/Orm/Execution/Batch/` | Immutable BatchPlan, ordered admission and transaction/transport orchestration | Common Execution infrastructure; provider DbBatch capability seam; no Raw or grid implementation dependency |
+| `src/Orm/Execution/MultipleResults/` | Typed ResultReader, upstream-derived token/read/navigation algorithms, reader lease and exact-arity terminals | Common Execution infrastructure and Batch reader acquisition seam |
+| `src/Orm/Execution/Raw/` | RawExecutionExtensions, generated closed parameter bindings, immutable RawParameters and dynamic-column result adapter | Common Execution infrastructure and closed provider codecs; no SQL parser or runtime compiler |
 | `src/Orm/Providers/{PostgreSql,Sqlite,MySql}/` | provider project, `SessionFactory.cs`, `ParameterCodec.cs`, `ReaderCodec.cs`, `ServerProfile.cs`, `MetadataReader.cs` | Execution, SchemaModel, AdvancedTypes, matching dialect(s), and only that provider's driver; MySql references both MySql/MariaDb dialects |
 | `src/Orm/Generation/` | `OrmGenerator.cs`, `Models/`, `Emit/`, `Diagnostics.cs` | build-only Roslyn and JSON dependencies |
 | `src/Orm/AdvancedTypes/`, `src/Orm/Nested/` | neutral descriptors/operations/decoders from their packets | pure language/types; provider encodings belong to providers |
@@ -72,6 +79,10 @@ the CI owner maintains shared root and registration files afterward. The languag
 project includes files by SDK default glob. Public facade fragments are partial
 files (`Sql.Query.cs`, `Sql.Expressions.cs`, `Sql.Dml.cs`, `Sql.Relational.cs`) owned
 by their respective task, not one shared `Sql.cs` edited by everyone.
+The three new Execution directories are independently owned leaves in the same
+shipping assembly. Common Execution owns shared declarations and single-result
+behavior. The CI aggregate owns the project file; a leaf does not take ownership
+of its siblings or impose a new public package.
 
 ## 3. Exact common declaration surface
 
@@ -773,11 +784,15 @@ never used as a lookup key in the caller's ParameterValues.
 ## 7. Execution facade and state transitions
 
 The public execution namespace is `Korda.Orm.Execution`. Before admission or
-command creation, the common facade compares complete template/session profiles,
+command creation, the common facade compares complete selected template/session profiles,
 including rules_version and the MySQL/Maria command_transport=mysqlconnector.text
 setting. Provider services validate their fixed fresh-command/non-Prepare transport;
 a missing or altered setting is KORM-EXEC-001. Runtime and compiled factories both
 return CanPrepare=false, so this check introduces no runtime AST or dialect lookup.
+Auto profile selection occurs earlier: an exact candidate uses compiled execution;
+a proved profile miss may replay frozen values through the public generated-code
+bridges before normal rendering. Explicit templates still reject a mismatched
+session, and an execution error never selects another path or retries.
 ProviderServices adds
 ValidateConnection(DbConnection,DbTransaction?), ValidateValue<T>(SqlType<T>,T,
 ParameterOccurrence), BindReader<T>(SqlTypeDescriptor,string?) returning
@@ -944,7 +959,7 @@ quoting and boolean transport, without changing these intended values.
 | Transaction | Insert ID6 inside a caller transaction is visible there, rollback restores five; committed age change persists; commit failure is not automatically retried |
 | AOT | Known DTO classes, records/init and generic facade calls run from native executable; object-template DynamicParameters remains a required failing control |
 
-The final consumer generator roots each referenced CompiledRow(rowType,registrarType)
+The final consumer generator roots each referenced CompiledRow(rowType,registrarType,mappingIdentity)
 marker by a direct registrar.EnsureRegistered call. That public registrar has one
 explicit static constructor and a NoInlining entry; declaring and consumer module
 initializers call the same entry. The observed library-only Native AOT failure is
@@ -969,7 +984,8 @@ semantics, invent API names or resolve packet dependency contradictions on their
 A new requirement returns through a reviewed contract-version change and affected
 packet update. Internal optimization may change storage only after measured evidence
 and without changing these public/semantic contracts; no packet requires speculative
-pooling or a new execution loop to pass its initial correctness gate.
+pooling or a replacement single-result execution loop. The source-derived multiple-result
+loop is the precise C09 exception, with its own attribution and failure tests.
 
 
 ## 11. Third-round compiler integration
@@ -1008,3 +1024,155 @@ Its declaration scaffolding is not implementation; real shared construction,
 rendering, runtime integration and full catalog conformance are separate acceptance
 edges. No owner invents a private descriptor, SQL renderer or generated-code API
 because an earlier compact excerpt omitted a third-round addition.
+
+
+## 12. Fourth-round automatic generation and execution extensions
+
+ORM-C09 joins the shared contract set at version 0.4.0. The exact public Raw
+signatures are in [raw-sql](raw-sql.md) section 3; batch/grid/cardinality declarations
+and state transitions are in [execution-batch-results](execution-batch-results.md)
+sections 3–9. ORM-EXECUTION owns the complete shared infrastructure declarations,
+including ExecutionCommand, IExecutionArguments, ParameterTarget, provider batch
+capabilities and pending output completion. These are one coordinated surface,
+not alternatives to be selected by each implementation worker.
+
+### One mapping and parameter infrastructure
+
+Extend the existing types, in namespace Korda.Orm.Execution, with these members:
+
+```csharp
+// Mapping<T>, in addition to the existing strict manual Register:
+public static void RegisterGenerated(CompiledMapping<T> mapping, string mappingIdentity);
+// CompiledMapping<T>, alongside strict Bind(ResultShape, ProviderServices):
+public abstract Dapper.RowFactory<T> BindRaw(ProviderServices services);
+// ProviderServices, alongside the existing declared-column BindReader:
+public abstract Func<DbDataReader, int, T> BindRawReader<T>(
+    DbDataReader reader, int ordinal, RowMember member);
+public abstract Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(
+    DbDataReader reader, int ordinal);
+// CompiledRowAttribute constructor:
+public CompiledRowAttribute(Type rowType, Type registrarType, string mappingIdentity);
+```
+
+Generated registration compares the complete canonical mapping fingerprint, not
+registrar class names. Repeating the same identity is idempotent across concurrent
+calls/assemblies; a different identity fails. Manual Register keeps its strict
+single-registration behavior. The generator checks referenced producer markers
+first, then emits a consumer-local factory for an accessible external closed DTO
+without a marker. Records, structs, public constructors and public init/set members
+are supported without requiring a user attribute. Ambiguous constructors or
+inaccessible construction remain diagnosed; no reflection substitute is created.
+Fingerprint contents, compile-time conflict diagnostics and explicit roots are
+fixed in generation-integration. Raw anonymous argument registrars use their
+separate assembly binding marker and exact RuntimeTypeHandle dispatch described
+in raw-sql; that finite table contains only statically emitted binders and does
+not inspect members or construct generic code at runtime.
+
+Bind retains declared Fluent projection, nullability, conversion and ordered
+physical-column checks. BindRaw uses the same generated member/constructor plan,
+then matches actual result names OrdinalIgnoreCase at first Tokenize, selecting
+closed provider read delegates once. Duplicate/ambiguous/missing/extra/unknown names fail, including a missing nullable
+member; underscores are not normalized. No fabricated static ResultShape claims to
+know arbitrary Raw SQL. Each path preserves the mature empty-result boundary:
+no row means no Tokenize, so schema drift on empty results needs an explicit
+metadata oracle. Scalar Query<T>/Read<T> has its own empty-Members branch: a nonempty rowset must
+have exactly one column, read at ordinal zero through the closed T/NULL policy
+and actual alias. Raw ExecuteScalar deliberately ignores extra columns/rows by
+using the original QueryFirstOrDefault/Async with a static first-cell RowFactory,
+preserving closed-codec/NULL rules instead of the original generic scalar helper's
+Convert.ChangeType behavior. Mapping a runtime column set uses DynamicRecord and the same
+closed provider codecs. BindRawDynamicReader returns a prepared typed-cell
+delegate per actual ordinal without reflection or a metadata query. Tokenize caches
+aliases/delegates; the first Read builds one actual flat ResultShape from returned
+DynamicCell.Type descriptors and caches it. Later cells must match those exact
+descriptors. No delegate.Target inspection or generated unknown CLR type is used.
+Unknown-schema dynamic values use nullable closed descriptors. PostgreSQL/MySQL
+choose from wire metadata; SQLite uses first-row storage or a resolvable declared
+type for NULL, and rejects later nonnull storage changes. An initial NULL with no
+resolvable closed descriptor fails MAP-002 and requires an explicit declaration;
+it is not guessed as object or silently retagged on a later row. SQLite reports
+BLOB/byte[] for an undeclared NULL, so initial-NULL inference accepts only proven
+INTEGER/REAL/TEXT metadata and rejects ambiguous BLOB/other metadata. A previously
+established nullable binary closure may still read subsequent NULL values.
+
+### Commands, parameters and admission
+
+The LayoutCommandFactory constructor is now `(ParameterEncoder encoder,
+ProviderServices services)`. The generated CompiledArgumentFactory takes services
+in its protected constructor and implements Add(in ParameterTarget, in TArgs);
+its internal BindTarget reuses that same typed body for batch commands. Existing
+DbCommand writer overloads forward to the target-based API. No temporary command
+or second binder is used to bridge those paths. CompiledQuery also exposes the
+First/Single/default/Async terminals, and compiled plans expose AsCommand(in args,
+options = null), as fixed in compile-time-design and ORM-EXECUTION.
+
+ExecutionCommand is the sole frozen, single-use command entry for Raw, runtime
+Fluent and compiled Fluent. Its constructor is internal. Its internal result-kind discriminant distinguishes
+unknown Raw arity, known nonquery and one declared rowset; a null ResultShape alone
+is not sufficient. A closed declared-result carrier preserves an explicit mapping
+or the default Mapping<T> plan without another registry. Raw Command captures an
+ordinary known argument object or explicit typed RawParameters; AsCommand transfers
+a BoundCommand/BoundMutation only after deterministic construction succeeds. The
+original bound invocation then cannot execute separately. Reusable templates and
+compiled static plans never retain entries, request values or output destinations.
+
+ParameterTarget is a readonly union of one DbCommand or DbBatchCommand. It exposes
+Parameters and CreateParameter and never constructs Dapper.UnifiedCommand through
+an internal constructor. The shared write codec's target overload accepts both
+forms; its existing DbCommand overload forwards to it. Parameter creation uses the
+provider's fixed public parameter factory if a batch command cannot create one.
+Moving a DbParameter from a temporary command or reparsing SQL is forbidden.
+Provider bindings, SQL type/NULL validation and value snapshots remain identical.
+
+BatchPlan copies entries, preflights all of them and rejects duplicates before
+session admission. It claims its plan then entries in source order; a concurrent
+claim conflict sends nothing, leaves the claimed prefix consumed and reports its
+index/count without values. The suffix remains fresh. NativeRequired rejects an
+unavailable provider batch; Auto records ProviderBatch or Sequential truthfully.
+None, Existing and Atomic transaction modes retain their different ownership and
+server semantics. Unknown commit/dispatch outcomes never become a retry or a
+successful affected-row count. SQLite has a sequential fallback; MySqlConnector's
+constant per-command zero is represented as unavailable. Exact algorithms are in
+execution-batch-results and the Batch packet.
+
+The typed ResultReader owns a single session lease until completion/disposal.
+Its result index is a reader rowset index, not automatically a command index.
+All-declared results use their strict ordered contracts; all-Raw results bind each
+requested type from actual columns. Typed tuple helpers can prebind their known
+result types before dispatch. An untyped QueryMultiple cannot validate a future
+Read<T> type until Read is requested; failure at that point aborts the owned grid
+and withholds output. Mixing unknown Raw rowset counts with declared
+Fluent rowsets fails GRID-BOUNDARY before dispatch unless the caller supplies the
+explicit declared-result contract. Two-/three-result helpers enforce exact arity
+and return only after successful completion. Early disposal releases resources;
+it does not assert success or undo unread statements (SQLite may execute them
+while disposing its provider reader).
+
+OutputValue<T> is a one-invocation destination. Input/output values snapshot at
+construction; output cells are claimed with admission. Read values into a pending
+typed completion while provider parameters remain alive, then publish once only
+after full reader completion, cleanup and any owned commit succeed. Failure,
+early disposal or unknown commit keeps the destination unavailable. Ordinary
+anonymous/DTO parameters are Input-only; explicit typed bags select OUT/INOUT.
+Provider capability and procedure semantics remain explicit.
+
+### Automatic optimization is independent from AOT eligibility
+
+A normal provider package activates Auto and automatic mapping with no direct tool
+reference, profile JSON or mode setting. The candidate catalogue is supplied by
+installed provider build assets; it does not assert the runtime session profile.
+A compiled hit skips AST/render/layout work. An unproved dynamic site, absent
+candidate or missing optimization binding may retain original source with a
+reasoned manifest entry, while the mandatory internal coverage check still fails
+for a missing required binding. Invalid SQL, ambiguity, corrupt outputs and changed
+C# semantics remain errors. Require is an explicit testing/optimization policy;
+Off changes optimization, not the ability of statically mapped runtime SQL to run
+under Native AOT. Exact frozen replay bridges and the prohibition on recapturing
+values are fixed in compile-time-design, including public accessibility from a
+consumer assembly and original validation/exception ordering.
+
+The 36-assertion fourth-round pure-contract executable verifies a representative
+subset of frozen scalar/list tokens and pure occurrence validation. It is not a
+compile or execution of every declaration above. Product Foundation and leaf gates
+must compile the entire final combined surface and execute their specified cases;
+research probes never count as shipping implementations.

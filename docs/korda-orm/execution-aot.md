@@ -1,10 +1,12 @@
 # Korda.Orm execution, generation and Native AOT
 
-Status: **proposed 0.3.0, execution and Fluent precompilation routes selected**.
+Status: **proposed 0.4.0, transparent AOT and mature execution extensions selected**.
 The selected route reuses Dapper.AOT's mature runtime and normal generated factory
 subclasses. This replaces the first delivery's own Binder/Projector default.
-The third round adds shared-semantics build-time Fluent compilation and generated
-typed argument factories. Product implementation/acceptance remains unauthorized
+The third round added shared-semantics build-time Fluent compilation and generated
+typed argument factories. The fourth round makes its activation/profile discovery
+automatic, separates optimization from AOT eligibility, and adds natural Raw SQL,
+provider batching and a bounded source-adapted typed multiple-result reader. Product implementation/acceptance remains unauthorized
 and unexecuted.
 
 ## 1. Selected route and evidence authority
@@ -13,7 +15,9 @@ Keep the SQL language/renderer independent of execution. Export value-free typed
 templates; execute them through pinned unmodified Dapper.AOT1.1.0 command/runtime
 APIs, a small layout CommandFactory adapter, generated RowFactory<T> and mature
 Npgsql/Microsoft.Data.Sqlite/MySqlConnector drivers. Explicit SQL/templates plus
-manual static mapping also work without Fluent or a generator. Exact declarations,
+manual static mapping also work without Fluent or a generator. Ordinary provider
+consumers receive automatic mapping/Auto build assets; attributes and explicit
+profiles are advanced controls, not the default usability requirement. Exact declarations,
 ownership and algorithms are in [contracts](contracts.md) and
 [implementation-spec](implementation-spec.md).
 
@@ -25,6 +29,13 @@ The substantive evidence is maintained in these focused documents:
 - [Generator integration](generation-integration.md): actual incremental generator,
   generic facade, portable analyzer, consumer registration roots, strict mapping,
   same-compilation alternatives and a stable prebuild route.
+- [Batch and multiple results](execution-batch-results.md): actual upstream batch
+  behavior, the strict .NET 11 IL2093 boundary, source-derived typed grid, shared
+  command entries, provider differences and output/transaction ownership.
+- [Natural Raw SQL](raw-sql.md): generated known-shape binding, unannotated DTOs,
+  actual-column mapping, typed bags and provider-owned placeholder semantics.
+- [Fourth-round validation](fourth-round-validation.md): the newly executed bounded
+  experiments, reproducible inputs and the evidence that remains unmeasured.
 - [Java/jOOQ execution options](java-execution-options.md): concrete Binding/Converter/
   Records.mapping inheritance and an actually executed C#/Graal/JDBC native path,
   including ownership, threads, deployment and boundary-cost evidence.
@@ -257,3 +268,29 @@ Npgsql's PostgreSQL license, MySqlConnector/SQLite managed MIT and actual native
 assets have separate provenance. The research Java backend is not shipped by the
 selected package set. See [upstream-policy](upstream-policy.md) for exact linked
 sources, attribution and the bounded upgrade procedure.
+
+
+## 8. Fourth-round acceptance boundary
+
+C07/C08 Auto may leave a legal unproved site on the original statically mapped
+runtime path; Off also remains Native AOT-capable. A provider candidate catalogue
+is not a claim about an unknown runtime session. A hit executes static plans;
+a proved profile miss can replay frozen captures before dispatch. No exception
+from validation, binding, the driver, reader or commit causes runtime retry.
+Missing required optimization bindings still fail internal catalogue acceptance,
+even when ordinary Auto application builds report a miss and continue.
+
+C09 adds only the operations specified in execution-batch-results/raw-sql. It
+preserves the existing physical-occurrence contract for rendered Fluent SQL;
+caller-authored Raw SQL keeps provider placeholder semantics. It does not create
+another renderer or regex-based SQL rewriter. Generated row/argument factories
+remain static and rooted across assemblies. The new leaf modules share the one
+Execution assembly and the same providers and typed codec catalogue.
+
+Strict Native AOT tests execute the published file and assert dynamic code is
+disabled. The selected grid reader was actually tested after removing the rejected
+WrappedDbDataReader acquisition path; success of an earlier inheritance candidate
+is not evidence for its replacement. See the focused evidence for each case and
+server. Full final combined API compilation, cross-platform consumers, exact
+package closure and performance budgets remain product gates. No suppression,
+research-only success or SQL-scope reduction discharges them.

@@ -1,6 +1,6 @@
 # Fixed language surface completion
 
-Version: **0.3.0 proposed**, paired with [implementation-spec.md](implementation-spec.md).
+Version: **0.4.0 proposed**, paired with [implementation-spec.md](implementation-spec.md).
 These are deliberate C# representation/API decisions derived from the pinned
 [source mapping](language-model.md) and [dialect mapping](dialects-and-generation.md),
 not a claim of identical Java generic return types or an unchanged jOOQ object model.

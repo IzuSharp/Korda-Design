@@ -6,6 +6,13 @@ upstream checkouts, generated files, binaries and logs remain on the execution
 machine outside both document repositories. This document retains conditions,
 results, limits and reproduction methods rather than raw execution material.
 
+The current fourth-round evidence is in [fourth-round validation](fourth-round-validation.md),
+with exact mechanism detail in [compiler sources](compile-time-sources.md),
+[Raw SQL](raw-sql.md) and [batch/multiple results](execution-batch-results.md).
+It records newly executed Linux native probes and unresolved timing evidence;
+the historical tables below keep their original scope and are not a current rerun.
+The proposed contracts are now 0.4.0, while SQL rules_version remains 0.3.0.
+
 ## 1. Evidence levels
 
 | Level | What it establishes | What it does not establish |

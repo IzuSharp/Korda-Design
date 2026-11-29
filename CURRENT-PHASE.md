@@ -4,9 +4,11 @@
 
 [Korda-Orm-01](docs/korda-orm/README.md) studies a new pure C# SQL framework derived
 from jOOQ semantics, with independent rendering, ordinary Fluent SQL precompilation
-and mature .NET driver execution. Revision 0.3 fixes a shared compile/runtime SQL
-model and a source-backed full coverage catalogue, supported by bounded native,
-build and C# evaluation experiments.
+and mature .NET driver execution. Revision 0.4 retains the complete source-backed
+SQL catalogue and shared compile/runtime model, makes precompilation and static
+mapping automatic, and adds natural Raw SQL, provider batch execution and typed
+multiple results. New native experiments cover automatic fallback, frozen values,
+Raw binding/mapping and the four real database families, with explicit limits.
 Its research probes and proposed contracts are separate from the existing product
 below. Design review does not authorize implementation, cutover, deletion or merge.
 The [Plan handoff](https://github.com/IzuSharp/Plan/blob/task/Korda-Orm-01-linux/ledger/evidence/batches/Korda-Orm-01/handoff-linux.md)

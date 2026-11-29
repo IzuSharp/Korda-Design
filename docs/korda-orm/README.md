@@ -12,7 +12,11 @@ The 0.2 selection superseded the earlier own Binder/Projector default. Revision
 0.3 adds build-time compilation of ordinary strongly typed Fluent SQL through the
 same semantic model and renderer. Generated typed captures, static SQL/layouts
 and factories remove query construction/rendering from accepted runtime sites.
-Dynamic construction retains the explicit runtime path and reported coverage.
+Revision 0.4 makes Auto and static mapping automatic through the provider product,
+adds natural Raw SQL and mature provider batch/typed multiple-result extensions,
+and keeps dynamic construction on a reported AOT-safe runtime path. A missed
+optimization never becomes permission to hide an invalid generated program or
+retry a failed database operation.
 
 | Document | Authority and purpose |
 | --- | --- |
@@ -24,6 +28,9 @@ Dynamic construction retains the explicit runtime path and reported coverage.
 | [Compiler source research](compile-time-sources.md) | Pinned EF Core, Roslyn, request-delegate generation, ComputeSharp and MSBuild mechanisms, adaptations and limits |
 | [Full precompilation coverage](precompile-coverage.md) | jOOQ DSL/public API/QOM/renderer union, 62 families, exact source inventories, profile lowerings and completeness gates |
 | [Compile-time validation](compile-time-validation.md) | Actual full-chain Native AOT proof, C# semantics, build invalidation, driver transport and comparable measured costs |
+| [Fourth-round validation](fourth-round-validation.md) | Newly executed transparent Auto/Off, frozen values, Raw and four-provider grid/batch evidence; measured limits and exact reproduction inputs |
+| [Batch and multiple results](execution-batch-results.md) | Shared single-use command entries, provider batch transport, typed grid adaptation, transactions, output and full terminals |
+| [Natural Raw SQL](raw-sql.md) | Automatic known-shape parameter binding, unannotated/external DTOs, actual-column mapping and provider-owned placeholder semantics |
 | [Mature execution reuse](mature-execution.md) | Original/runtime AOT paths, four databases, faults and performance evidence |
 | [Generator integration](generation-integration.md) | Normal SG, portable host, static registration and build alternatives |
 | [Java/jOOQ execution options](java-execution-options.md) | Execution-source translation, actual Graal/JDBC native route and tradeoffs |
@@ -41,8 +48,9 @@ to a moving branch here are navigation, not acceptance pins.
 
 The required SQL scope is the reviewed jOOQ surface, with an explicit disposition
 for every public declaration and relevant implementation family. A missing
-compiler binding for an available required SQL operation is a defect, not a
-dynamic-query opt-out. Profile limitations and unavailable commercial source are
+compiler binding for an available required SQL operation is an internal coverage
+defect. Ordinary Auto may retain that whole source site and report the miss, but
+the missing binding still blocks catalogue/product acceptance. Profile limitations and unavailable commercial source are
 classified separately. The native prototype proves an extensible route; it does
 not claim that the complete catalogue or final public product is implemented.
 

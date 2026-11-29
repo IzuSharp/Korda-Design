@@ -1,6 +1,6 @@
 # Fluent SQL precompilation: compiler and execution contract
 
-Status: **proposed version 0.3.0; third-round compiler route and contracts fixed**. This
+Status: **proposed version 0.4.0; transparent optimization and AOT compatibility fixed**. This
 specification extends the retained mature-runtime decision. It does not authorize
 product implementation. The actual Linux experiment and its limits belong to
 [compile-time validation](compile-time-validation.md); source inheritance belongs
@@ -29,7 +29,7 @@ not an EF Runtime, LINQ expression interpreter, IQueryable or EF parameter dicti
 
 For a site classified `Compiled`, the following are fixed before application run:
 
-- SQL for each declared profile and admitted structural variant.
+- SQL for each compatible candidate profile and admitted structural variant.
 - Logical captured slots and every physical textual parameter occurrence.
 - SQL types, nullability, facets, conversions and result shape.
 - Closed parameter writers, query-specific argument carrier and mapping wiring.
@@ -41,8 +41,9 @@ allocates provider resources/results, and calls **unmodified Dapper.AOT 1.1.0
 Runtime**. No claim of zero driver allocation, zero DTO allocation or zero GC is
 made. There is no per-call query AST, renderer traversal, SQL string synthesis,
 parameter-name discovery, object-template bag, expression compilation or reflection
-materialization. A precompiled site cannot quietly call the runtime DSL after a
-generated-path failure.
+materialization. A generated-path failure never triggers runtime retry. A normal pre-dispatch
+profile miss may select a proved frozen-capture replay, as specified in section 6;
+that invocation is reported as RuntimeProfileMiss, never as a compiled hit.
 
 The unit of SQL coverage is an operation or grammar family, not its rarity.
 Essentially the complete pinned jOOQ surface is the implementation target. A new
@@ -53,13 +54,24 @@ explicitly reported AOT-safe runtime path.
 
 ## 2. Product and project boundaries
 
-The seven existing public products remain; add the eighth, `Korda.Orm.Precompile`,
-for optional build assets. Referencing it enables automatic analysis/precompilation
-with `Auto` policy. The runtime still works without it. This package has no `lib/`
-asset, EF Runtime, driver or application Roslyn dependency. Its private tool closure
-contains the exact matching pure Korda assemblies and compiler dependencies. The
-consumer already references the Core/Execution/provider packages needed by its
-source; the build package must not silently introduce all drivers.
+The eight product identities remain. `Korda.Orm.Precompile` owns the independent
+build tool, and each database product installs its matching build integration
+automatically. A normal database consumer adds one provider product reference,
+writes its DTO and Fluent/Raw code, and runs ordinary build/publish. No direct
+Precompile reference, profile file, mode property or Interceptor configuration is
+required. The pure `Korda.Orm` SQL product remains independently usable without a
+driver or compiler, and runtime execution remains usable when optimization is Off.
+
+Each provider has exact published dependencies on Execution, Generators and
+Precompile. NuGet imports the common buildTransitive targets through that dependency
+closure once; provider assets do not manually Import those targets. The Generators
+target explicitly adds the mapping analyzer once. Do not assume that an analyzer
+buried in a transitive dependency is automatically selected. Package tooling assets remain
+private; neither the compiler nor Roslyn, EF Runtime or a second provider enters
+the application runtime closure. The tool has no lib/ asset and carries its own
+exact pure semantic/dialect DLLs. Multiple provider references deduplicate common
+assets by normalized path and cohort identity; conflicting cohorts fail ORMPC001.
+The final package closure and transitive consumer fixtures are owned by ORM-PACKAGE.
 
 | Project/file owner | Target and fixed responsibility | Dependency direction |
 | --- | --- | --- |
@@ -306,12 +318,16 @@ Select, Where or ToList.
 | `SemanticRecipeId` | Shared builder entry and explicit child/option mapping; never a raw SQL fragment |
 | `ResultRuleId` | Shared exact SQL/CLR/nullability/degree/conversion rule |
 | `EvaluationRecipeId` | Original capture/guard/barrier locations and permitted removals |
+| `ReplayRecipeId` | Exact public pure-structure overloads and frozen-value bridge substitutions; absent means no proved replay, not permission to call an internal builder from application code |
 | `AvailabilityId` | Reviewed profiles, renderer/lowering, source and case ownership |
 
 Catalog selection uses exact signatures; source argument order is kept separately.
-Every matched Korda method must resolve to one binding. A missing binding for a
-declared supported Korda operation is a build error, even under Auto. It is not
-classified as intentional dynamic C#.
+Every optimized Korda method must resolve to exactly one binding. Zero bindings
+for a known legal operation is RuntimeOptimizationMiss/ORMPC002 under consumer
+Auto, preserving the original AOT-safe source. It is a compiler coverage defect,
+not intentional dynamic C#, and fails the internal catalogue/Require gate. More
+than one binding, a wrong signature or an inconsistent catalogue is ORMPC026 and
+fails every enabled build; ambiguous semantics cannot be repaired by fallback.
 
 ### 4.2 Compiler-only data
 
@@ -333,11 +349,14 @@ hashes and spans, never Roslyn objects or runtime request data.
 | `GroupResultSlot` | zero-based ResultOrdinal, original CaptureOrdinal, exact closed value type T and SqlTypeDescriptor; the emitted field type is CapturedParameter<T> |
 | `GroupResult` | owning GroupId, stable GeneratedTypeName, ordered immutable Slots; no runtime AST/query value or request-value object bag |
 | `VariantPlan` | selector decision path, dense variant index, immutable shared SQL root, used capture ordinals, profile-to-rendered-template map |
-| `CompiledSitePlan` | QuerySite, ordered evaluation steps, evaluation groups and their result mappings, explicit parameter inputs, binding boundaries, variants, generated argument type, result shape/mapping identity, required runtime validation and generated entrypoint |
+| `CompiledSitePlan` | QuerySite, ordered evaluation steps/groups, explicit parameter inputs, binding boundaries, variants, generated argument type, result shape/mapping identity, required runtime validation, candidate profile identities/provenance, optional CaptureReplayPlan and generated entrypoint |
+| `CaptureReplayPlan` | generated public-Fluent replay method identity and exact ReplayRecipeIds, frozen capture/explicit-input/zero-list-shape maps, original binding boundaries, retained evaluation/guard proof and result mapping identity; no original user expression to reevaluate |
 
 `EvaluationStep` describes execution that must remain. It is not serialized into
 a runtime interpreter. Emission writes direct typed C# expressions/statements.
-SQL operation nodes exist only in the build host for a compiled site.
+A compiled hit creates no runtime SQL nodes. A declared profile-miss replay may
+construct the same shared runtime AST from frozen inputs; this is a distinct
+measured disposition, not a second semantic model or a runtime interpreter.
 
 `CaptureSlot` identifies a new source capture. `ExplicitParameterInput` instead
 identifies an already frozen value supplied through the original ParameterValues;
@@ -760,6 +779,8 @@ public sealed class PreparedParameterWriter<T>
         ParameterOccurrence occurrence);
     public void Add(DbCommand command, in CapturedParameter<T> value,
         ParameterOccurrence occurrence);
+    public void Add(in ParameterTarget target, in CapturedParameter<T> value,
+        ParameterOccurrence occurrence);
 }
 
 // Add this method to the existing ProviderServices contract.
@@ -768,8 +789,10 @@ public sealed class PreparedParameterWriter<T>
 public abstract class CompiledArgumentFactory<TArgs> : Dapper.CommandFactory<TArgs>
     where TArgs : struct
 {
+    protected CompiledArgumentFactory(ProviderServices services);
     public abstract void Validate(in TArgs args);
-    protected abstract void Add(DbCommand command, in TArgs args);
+    protected abstract void Add(in ParameterTarget target, in TArgs args);
+    internal void BindTarget(in ParameterTarget target, in TArgs args);
     public sealed override DbCommand GetCommand(DbConnection connection,
         string sql, CommandType commandType, TArgs args);
     public sealed override void AddParameters(in Dapper.UnifiedCommand command,
@@ -791,6 +814,19 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
         CancellationToken cancellationToken = default);
     public IAsyncEnumerable<TResult> StreamAsync(OrmSession session, TArgs args,
         CancellationToken cancellationToken = default);
+    public TResult First(OrmSession session, in TArgs args);
+    public TResult? FirstOrDefault(OrmSession session, in TArgs args);
+    public TResult Single(OrmSession session, in TArgs args);
+    public TResult? SingleOrDefault(OrmSession session, in TArgs args);
+    public Task<TResult> FirstAsync(OrmSession session, TArgs args,
+        CancellationToken cancellationToken = default);
+    public Task<TResult?> FirstOrDefaultAsync(OrmSession session, TArgs args,
+        CancellationToken cancellationToken = default);
+    public Task<TResult> SingleAsync(OrmSession session, TArgs args,
+        CancellationToken cancellationToken = default);
+    public Task<TResult?> SingleOrDefaultAsync(OrmSession session, TArgs args,
+        CancellationToken cancellationToken = default);
+    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null);
 }
 
 public sealed class CompiledCommand<TArgs> where TArgs : struct
@@ -801,6 +837,7 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
     public int Execute(OrmSession session, in TArgs args);
     public Task<int> ExecuteAsync(OrmSession session, TArgs args,
         CancellationToken cancellationToken = default);
+    public ExecutionCommand AsCommand(in TArgs args, CommandOptions? options = null);
 }
 ```
 
@@ -824,10 +861,16 @@ construction. An explicit-values binding boundary may already have used the
 source ParameterValues lookup to obtain those tokens; direct captures bypass it.
 
 The base GetCommand uses the same local-command cleanup algorithm as
-LayoutCommandFactory, calling its protected Add(DbCommand, in args). It never
-constructs UnifiedCommand, whose constructor is internal upstream. AddParameters
-forwards command.Command to Add; an unavailable command/batch form fails explicitly.
-UpdateParameters clears and calls Add. CanPrepare and TryRecycle both return false.
+LayoutCommandFactory, calling its protected Add(in ParameterTarget, in args) with
+ParameterTarget.For(command). Its constructor retains only immutable
+ProviderServices. AddParameters selects UnifiedCommand.Command when present,
+otherwise its BatchCommand and ParameterTarget.For(batchCommand, services); an
+invalid union fails explicitly. It never constructs UnifiedCommand, whose
+constructor is internal upstream, or a temporary command for batch parameters.
+The internal BindTarget adapter forwards to that same generated Add body for C09
+batch entries. UpdateParameters clears the selected target and calls Add.
+PreparedParameterWriter's DbCommand overload forwards to its ParameterTarget
+overload. CanPrepare and TryRecycle both return false.
 A generated subclass implements only Validate and Add, not another reader loop
 or a competing lifecycle.
 
@@ -871,6 +914,37 @@ Thus a missing codec cannot overtake an earlier pure Bind failure. Explicit sour
 Bind helpers have already run their checks at the earlier source boundary; the
 terminal may repeat these pure checks without callbacks or another snapshot.
 Streaming runs this sequence on the first MoveNext, as specified below.
+
+The First/FirstOrDefault/Single/SingleOrDefault endpoints and their Async forms
+use the same preflight/cache/lease and original Dapper.AOT QueryFirst/QuerySingle
+families with the existing strict RowFactory. Default means default(TResult) for
+an empty result; the nullable annotation does not turn a nonnullable struct into
+Nullable<T>. A database NULL still follows the declared mapping policy. Async
+facades preserve the synchronous outer validation boundary described below.
+
+AsCommand(in args, options = null) is a separate command-construction boundary.
+It validates/freezes its command options and executes the plan's pure argument
+validator immediately, then freezes the already captured Args in
+one new single-use ExecutionCommand and retains the static factory/template plan.
+It does not evaluate a Session, prepare a provider writer, capture again or create
+a provider command. Provider-specific preparation occurs at that entry's later
+C09 preflight. A query entry carries the C09 DeclaredSingle disposition and typed
+DeclaredExecutionResult<TResult> preserving its exact shape and any explicit
+CompiledMapping<TResult> passed to the plan; it must not replace that mapper with
+Mapping<TResult>.Get(). A mutation entry carries NonQuery. UnknownRaw is a distinct
+disposition and cannot be inferred from a null shape. These internal result
+carriers belong to Execution; generated consumers only call this public method.
+Calling a reusable compiled plan again can create a
+fresh entry, just as binding the original reusable template again can.
+
+The compiler may replace a source BoundCommand/BoundMutation plus AsCommand only
+inside a proved complete single-use ownership region. Preserve all original Bind
+guards at their source boundaries; do not claim that a fresh generated entry
+transferred an original object which was never constructed. Escaped/reused or
+unproved bound objects keep the original AsCommand transfer and EXEC-006 behavior.
+For this terminal there is no Session argument: use only the profile evaluated by
+the original render/bind operation at its original boundary, or preserve the whole
+original site. Do not invent an earlier Session lookup to choose a profile.
 
 MySQL/Maria profiles carry `command_transport=mysqlconnector.text` in their full
 immutable Settings. Existing profile metadata/fingerprints transmit this requirement
@@ -923,7 +997,9 @@ public static RenderedMutationTemplate FromCompiledCommand(TemplateId id,
 ```
 
 These are public static methods on `Korda.Orm.SqlTemplates`, implemented in
-Rendering. Accept semanticVersion exactly `0.3.0`; validate ID syntax, nonempty SQL,
+Rendering. The existing parameter name semanticVersion carries the generated
+template/runtime contract cohort and is exactly `0.4.0`; it does not replace the
+independent profile/catalogue rules_version=0.3.0. Validate ID syntax, nonempty SQL,
 profile, contiguous occurrence/name/type/constraint relationships, exact logical
 list-shape metadata including zero arity, result ranges and declared
 limits once. They do not parse SQL or claim to authenticate a handwritten caller's
@@ -1011,79 +1087,216 @@ AST, renderer, parameter-name discovery, layout reconstruction or value getter.
 These added protocol cases are required implementation fixtures; the earlier
 bounded Native AOT prototype does not establish that they have already passed.
 
-## 6. Profiles, variants, dynamic queries and diagnostics
+## 6. Transparent optimization, profiles and diagnostics
 
-Build configuration declares each profile with exact family, min/max version,
-placeholder policy and settings, using the existing profile validation. A compiled
-site contains a finite table of those rendered profiles. Runtime session profile
-matching is mandatory before admission. An absent/mismatched profile fails; it
-cannot silently rerender the SQL. Query semantics and physical layouts are checked
-independently for PostgreSQL, SQLite, MySQL and MariaDB.
+Native AOT applies to the complete supported SQL runtime. Precompilation is an
+optimization over that runtime, not admission to the SQL language. The consumer
+and framework-development policies are deliberately different:
 
-| Classification | Required behavior |
-| --- | --- |
-| Fixed structure, runtime scalar/JSON/array data | Compile once per declared profile; preserve typed per-call capture |
-| Explicit bounded structural selection | Generate a finite decision tree and templates; evaluate selector once, then only the selected branch's values |
-| Variable collection bound as one SQL array/JSON parameter | Fixed structure if the operation/profile supports that declared parameter semantics |
-| Expanded IN/VALUES list with unbounded runtime arity | RuntimeDynamic unless caller supplies an explicit finite arity set; no unbounded template cache or automatic conversion to a semantically different array operation |
-| Escaped/mutable query or runtime table/column/name selection | RuntimeDynamic with precise reason; never pretend it was compiled |
-| Known SQL operation without a registered compiler binding | Error; coverage defect, not dynamic fallback |
-| Known fixed operation rejected by a declared profile | Error with exact profile/capability reason; moving the same invalid structure to runtime is not a successful fallback |
-| Explicit runtime opt-out | RuntimeExplicit with source reason in the manifest |
+| Case | Consumer Auto | Require / Korda coverage acceptance |
+| --- | --- | --- |
+| Fixed structure, known scalar/JSON/array values at runtime | Generate compatible static templates and typed captures | Require expected compiled sites and zero AST/render work on template hits |
+| Finite structural choices within the existing limits | Generate bounded variants; selector and selected captures run once | Require the declared variant corpus |
+| Genuinely dynamic structure, escaped query or unproved C# region | Preserve original AOT source, RuntimeDynamic with reason | Require explicit reviewed dynamic fixtures/opt-outs |
+| Known legal SQL operation with no optimization binding | Preserve original AOT source, RuntimeOptimizationMiss / ORMPC002 | Fail completeness; missing binding must have an owned implementation task |
+| No statically justified profile candidate | Preserve original AOT source, RuntimeProfileUnknown / ORMPC027 | Fail an expected compiled fixture; never invent a family/version |
+| Actual Session profile has no exact static template | Execute declared frozen-capture replay; if no replay can be proved, do not rewrite the site | Explicit profile-miss fixture may use replay; performance-hit fixtures must hit |
+| SQL type, scope, cardinality or required capability is invalid | Report the real semantic/capability error; runtime performs the same checks when facts only exist there | Fail |
+| Ambiguous binding, incompatible cohort, corrupt output, changed C# binding or internal compiler failure | Fail; no catch-and-retry or stale output | Fail |
 
-Variant limits are structural safety policies, not measured performance thresholds.
-`KordaOrmMaxVariants` defaults to 32 per site (allowed integer range 1..1024).
-`KordaOrmMaxSqlBytes` defaults to 4,194,304 UTF-8 bytes per site across all declared
-profiles/variants (allowed range 1..67,108,864). Deduplicate identical alternatives
-of an individual selector first, then compute a checked product upper bound before
-materializing combinations. A bound over the limit is diagnosed without building
-the Cartesian product. Enumerated reachable variants are additionally deduplicated
-only when semantic root, capture/phi mapping, result/profile and control
-obligations agree. SQL text/templates may be shared separately: ReadA and ReadB
-branches with the same SQL retain different evaluations unless explicit typed phi
-assignments preserve them. The
-diagnostic identifies responsible selectors and the configured limit. Raising a
-limit is an explicit consumer configuration, never automatic. Parameter NULL does
-not automatically create another SQL variant; ordinary
-SQL NULL semantics and explicit null-safe operations are preserved. There is no
-inheritance of EF's three-nullable-parameter pre-generation cap.
+Every operation remains in the full reviewed jOOQ coverage denominator. Consumer
+compatibility does not turn a missing compiler binding into implemented coverage.
+An internal test must demonstrate both that a deliberate binding removal allows
+the normal Native AOT consumer to execute and that the coverage/Require gate fails.
+Successful execution is not evidence of successful optimization.
 
-The finite C# subset is fixed:
+### Automatic profile candidates
 
-1. An outer query-valued conditional or switch expression has closed static query
-   branches. Evaluate the selector once, preserve selected-branch captures, and
-   dispatch to that branch's generated endpoint. Original terminal arguments run
-   after the selected query's capture/guard steps.
-2. A source-local build region has one entry and one terminal, a query local's
-   initial definition and only registered immutable Fluent rebindings, with finite
-   if/switch branches. Roslyn control/data-flow analysis proves that the local does
-   not escape and has no ref alias. Loops, goto, exception regions, arbitrary
-   query-returning callbacks and unknown mutations are outside this initial region.
-3. Convert the accepted region to static single-assignment definitions and bounded
-   merge alternatives. Runtime emission keeps value/capture/guard statements and
-   selectors at their original positions, replacing only query construction with
-   typed local capture tokens. Unselected branches evaluate no values. A final
-   branch dispatch uses tokens that are definitely initialized on that path.
-4. Repeated Where/OrderBy/Limit replacement follows the shared SQL semantics, but
-   values captured by an overwritten clause still execute in source order. Their
-   SQL may be unused; their observable exceptions/snapshot actions cannot disappear.
-5. Runtime-valued scalar conditionals remain ordinary C# value expressions and do
-   not create structural variants. Unknown structural loops/lists retain the
-   explicit runtime route; no arbitrary partial evaluator is added.
+A **candidate** is an immutable family/version-interval/placeholders/settings/rules
+identity for which the compiler can safely produce a template. It is not a claim
+about the database the application will connect to. The actual Session profile
+continues to be established and validated by the provider at runtime.
 
-`KordaOrmPrecompileMode` accepts exactly `Auto`, `Require` or `Off` (default Auto).
-Require rejects every uncompiled candidate unless a source opt-out with a reason
-is present. Auto records every candidate and distinguishes deliberate dynamic
-structure from unsupported compiler constructs. Off leaves sources unchanged and
-does not claim compilation. Internal compiler failures, stale outputs, signature
-mismatch, shared-semantics version mismatch and missing supported-operation
-bindings fail the build in every enabled mode.
+Resolve sources in this order, without executing application code:
 
-Source policy uses these Contracts declarations:
+1. Explicit advanced profile selections, if supplied, are authoritative promises
+   for the selected site. Validate them strictly and report invalid declarations.
+2. Verified schema/reference metadata supplies exact profile facts. Preserve its
+   complete settings and canonical supported version interval; do not manufacture
+   an unknown setting or treat an observed patch as a universal version guarantee.
+3. Exact provider/session symbols in the operation catalogue may narrow a family.
+   The matching provider product contributes a versioned pure profile catalogue
+   through build assets. Its default factory and compiler catalogue are generated
+   from the same pure descriptors and have content-equal identities.
+4. When several provider products are referenced, collect their explicit catalogue
+   candidates, deduplicate by full identity and render only compatible candidates
+   within the existing variant/SQL-byte limits. Arbitrary driver DLL names, local
+   variable names, connection strings and environment inspection supply no proof.
+5. If no candidate exists, or discovery would require evaluating a business factory,
+   preserve the whole original site in Auto. No JSON file is requested merely to
+   recover normal functionality. A normal Session can still execute dynamic SQL.
+
+A catalogue candidate rejected by a feature-specific capability check is omitted
+from opportunistic optimization with its exact reason. This alone is not a program
+error: the site may execute against another valid provider. If an explicit target
+or statically proved Session requires that rejected profile, ORMPC009 is an error.
+At runtime the real profile always runs the ordinary capability checks; rejecting
+an unsupported feature never becomes executing SQL for the wrong provider.
+
+Schema inference retains the reviewed canonical families (PostgreSql 18.0.0–19.0.0,
+Sqlite 3.45.0–4.0.0, MySql 8.4.0–8.5.0, MariaDb 11.8.0–11.9.0), placeholders and
+complete settings of the corresponding pure provider factories. These intervals
+are the current support contract, not guesses from package versions. Parse a
+schema's numeric major.minor[.patch] token invariantly and normalize an omitted
+patch to zero; only a separated suffix is admitted. Unsupported or ambiguous
+inference is a missing candidate in Auto. Malformed authoritative schema metadata,
+contradictory member identities and corrupt provider catalogues remain errors.
+A newer server series requires a separately supported runtime profile; fallback
+does not extend the declared database support matrix.
+
+### Profile dispatch and frozen-capture replay
+
+The compiler must not move Session evaluation before earlier query operands merely
+to choose a template. For a normal terminal, it preserves all original receiver,
+value, conversion, snapshot, guard and terminal-argument evaluation, then examines
+the actual Session at the original dispatch boundary. For explicit Bind or
+RenderAndBind, it uses that original binding boundary and supplied profile instead.
+
+A transformed site can have two proved paths:
+
+- **Template hit:** exact profile identity and variant select static SQL/layout;
+  execute typed validation and unchanged Dapper.AOT factories. No AST/render work.
+- **Normal profile miss:** a generated CaptureReplayPlan reconstructs the same
+  shared semantic AST from the already-frozen CapturedParameter tokens, preserved
+  explicit Param/ListParam handles and zero-arity list shape records. It renders
+  once for the actual profile and enters the existing execution adapter. It does
+  not call the original user expressions, getters, selectors, snapshot delegates,
+  public capture methods or codec preparation a second time.
+
+Emit replay as direct typed C# calls to existing **public Fluent structure
+operations** plus the narrow public frozen-value bridges below. Those operations
+call the existing internal semantic builder. Generated application source cannot
+call SqlSemanticBuilder, internal SqlNode constructors or access CapturedParameter
+private state. There is no runtime expression evaluator, independent AST, new
+parameter binder or provider cache. Original validation ordering remains fixed:
+replay selection precedes provider preparation, command creation, network work and
+any consuming execution lease. Type/value errors occur at the original documented
+boundary. A missing parameter is not an empty list, and a frozen value is not a
+request to snapshot again. Overwritten/discarded clause captures still happen.
+
+If the emitter cannot prove replay from frozen state, it leaves the **entire
+original region** unchanged under Auto. It must not optimize half the region and
+then invoke an original receiver that evaluates side effects again. A multi-use
+BoundCommand remains subject to the existing single-consumption rules; a fallback
+cannot silently manufacture a fresh command per execution.
+
+A wrong template/factory/layout identity, unknown generated variant, impossible
+catalogue identity or failure after dispatch is an integrity/program error. Never
+catch such an exception to execute the query again. Explicit low-level
+SqlTemplates/CompiledQuery declarations retain their exact-profile contract unless
+they were generated with this proved dispatch/replay record. Normal profile miss
+and corrupted generated identity are separate negative fixtures.
+
+### Exact public replay bridges and ownership
+
+These generated-code infrastructure APIs live in namespace
+`Korda.Orm.Compilation`, in the existing pure Language assembly. Mark them
+EditorBrowsable(Never); they remain normal supported public methods accessible to
+an unrelated consumer assembly, not InternalsVisibleTo friends:
+
+```csharp
+public static class CompiledSqlValues
+{
+    public static Field<T> FromCaptured<T>(in CapturedParameter<T> value);
+    public static Condition In<T>(Field<T> value,
+        ImmutableArray<CapturedParameter<T>> elements);
+    public static Condition NotIn<T>(Field<T> value,
+        ImmutableArray<CapturedParameter<T>> elements);
+}
+public static class CompiledSqlReplay
+{
+    public static Query<TRow> Limit<TRow>(Query<TRow> query,
+        in CapturedParameter<int> count);
+    public static Query<TRow> Offset<TRow>(Query<TRow> query,
+        in CapturedParameter<int> count);
+}
+```
+
+Foundation declares the shared surface and frozen-cell internal constructor seam.
+ORM-EXPRESSIONS owns `Language/Expressions/CompiledSqlValues.cs`; ORM-QUERY owns
+`Language/Query/CompiledSqlReplay.cs`. The compiler owns no implementation of these
+methods. They use Language's existing Contracts friendship, not application
+friendship. They ship with the pure core product and have no Execution/driver/tool
+reference.
+
+`FromCaptured` verifies an initialized token and matching exact T/type descriptor,
+allocates one fresh logical SlotId and constructs the existing ParameterNode and
+BoundValue<T> sidecar through a no-capture internal constructor receiving the
+opaque token. It never exposes T publicly, invokes Snapshot, or calls With/Add(T).
+The emitter creates one such Field per **source capture identity** on the replay
+branch and reuses it for that source's multiple occurrences. Distinct source
+captures remain distinct even when token values happen to compare equal.
+
+In/NotIn accept a non-default immutable array of frozen element tokens. Validate
+all token types against the receiver, then allocate one ListParam identity and
+construct the existing immutable frozen-list cell directly from those tokens,
+without enumeration of user data or resnapshotting. Preserve a zero-element list
+cell and ListParameterShape even when lowering removes all occurrences. Default
+ImmutableArray is invalid; Empty means a present empty list. Explicit ListParam
+queries instead reuse the original handle and original ParameterValues at the
+binding boundary, including their missing/type/count validations.
+
+Limit/Offset validate non-null query and initialized Int32 token, use the same
+pure nonnegative guard and construct the same captured parameter clause through
+internal shared builders. The generated original evaluation plan already performs
+that guard at the original call boundary; the bridge's defensive pure validation
+cannot replace or move it. No callback or provider code runs in a bridge. The
+runtime version of Limit(int)/Offset(int) and the compiled capture event keep
+identical first-failure behavior.
+
+Every ReplayRecipeId is an exact public-symbol recipe, not a method-name lookup.
+Comparisons/Between/arithmetic select their existing Field/Param overloads with
+FromCaptured leaves; INSERT/UPDATE values use their existing IField operations;
+implicit frozen expanded lists use the two bridges above; pagination uses the
+Limit/Offset bridges. Compile-time structural constants use the original pure
+public operation. Runtime-valued literal-only structural inputs remain dynamic
+unless covered by the existing finite-variant proof. In particular, do not
+silently change WindowBound.Preceding(long) literal semantics into a parameter;
+existing Field<long>/Param<long> overloads replay only when that is the original
+semantics.
+
+Known schema/parameter handles are retained at their original evaluated barrier
+or reconstructed from proved pure metadata. A replay recipe never reevaluates a
+user schema getter. If the required public recipe/handle provenance is absent,
+the entire site remains original under Auto and the required internal optimization
+coverage gate stays red. This is a precise compatibility boundary, not permission
+to ship missing mandatory bindings as complete. No general OperationId runtime
+interpreter or public arbitrary-AST constructor is added.
+
+### Finite structure and public policy
+
+`KordaOrmMaxVariants` remains 32 per site by default (1..1024);
+`KordaOrmMaxSqlBytes` remains 4,194,304 UTF-8 bytes across candidate
+profiles/variants (1..67,108,864). Deduplicate individual selectors, then compute a
+checked product upper bound before enumeration. A budget miss preserves original
+AOT code in Auto. SQL text can be shared only independently of preserved capture
+and branch semantics. NULL values alone do not add structural variants.
+
+The finite subset remains conditional/switch query expressions and source-local
+single-entry/single-terminal immutable rebindings with proved non-escape/aliasing.
+Use SSA definitions and bounded merge alternatives. Preserve selector positions,
+selected-branch values, overwritten captures and original terminal arguments.
+Loops, unknown mutations, opaque helpers and unbounded expanded-list arity retain
+the ordinary runtime path. A native SQL array/JSON parameter is a scalar parameter,
+not an expanded IN list and not permission to change SQL semantics.
+
+`KordaOrmPrecompileMode` is Auto by default through the provider product. Require
+is an optional test/performance policy, Off disables optimization while retaining
+the normal mapper generator. Normal consumers write no policy. The existing
+source attribute remains:
 
 ```csharp
 public enum SqlPrecompilePolicy { Auto, Require, Off }
-
 [AttributeUsage(AttributeTargets.Assembly | AttributeTargets.Class |
     AttributeTargets.Struct | AttributeTargets.Method,
     AllowMultiple = false, Inherited = false)]
@@ -1096,142 +1309,65 @@ public sealed class SqlPrecompileAttribute : Attribute
 }
 ```
 
-Build Off disables rewriting regardless of attributes. Build Require remains
-Require except for an explicit nearest-scope Off with a nonempty reason. Build
-Auto uses the nearest method/type/assembly policy, then Auto. An Off attribute
-without a reason is invalid. The manifest preserves that reason and source span;
-it cannot count as a precompiled site.
+Build Off wins. Build Require cannot be weakened by an Auto annotation; explicit
+Off requires a nonempty reviewed reason. Otherwise the nearest method/type/assembly
+policy wins. Intentional Off is RuntimeExplicit, not an optimization success.
 
-### Exact consumer profile configuration
-
-`KordaOrmProfilesFile` names a project-relative UTF-8 JSON file. If omitted, the
-host uses `korda-orm.profiles.json` when present. Otherwise it may infer the single
-content-equal profile declared by verified schema snapshots, naming it `schema`.
-If active query sites have no unambiguous profile, report ORMPC006 with the file
-format below; do not infer a database family from variable names or installed
-drivers. A project with no enabled candidate sites needs no profile configuration.
-
-Schema inference is a fixed conversion, not an interval guessed by the frontend.
-Require all participating verified SchemaProfile records to agree by content
-(Id, Family, ServerVersion and complete Settings, with settings compared by
-Ordinal key/value content). For the sole profile, parse ServerVersion's leading
-invariant numeric token as major.minor or major.minor.patch, normalizing an omitted
-patch to zero. Only a suffix separated from that token by `-` or an ASCII space
-is permitted; an arbitrary leading product name or other spelling fails ORMPC006
-and asks for an explicit profiles file. Components must fit nonnegative Int32.
-Require that concrete server version to lie inside the family's canonical interval:
-
-| Family | Inferred MinimumVersion | Inferred MaximumExclusive | Placeholders |
-| --- | --- | --- | --- |
-| PostgreSql | 18.0.0 | 19.0.0 | Numbered |
-| Sqlite | 3.45.0 | 4.0.0 | Named |
-| MySql | 8.4.0 | 8.5.0 | Named |
-| MariaDb | 11.8.0 | 11.9.0 | Named |
-
-Use that whole canonical interval so inference has the same identity as the
-ordinary default runtime profile factory. Do not narrow it to one observed patch
-or extend it to an unreviewed server series. Copy the complete schema Settings
-map unchanged and validate it with the same pure rules, including
-rules_version=0.3.0. Missing or incompatible settings fail ORMPC006; no business
-profile factory is executed and no settings are guessed from a loaded provider.
-
-```json
-{
-  "formatVersion": 1,
-  "defaultProfiles": ["sqlite-main"],
-  "profiles": [
-    {
-      "name": "sqlite-main",
-      "family": "Sqlite",
-      "minimumVersion": "3.45.0",
-      "maximumExclusive": "4.0.0",
-      "placeholders": "Named",
-      "settings": {
-        "rules_version": "0.3.0",
-        "max_parameters": "32766",
-        "json": "required",
-        "returning": "required",
-        "double_quoted_string_literals": "disallowed"
-      }
-    }
-  ]
-}
-```
-
-Only these fields are allowed. Names are nonempty and unique by Ordinal; each
-default name must exist and occur once. Family is one of the four declared
-DatabaseFamily spellings; placeholders are Numbered for PostgreSql and Named for
-the other profiles. Version strings have three invariant nonnegative components,
-with a nonempty interval inside that family's declared supported interval. Settings
-are the complete immutable string/string map required by that profile, validated
-by the **same** concrete pure rules; no connection string or executable expression
-is accepted. Unknown/duplicate fields, invalid settings or names are ORMPC006.
-
-The host constructs the metadata SqlProfile and attaches the matching static
-rules by an explicit family switch in its own ProfileResolver. Compiler may
-reference the four pure dialects; Rendering still references no concrete dialect.
-No reflection-based profile loader or consumer business factory is invoked.
-
-ProfileNames on the nearest enclosing method/type/assembly attribute selects an
-explicit nonempty subset of configured names. If null, inherit the nearest
-non-null selection, then defaultProfiles. Policy and profile selection are resolved
-independently; Build Require still cannot be weakened by Auto. Empty/unknown/
-duplicate selections fail ORMPC006. This lets one application have PostgreSQL-only
-queries and SQLite-only queries without compiling each against every installed
-provider. The selected profile identities are part of each SiteId manifest and
-InputHash, and runtime session matching remains mandatory.
-
-`defaultProfiles: []` is allowed only when every enabled active site has an
-explicit inherited nonempty ProfileNames selection. A site that needs the empty
-default fails ORMPC006; do not select the first profile or all installed profiles.
-An explicit ProfileNames=[] remains invalid even if a nonempty default exists.
-
-The ordinary project setup is a PackageReference to Korda.Orm.Precompile with the
-accepted cohort version and PrivateAssets=all, optionally the ProfilesFile property
-and Mode=Require. No custom command or CI step is needed. Include the configuration
-file as an explicit compiler input and package sample asset; changing only it must
-invalidate Csc and Native AOT through the compilation-state stamp.
+`KordaOrmProfilesFile` and a present `korda-orm.profiles.json` remain advanced
+explicit inputs, never ordinary prerequisites. Format version 1 contains only
+formatVersion, defaultProfiles and profiles; each profile has name, family,
+minimumVersion, maximumExclusive, placeholders and complete settings. Names and
+keys are unique Ordinal strings. Unknown fields, malformed UTF-8/JSON, invalid
+settings/version intervals and explicit unknown/empty/duplicate ProfileNames are
+ORMPC006. A valid file may have no applicable default: Auto then uses a normal
+profile-unknown path, Require rejects that uncompiled site. Do not select the
+first entry arbitrarily. No credentials or executable factories belong in it.
+Every resolved catalogue/selection/profile identity is part of InputHash and the
+site manifest. Profile-only changes must invalidate Csc and Native AOT normally.
 
 ### Diagnostic contract
 
-Each diagnostic has the original logical file/span, site/operation where known,
-actionable reason and no runtime value text. `Dynamic` severity means Info under
-Auto with a RuntimeDynamic record, Error under Require. `Error` always fails an
-enabled build. Explicit Off sites receive only their manifest entry.
+All diagnostics keep original file/span, operation/site and an actionable reason,
+without request values. OptimizationMiss means informational in Auto and error in
+Require; Error fails every enabled build. Explicit Off retains its manifest record.
+Internal coverage runs fail any missing required binding even under Auto.
 
 | Code | Fixed meaning | Severity |
 | --- | --- | --- |
-| ORMPC001 | Missing/incompatible compiler, shared semantic assembly, catalog or protocol version | Error |
-| ORMPC002 | Registered Korda API lacks exactly one matching MethodBinding | Error |
-| ORMPC003 | Query escapes, aliases mutably, loops or has an unproved definition/use region | Dynamic |
-| ORMPC004 | Structural identifier/type/profile input is not a compiler constant or verified metadata | Dynamic |
-| ORMPC005 | Unsupported C# context/conversion/ref-like value or enclosing rewrite cannot preserve binding | Dynamic |
-| ORMPC006 | Invalid policy/opt-out reason/limit/profile build configuration | Error |
-| ORMPC007 | Missing, stale, ambiguous or contradictory generated schema/member metadata | Error |
-| ORMPC008 | SQL semantic/type/scope/cardinality validation rejects the fixed query | Error |
-| ORMPC009 | Declared profile lacks native or proved equivalent lowering | Error |
-| ORMPC010 | Variant product or generated SQL byte policy exceeded | Dynamic |
-| ORMPC011 | Runtime expanded-list/VALUES arity has no declared finite set | Dynamic |
-| ORMPC012 | Runtime capture/snapshot/guard/initialization evaluation point cannot be preserved | Dynamic |
-| ORMPC013 | Caller-information, quoted-expression or original source mapping cannot be preserved | Dynamic |
-| ORMPC014 | Closed result mapping/registrar or generated writer contract is invalid | Error |
-| ORMPC015 | Portable CLR identity is open, unsupported or inconsistent with its runtime counterpart | Error |
-| ORMPC016 | Analysis requires unavailable third-party generated source or a cross-assembly fragment contract | Dynamic |
-| ORMPC017 | Rewritten source introduces an error or changes an enclosing bound symbol/conversion | Error |
-| ORMPC018 | Input/output path, checksum, ownership or stale-output validation fails | Error |
-| ORMPC019 | Compiler process failed, emitted malformed results or was canceled | Error |
-| ORMPC020 | Overlapping rewrite sites cannot form one verified complete region | Dynamic |
-| ORMPC021 | Compile/runtime SQL/layout/result parity or catalog completeness defect | Error |
-| ORMPC022 | Generated plan requests an undeclared profile or mismatched profile/layout identity | Error |
-| ORMPC023 | Unsupported/generated-source provenance or source-map identity collision | Error |
-| ORMPC024 | Duplicate schema ownership or physical/incremental output would coexist | Error |
-| ORMPC025 | Internal compiler invariant failed; no valid plan was committed | Error |
+| ORMPC001 | Missing/incompatible compiler, shared semantics, catalogue or protocol cohort | Error |
+| ORMPC002 | Known legal Korda operation has zero optimization bindings | OptimizationMiss; internal coverage failure |
+| ORMPC003 | Escaped/mutable/loop/unproved definition-use region | OptimizationMiss |
+| ORMPC004 | Structural identifier/type/profile is not a proved static input | OptimizationMiss |
+| ORMPC005 | Unsupported C# context/conversion/ref-like value prevents safe rewrite | OptimizationMiss |
+| ORMPC006 | Malformed explicit policy/profile/catalogue/limit declaration | Error |
+| ORMPC007 | Corrupt/stale/contradictory authoritative schema/member metadata | Error |
+| ORMPC008 | Fixed SQL semantic/type/scope/cardinality error | Error |
+| ORMPC009 | Proved or explicitly required target lacks an equivalent supported operation | Error |
+| ORMPC010 | Variant/product/SQL-byte policy exceeded | OptimizationMiss |
+| ORMPC011 | Unbounded expanded-list/VALUES arity | OptimizationMiss |
+| ORMPC012 | Original evaluation/snapshot/guard or frozen replay cannot be preserved | OptimizationMiss |
+| ORMPC013 | Caller information/quoted expression/source mapping cannot be preserved | OptimizationMiss |
+| ORMPC014 | Closed result mapping/registrar/writer contract invalid | Error |
+| ORMPC015 | Portable CLR identity inconsistent with runtime identity | Error |
+| ORMPC016 | Needed third-party generated source or cross-assembly fragment unavailable | OptimizationMiss |
+| ORMPC017 | Rewritten compilation changes a bound symbol/conversion or introduces an error | Error |
+| ORMPC018 | Input/output ownership, checksum, path or stale-state validation failure | Error |
+| ORMPC019 | Compiler process failure, cancellation or malformed result | Error |
+| ORMPC020 | Overlapping candidates cannot form a verified region | OptimizationMiss |
+| ORMPC021 | SQL/layout/result parity or catalogue integrity defect | Error |
+| ORMPC022 | Generated template/factory/variant identity contradicts its own dispatch record | Error |
+| ORMPC023 | Generated source provenance/source-map identity collision | Error |
+| ORMPC024 | Conflicting schema ownership/physical and SG output | Error |
+| ORMPC025 | Internal invariant failure | Error |
+| ORMPC026 | Multiple/ambiguous bindings or wrong exact method signature | Error |
+| ORMPC027 | No proved compatible compile-time profile candidate | OptimizationMiss |
 
-Runtime invocation failures continue to use the existing KORM-BIND/TYPE/MAP/EXEC/
-DIALECT vocabulary; a build diagnostic is not substituted for a driver exception.
-Factory/profile mismatch before dispatch is KORM-EXEC-001. No diagnostic may label
-an uncompiled site as Compiled. Production acceptance checks the manifest and the
-exact configured opt-outs as well as diagnostics.
+The manifest records the reason, candidate provenance, admitted profiles/variants,
+missing bindings and whether replay was proved. Runtime counters distinguish a
+compiled hit, RuntimeProfileMiss, original RuntimeDynamic, RuntimeOptimizationMiss
+and RuntimeExplicit. Default informational reporting is aggregate/build-output
+friendly; it does not turn routine legal dynamic queries into warning-as-error
+failures. Errors keep the KORM-BIND/TYPE/MAP/EXEC/DIALECT runtime vocabulary.
 
 ## 7. ORM-C08: build protocol and output ownership
 
@@ -1247,7 +1383,9 @@ protect the later Csc/native consumers of those files.
 
 1. Import the package props/targets. Retain normal SDK reference resolution,
    generated global usings/assembly attributes and normal source generators.
-   Use the selected SDK's `dotnet` host for the independent framework-dependent
+   Resolve the selected SDK host from `DOTNET_HOST_PATH`, then the SDK's
+   established host fallback, rather than an assumed DotNetHostPath property or
+   arbitrary PATH executable. Use it for the independent framework-dependent
    `net11.0` compiler process; no application executable ProjectReference is
    required by the installed package.
 2. `KordaOrmPrepareSchemaInputs` runs **before
@@ -1348,7 +1486,7 @@ owned inventory or staged analyzer-config file.
 
 ### 7.2 Input manifest
 
-ContractVersion and every ORM-C01–C08 compatibility value are exactly `0.3.0`;
+ContractVersion and every ORM-C01–C09 compatibility value are exactly `0.4.0`;
 protocol format version remains the separate integer 1. Do not accept an abbreviated
 `0.3` string or infer compatibility from a prefix.
 
@@ -1399,7 +1537,8 @@ must not silently apply stale rewrites.
 InputHash, generated files (owned relative path, kind,
 original logical source where applicable, checksum), original-to-replacement
 Compile mappings, per-source coverage hashes, per-site classification/diagnostics/
-binding IDs/profile/variant/template IDs, analyzed-schema inventory, tool versions and the obsolete owned
+binding IDs/profile/variant/template IDs, candidate provenance, replay proof,
+optimization-miss reasons, analyzed-schema inventory, tool versions and the obsolete owned
 files superseded by the result. It contains no runtime request values. Paths must
 remain within the configured intermediate root, without traversal, symlink escape,
 case-normalization collisions or overwrite of user files.

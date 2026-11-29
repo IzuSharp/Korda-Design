@@ -27,13 +27,14 @@ refer to their actual public implementation, not every release with a similar AP
 | [`DapperAotExtensions.Command`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/DapperAotExtensions.cs) | Public construction of `Command<TArgs>` accepts connection, transaction, SQL, command type, timeout and factory | Call this package API directly; no interceptor is required for explicit factories |
 | [`CommandFactory<T>`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandFactory.cs) | Public command construction, parameter creation/update, postprocessing and recycling hooks | Derive a small layout/provider adapter; retain the upstream executor |
 | [`RowFactory<T>`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/RowFactory.cs) | Tokenize once, read typed cells per row, scalar/dynamic-record alternatives and buffered/streaming reader helpers | Emit Korda projection-specific subclasses using the mature token/read protocol |
-| [`Command<TArgs>`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandT.cs) and [`CommandT.Query`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandT.Query.cs) | Transaction association, buffered/single/streamed queries, token-buffer reuse, reader iteration and cleanup | Reuse the unmodified runtime package; do not implement equivalent Korda loops |
+| [`Command<TArgs>`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandT.cs) and [`CommandT.Query`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandT.Query.cs) | Transaction association, buffered/single/streamed queries, token-buffer reuse, reader iteration and cleanup | Reuse the unmodified single-result runtime package; C09 adds only the separately attributed typed multiple-result loop |
 | [`SyncCommandState`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/Internal/SyncCommandState.cs), [`AsyncCommandState`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/Internal/AsyncCommandState.cs), [`AsyncQueryState`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/Internal/AsyncQueryState.cs) | Connection-state restoration, async command/reader lifetime and leased tokens | Reuse as internal parts of the package, never bind Korda to their internal types |
 | [`DapperAnalyzer.Diagnostics`](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/DapperAnalyzer.Diagnostics.cs) | Some non-intercepted paths produce Info-level diagnostics rather than errors | Explicitly elevate unsupported-path diagnostics in compatibility consumers and verify generated coverage |
 
 These are public runtime extension APIs even though their main caller is the
 upstream generator. API upgrade risk is handled by a pinned package and compiled
-adapter/consumer tests. A source fork is not required by the demonstrated path.
+adapter/consumer tests. A runtime source fork is not required by the demonstrated single-result path.
+Fourth-round multiple results use the precise source adaptation described below.
 Apache-2.0 notices and generated/source-derived code attribution follow
 [upstream policy](upstream-policy.md); copying an entire upstream tree into the
 product or documentation repository is unnecessary.
@@ -453,3 +454,48 @@ codec/fault cases. Source-derived generated algorithms require upstream attribut
 and license review. A package upgrade is not permission to absorb all upstream
 fallbacks, silently loosen strict projections or grow a private executor. Complete
 language, package and performance acceptance remains future authorized work.
+
+
+## 7. Fourth-round extensions and corrected scope of reuse
+
+The unchanged single-result Runtime remains the default. The additional source
+inspection and actual native experiments are maintained in
+[batch and multiple results](execution-batch-results.md), [natural Raw SQL](raw-sql.md)
+and [fourth-round validation](fourth-round-validation.md). They extend the route;
+the earlier database/benchmark tables above remain historical evidence and were
+not silently rerun or relabelled as the final product.
+
+The pinned CommandT.Batch implementation distinguishes native batch dispatch from
+sequential repeated execution by overload. Its native branch does not apply the
+original Command's transaction/timeout, async does not open a closed connection,
+and batchSize chunking is unfinished. Korda therefore uses a small provider DbBatch
+adapter for explicit heterogeneous batching and preserves the mature sequential
+path only where its contract applies. Native batching, multi-row INSERT, text
+multiple statements and bulk import are distinct operations. Report actual
+transport, count availability and transaction outcome; no one-packet claim follows
+from the word Batch.
+
+The pinned analyzer does not automatically support QueryMultiple, but its embedded
+AotGridReader already supplies typed RowFactory loops. The selected adapter inherits
+those algorithms and Dapper GridReader's consumed-result/navigation state at source
+level, with one explicit reader/command/batch lease and primary-error preservation.
+It avoids vanilla Dapper dynamic deserialization and the public WrappedDbDataReader
+path, whose real .NET 11 native publish triggers IL2093. The diagnostic was not
+suppressed. This is the allowed small typed grid loop, not permission to rewrite
+the mature single-result executor or to add a provider protocol/pool/scheduler.
+
+Raw SQL with a statically known anonymous/DTO argument shape can use generated
+closed binders and the original Command runtime without call interception. The
+shape witness pattern comes from Dapper.AOT ParamPlan/CommandFactory.Cast; the
+witness is never executed. RuntimeTypeHandle dispatch selects only known emitted
+binders. Dynamic SQL text is compatible with this route; unknown runtime member
+shapes are not. Typed RawParameters supplies dynamic parameter counts explicitly.
+No object-template DynamicParameters, Reflection.Emit or member inspection is
+introduced. Raw result-name binding and declared Fluent projection binding share
+one Mapping<T> plan while retaining their intentionally distinct column contracts.
+
+Provider-specific multiple results/output/cancellation behavior is mandatory
+acceptance input, especially SQLite disposal of unread statements, PostgreSQL
+implicit batch transactions and MySqlConnector's unavailable per-command counts.
+The final public wrapper, automatic generation, package activation and all failure
+paths must pass the Plan packets before any product acceptance claim.

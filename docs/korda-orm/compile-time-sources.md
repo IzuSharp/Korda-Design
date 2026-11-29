@@ -430,3 +430,135 @@ identity and compiler fixtures. SQL AST, SQL types, jOOQ dialect rules and
 Dapper.AOT execution remain ORM-specific. Extract shared infrastructure only
 after actual use demonstrates the boundary; this study does not start another
 DSL framework or alter React/QML plans.
+
+## Fourth-round transparency, automatic mapping and package composition
+
+The fourth round retains every source pin above. It revisits the actual extension
+points rather than reopening the selected SQL/runtime architecture.
+
+| Reviewed primary source | Verified behavior and selected adaptation |
+| --- | --- |
+| EF Tasks [targets](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/EFCore.Tasks/buildTransitive/Microsoft.EntityFrameworkCore.Tasks.targets) and [props](https://github.com/dotnet/efcore/blob/9e685c7a52d1a344d133a3d370e458db97417b3f/src/EFCore.Tasks/buildTransitive/Microsoft.EntityFrameworkCore.Tasks.props) | Actual automatic stage defaults, separate tool invocation and generated-source inventory support build-time integration. Its preliminary application/context build remains EF-specific and is not copied into Korda. |
+| ASP.NET RDG [Initialize](https://github.com/dotnet/aspnetcore/blob/1def4cdc07dc10fc267136060e3ef5c1a96d4a99/src/Http/Http.Extensions/gen/Microsoft.AspNetCore.Http.RequestDelegateGenerator/RequestDelegateGenerator.cs) | Syntax-provider semantic projection, separate diagnostics and successful endpoint output are real incremental-generator mechanisms. Korda adds its own explicit normal-optimization-miss versus integrity-error classification; RDG does not establish Korda SQL parity. |
+| Dapper.AOT [Initialize/Parse/WriteRowFactory](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/DapperInterceptorGenerator.cs), [RowPlan.Create](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/Model/RowPlan.cs) and [MemberMap.CreateForResults](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/Internal/MemberMap.cs) | The row model starts from the actual result ITypeSymbol, discovers accessible members/construction and distinguishes init/required/get-only/deferred construction. A DTO annotation is not inherently necessary. Korda adapts the discovery/emission algorithms to its exact terminals and stricter declared mapping rules; ordinary SG emits public Runtime factories directly. |
+| Dapper.AOT [ParamPlan.AppendShapeLambda](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/Model/ParamPlan.cs) and [CommandFactory.Cast](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT/CommandFactory.cs) | Anonymous-type exemplar/type inference can describe a statically compiled binder without executing a shape factory or inspecting members at runtime. The Raw workstream supplies its independent native proof and exact static dispatcher. |
+| NuGet [build assets](https://learn.microsoft.com/nuget/concepts/msbuild-props-and-targets) and [PackageReference asset flow](https://learn.microsoft.com/nuget/consume-packages/package-references-in-project-files) | buildTransitive assets flow through package references; analyzer and PrivateAssets behavior is a separate decision. Provider products publish exact Generators/Precompile dependencies; NuGet imports their common build assets once, and the Generators target explicitly adds one matching analyzer. Provider assets do not manually import those targets again. A PrivateAssets=all producer edge must not accidentally remove the build dependency from its published consumer closure. |
+
+Roslyn syntax/symbol/operation APIs and the original Dapper runtime are direct
+library reuse. The row planning and build mechanisms are identified algorithm/source
+adaptation inputs; the fourth-round small generator is not represented as a copied
+complete upstream emitter. Profile-candidate provenance, frozen-capture replay and
+cross-consumer mapping identity are the necessary Korda adapters. None requires
+runtime IL generation, CLR member discovery or an EF runtime dependency. MIT and
+Apache-2.0 provenance/notice obligations remain those in the existing policy.
+
+### Executed transparent consumer
+
+A reconstructed Linux x64 research package uses the official .NET 11.0.100 SDK,
+Roslyn 5.12 host, a netstandard2.0 ordinary SG built against Roslyn 4.14, Dapper.AOT
+1.1.0 and Microsoft.Data.Sqlite 11.0.0. One pure semantic/rendering DLL is used by
+both the independent compiler process and the runtime. The provider probe nupkg
+contains private tools/buildTransitive assets; its consumer references only that
+product plus a normal separate Models project. Models contains unannotated public
+record and record-struct types. An unannotated source class with init properties
+is mapped by the same generator.
+
+Normal build automatically rewrites complete supported query expressions into
+intermediate source copies. Normal Native AOT publish produces an ELF executable,
+which was actually executed. **Twenty-four native assertions passed** through real
+SQLite: fixed and bounded conditional queries, true loop-built dynamic queries,
+an opaque query helper, a deliberately unbound legal SQL operation, typed DTOs,
+empty results, synchronous/asynchronous Dapper execution and pre-cancellation.
+Accepted static/profile hits pass AST-construction fault injection and have zero
+query AST/render work. Actual-profile misses reconstruct the shared AST from frozen
+tokens, with exactly-once user values/Session evaluation and no second snapshot.
+An earlier throwing guard prevents later values and Session evaluation.
+
+The final manifest has **13 compiled sites (12 functional, one cost site)** and
+three original-source runtime sites. The one extra cost site does not create an
+additional functional assertion. Auto→Off→Auto was exercised in the same obj/bin
+directories, executing the native program each time; all 24 assertions passed in
+each mode. These repeated runs are one suite, not 72 independent cases. The Off
+probe retains an analysis/copy host invocation; the production Off no-host/lease
+contract remains an implementation fixture. Ordinary SG mappings remained active.
+
+The Auto manifest identifies the deliberately missing exact
+`M:Probe.Query.WhereAgeInclusive(System.Int32)` binding. Its consumer executes
+correctly, while the separate completeness check rejects that missing binding and
+Require fails compilation. Injecting erroneous generated C# also fails Auto;
+there is no catch-to-original-source retry. After removing the injected fault, the
+native 24-case suite passes again. These are separate negative results, not native
+passes for a broken compiler.
+
+A subsequent automatic build preserved the original source SHA-256, and the native
+consumer's dependency manifest contained no Roslyn/compiler/EF/generator runtime
+entry. This is a bounded single-provider package/rewrite/generation proof. It does
+not execute the complete C07/C08 surface, final package identities, profile
+catalogues for every database, full source-local generic-demand propagation,
+multi-library equivalent/conflicting registration races, IDE hosts or other OSes.
+Those remain the exact implementation fixtures in the corresponding task packets.
+
+Reproduction uses a temporary pure-semantics library, runtime facade, separate
+model project, ordinary generator, independent Roslyn host and locally packed
+provider product. Pack the product and pure dependency into a local feed; create a
+consumer with the product PackageReference and ordinary model reference only.
+Run `dotnet build -c Release`, then `dotnet publish -c Release -r linux-x64` with
+PublishAot enabled, and execute the resulting program. The research Linux runner
+used GCC as the Native AOT linker, disabled SDK telemetry/build servers and used
+one MSBuild node for the managed sandbox. These are environment conditions, not
+framework precompiler settings required from ordinary product consumers. For the
+negative controls use the optional Require policy and a fixture-only output-fault
+injection; verify a failing exit plus the specific cause. Rebuild Auto in the same
+intermediate directory and execute again. Do not upload the disposable projects,
+packages, generated source or logs to either document repository.
+
+### Bounded fourth-round cost evidence
+
+Two separate native processes used the same in-memory SQLite session, fixed SQL,
+typed capture validation, strict generated RowFactory and original Dapper runtime.
+The control called the direct typed execution adapter; the candidate added the
+normal profile-hit dispatch produced from Fluent. Each process pinned one allowed
+CPU, warmed each path 2,000 times, then alternated ordering across seven rounds of
+10,000 queries. Both returned/materialized the same two rows and included normal
+resource cleanup. This is not the final public OrmSession wrapper benchmark.
+
+| Process | Compiled/profile-hit median μs/query | Matched typed-adapter median μs/query | Median ratio | Bytes/query, both paths |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 11.142 | 7.103 | 1.569 | 1,528 |
+| 2 | 7.270 | 7.391 | 0.984 | 1,528 |
+
+Per-round times varied markedly (approximately 6.5–31.9 μs across the two paths).
+The data establishes equal measured allocation in this small case; it does not
+establish a reliable time ranking or pass the existing 1.15× product time gate.
+The first campaign exceeds that prospective limit and is retained, not discarded
+to report a favorable result. No extra allocation was observed (+0 B/op), but the
+complete public wrapper, all profile-miss/runtime paths and code-size/compile-time
+scaling remain future acceptance. Existing 1.15×/+256 B requirements are unchanged.
+
+### Separate final-bridge visibility probe
+
+The final replay API makes an additional visibility boundary explicit:
+SqlSemanticBuilder/SqlNode remain internal, so user-assembly generated replay uses
+public Fluent structure operations and the five frozen-value bridge signatures
+in compile-time-design. A separate two-assembly probe compiled exactly those five
+public signatures in a pure contract/runtime library and called them from an
+unrelated consumer, with no InternalsVisibleTo declaration. The .NET 11.0.100
+linux-x64 publish used GCC and produced a verified ELF Native AOT executable;
+RuntimeFeature.IsDynamicCodeSupported was false. It passed **21 assertions**,
+separate from the 24 normal-package assertions above.
+
+The checks covered one snapshot for the same frozen token across scalar, list and
+Limit/Offset reuse; reuse of one source field preserving its SlotId; a separately
+constructed source field receiving a new SlotId; immutable pagination; both empty
+In/NotIn shapes remaining present; a default list remaining invalid; invalid
+tokens; defensive negative/null pagination validation; and the original negative
+guard suppressing a later source action. A separate compile-negative consumer
+attempted to name SqlNode and SqlSemanticBuilder and failed with CS0122 for both.
+The positive consumer therefore does not rely on friendship or public AST types.
+
+This is a bounded signature/behavior slice with a small internal model and test
+observation helpers, not the final C07 implementation or a complete renderer.
+Production cross-assembly contract identity, frozen-cell merging, every
+ReplayRecipeId and per-family replay SQL/layout/error-order fixtures remain
+mandatory implementation acceptance. The two probe suites are not a claim of
+45 full-product assertions.

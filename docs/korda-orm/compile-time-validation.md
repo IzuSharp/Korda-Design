@@ -5,6 +5,14 @@ not authorized. This evidence supports the mechanism selected in
 [compile-time-design](compile-time-design.md). It does not certify the full public
 language, every provider, all client platforms or the production performance budget.
 
+This document preserves the third-round evidence. The fourth-round Auto → Off →
+Auto, automatic provider/generator packaging, unannotated/external DTOs, profile
+misses, missing-binding/invalid-output controls and new pure-token native checks
+are recorded in [fourth-round validation](fourth-round-validation.md) and
+[compiler sources](compile-time-sources.md). Their smaller new site counts are
+not added to or substituted for the historical 26-site corpus below. The complete
+0.4 public surface and full SQL catalogue remain implementation acceptance gates.
+
 ## 1. Established result
 
 A normal C# Fluent query was located through Roslyn syntax and bound method symbols,

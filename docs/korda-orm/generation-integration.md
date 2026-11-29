@@ -1,6 +1,6 @@
 # Generator integration and executable implementation specification
 
-Status: proposed 0.3 revision for the reopened `Korda-Orm-01` study. This document
+Status: proposed 0.4 revision for the reopened `Korda-Orm-01` study. This document
 fixes the generator, mapping-discovery and offline-schema mechanisms for subsequent
 implementation; it does not authorize product work. The shared names and session
 boundary in [contracts.md](contracts.md) and
@@ -24,8 +24,9 @@ Dapper.AOT's existing parameter and row planning/emission code is the source
 baseline for the frontend; the exact deviations are enumerated below. The
 existing Dapper generator remains an independently tested direct-use route.
 
-The normal consumer writes a typed query, an ordinary known DTO/record and, when
-the type is not already generated from schema, one `[DbRow]` annotation. The type
+The normal consumer writes a typed query and an ordinary known DTO/record.
+The generator discovers closed result types at registered operations; `[DbRow]`
+remains an optional request for proactive library generation. The type
 need not be `partial`, inherit a Korda base class, implement a mapping interface,
 or contain Dapper calls. The generic execution terminal resolves the compiled
 mapping automatically. The pure query and projection types have no Dapper or
@@ -33,14 +34,14 @@ provider dependency.
 
 ### Fixed mapping discovery
 
-Revision 0.3 adds the optional `Korda.Orm.Precompile` build package, selected for
-ordinary statically known Fluent query sites. Its whole-expression transformation
+Revision 0.4 automatically supplies the independently owned `Korda.Orm.Precompile`
+build assets through database product packages for ordinary Fluent query sites. Its whole-expression transformation
 and exact runtime contracts are fixed in [compile-time-design](compile-time-design.md).
 The build host invokes the same neutral schema emitter before semantic analysis,
 then supplies physical schema and plan sources to normal Csc. It suppresses only
 those schema AdditionalFiles with `KordaOrmGeneration=None` before editorconfig
-generation. The normal incremental generator still emits attributed DTO mappings
-and final-consumer registrar roots. It is not replaced or recursively rerun.
+generation. The normal incremental generator still emits usage-discovered/explicit DTO mappings
+and final-consumer registrar roots, including when optimization is Off. It is not replaced or recursively rerun.
 
 Compiled query arguments contain already captured typed values and use direct
 generated `CompiledArgumentFactory<TArgs>` calls. Runtime dynamic queries retain
@@ -52,35 +53,28 @@ complete implementation. No user schema getter or business assembly executes in
 the build host. See [compiler sources](compile-time-sources.md) and
 [actual compiler validation](compile-time-validation.md).
 
-- `[DbRow]` is an execution-domain attribute in `Korda.Orm.Execution`. It applies
-  directly to a concrete class or struct declared in the consuming compilation.
-  It is not inherited, discovered through reflection or scanned across loaded
-  assemblies.
-- The generator emits one immutable compiled mapping per opted-in declared type
-  in that type's assembly. A generated public registrar has an explicit static
-  constructor that registers it in the generic `Mapping<T>` slot. Its parameterless
-  `EnsureRegistered` method is the shared entry point for declaring-module and
-  final-consumer generated initializers. `CompiledMapping<T>.Bind(ResultShape, ProviderServices)`
-  validates a particular projection and returns an immutable bound Dapper row
-  factory; no live reader or mutable shape state is stored in the global slot.
-- `Mapping<T>.Register(CompiledMapping<T>)` uses `Interlocked.CompareExchange`
-  against an initially null slot. Duplicate registration is an initialization
-  error, never last-writer-wins. The registration path contains no application
-  callbacks, database access, configuration lookup or connection creation.
-- `Mapping<T>.Get()` returns the registered immutable mapping or fails with the
-  missing-mapping diagnostic before a command is sent. There is no `Type`-keyed
-  dictionary, reflection mapper, `MakeGenericType`, assembly scanning or runtime
-  IL fallback.
-- `Query<T>.ToListAsync(session, cancellationToken)` and
-  `Query<T>.StreamAsync(session, cancellationToken)` use that same slot even when
-  the call is inside an ordinary open-generic helper. The helper does not need an
-  interceptor or access to the DTO's members.
-- An external, inaccessible or intentionally hand-mapped DTO uses the explicit
-  mapping terminal overload defined by C04. It supplies a static mapping value
-  for that invocation; it does not replace a generated global registration.
+- `[DbRow]` remains an execution-domain, non-inherited explicit generation hint
+  for a declared class/struct. Ordinary known result usage does not require it.
+  `[assembly: DbCompileRow(typeof(T))]` may request any supported closed result
+  type, including generic DTOs and built-in Row arities, when usage cannot be
+  observed statically. Neither attribute triggers runtime scanning.
+- Exact semantic operation discovery covers Fluent/Project<T>, generated compiled
+  terminals, Raw typed results, batch result declarations and multi-result reads.
+  It feeds the same neutral RowPlan as explicit attributes/schema-generated rows.
+- A referenced `CompiledRow` marker is preferred to emitting another mapper. If a
+  public external DTO has no marker and all required members/construction are
+  accessible, the consuming compilation can emit its mapper. Private/inaccessible
+  construction or unresolved open type parameters require an explicit accessible
+  mapper/hint; no runtime member inspection is permitted.
+- Each immutable generated mapping has a content identity. Equal generated mappings
+  from independent consumers register idempotently. Different identities for the
+  same closed CLR type fail deterministically; initialization order never chooses
+  silently between conflicting rules. Explicit handwritten Register remains strict.
+- `Mapping<T>.Get()` is still one generic static slot and works from open-generic
+  runtime helpers. It reports a missing mapping before command execution. It never
+  searches loaded assemblies or manufactures a mapper.
 
-The infrastructure declarations are fixed by `ORM-EXECUTION`; the generator emits
-subclasses of this surface rather than a second local mapping API:
+The shared Execution infrastructure is:
 
 ```csharp
 public sealed record RowMember(int Index, string Alias, Type ClrType,
@@ -90,33 +84,56 @@ public abstract class CompiledMapping<T>
     protected CompiledMapping(ImmutableArray<RowMember> members);
     public ImmutableArray<RowMember> Members { get; }
     public abstract Dapper.RowFactory<T> Bind(ResultShape shape, ProviderServices services);
+    public abstract Dapper.RowFactory<T> BindRaw(ProviderServices services);
 }
 public static class Mapping<T>
 {
     public static void Register(CompiledMapping<T> mapping);
+    public static void RegisterGenerated(CompiledMapping<T> mapping, string mappingIdentity);
     public static CompiledMapping<T> Get();
 }
 ```
 
-These are declaration signatures in `Korda.Orm.Execution`, not executable method
-bodies. `Bind` calls `ProviderServices.ValidateResult` for each selected member;
-explicit-mapping terminal overloads receive one `CompiledMapping<T>` per invocation.
+`Bind` retains strict Fluent shape validation. `BindRaw` uses the same static CLR
+member/construction plan and produces a Dapper RowFactory that binds actual reader
+column names during Tokenize; the Raw execution contract defines its deliberate
+case/name rules. It does not infer arbitrary CLR members at runtime. Provider codec
+selection and per-reader state remain outside the global immutable default slot.
 
-Only the DTO-declaring compilation emits its default registrar/mapping. It also
-emits `CompiledRow(typeof(T), typeof(Registrar))` assembly metadata. The final
-consumer runs the generator, reads those markers as compiler symbols, and emits
-direct calls to the same public registrar. Referencing a DTO must not generate a
-second mapping or Register call. Its registrar's explicit static constructor runs
-once even if several generated initializers request it.
+Generated metadata is `CompiledRow(typeof(T), typeof(Registrar), mappingIdentity)`.
+The identity is the lowercase 64-hex SHA-256 of a canonical mapping descriptor:
+algorithm/cohort version; full portable closed CLR identity; ordered mapped members
+with declaring type, alias, type, nullability/conversion and nested-shape rules;
+and selected construction/member-assignment identities and parameter order.
+Serialize fields in that fixed order as length-prefixed UTF-8 strings (32-bit
+unsigned big-endian byte lengths); arrays include their 32-bit count. Do not include
+the consumer assembly, source path, location, generated class name or timestamp.
+The same mapping emitted in two consumers therefore has the same identity. A changed
+alias, constructor, nullability/conversion or generation algorithm changes it.
 
-The consumer root is required. A library-only native negative control lost its
-registration while the same managed program succeeded; an assembly reference and
-a marker are not sufficient reachability guarantees. The fixed protocol uses no
-runtime attribute scan or reflection. A no-generator caller explicitly invokes a
-public registrar or supplies a static mapping. Ordinary application code has no
-handwritten registration because its own generator emits the root calls. A separately
-compiled `Models` assembly, generic execution assembly and native consumer were
-exercised in EXP-GEN-RUNTIME below.
+`RegisterGenerated` validates the identity and uses Interlocked.CompareExchange
+on one immutable private entry containing mapping, identity and generated kind.
+An existing generated entry with Ordinal-equal identity is accepted without
+replacement. An unequal identity or an existing strict handwritten registration
+fails the duplicate/conflicting-mapping guard. Register remains a one-time strict
+operation. Generated factories contain no mutable singleton reader state.
+
+A public registrar's explicit static constructor calls RegisterGenerated once.
+Its parameterless EnsureRegistered method is the sole root; both declaring-module
+and final-consumer initializers may call it. The final consumer reads existing
+markers as Roslyn symbols, validates accessibility/signature/fingerprint consistency,
+deduplicates equivalent entries and emits direct roots. It never executes an
+attribute constructor. Independent referenced libraries may already have run an
+equivalent registrar, which is why generated idempotence is needed.
+
+A previous library-only native negative control lost registration while the same
+managed program succeeded. The consumer-generated direct roots remain mandatory;
+an assembly reference or metadata marker alone does not prove native reachability.
+A no-generator caller explicitly invokes a registrar or supplies a static mapping.
+Ordinary product-package consumers receive the generator automatically and need
+no handwritten roots. The fourth-round probe tests unannotated source DTOs and
+public external record/class/struct shapes separately from this complete production
+registration/fingerprint protocol.
 
 ## 2. Candidate generation mechanisms and decision
 
@@ -146,7 +163,7 @@ corresponding upstream tests when adapting an algorithm.
 
 | Upstream source | Reused implementation or mechanism | Deliberate Korda difference |
 | --- | --- | --- |
-| [DapperInterceptorGenerator.Initialize/Parse](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/DapperInterceptorGenerator.cs) | Incremental input projection, separate parameter/row plans and source emission. | `[DbRow]` and schema models supply row plans; Korda does not pretend its terminals are `SqlMapper` methods. |
+| [DapperInterceptorGenerator.Initialize/Parse](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/DapperInterceptorGenerator.cs) | Incremental input projection, separate parameter/row plans and source emission. | Usage discovery, explicit hints and schema models supply row plans; Korda does not pretend its terminals are `SqlMapper` methods. |
 | [Inspection.IsDapperMethod](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/Internal/Inspection.cs) | Exact method-symbol classification and explicit unsupported paths. | Korda has its own exact terminal-symbol diagnostics. A similar method name is insufficient. |
 | [ParamPlan](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/Model/ParamPlan.cs) | Build-time type/member information projected into equatable data; explicit dynamic-bag distinction. | Runtime slot occurrence/type metadata is already supplied by C03, so the direct-runtime path does not rediscover used parameter names. |
 | [RowPlan](https://github.com/DapperLib/DapperAOT/blob/0e071bf05e54caecfa98c885b075fa3e247f3ecc/src/Dapper.AOT.Analyzers/CodeAnalysis/Model/RowPlan.cs) and generator row emission | Direct constructor/init/member access, nullable handling and tokenized typed reads. | Strict declared projection matching; missing/duplicate/unexpected columns and unexpected NULL are errors rather than unspecified CLR defaults. |
@@ -172,9 +189,12 @@ The default path calls no experimental Roslyn API and emits no interceptors.
 
 Use these ordered stages; no implementation task chooses a replacement architecture:
 
-1. `ForAttributeWithMetadataName("Korda.Orm.Execution.DbRowAttribute", ...)`
-   selects explicit source DTO declarations. The transform reads symbols only
-   here, validates accessibility/construction and produces a `RowPlan` value.
+1. Merge three discovery inputs: exact semantic invocation/type-use discovery for
+   registered Fluent/Raw/Multi result operations; ForAttributeWithMetadataName for
+   explicit DbRow source declarations; and assembly DbCompileRow closed-type hints.
+   Prefer valid referenced CompiledRow metadata. Otherwise validate the actual
+   symbol's accessibility/construction, including public external DTOs, and produce
+   the same RowPlan. A type's name or an unrelated method named Query is not evidence.
 2. `AdditionalTextsProvider` selects only `.korda-schema.json` inputs. Parse and
    validate each against section 7; project the result into the same neutral
    generation models. File names/hashes, not absolute host paths, determine hint
@@ -194,13 +214,22 @@ Use these ordered stages; no implementation task chooses a replacement architect
 6. Collect only small registration descriptors; emit public per-row registrars
    and one module initializer per compilation, with EnsureRegistered calls sorted
    by fully qualified CLR metadata name. The final-consumer compilation also reads
-   referenced CompiledRow(rowType,registrarType) metadata and emits direct registrar
-   calls. Built-in closed Row arities use Execution's generic RowMappings registrar;
+   referenced CompiledRow(rowType,registrarType,mappingIdentity) metadata and emits direct registrar
+   calls. Compare generated mapping identities before selecting roots, reject
+   conflicting descriptors and use RegisterGenerated for equivalent libraries.
+   Built-in closed Row arities use Execution's generic RowMappings registrar;
    consumer type/operation symbols or explicit DbCompileRow assembly hints supply
    their closed type arguments.
    Do not put every row's source behind a compilation-wide `Collect` stage.
+   For source-local generic helpers, propagate only registered row demands through
+   semantically resolved direct generic call sites, substituting closed type
+   arguments with a visited worklist until stable. Do not execute helpers or
+   analyze arbitrary delegates/reflection; a demand still open or hidden in an
+   opaque library needs a DbCompileRow hint or explicit mapper. The ordinary
+   library body itself can use Mapping<T>.Get without an interceptor.
 7. A companion analyzer recognizes exact terminal symbols, reports missing or
-   unsupported mappings, and makes known unsupported paths errors. Runtime
+   unsupported construction and conflicting identities, and makes those errors.
+   A known valid usage-discovered mapping is accepted without DbRow. Runtime
    `Mapping<T>.Get()` remains the guard for separately compiled generic code.
 8. Generated factories refer only to core/execution contracts, Dapper.AOT runtime
    and statically registered codecs. Roslyn, schema discovery and generator
@@ -404,16 +433,18 @@ These are required product diagnostic IDs; the bounded prototype used its own
 
 | ID | Trigger | Required action/output |
 | --- | --- | --- |
-| ORMGEN001 | Inaccessible, open-generic, abstract or otherwise unsupported mapped type | Error at the type or explicit mapping request; no mapper emitted |
+| ORMGEN001 | Inaccessible, explicitly requested open-generic, abstract or otherwise unsupported mapped type | Error at the type or explicit mapping request; no mapper emitted |
 | ORMGEN002 | No valid constructor, ambiguous constructors, or inaccessible required assignment | Error listing the conflicting member/constructor signatures |
 | ORMGEN003 | Duplicate effective SQL alias or identifier collision after an override | Error showing both source locations; no arbitrary winner |
 | ORMGEN004 | Statically known SQL/CLR mismatch or missing explicit conversion declaration | Error naming the declared types/conversion; actual provider registration is checked during Bind |
 | ORMGEN005 | Nullable source mapped to a nonnullable required member without an explicit checked policy | Error at the member/projection contract |
-| ORMGEN006 | Known terminal requests a DTO without generated or explicit static mapping | Error at the terminal; runtime missing-map guard remains for generic boundaries |
+| ORMGEN006 | Closed terminal demand still lacks a valid mapping after automatic discovery and explicit inputs | Error at the terminal; runtime missing-map guard remains for generic boundaries |
 | ORMGEN007 | Invalid/stale schema format or unresolved schema reference | Error at the AdditionalFile JSON pointer and source path |
 | ORMGEN008 | Mapping generation requested without the execution reference | Error explaining the required package or `generateMappings=false` |
 | ORMGEN009 | Two schema inputs declare the same stable object/type ID inconsistently | Error on both inputs; identical duplicates are still rejected to preserve ownership |
 | ORMGEN010 | Unsupported runtime-only CLR type selection | Error; suggest a declared dynamic row or known static DTO |
+| ORMGEN011 | Conflicting mapping fingerprints or invalid registrar/marker identity | Error on the conflicting producers; equal generated identities are idempotent |
+| ORMGEN012 | Natural Raw parameter shape is erased/open/inaccessible or has unsupported implicit members | Error at the parameter argument; use a supported closed shape, RawParameters or an explicit static binder. Raw owns the exact discovery algorithm. |
 
 ## 6. Actual generator experiments and limits
 
@@ -632,3 +663,39 @@ and [API proposal #83089](https://github.com/dotnet/roslyn/issues/83089) identif
 pre-compilation output as experimental and constrain its inputs. Their moving web
 pages are explanatory references; the observed local Roslyn version/API attributes
 and experiment results above are the fixed evidence for this study.
+
+## Fourth-round automatic composition and acceptance additions
+
+The provider product publishes exact Generators and Precompile dependencies;
+NuGet imports their common buildTransitive targets once. Provider assets do not
+manually Import them. The Generators target explicitly adds one mapping analyzer.
+Plain SQL core users retain independent pure generation;
+optimization Off does not remove row/parameter generation. Raw anonymous-object
+parameter discovery projects the actual pre-object-conversion IOperation type into
+its own immutable parameter plan. It may emit an anonymous-shape exemplar and
+closed generic binder, following Dapper.AOT ParamPlan/CommandFactory.Cast; exact
+static binder dispatch is not reflective property discovery. Raw's binding task
+owns that registry and its negative object-erasure cases.
+
+Required generation cases include unannotated class/record/struct, init/required
+construction, public external DTO without a marker, a producer marker, duplicate
+equivalent markers, conflicting fingerprints, closed generic DTOs, direct generic
+helper demand substitution, unseen/open generic demand, Raw results and every
+Multi result type. Test mappings with precompilation both Auto and Off. Two libraries
+that independently map the same public DTO must converge deterministically or fail
+for an actual rule conflict, not fail merely because two registrars exist.
+
+The fourth-round experiments establish particular normal-package, SG and native
+paths. The complete factory corpus, mapping-fingerprint races, every possible
+generic helper shape, IDE host matrix and final published packages remain explicit
+implementation acceptance; source inspection alone is not a passed native test.
+
+Generated profile-miss replay uses compile-time-design's public
+CompiledSqlValues/CompiledSqlReplay bridges and ordinary public Fluent structure
+operations. SqlSemanticBuilder and node constructors remain internal. Mapping
+source neither gains friendship nor embeds SQL construction. Raw parameter
+registrar metadata is a separate `CompiledRawBindings(Type registrarType, string
+inventoryIdentity)` marker, fixed in [raw-sql.md](raw-sql.md); the final consumer
+roots its public EnsureRegistered method to retain internal anonymous-type binder
+closures without naming anonymous types in metadata. DTO and parameter registries
+keep their separate contracts.

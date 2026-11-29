@@ -179,3 +179,27 @@ discovered required operation must receive a binding, shared semantic recipe,
 profile disposition and owned tests. A removed/renamed source member needs an
 explicit reviewed reconciliation. No coverage percentage may silently shrink its
 denominator to the operations already implemented by the compiler.
+
+
+## Fourth-round batch, grid and Raw adaptation records
+
+Extend the same provenance manifest; do not copy an upstream repository into the
+product tree. Each adapted file records original path, full source commit, license,
+local algorithm changes and the tests that protect them.
+
+| Mechanism | Exact source | Required local changes / ownership |
+| --- | --- | --- |
+| Native versus sequential batch | Dapper.AOT 1.1.0 CommandT.Batch.cs at 0e071bf05e54caecfa98c885b075fa3e247f3ecc | Source-inspected dispatch boundaries; original compatible sequential route, explicit provider DbBatch adapter for transaction/timeout/heterogeneous commands; ORM-BATCH |
+| Typed grid rows | Dapper.AOT.Analyzers/AotGridReader.cs at the same pin | Retain typed Tokenize/Read loops and buffer protocol; explicit async navigation, strict mapping and independent resource lease; ORM-MULTIRESULT |
+| Grid ordering and disposal | Dapper/SqlMapper.GridReader.cs and .Async.cs at 188094784256da61d7a37c43ea54c64213c2ce7c | Retain consumed-result/index ordering at source level; preserve primary exception and avoid inherited reflection mapping; ORM-MULTIRESULT |
+| Anonymous parameter inference | Dapper.AOT ParamPlan.AppendShapeLambda, CommandFactory.Cast and interceptor parameter emission at the fixed pin | Ordinary SG closed capture functions, never-invoked type witnesses, explicit registrar roots and frozen typed cells; ORM-GENERATOR / ORM-RAWSQL |
+| Raw column mapping | Dapper.AOT RowPlan and token/read emission at the fixed pin | Actual-column OrdinalIgnoreCase matching through the existing mapping plan; reject ambiguity and use fixed provider codecs; ORM-GENERATOR / ORM-EXECUTION |
+| Provider parameter/batch/text parsing | Npgsql 4d174200ed48e3e3ab16419dbf84dd655da59de6, MySqlConnector 95875a195369f0dd804f63ded2f95da3fed59ec2, Microsoft.Data.Sqlite 9e685c7a52d1a344d133a3d370e458db97417b3f | Reuse driver packages/public APIs; source inspection supports capability and failure tests, not a copied parser/protocol implementation |
+
+Dapper and Dapper.AOT adaptations retain Apache-2.0 notices. The rejected public
+WrappedDbDataReader .NET 11 path and its IL2093 failure remain in the upgrade
+checklist; do not suppress the annotation conflict or silently change the pinned
+runtime. Verify any later upstream fix through both strict native publication and
+execution, output/lifetime failure cases and exact package inspection. Batch API
+stability (especially MySqlConnector's experimental surface) and driver-specific
+unread-statement disposal are separate upgrade risks, covered by provider fixtures.
