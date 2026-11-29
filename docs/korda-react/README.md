@@ -1,0 +1,87 @@
+# Korda JavaScript and React direction
+
+**Korda-React-01** defines a modern C# native JavaScript compiler and ecosystem.
+Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
+C# language scope is independently inventoried. React has one strongly typed,
+declarative Props authoring model.
+
+Status: research/design baseline under independent review; contracts are proposed
+0.1.0. The product is not implemented or accepted by these documents, and product
+execution is not authorized. This direction does not change historical database
+or ORM contract identities, plans or accepted results.
+
+## Start with the target and architecture
+
+| Document | What it decides |
+| --- | --- |
+| [Architecture](architecture.md) | Complete pipeline, module boundaries, selected routes and alternatives |
+| [Contract index](contracts.md) | JS-C01–JS-C15 ownership, shared types, diagnostics and version linkage |
+| [C# JavaScript Target Profile](csharp-target-profile.md) | Language/runtime/host baseline, BCL inventory and separate coverage axes |
+| [Independent C# feature inventory](language-coverage.md) | Stable language history plus base-spec/current-runtime supplements and implementation/acceptance mapping |
+| [Kotlin/JS parity matrix](kotlin-parity.md) | Real released language/stdlib/interop/ecosystem support, limits and corresponding C# route |
+
+A row's source link, local evidence and proposed implementation are different
+claims. Kotlin's internal/export restrictions never become an unexamined upper
+limit on C# support. Features are not rejected because implementation is difficult.
+
+## Implementation contracts
+
+| Area | Detailed contract |
+| --- | --- |
+| Roslyn frontend and synthesis | [compiler-frontend.md](compiler-frontend.md) |
+| Typed IR, regions, identities and passes | [compiler-ir.md](compiler-ir.md) |
+| JS/declaration AST, modules, linker, DCE and cache | [compiler-backend.md](compiler-backend.md) |
+| Runtime, values/refs, numeric, async, EH, reflection and BCL | [runtime-semantics.md](runtime-semantics.md) |
+| Native JS, TypeScript bindings, exports and host profiles | [interop-bindings.md](interop-bindings.md) |
+| Single React Props API | [react-props.md](react-props.md) |
+| Code First and source-shared business logic | [full-stack.md](full-stack.md) |
+| MSBuild, local development, Vite, maps and debugging | [toolchain.md](toolchain.md) |
+| Differential/integration/performance gates | [validation-strategy.md](validation-strategy.md) |
+| Independent packages, compatibility and source reuse | [packages-compatibility.md](packages-compatibility.md) |
+
+The canonical component call is:
+
+```csharp
+var view = React.Element(Card, new()
+{
+    Title = "Summary",
+    Disabled = false,
+    OnChange = new(value => Save(value)),
+    Children = ["Total", 42.0]
+});
+```
+
+Card is a predeclared `Component<CardProps>`; CardProps supplies required/init and
+exact optional-write metadata. The complete declarations, generic example,
+Children, key/ref, composition, callback and representation rules are exclusively
+in JS-C08. These inference/callback shapes were actually compiled; a raw method
+group plus new() and a Lambda assigned directly through JsOptional failed and
+were not retained as competing API examples.
+
+## Mature source maps and actual experiments
+
+| Domain | Immutable source investigation | Bounded local results |
+| --- | --- | --- |
+| C#/.NET, Roslyn, Runtime/AOT/ILLink, EF Core, Razor and portable algorithms | [dotnet-sources.md](dotnet-sources.md) | [semantic-validation.md](semantic-validation.md) |
+| Kotlin compiler/stdlib/KLIB/cache/exports and JS printer | [kotlin-sources.md](kotlin-sources.md) | [kotlin-validation.md](kotlin-validation.md) |
+| TypeScript, Kotlin Wrappers/Karakum, React and real npm | [typescript-sources.md](typescript-sources.md) | [npm-validation.md](npm-validation.md) |
+| Serializer, ASP.NET, Native AOT, client generators and Vite | [full-stack-sources.md](full-stack-sources.md) | [full-stack-validation.md](full-stack-validation.md) |
+
+Pins were independently checked against actual release/package metadata and source.
+The records retain source/binary provenance discrepancies, experimental feature
+markers and moving-documentation contradictions. They do not claim full upstream
+test-suite execution. Raw clones, prototypes, generated bindings, binaries and logs
+are deliberately excluded from this repository.
+
+## Review, Plan and authority
+
+[review.md](review.md) records independent review scope, concrete findings and fixes,
+evidence limits and research acceptance gates. The corresponding independent Plan
+lives under [IzuSharp/Plan/docs/korda-react](https://github.com/IzuSharp/Plan/tree/task/Korda-React-01/docs/korda-react).
+Its graph and packets pin one exact reviewed Design commit and distinguish
+start dependencies from real acceptance dependencies.
+
+All implementation tasks remain planned candidates without execution authority.
+Document CI validates document/graph integrity only; ordinary Design Markdown
+selects zero checks under the existing router. No product implementation,
+historical acceptance replay or artifact upload is part of this direction.

@@ -8,6 +8,13 @@ and final delivery conclusions.
 
 ## Start here
 
+The independent [Korda JavaScript and React study](docs/korda-react/README.md)
+defines a modern C# JavaScript target, Kotlin/JS and Kotlin Wrappers capability
+parity, one strongly typed declarative Props API, npm interoperability and Code
+First sharing. Its proposed contracts and implementation candidates are separate
+from the existing product and ORM direction; research evidence is not product
+acceptance or implementation authorization.
+
 The independent [Korda.Orm architecture study](docs/korda-orm/README.md) proposes a
 jOOQ-derived pure C# SQL language with automatic Fluent precompilation/static
 mapping, natural Raw SQL, mature provider batching and typed multiple results

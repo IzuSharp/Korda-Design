@@ -137,6 +137,108 @@ Debugger protocol hit the generated throw breakpoint at zero-based line 4; the
 separately verified map relates it to the C# source location. The expected mapped
 error was observed. Production preview had no unexpected page errors.
 
+## FS-E05: actual shared C# business logic and server-only closure
+
+A separate temporary project consumed the verified Roslyn NuGet 5.12.0 source pin
+`1324e1d34a0490454837a22370e75bbaeecffb87`. The same four-method C# source was
+compiled to a CLR assembly for the oracle and adapted through a small typed IR to
+JavaScript. Its business rule used checked Int64 money in minor units, Int32
+quantity/loyalty, boolean decisions, conditional expressions, short-circuiting,
+numeric widening, method calls and an explicit argument exception:
+
+```csharp
+public static int DiscountBasisPoints(int loyaltyYears, bool premium) =>
+    premium ? (loyaltyYears >= 5 ? 1500 : 1000)
+            : (loyaltyYears >= 5 ? 500 : 0);
+public static long Gross(long unitCents, int quantity) => checked(unitCents * quantity);
+public static long ApplyDiscount(long gross, int basisPoints) =>
+    checked(gross - checked(gross * basisPoints) / 10000L);
+public static long Quote(long unitCents, int quantity, int loyaltyYears, bool premium) =>
+    unitCents < 0L || quantity < 0
+        ? throw new ArgumentOutOfRangeException("unitCents or quantity")
+        : ApplyDiscount(Gross(unitCents, quantity),
+                        DiscountBasisPoints(loyaltyYears, premium));
+```
+
+**Results:** 42 typed IR nodes; **680 CLR-versus-Node cases passed**, comparing
+exact decimal-string Int64 results or exception type. The corpus crossed eight
+price boundaries, six quantities, five loyalty boundaries and both premium flags
+(480 cases), then added 200 deterministic cases with Random seed 41983.
+`Quote(10000, 2, 5, true)` returned 17000 on both targets. A price of
+9007199254740993 remained exact in the undiscounted one-item case. Negative inputs
+raised ArgumentOutOfRangeException; checked intermediate overflow remained an
+OverflowException. Exception message/stack parity was not part of this oracle.
+
+The adapter consumed bound operation kinds and retained origin/type/checked data.
+It explicitly handled the conversions around a throw expression and exception
+reference instead of silently dropping unrecognized nodes. Arithmetic reused the
+separately tested research helper. The small final printer was a probe utility;
+the product printer remains the independently validated mature AST adapter.
+No loop, collection, custom awaiter or arbitrary exception constructor is claimed
+by this four-method compiler prototype.
+
+A second Roslyn-based experiment traversed canonical symbol dependencies from an
+entry method. It followed calls, method groups, field initializers and generated
+code. **Seven closure cases passed**: two portable/unreachable-server cases were
+admitted; five direct, transitive-helper, callback-method-group, static-initializer
+and source-generator-produced server calls were rejected. The generated case
+actually ran an IIncrementalGenerator before analyzing the resulting compilation.
+The transitive diagnostic retained `Roots.Entry -> Roots.Helper -> Server.Read`;
+the generated case retained `Roots.Entry -> Generated.Value -> Server.Read`.
+
+Two additional output checks confirmed that the server-only sentinel was absent
+from the bounded pricing JS and from a research source-exposure map that admitted
+only the shared pricing file. This verifies the proposed separate exposure-set
+policy on a small fixture; it is not a full linker, asset or source-map leak audit.
+Virtual dispatch, open reflection, package side effects and mixed-file redaction
+remain explicit product acceptance cases in JS-SHARED and JS-MODULE-LINK.
+
+These results establish actual shared-source execution beyond DTO sharing and a
+working transitive rejection mechanism. They do not claim all C# business logic
+already compiles, nor that the entire future compiler ran against the HTTP server.
+
+## FS-E06: finite floating-point wire values and negative zero
+
+Independent review identified a gap in the initial finite-number wire policy.
+Source-generated System.Text.Json on .NET 11 emitted -0 for negative Single and
+Double zero. Node JSON.parse retained both signs, but ordinary JSON.stringify
+changed them to zero. That control falsifies a full bit-roundtrip claim for a
+plain stringify-based codec.
+
+A bounded typed numeric-token writer therefore emits `-0` when Object.is(value,
+-0), uses ordinary finite numeric serialization otherwise, and rejects non-finite
+values. Six pairs covered negative zero, positive zero, smallest positive
+subnormals, positive maxima, 0.1 and negative maxima. CLR -> JSON -> Node -> typed
+JSON -> CLR passed **12 exact floating bit comparisons**. Separate Infinity and
+NaN writes were rejected. Reflection fallback was disabled in the .NET fixture.
+
+This establishes the chosen wire writer mechanism for those values. It does not
+test every JSON reader, all halfway float conversions, NaN payloads or a complete
+generated codec implementation. The scalar and codec suites retain those gates.
+
+## FS-E07: actual source-generator visibility and explicit stages
+
+The independent interop reviewer executed two real IIncrementalGenerator instances
+using the pinned Roslyn 5.12.0 public package. Producer used ordinary
+RegisterSourceOutput to create ProducedType. Observer queried its
+CompilationProvider for that type and generated an observed constant.
+
+In one driver pass the final compilation contained ProducedType, but Observer's
+constant was false. A second, explicit stage added the producer syntax tree as
+input before running Observer; the constant became true. Both final compilations
+had zero errors. The recorded output was:
+
+```text
+samePassSawProducer=False;explicitSecondStageSawProducer=True;compiler=5.12.0.0
+```
+
+This is an ordinary generated-source test, not a claim about every post-initialized
+generator path. It justifies an explicit contract build/pre-generation boundary:
+generated client/context sources become initial consumer Compile inputs, and STJ
+sees referenced DTO metadata. The final product MSBuild target graph still needs
+its own incremental/cycle/clean-build tests; the experiment does not claim the
+future SDK target implementation already exists.
+
 ## Reproduction definition
 
 Recreate temporary projects outside both repositories. Pin the versions and source
@@ -149,7 +251,11 @@ Terminate each test server after completion. Generate the OpenAPI description fr
 the same wire schema and compare Kiota output without treating its annotations as
 validation. For tooling, pass the backend's code+map through a Vite `load` result,
 build with ES2020/maps/manifest, trace the final mappings, and repeat the browser
-state-update/dynamic-import/refresh/breakpoint sequence.
+state-update/dynamic-import/refresh/breakpoint sequence. For FS-E05 compile the
+four-method source above with the pinned public Roslyn package, retain bound
+condition/call/checked/widening semantics, and run the stated boundary/random
+corpus on both emitted CLR and JS outputs. Independently run the seven closure
+fixtures, including an actual generator, and inspect the full rejection paths.
 
 The test fixtures and rules are retained as design inputs; raw prototype projects
 are intentionally not deliverables. Future tasks must turn these into maintained,

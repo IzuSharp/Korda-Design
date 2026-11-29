@@ -1,0 +1,297 @@
+# Build, development, debugging and deployment contract
+
+Status: proposed JS-C12 version 0.1.0 for Korda-React-01.
+The backend artifact/cache definitions in [compiler-backend.md](compiler-backend.md)
+are authoritative. This document owns project orchestration, development service,
+tool integration and user workflows. Current research evidence is FS-E04 and
+KV-02/03/07/09; these do not mean a complete Korda SDK already exists.
+
+## 1. One normal project workflow
+
+Use ordinary .NET projects and package restore, plus normal npm packages and
+lockfiles. The JavaScript profile is a build property; do not invent a .NET TFM
+that NuGet or MSBuild does not recognize. A browser client can target net11.0 for
+Roslyn binding/reference assemblies while independently selecting JS-C01's
+Browser profile and the symbol-level compatible library manifest.
+
+The proposed SDK package imports targets into a normal project:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>15.0</LangVersion>
+    <KordaJavaScriptEnabled>true</KordaJavaScriptEnabled>
+    <KordaJavaScriptProfile>Browser</KordaJavaScriptProfile>
+    <KordaJavaScriptEntry>ClientApp.Start</KordaJavaScriptEntry>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Korda.JavaScript.Sdk" Version="VERSION" />
+    <PackageReference Include="Korda.React" Version="VERSION" />
+  </ItemGroup>
+</Project>
+```
+
+VERSION denotes the actual future package version chosen by JS-PACKAGES; these are
+not published package names/versions being recommended as available today. The SDK
+must ship compile-time facades, build assets and diagnostics so ordinary editor
+binding and `dotnet build` work without a custom editor fork.
+
+The generated app template supplies package.json, lockfile, Vite configuration,
+HTML and a small C# entrypoint. Code First additionally uses a normal Contracts
+project and optional Server project: the contract unit builds before generated
+client/server sources become consumer compilation inputs. Its local workflow is:
+
+```bash
+dotnet restore App.Client.csproj --locked-mode
+npm ci
+dotnet build App.Client.csproj -c Debug
+npm run dev
+npm test
+dotnet build App.Client.csproj -c Release
+npm run build
+npm run preview
+```
+
+Node-only libraries use `node --test` and package exports instead of a browser
+page. Applications may use another bundler through the JS-C04 ESM/maps artifact.
+No cloud service, browser IDE, special deployment platform or running .NET server
+is required for basic client development.
+
+## 2. MSBuild input and target ownership
+
+JS-BUILD owns `Korda.JavaScript.Sdk/buildTransitive/*.props/*.targets`,
+the build task and project-input collector. It uses evaluated MSBuild inputs, not
+a second hand-written csproj parser. Inputs include:
+
+- Compile items and their canonical content hashes, including linked shared files.
+- ReferencePath identities/content hashes and referenced Korda semantic artifacts.
+- Analyzer/generator assemblies, AdditionalFiles, editorconfig inputs and options.
+- Parse/compilation options: C# version, symbols, nullable, unsafe, checked,
+  language-specific feature switches and deterministic-path mapping.
+- Profile/capability/library manifests, export roots, binding manifests, codecs,
+  package versions and JS-C03/04 artifact schema versions.
+
+Binding facade pre-generation precedes the final snapshot. Code First extraction
+consumes the already built Contracts project, then writes generated client/server
+and serializer-context declarations as initial consumer Compile inputs. Only then
+does the consumer's ordinary source-generator/final semantic compilation run.
+Generated files are analyzed before capability checking, linking and emission.
+One regular generator cannot assume it sees a sibling's fresh output in the same
+driver pass. A generator is build-time .NET code, not browser runtime code.
+Analyzer diagnostics retain their original IDs. Unknown generator input changes
+invalidate the frontend rather than producing a speculative cache hit.
+
+Target responsibilities are fixed:
+
+| Target | Inputs / outputs | Dependency and failure behavior |
+| --- | --- | --- |
+| KordaCollectJavaScriptInputs | Evaluated project and resolved project/reference items -> immutable input manifest | After standard reference resolution; validate profile/options/paths |
+| KordaResolveJavaScriptDependencies | NuGet binding metadata + npm lockfile -> pinned package resolution manifest | No hidden network install during a compiler semantic pass |
+| KordaGenerateBindings | Resolved declarations + binding configuration/closed projection requests -> facade sources and binding manifests | Run actual checker adapter before final C# binding; add generated Compile inputs and freeze their hashes |
+| KordaGenerateContracts | Built referenced Contracts unit + JS-C10 policy -> typed client/server/context declarations and codec plan | Explicit pre-generation stage; do not run a server or rely on sibling source-generator visibility |
+| KordaCompileJavaScript | Frozen source/reference/generator snapshot -> JS-C03 semantic artifacts | C# errors or coverage holes prevent publish of any new accepted module |
+| KordaLinkJavaScript | Semantic modules + explicit roots/profile -> linked implementation and public ABI | Resolve missing modules/capabilities before emit |
+| KordaEmitJavaScript | Linked JS AST/export model -> ESM, declarations, maps, manifest | Mature printer protocol; atomic output publication |
+| KordaBuildJavaScript | Aggregate selected compile/link/emit targets | Hook into normal Build when enabled; explicit target is also supported |
+| KordaCleanJavaScript | Project-owned output/cache generation | Never delete source, shared npm cache or another project's artifacts |
+
+After either generation target changes sources, KordaCollectJavaScriptInputs
+creates the final snapshot; it cannot reuse the pre-generation source hash.
+The aggregate order is dependency resolution -> binding pre-generation ->
+referenced contract build/extraction -> contract pre-generation -> final input
+snapshot -> consumer generators/bind -> semantic compile/link/emit. Unused stages
+are skipped explicitly. Generation cycles are diagnostics, not retry loops.
+
+Normal .NET reference assembly generation can coexist with the JS target.
+Do not use a successful CLR compilation as evidence that arbitrary referenced
+BCL/third-party methods have JS implementations. JS-C01 manifests still decide
+reachable member compatibility.
+
+Default intermediate paths are under project `obj/korda-js/<configuration>/<profile>/`.
+Final library artifacts are under project `bin/<configuration>/korda-js/`.
+Application bundles belong to the application's ordinary Vite dist directory.
+These are future product outputs, not files to add to Design or Plan.
+
+## 3. Build service and worker protocols
+
+The CLI is the reproducible reference path. A long-lived local build service is
+an optimization for watch/IDE use, not a different semantic implementation.
+
+```csharp
+public interface IJavaScriptBuildService
+{
+    ValueTask<BuildResult> BuildAsync(BuildRequest request, CancellationToken cancellation);
+    IAsyncEnumerable<BuildEvent> WatchAsync(WatchRequest request, CancellationToken cancellation);
+}
+```
+
+BuildRequest carries a unique request ID, frozen input snapshot, target profile,
+configuration, roots, source-exposure policy and destination generation ID.
+BuildResult contains success/diagnostics, immutable output-manifest hash, changed
+module IDs, invalidated dependencies and timing/cache counters. It does not
+expose mutable provider objects.
+
+Subprocess protocols use a versioned envelope and length-framed UTF-8 payloads.
+Stdout carries protocol only; diagnostics/logs use stderr or typed events.
+The startup handshake checks protocol version, adapter version, exact package
+identity and supported AST schema before accepting work. BigInt and non-finite
+literals use JS-C04's provider-independent tags, not JSON Number coercion.
+
+The service may pool isolated printer/extractor workers. A request owns its
+cancellation token and output staging directory; cancellation cannot publish
+half an artifact. Do not spawn a Node process for each syntax node or method.
+A worker failure produces a reproducible diagnostic and a clean retry boundary,
+not a partial success. File writes use temp-plus-rename and manifest-last commit;
+readers consume only complete generation IDs.
+
+The service accepts local project roots supplied by the user, not arbitrary
+remote source-upload requests. Multiple projects share immutable package inputs,
+but their mutable build outputs and caches have distinct ownership.
+
+## 4. Cache/incremental boundary
+
+JS-INCREMENTAL owns semantic cache keys and dependency invalidation under JS-C04.
+JS-BUILD owns file observation and build snapshots. Vite owns its transform/module
+cache. Each layer reports why it invalidated; none assumes the other's cache is
+an authority.
+
+Cache keys include compiler/Roslyn version, parse and semantic options, IR/runtime
+ABI, frontend adapter, target profile, source/reference/generator hashes, binding
+and wire manifests, optimization mode, emitter adapter and relevant npm pins.
+Public signature-only hashing is insufficient after inlining. KV-03 actually
+changed a library inline body and invalidated an unchanged consumer artifact.
+
+The watch service coalesces events only before snapshot creation. After a request
+starts, a newer edit receives a newer generation ID. If an older build finishes
+later, it may populate immutable cache entries but cannot replace the latest
+published generation. Vite's inspected transform timestamps follow the same
+principle (FS-S10).
+
+Required invalidation fixtures change, independently: private implementation,
+public signature, inline body, generic body, attribute, reference version,
+generator AdditionalFile, editorconfig, conditional symbol, npm declaration,
+runtime helper ABI, codec and source path. Every final incremental result must
+equal a clean build semantically and by normalized deterministic artifact hashes.
+Interrupted writes, corrupted entries and simultaneous builds fail safely or
+recompute. Cache corruption is never accepted as a language diagnostic.
+
+## 5. Vite and React development adapter
+
+The Vite plugin consumes the published module manifest and requests rebuilds
+through the build service. `resolveId` maps the project-owned virtual module
+namespace to canonical module IDs. `load` returns both code and its original
+source map; it does not erase C# origins. Ordinary npm imports pass to Vite's
+resolver.
+
+Use the inspected Vite 8.4 `hotUpdate` interface and environment-specific module
+graph. Its older `handleHotUpdate` is deprecated in the source pin. Invalidate
+only affected JS modules, runtime helpers, declarations and assets; an incompatible
+public/runtime ABI change triggers a deliberate full reload.
+
+React Fast Refresh uses actual @vitejs/plugin-react and react-refresh semantics.
+The emitted component identity/exports and Hook signature metadata must be
+recognized or annotated by the adapter. Merely naming a function with an uppercase
+letter does not prove generated code passes the plugin's transform filters.
+If generated filenames are .mjs, configure inclusion explicitly or serve a
+documented virtual JS ID; acceptance inspects the transformed module for refresh
+registration, then verifies retained state in a real browser.
+
+Fast Refresh is a development transform, never a second React renderer.
+Compatible function-body edits preserve state under React's rules; changing Hook
+order, incompatible exports or a component family requires remount/reload.
+Do not promise state retention when React deliberately resets it. Key/ref/Props
+semantics continue to come from JS-C08.
+
+The plugin surfaces C# diagnostics in the normal Vite overlay with original paths.
+On an invalid edit it retains the last complete module generation and marks the
+build failed; it does not present stale code as newly compiled success.
+
+FS-E04 verified a native JS reference component plus an emitted mapped module
+through this pipeline, including state-preserving refresh. NPM-E15 separately
+exercised actual bounded C# Props-generated output in Chromium. Final product
+acceptance must combine the full public C# authoring/build path with the refresh
+adapter; neither isolated result alone proves that complete SDK integration.
+
+## 6. Debugging and editor contracts
+
+Every meaningful semantic node carries an origin or explicit synthesized marker
+through lowering. JS-C04 owns v3 map creation; JS-DEBUG owns composition and editor
+tests. Generated temporaries can point to the nearest contributing expression,
+but synthetic bookkeeping cannot be given a fictitious C# source statement.
+
+Default debug output favors stable, readable names and statement boundaries.
+Release output allows mangling, DCE and bundler transforms while retaining
+composed maps when enabled. Names are stable per semantic identity, not global
+parse order. .NET stack frames and JS native stack formats differ; mapped C#
+locations and logical async origins are the stated guarantee.
+
+Editor support builds on normal C# language services: completion, overload
+selection, nullable/required/init checks, go-to-definition and refactorings use
+real facade types and generated declarations. A Korda analyzer adds profile,
+external-binding and portability diagnostics; it does not reimplement Roslyn
+IntelliSense. Generated files retain source/provenance links and deterministic
+paths so diagnostics can navigate to the source npm declaration when relevant.
+
+A debugger adapter uses existing Chrome/Node debug protocols and source maps.
+Required acceptance covers breakpoints in a normal method, nested lambda,
+conditional branch, async continuation, generated callback and thrown exception.
+A breakpoint hit in generated JS plus a verified mapping is evidence for the
+mapping mechanism; automatic C# breakpoint placement and locals presentation need
+their own maintained test. FS-E04 makes that distinction.
+
+C# source variables that are split, copied or optimized away cannot all be
+presented as ordinary CLR debugger objects. The design exports a versioned
+debug-symbol sidecar mapping locals/type descriptors/state-machine fields; the
+adapter reports unavailable values honestly. This is a tooling feature, not a
+requirement to retain all debug metadata in production.
+
+## 7. Tests, SSR and deployment
+
+The SDK templates expose normal CLI tests. Unit/differential tests run under Node;
+DOM/browser tests run against actual React and Playwright browsers; TypeScript
+positive/negative consumers validate generated declarations. Host-specific suites
+use explicit Browser/Node profiles so ambient Node declarations cannot leak into
+browser bindings. NPM-E05 tested this distinction.
+
+SSR uses a Node-profile build and actual React DOM server APIs. Hydration uses
+the browser-profile build of the same component definitions and compatible
+serialization/identifier policies. A mismatched contract hash, nondeterministic
+server/client initial data or a browser-only API during SSR is a targeted error or
+test failure. Streaming SSR/RSC framework adapters are separately versioned
+integrations; base hydration success cannot accept an entire framework's protocol.
+
+Deployment outputs are ordinary static assets or an ordinary Node package.
+Static hosting needs the built HTML/assets and its selected routing/base-path
+configuration. A separate .NET API can be deployed managed or Native AOT; it does
+not need to be co-hosted with the compiler. Client deployments contain no compiler,
+Roslyn, Node printer, npm type extractor, source-generator assembly or CLR binary
+unless an explicitly separate host adapter requested an artifact for its own use.
+
+The deploy manifest includes asset hashes, entrypoints, public base path, runtime
+ABI, package peer ranges and whether source maps are external/published. Template
+defaults do not embed secrets. Service-worker/offline adapters must version caches
+by asset manifest and are optional; they cannot be silently included by the
+compiler.
+
+## 8. Diagnostics and implementation gates
+
+| Diagnostic family | Owner and required failure |
+| --- | --- |
+| KJSBUILD0001 | Missing/incompatible toolchain or worker protocol; print resolved version and required range |
+| KJSBUILD0002 | Incomplete reference/binding/lockfile snapshot; identify missing dependency |
+| KJSBUILD0003 | Cancelled/stale/incomplete artifact publication; preserve previous valid generation |
+| KJSBUILD0004 | Conflicting output ownership or noncanonical project paths |
+| KJSDEBUG0001 | Missing/invalid map chain or protected source exposure |
+| KJSDEBUG0002 | Debug symbol/runtime ABI mismatch; do not display guessed values |
+
+Tasks JS-BUILD, JS-VITE and JS-DEBUG own their modules and tests. JS-INCREMENTAL
+owns cache correctness; JS-PACKAGES owns dependency distribution; JS-INTEGRATION
+owns combined application acceptance. They start against explicit artifact/service
+fixtures and do not wait for every C# semantic pass to be complete.
+
+Acceptance requires clean/offline-restored builds, no-op builds, each invalidation
+case, concurrent/cancelled builds, real browser refresh, original-source breakpoints,
+Node/package consumers, production assets, SSR/hydration, actionable failures and
+cross-platform path behavior. This research executed Linux/one Chromium build;
+Windows/macOS and Firefox/WebKit remain product test gates, not claimed passes.
