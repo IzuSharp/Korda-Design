@@ -1,0 +1,141 @@
+# TypeScript, Kotlin Wrappers and React source map
+
+Status: maintained research conclusions for Korda-React-01; contract inputs for
+JS-C06–JS-C09, version 0.1.0. The observations below are source reads and bounded
+local experiments. They do not accept a production Korda compiler or a complete
+npm binding catalogue.
+
+## Verified upstream baseline
+
+Versions were queried from the official GitHub release records and npm metadata
+on 2026-11-29. Release numbers do not imply that every API in a package is stable.
+
+| Upstream | Fixed source or package | License and observed role |
+| --- | --- | --- |
+| TypeScript JavaScript compiler | `v6.0.3`, `050880ce59e30b356b686bd3144efe24f875ebc8` | Apache-2.0; stable public Program/Checker/Printer API, suitable for the default binding extraction adapter |
+| TypeScript native compiler | `v7.0.2`, `1e4744d68260a7cb91b62b12edc3f6a2187faaf1` | Apache-2.0; stable Go CLI; native sources reside under `tsc/` in the main TypeScript repository |
+| TypeScript npm native package | `typescript@7.0.2`, installed under the research-only alias `ts7` | Its public root exports version information. `unstable/sync` and `unstable/async` expose a useful but explicitly unstable snapshot/checker API |
+| Kotlin Wrappers | `2026.11.5`, `8b01510fcad3e6dc985fdc759f5f52e3a9ca3f40` | Apache-2.0; real external declarations, independent packages, Props and maintained generation extensions |
+| Karakum | `v1.0.0-alpha.133`, `64c35307615e4a8b45af736cbb1a2c6afbf8861c` | Apache-2.0; actively used generation infrastructure, still an alpha release; source and test reference rather than a mandatory Korda dependency |
+| React | `v19.3.1`, `61aa00df822d0eb76d0362eb8b6fdd3527693efe` | MIT; unmodified actual runtime and JSX runtime |
+| React declarations | `@types/react@19.3.3`, `@types/react-dom@19.3.0` | MIT; declaration input, independently versioned from runtime |
+| TanStack Query core | `@tanstack/query-core@5.108.4` | MIT; actual conditional generics, typed query functions/results, cancellation and cache runtime |
+| Radix Dialog | `@radix-ui/react-dialog@1.3.1` | MIT; actual component Props, inherited DOM attributes, callbacks, ref composition and portals |
+
+The [TypeScript 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+distinguishes the stable native tool from its pending stable embedding API.
+The [typescript-go README](https://github.com/microsoft/typescript-go/blob/main/README.md)
+now directs work to `microsoft/TypeScript`; its staging repository is archived.
+Do not build a long-lived integration against an assumed active staging branch.
+The latest npm stable tags observed were TypeScript 7.0.2 and React 19.3.1;
+TypeScript 7.1 beta was not selected as the baseline.
+
+The native npm package records `gitHead` `2bd066d87f5bafd315be9f40889d0a60b9e58e0b`.
+Fetching that object from the current TypeScript repository failed (`not our ref`).
+Consequently the source tag and package are recorded separately. The executed
+package is identified by its exact version and package-lock integrity, not falsely
+claimed to have been built locally from the inspected tag. The production
+dependency acquisition task must reconcile this provenance or build the chosen
+adapter from an explicitly pinned source revision.
+
+## TypeScript paths and actual call relationships
+
+Source links in this section use immutable revisions. The default extractor uses
+public interfaces rather than depending on checker-private object layouts.
+
+| Source | Inspected symbols and relationship | Korda reuse decision |
+| --- | --- | --- |
+| [TS6 `src/compiler/program.ts`](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/program.ts) | `createProgram`, compiler host, module/declaration loading, `getTypeChecker` | Call the actual compiler as an isolated build tool; do not implement npm resolution using string matching |
+| [TS6 `src/compiler/checker.ts`](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/checker.ts) | Export-symbol resolution, `getTypeAtLocation`, `getTypeOfSymbolAtLocation`, `getPropertiesOfType`, signatures, aliases, conditional and mapped-type instantiation | Preserve the checker result as a normalized type graph; do not serialize TS object IDs as stable identities |
+| [TS6 `src/compiler/types.ts`](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/types.ts) | Public symbol/type flags, declaration shapes and TypeChecker contract | Pin the adapter version; convert into Korda-owned IDs, source spans and semantic kinds |
+| [TS7 `tsc/internal/compiler/program.go`](https://github.com/microsoft/TypeScript/blob/1e4744d68260a7cb91b62b12edc3f6a2187faaf1/tsc/internal/compiler/program.go) | `NewProgram`, checker pool, per-file checker acquisition, `Emit`, work-group parallel emission, deterministic result collection | Study concurrency and isolation. A C# backend cannot reuse TS checking to supply C# semantics |
+| [TS7 checker exports](https://github.com/microsoft/TypeScript/blob/1e4744d68260a7cb91b62b12edc3f6a2187faaf1/tsc/internal/checker/exports.go) | `GetPropertiesOfType`, `GetResolvedSignature`, `GetApparentType` | Source-level Go integration is feasible, but it owns an internal API maintenance burden |
+| [TS7 printer](https://github.com/microsoft/TypeScript/blob/1e4744d68260a7cb91b62b12edc3f6a2187faaf1/tsc/internal/printer/printer.go) | `NewPrinter`, `EmitSourceFile`, `Write`, source-map emission | Mature printer reference; not selected as a stable in-process C# library |
+| [TS7 API tests](https://github.com/microsoft/TypeScript/tree/1e4744d68260a7cb91b62b12edc3f6a2187faaf1/tsc/_packages/native-preview/test) | Snapshot disposal, project loading, symbol/type queries, source-file handles, sync/async behaviour | Reuse scenarios for adapter conformance; local experiment tested the shipped unstable API separately |
+| [TS conformance tests](https://github.com/microsoft/TypeScript/tree/050880ce59e30b356b686bd3144efe24f875ebc8/tests/cases/conformance) | Conditional/mapped types, overloads, module resolution, JSX, declaration emit | Port relevant fixtures and their expected diagnostics subject to source attribution; the complete upstream suite was not run |
+
+The selected stable extraction path is `package resolution → Program → exported
+symbols → aliases → instantiated types/signatures → normalized Korda graph → C#
+declarations + binding manifest`. Printed type strings are diagnostics only.
+They are not the semantic representation. Recursive types must be interned before
+descending into their children.
+
+## Kotlin Wrappers: actual generation, not an assumed universal generator
+
+At the fixed Wrappers revision, `gradle/libs.versions.toml` pins Kotlin 2.4.21,
+Karakum alpha.133 and Seskar 4.66.0. `gradle/jspkg.versions.toml` still selects
+TypeScript `^6.0.3` and React/React DOM `^19.3.1`. A matching release of the wrapper
+catalogue does not imply that the generator is stable or lossless for all TS types.
+
+Two real generation paths coexist:
+
+1. `kotlin-react-dom/karakum/build.gradle.kts` selects the repository's
+   `karakum.react-dom-declarations` convention. That convention invokes
+   `karakum.react.generateKotlinDeclarations` from **generatorlegacybuild** on
+   `@types/react/index.d.ts` and `@webref/events/events.json`.
+2. `kotlin-node/karakum/build.gradle.kts` uses the external Karakum Gradle plugin.
+   Its `main.kt` registers library-specific plugins, injections, annotations,
+   naming and inheritance rules. Plugins query the real TypeScript checker when
+   resolving aliases and declarations.
+
+The legacy React converter contains explicit text normalization and exclusions.
+It is evidence of maintained domain-specific knowledge, not an appropriate
+universal parser for Korda. The new generator has a real Program and service
+context, but its general union and conditional-type fallback currently emits
+`Any`/`Any?` with a comment. **Korda must not inherit that fallback.** It conflicts
+with the strong-type requirement. Use closed conditional specialization,
+discriminated unions, named literal types, verified projections and explicit
+unresolved diagnostics instead.
+
+| Immutable source root | Inspected files | Transferable mechanism |
+| --- | --- | --- |
+| [Wrappers](https://github.com/JetBrains/kotlin-wrappers/tree/8b01510fcad3e6dc985fdc759f5f52e3a9ca3f40) | `kotlin-react/src/jsMain/kotlin/react/{Props,FC,ReactNode,ChildrenBuilder,PropsWithChildren,useState,RefCallback}.kt` | External Props, actual component-function identity, independent hooks, native React types; translate the experience into C# rather than copying Kotlin syntax |
+| Same | `kotlin-react/src/jsMain/kotlin/react/jsx/runtime/jsx.kt` | `key` extraction, copying when needed, child normalization and JSX runtime selection; reference its behaviour and review its allocation costs |
+| Same | `kotlin-react/src/jsTest/kotlin/react/{PropsTest,ChildrenTest}.kt` | Composition and zero/one/many child scenarios. Korda defines explicit scalar versus collection semantics instead of silently collapsing a supplied collection |
+| Same | `build-logic/generatorlegacybuild/src/main/kotlin/karakum/react/{Generator,Converter,TypeConverter}.kt` | Maintained DOM/event corrections and provenance; do not copy text substitutions as the semantic frontend |
+| Same | `kotlin-node/karakum/src/jsMain/kotlin/wrappersgenerator/node/main.kt` and `plugins/{convertConflictingEntityNames,convertOmittedTypeAlias}.kt` | Ordered extension points, original symbol identity, naming conflicts and constrained library corrections |
+| [Karakum](https://github.com/karakum-team/karakum/tree/64c35307615e4a8b45af736cbb1a2c6afbf8861c) | `karakum/src/jsMain/kotlin/io/github/sgrishchenko/karakum/generate.kt` | Program construction, import/namespace analysis, plugin setup, traversal, rendering, generated-file conflict handling |
+| Same | `extension/plugins/{TypeScriptPlugin,DeclarationMergingPlugin,MappedTypePlugin,convertUnionType,convertConditionalType}.kt` | Checker service and declaration merging are useful patterns; lossy general fallbacks are explicitly rejected |
+| Same | `karakum/src/jsTest/resources/` and `src/jsTest/generated/` | Input/output fixtures and independently testable generation extensions; fixtures were inspected, not reported as an executed full upstream suite |
+
+## React source and the Props lowering boundary
+
+The [React JSX element implementation](https://github.com/facebook/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js)
+is the source of the following decisions, also exercised locally:
+
+- `jsxProd(type, config, maybeKey)` can retain a fresh `config` object when it
+  contains no `key`. If a key is in `config`, React copies non-key properties.
+- React 19 reads the ref from `props.ref`; a compiler must not apply React 18's
+  special-ref assumptions to the current contract.
+- Development React freezes the element and its Props. Reusing an ordinary C#
+  mutable object as the JSX argument would therefore change observable behaviour.
+- `jsx` is a compiler target with a fresh-object expectation. Arbitrary repeated
+  calls with the same previously exposed object need a snapshot path.
+
+Therefore the compiler emits `key` as the separate JSX-runtime argument while
+preserving the source evaluation order, and emits fresh object literals for
+initializer expressions. General Props composition is shallow and ordered;
+callback and object identity are preserved unless a semantic adapter is required.
+No React element, Fiber, scheduler or renderer is reimplemented.
+
+The current API denominator also includes Activity, useEffectEvent, ViewTransition,
+transition types and Fragment refs, not just older Counter-era APIs. The
+[React 19.3 release](https://react.dev/blog/2026/09/09/react-19-3) distinguishes
+stable APIs from platform-specific runtime capabilities. Binding availability is
+not proof that a particular browser implements View Transitions.
+
+## Alternatives and maintenance ownership
+
+| Alternative | Decision and evidence |
+| --- | --- |
+| Direct TS6 public API | Default binding extractor now: real Checker, official stable API, same version used by current Wrappers; package and input hashes are pinned |
+| TS7 stable CLI | Mandatory independent typecheck of generated declarations and representative consumers; successfully exercised against the same positive and negative fixtures |
+| TS7 unstable embedding API | A viable private adapter candidate, actually exercised. It is not relabelled stable. Keep it behind the same normalized protocol and exact package pin |
+| Forked/source-integrated Go checker | Technically possible with inspected internal exports. More maintenance and build provenance responsibility; no need to fork merely to obtain capabilities already verified in the public TS6 adapter |
+| Port checker to C# | Rejected as the default: duplicates a large evolving language implementation and its conformance burden without supplying C# runtime semantics |
+| Convert `.d.ts` text with regex | Rejected: aliases, declaration merging, conditional instantiation, module conditions and overloads require semantic resolution |
+| C# → TS as the semantic solution | Rejected: TS erases types and cannot repair C# numeric, value-copy, identity or exception semantics. TS output remains an optional diagnostic/interop artefact after C# lowering |
+
+Keep source provenance, copied-file notices and behavioural test lineage with each
+future adaptation. Package-level Apache/MIT labels are an initial inventory; a
+source-copy task must also inspect file headers and bundled third-party notices.
