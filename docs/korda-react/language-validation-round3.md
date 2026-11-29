@@ -52,6 +52,10 @@ and oracle do not require metadata-service or package-network access.
 | R3-L03 | 24 upstream executable source samples / 24 | Per-source methods, retained in local provenance | Unchanged pinned Roslyn executable source bodies, original Main invoked; all 24 pass per variant. Two additional candidates failed source extraction and are not executed tests |
 | R3-L04 | 10 / 10 | 53 / 1,399 | Source-defined generic custom builder, completed/pending/faulted paths, cleanup/filter, AsyncLocal isolation, capture/run/suppression, cancellation registration contexts and Delay(0); 10/10 per variant |
 | R3-L05 | 30 / 30 | 106 / 1,003 | Additional source forms, covariant-return MethodImpl, fixed buffers, single-agent Lock scopes, Span comparison/copy and expression-tree defaults; 30/30 per variant |
+| R3-L06 | 14 entry shapes plus two raw-bit selectors / 927 | 20 / 243 | CLI i4-to-i8 signedness, checked/unchecked floating-to-integral conversions and raw NaN/infinity/boundary inputs; 927/927 per variant |
+| R3-L07 | 25 entry methods / 28 inputs | 66 / 600 | Nested stackalloc, movable fixed buffers, three-level covariant return, overlapping Span operations, copied Lock scopes, binding-dependent branches and declarations; 28/28 per variant |
+| R3-L08 | 2 / 2 | 6 / 92 | Verbatim keyword identifiers and the source async Main body execute; 2/2 per variant. The synthesized host entry wrapper is inspected separately, not claimed as an executed synchronous JS startup |
+| R3-L09 | 7 operation shapes / 22 inputs | 3 linked assemblies, 13 types, 31 methods / 190 nodes | Actual PIA /link embedding into two consumers; selected Linux identity, Type.IsEquivalentTo, names, same/cross-assembly casts and tests match .NET; 22/22 per variant. Enabled portable equivalence positive cases remain open |
 
 Every passing entry above reports zero remaining active EH frames. These counts
 do not count language features, source branches or BCL families. R3-L01b upgrades
@@ -267,3 +271,172 @@ RuntimeFieldHandle; these opaque metadata identities now preserve their token
 payload. No Decimal-specific call-site exception implements the signedness fix.
 The 30 unchanged source scenarios pass after these repairs. Further variance,
 layout and overlapping-span branches remain explicit acceptance cases.
+
+
+## 9. Integral conversion categories and floating bounds
+
+R3-L06 preserves the earlier integer-call repair and observes conversion opcodes
+with their actual source evaluation-stack category. The ICU port exposed
+`((long)c << 32) | (ce32 & 0xffffffffL)`: Roslyn emits `ldc.i4.m1; conv.u8`,
+which must zero-extend the 32-bit bits. Treating that source as a signed 64-bit
+value erased the high half of the result. The lowerer now supplies the source
+stack type to conversion; i4, i8 and native-width inputs are normalized before
+the target conversion. Checked `.un` interprets the source as unsigned
+independently of the target's signedness.
+
+Independent .NET execution also rejected the earlier wraparound model for
+unchecked floating-to-integral conversion. The selected .NET 11 Linux profile
+truncates finite values toward zero, maps NaN to zero, and saturates out-of-range
+values at the destination endpoints. Checked conversions reject nonfinite and
+out-of-range values. The experiment covers signed/unsigned 8-, 16-, 32-, 64-bit
+and selected native-width destinations, both source widths, infinities, signed
+NaNs, zero and adjacent boundary inputs. This policy is attached to the selected
+runtime profile; it is not asserted as a universal ECMA-335 guarantee. The pinned
+[JIT conversion helpers](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/jithelpers.cpp)
+provide the implementation reference alongside the actual executable oracle.
+The BCL lane independently reran the original collation counterexamples through
+these same helpers; its larger corpus remains separately counted.
+
+## 10. Additional lifetime, layout and dispatch combinations
+
+R3-L07 contains file-local and file-scoped declarations, global using and aliases,
+instance-member nameof, both null-conditional definite-assignment forms, out-vars
+in field/property initializers and queries, collection overload selection,
+constraint-pruned overloads, inferred tuple names, generic type patterns,
+dictionary indexer initialization, private accessors, partial properties,
+ref-struct interface dispatch and a static interface helper. Runtime observations
+complement the corresponding Roslyn facts in R3-CT01 below; they do not substitute
+for diagnostic assertions.
+
+The same program executes a stackalloc initializer nested in an argument,
+a movable fixed buffer stored in a class field, a copied buffer, both overlap
+directions of Span.CopyTo, failed TryCopyTo/throwing CopyTo without destination
+mutation, source IEquatable element dispatch, copied Lock scopes and cleanup
+when the lock body throws. The stackalloc initializer exposed `cpblk`; the
+importer now emits an explicit byte-block operation over the research memory
+arena with length/bounds validation. Arbitrary physical addresses still require
+a host capability. A three-level Base -> Middle -> Leaf covariant-return call
+initially returned 23 rather than .NET's 33. Dispatch now propagates the real
+MethodImpl slot aliases from base to derived types, preserving the final body
+through both base and intermediate references. All 28 inputs pass after the
+mechanism repairs, with no residual EH frame.
+
+## 11. Compile-time facts and negative diagnostics
+
+R3-CT01 is a separate 50-case Roslyn driver, not 50 generated executions. It
+records actual parsed/bound symbols and constants, diagnostic IDs and phase,
+then invokes Emit for each bind-positive input. All 50 asserted observations
+pass: 32 produce PE metadata, 17 fail binding, and one fails only during Emit.
+The driver uses the same SDK/Roslyn version as the runtime lane and retains
+source hashes and emitted PE hashes locally.
+
+| Group | Actual asserted boundary |
+| --- | --- |
+| File directives and namespaces | FileBasedProgram parsing accepts ignored directives; ordinary project, misplaced and conditional directives produce CS9298/CS9297/CS9299. Global using spans two sources; mixed file/block namespaces fail CS8955. Disabled source is excluded, defines are honored and #error produces CS1029 |
+| Binding and constants | Instance-member nameof produces Length; attribute nameof binds the parameter; constraint/receiver pruning selects the real overload symbol; collection conversion selects ReadOnlySpan<string>, while an ambiguous empty collection reports CS0121; tuple element symbols preserve inferred names |
+| Definite assignment and escape safety | Both accepted conditional-out forms bind; unassigned use reports CS0165. Ref-readonly capture reports CS1628, scoped ref escape CS9075, readonly mutation CS1604. A Span used across await passes binding but Emit reports CS4007; this case is explicitly not counted as a successful emitted program |
+| Attributes and accessibility | Generic attribute type/arguments, local-function attribute and real backing-field metadata are observed. Obsolete getter reports CS0618; private getter/setter report CS0271/CS0272, private-protected misuse CS0122, public exposure of a file-local type CS0050/CS9051 |
+| Emit-specific metadata | Enhanced #line maps to the intended view.cshtml span. SkipLocalsInit suppresses the actual PE flag against an initialized control. Reference-only Emit retains ReferenceAssemblyAttribute, removes the private method and emits the observed minimal ldnull/throw stubs; it is not an executable assembly |
+| Other selected rules | Enum/Delegate/unmanaged constraints, ref-struct interface constraints, async Main entry metadata, static interface helper and partial-property metadata are emitted. Missing partial constructor reports CS9275; optional/in-position named expression-tree arguments emit, whereas the tested out-of-order form reports CS9307; checked constant overflow reports CS0220 |
+
+These facts establish the tested compiler/metadata contract. Attribute materialization
+through reflection, executable async Main behavior, full generator-driver
+lifecycle and broader diagnostic/version combinations require their own runtime
+or toolchain evidence; a successful Emit does not grant those claims.
+
+
+## 12. Entry-point metadata and descriptor identity regression
+
+R3-L08 executes keyword identifiers @class/@namespace and the user-written
+async Task<int> Main through actual generated state-machine code. The selected
+PE also contains the compiler's synthesized <Main> entry, with an exact call to
+AsyncHelpers.HandleAsyncEntryPoint(Task<int>), as specified by the C# 14
+[async Main codegen update](https://github.com/dotnet/csharplang/blob/6ff98c92eea1f76b65912a3f122bb2f67e47671b/proposals/csharp-14.0/async-main-update.md).
+That wrapper is a metadata/codegen observation. Invoking the user method and
+awaiting its Task does not prove that a synchronous host entry can block the
+JavaScript event loop; host startup adaptation remains separate.
+
+Rebuilding the original 27 publications against the new importer and shared
+runtime initially exposed four result differences in three suites. Typed call
+argument copying had shallow-cloned the opaque RuntimeTypeHandle's descriptor,
+breaking Type identity in records, union discrimination, array GetType and generic
+methods. Descriptor copy now preserves the interned identity. The unchanged
+27 publications and 123 inputs per variant then all passed; every actual emitted
+body passed the new structural/typed import gate. This regression is attributed
+to its own compiler/runtime hashes rather than retroactively relabeling all
+historical publications as a final frozen run.
+
+
+## 13. Actual embedded interop types and the Linux oracle boundary
+
+R3-L09 builds one real PIA with ImportedFromTypeLib/Guid metadata, then compiles
+two independent consumers with Roslyn `/link`. Each resulting PE contains the
+actual embedded interface, struct, enum and delegate with TypeIdentifier metadata;
+a third independent assembly invokes both consumers. The scoped multi-module
+import and ordinary/optimized static JS execute 22 inputs: cross-assembly
+IsEquivalentTo and identity, matching display names, reflexive controls,
+cross-assembly cast/is operations and same-assembly interface/value unboxing.
+Both generated variants match the independent Linux .NET oracle with zero EH
+frames. A direct C# reference to manually TypeIdentifier-decorated imported types
+was also tried and produced CS0234; that rejected experiment is not counted as
+successful embedding.
+
+The observed cross-assembly equivalence result is false on this .NET 11 Linux
+build. This follows the actual pinned source:
+[clrfeatures.cmake](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/clrfeatures.cmake)
+enables FEATURE_TYPEEQUIVALENCE only for WIN32, and
+[RuntimeType.CoreCLR.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/RuntimeType.CoreCLR.cs)
+conditionally supplies the enabled-equivalence override. The inherited Type
+implementation compares identity. The research adapter selects that behavior
+only for its named Linux oracle profile; it does not implement the required
+portable equivalence relation by conflating IsEquivalentTo and Equals.
+
+The intended portable feature remains open. Its separate relation must implement
+TypeIdentifier scope/name, eligibility, nesting, structure/enum layout, delegate
+signature and permitted generic-interface equivalence, following
+[siginfo.cpp](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/siginfo.cpp).
+Canonical managed identity must remain distinct. These Linux negative and
+reflexive controls cannot supply the still-missing positive oracle for an enabled
+equivalence profile, and no native COM service execution is claimed.
+
+## 14. Actual PE mutation admission and independent ILVerify
+
+R3-IL01 first compiles a ten-method C# safety assembly, then patches copies of its
+actual PE method bytes/headers and exception table. The shared `--import-pe`
+route decodes these binaries without recompiling their source. Its publication
+records binary hashes and the PE route; it does not claim fresh Roslyn synthesis.
+The unchanged control is accepted. All 19 mutated binaries are rejected before
+JS publication: 17 by the structural/typed importer and two by checked PE operand
+and reserved-opcode decoding. None of the malformed bodies is executed.
+
+| Mutated property | Shared admission result |
+| --- | --- |
+| Stack underflow, incompatible return/local type, incompatible merge type/height | KJSIL0001/0003/0004 |
+| Branch into an operand or outside the body | KJSIL0002 |
+| Invalid EH interval; branch/leave into a handler; cleanup outside EH | KJSIL0011/0013 |
+| Invalid readonly/constrained consumer, orphan prefix, branch into prefix tail | KJSIL0012 |
+| Fallthrough past method end; declared maxstack too small | KJSIL0014/0015 |
+| Truncated operand; reserved opcode | KJSIL0010 at PE decode |
+
+The separate verifier is built from the pinned Runtime's unmodified
+[ILVerification sources](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/tools/ILVerification),
+with a small file resolver/runner. Each PE has an independent resolver so the
+common research assembly name cannot accidentally reuse another PE. The control
+has no ILVerify error. Of the 19 negatives, 16 produce verification diagnostics,
+two trigger uncaught verifier exceptions (out-of-range branch and cleanup outside
+EH), and one backedge with a growing stack produces no error. The shared importer
+still rejects that last binary. These tool limitations are recorded rather than
+turned into a successful official-verification claim.
+
+A separate run over 31 actual language/upstream PEs finds 15 with no error and
+29 reports across the remaining 16. Fourteen reports are the verifier's explicit
+ImportCalli-not-implemented result; the remainder include unmanaged-pointer,
+byref, pointer-return, numeric-stack and type-specification restrictions.
+Unsafe or unsupported verification is not silently accepted as fully verified
+IL, nor is it a C# source compilation failure. The shared gate remains bounded:
+nominal reference ancestry, complete managed-pointer lifetimes, all metadata
+constraints and opcode typing still require broader validation. Valid static
+interface constrained.call and generic-element arrays exposed two overly narrow
+new gate rules; the actual source programs were retained while the gate was fixed.
+Public C03 verification remains a separate boundary described in the next
+canonical increment, not a renamed result of this typed-CFG gate.

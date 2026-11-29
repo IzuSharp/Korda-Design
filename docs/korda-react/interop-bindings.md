@@ -190,6 +190,14 @@ package imports are preferred where available.
 | Strings | Managed C# string identity/interning is owned by JS-C05/JS-TEXT. Native string export unwraps the primitive; ordinary nonempty imports create fresh managed identities and empty imports use canonical String.Empty. An explicit identity/intern policy can select a different declared route. Erase wrappers only when identity is unobservable |
 | Native null/undefined | Preserve values and own-property presence; raw object creation must not initialize every optional field to undefined |
 
+Worker messaging has the same explicit ownership requirement. R3-N05 executes
+generated C# in Node and browser worker agents and distinguishes structured DTO
+copy, ArrayBuffer transfer/detachment and SharedArrayBuffer Int32 sharing. A
+managed envelope containing Task is an actual DataCloneError counterexample.
+Neither these native operations nor finite Int32 queue stress authorize arbitrary
+shared managed objects. Browser shared memory additionally depends on its actual
+isolation capability; DedicatedWorker and NodeWorker have different ambient sets.
+
 Any adapter is represented in the call plan, making its cost, roots and exception
 behavior visible to trimming and optimization. A native operation with compatible
 representations can lower directly; this does not imply all interop calls have

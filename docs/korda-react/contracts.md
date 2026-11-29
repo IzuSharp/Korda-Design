@@ -1,6 +1,6 @@
 # Korda JavaScript contract index
 
-Direction: **Korda-React-01**. The revised complete declarations are **candidate version 0.2.0** in [public-contracts.md](public-contracts.md).
+Direction: **Korda-React-01**. The revised complete declarations are **candidate version 0.3.0** in [public-contracts.md](public-contracts.md).
 They specify future implementation; publishing research does not authorize product
 work or change any historical contract/acceptance state. This independent index
 does not add JS contracts to the old database/ORM registries.
@@ -119,6 +119,6 @@ carries the same pin; the graph is the machine-readable authority for direction,
 status, start/acceptance dependencies and packet ownership. All future tasks
 remain planned_candidate with implementation_authorized false in this study.
 
-The proposed 0.2.0 version may be accepted as a research/design baseline while the
+The proposed 0.3.0 declaration version may be accepted as a research/design baseline while the
 product remains unimplemented. Subsequent product execution or a contract revision
 requires its own explicit authority and evidence; document CI cannot grant it.

@@ -398,6 +398,15 @@ its declaration manifest. These checks establish which source and generated
 artifact ran; they do not turn a native control, an application TS adapter or a
 research graph fixture into compiled C# evidence.
 
+Export aliases must be resolved before selecting a Checker type-side or value-side
+query. R3-N07 found that querying a type-only re-export as a value could return
+Checker any without a source diagnostic. Preserve the exported alias and resolved
+declaration identities and query the actual declaration kind; never relabel this
+failure as an intentional upstream any. Likewise, bare native import specifiers
+remain package specifiers rather than becoming compiled-directory paths. Import
+and require conditions must remain distinct in both execution and provenance;
+hashing a CommonJS target is insufficient evidence for its separate ESM target.
+
 ## Tuple construction, optional reads and variadic suffixes
 
 Canonical `TupleElement.Type` is the declared element/write domain. Optional

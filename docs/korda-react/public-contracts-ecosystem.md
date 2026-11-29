@@ -1,6 +1,6 @@
 # Interop, wire and evidence declarations
 
-Direction: Korda-React-01. Round-two contract candidate, 0.2.0.
+Direction: Korda-React-01. Round-three declaration candidate, 0.3.0. C10 wire schema is 0.3; other protocol schemas retain their independent versions.
 
 Read [the compilation and ownership contract](public-contracts.md) first. The
 following complete declaration units were compiled together on Linux with C# 15
@@ -358,6 +358,15 @@ public sealed record WireCallable(WireMethodReference Method, WireReceiverPlan? 
 // Nonempty invocation list in .NET delegate order. Stop on exception; preserve
 // the last result and shared ref arguments. A single accessor is a one-item list.
 public sealed record WireDelegatePlan(ImmutableArray<WireCallable> InvocationList);
+public enum WireServiceActivation { RetainedConfiguration, EffectiveTypeContract, RootOperation }
+public enum WireServiceFailurePolicy { DoNotCache, CaptureAndReplay }
+public enum WireServicePublicationPolicy { ExclusiveRegistration, FirstPublishedEntry }
+// Activation has a closed legality matrix; these policies are not independent knobs.
+// The reference remains immutable identity, not the live instance or captured state.
+public sealed record WireServiceBindingPlan(WireServiceReference Service,
+    WireServiceActivation Activation, ManagedTypeKey? MetadataType,
+    WireDelegatePlan? Factory, WireServiceFailurePolicy Failure,
+    WireServicePublicationPolicy Publication);
 public sealed record WireTypeHierarchy(ManagedTypeKey Type, ManagedTypeKey? BaseType,
     ImmutableArray<ManagedTypeKey> Interfaces, bool IsInterface, bool IsAbstract);
 public enum WireScalarKind {
@@ -578,6 +587,7 @@ public sealed record WireContractBundle(string SchemaVersion, string ContractId,
     ImmutableArray<WireOperation> Operations, ImmutableArray<CodecRequirement> Codecs,
     ImmutableArray<ConstructionPlan> Construction, ImmutableArray<SerializationPlan> Serialization,
     ImmutableArray<WireTypeHierarchy> TypeHierarchy,
+    ImmutableArray<WireServiceBindingPlan> Services,
     ImmutableArray<ContractOrigin> Origins);
 public sealed record WireExtractionRequest(ModuleIdentity ContractModule,
     ImmutableArray<SymbolReference> Roots, SerializerBehaviorVersion Serializer,

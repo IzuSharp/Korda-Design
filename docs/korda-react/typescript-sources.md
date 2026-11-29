@@ -298,3 +298,18 @@ committed state and Activity interactions) and
 cleanup and focus). R3-N02 adapts those behavioral questions into actual generated
 C# and independent native controls. It invokes installed upstream React and does
 not claim to have executed the entire upstream harness or ported Fiber.
+
+R3-N06 inspects and executes the same pinned npm artifacts through selected typed
+application entries. Zustand's `vanilla.js:setState` preserves native Object.is,
+merge/replacement and listener behavior; `middleware.js:subscribeWithSelectorImpl`
+supplies selector equality, previous values and fireImmediately. React Hook Form's
+`dist/index.esm.mjs` supplies createFormControl, trigger, _subscribe and _reset;
+the fixture explicitly re-registers after reset before testing validation after
+unsubscribe. React Router's
+`dist/development/lib/router/router.js:startNavigation` aborts the preceding
+navigation controller, supplies the loader Request signal and controls completion
+of superseded work. Radix's installed Dialog, FocusScope and DismissableLayer
+implement the actual portal, Escape handling and focus restoration. The generated
+consumer and independent direct-package control execute those algorithms; no
+selected runtime method is replaced with a handwritten state machine. These are
+package behavior tests, not runs of the upstream packages' complete harnesses.

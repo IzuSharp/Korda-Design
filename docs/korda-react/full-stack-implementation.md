@@ -525,9 +525,8 @@ Configuration and implementation hashes describe immutable input/provider code,
 not snapshots of mutable counters, exceptions or captured application state.
 An unsupported effectful modifier needs an explicit compiled provider. Build-time
 metadata extraction does not inspect arbitrary closure fields or execute getters
-to invent such a provider. Failure caching, re-entrant/concurrent resolution and
-other modifier forms require their own source-defined state machine and evidence;
-the 124-input lane does not silently admit those branches.
+to invent such a provider. E02 adds the source-defined failure/reentry state
+machine below; the E01 124-input lane is not retroactively relabeled as its proof.
 
 After a custom root converter reports success, retain ReadCore's trailing-input
 read when multiple roots are disabled. The converter's effects precede trailing
@@ -536,3 +535,42 @@ including JsonReaderException wrapping and marked scalar-conversion failures;
 ordinary user exceptions retain identity. Writer lifetime encloses callbacks,
 property work, final output and failure paths in managed finally. Publishing the
 result does not transfer or suppress disposal ownership.
+
+### 13.1 Activation table and terminal-entry publication
+
+Consume WireServiceBindingPlan and required WireContractBundle.Services from
+C10 wire schema 0.3. Its complete legality matrix and reference rules are in
+[public-contracts.md](public-contracts.md#7-round-three-service-activation-amendment).
+Resolve the qualified registration under its owning ContractId. The live scope
+key is options/cache identity plus the exact closed metadata key and registration;
+configuration/code hashes are admission data, not substitutes for object identity.
+Several callbacks selected by one factory share its retained typed aggregate.
+
+For EffectiveTypeContract, use a terminal tagged entry with either a typed value
+or retained ExceptionDispatchInfo; absence is a separate state. Execute:
+
+1. If a terminal entry exists, return its value or rethrow its dispatch.
+2. Otherwise call the declared compiled factory with its exact retained receiver
+   and legal argument roles. Do not reserve the key before invoking user code.
+3. Capture either the successful value or the actual thrown dispatch as a local
+   candidate. This capture does not yet decide the caller's result.
+4. Publish that candidate only if the key is still absent. Select the existing
+   entry if reentrant execution already published one.
+5. Return or throw the selected terminal entry, even when it differs in success
+   versus failure from this invocation's candidate.
+
+This implements the selected CachingContext.CreateCacheEntry/GetOrAdd behavior.
+An inner success can defeat an outer failure; an inner failure can defeat an outer
+recovery. Mutable captured values remain live, while a later external registration
+replacement does not rewrite the selected aggregate. Cached failures do not retry
+merely because user configuration was repaired. FS-R3-E02 executes all these paths
+through 152 independent original-STJ/generated-.NET/JS observations per lane,
+including actual browser runs. It observes exception identity and effect order;
+native stack-string fidelity and concurrent workers are separate obligations.
+
+RetainedConfiguration has no factory and registers the provided live instance
+once before freeze. RootOperation runs its factory once per operation and retains
+that success within the operation; a failed activation aborts that operation and
+does not populate a cache for later roots. Do not dispose an arbitrary service
+merely because its root ended. Cursor, writer and transport ownership follow their
+explicit protocols and managed finally paths.

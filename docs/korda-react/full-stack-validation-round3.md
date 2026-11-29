@@ -175,11 +175,76 @@ The selected MIT Runtime source remains
 - [JsonConverterOfT.ReadCore.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/JsonConverterOfT.ReadCore.cs): converter completion, trailing read and exception-policy order.
 - [JsonPropertyInfoOfT.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/JsonPropertyInfoOfT.cs): getter/predicate/converter sequencing.
 
-The two effective object plans and one custom root do not establish all options
+The E01 two effective object plans and one custom root did not establish all options
 members, all modifier shapes, cross-assembly linking, concurrent metadata
-initialization, cached initialization failures or a complete serializer. Complex
+initialization, cached initialization failures or a complete serializer. E02 below
+adds actual failure/reentry evidence without retroactively enlarging E01. Complex
 graph/constructor/preserve policies retain the separate round-two evidence; they
 are not silently rerun or newly claimed by this smaller service-focused fixture.
 The next integration gates combine admitted services with independent modules,
 generic dispatch and the existing streaming/graph policies. Full implementation
 tasks remain planned candidates until separately authorized.
+
+## 6. FS-R3-E02: compiled resolution factories, failure cache and reentry
+
+This extension moves callback selection into an unchanged user C# method,
+Services.ResolveSample. The original WithAddedModifier and the generated lazy
+scope both invoke that method. It increments a resolution counter, records its
+call, can throw the retained ApplicationException, can reenter resolution once,
+and returns one typed CallbackSelection holding Before, After and Predicate.
+Those three callbacks share one selection object. They do not trigger three
+independent factory invocations. The generated source still comes from actual
+effective metadata and explicit provider identities, never expected outcomes.
+
+Keep E01's 31 scenarios and add seven resolution scenarios, with the same offsets
+0, 1, -2 and 17: **38 scenarios, 152 inputs**. All inputs agree between original
+STJ, generated C# on .NET, ordinary JS and optimized JS. The generated unit has
+four files, 19 types, 79 method definitions and 2,522 imported instructions.
+Both JS variants leave zero active EH frames. Actual Chromium repeats 152 per
+variant with zero differences/page errors, no Node Buffer and 208 writer creations
+matched by 208 disposals, zero outstanding leases. The 144-input intermediate
+checkpoint is contained in this final corpus; E01's behavioral cases overlap and
+are not added as disjoint feature coverage.
+
+| Scenario | Reconstructible operation | Required observation |
+| --- | --- | --- |
+| 31 | Resolve Sample explicitly; replace the external Before slot; write Value=9 | Resolution count one; the selected original callback runs |
+| 32 | Enable ThrowResolution; resolve and catch; disable the flag; resolve again | Count one; the second access throws the identical retained exception |
+| 33 | Fail one options scope, then configure and write through a second scope | The second scope resolves successfully once and does not inherit the first failure |
+| 34 | The outer factory reenters Resolve; after the inner call returns, replace Before; write Value=9 | Factory count two; the inner selection is retained, so the later outer replacement does not win |
+| 35 | Put a nondelegate object in the Predicate slot; resolve and catch; repair the slot; resolve again | The cached InvalidCastException is replayed; factory count remains one |
+| 36 | Reenter successfully, then throw the retained failure from the outer factory | Factory count two; the already published inner success wins and serialization completes |
+| 37 | Inner factory throws the retained failure; the outer factory catches it, repairs its flag and returns a valid selection | Factory count two; the published inner failure wins and the original exception is replayed |
+
+For scenario 36 at offset zero, the observable prefix is
+`ctor;set.value:9;resolve:1;resolve:2;outer.failure;before:1` after the two converter
+construction events; the final JSON is `{"Value":9,"Name":null}` and Error is null.
+For scenario 37 the prefix ends
+`resolve:1;resolve:2;inner.failure:True;outer.recovery`; no serializer callback or
+converter runs, Error is System.ApplicationException and SameFailure is true.
+The complete comparison includes all prior trace, counter, value, path and
+exception-identity fields, not only those illustrative prefixes.
+
+The selected Runtime source's CachingContext.CreateCacheEntry catches a factory
+exception into ExceptionDispatchInfo. CachingContext.GetOrAdd selects the cache
+entry returned by ConcurrentDictionary publication; a losing factory's own
+candidate is not necessarily its caller's result. The admitted JS implementation
+preserves that ordering with an options-owned map and compiled factory code.
+Read an existing terminal entry; otherwise invoke the factory, produce either
+Success(selection) or Failure(captured dispatch), then publish only if absent and
+return/rethrow the selected entry. A success payload is distinct from an absent
+entry even if an admitted service payload is null. Do not preinstall a recursive
+initialization sentinel or suppress a second factory invocation.
+
+The actual experiment uses managed ExceptionDispatchInfo.Capture/Throw and checks
+original exception identity. It does not compare every .NET native stack-frame
+string, cross-thread racing factory, or physical worker-shared dictionary. Browser
+and Node observations establish synchronous same-agent reentry. Cross-thread
+publication requires an explicitly shared runtime capability and its own test.
+Arbitrary modifier extraction, unrestricted configuration mutation and all
+serializer policies remain separate scope.
+
+The evidence requires the additive C10 activation/binding contract and wire schema
+0.3 in [public-contracts.md](public-contracts.md#7-round-three-service-activation-amendment).
+Its separate 116-check producer/consumer corpus validates the data protocol;
+those checks are not recounted as generated serializer inputs.

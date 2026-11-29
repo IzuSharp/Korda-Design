@@ -6,7 +6,7 @@ C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
 Status: round-three research active; complete research acceptance remains open.
-The complete compiled declarations are candidate 0.2.0 in
+The complete compiled declarations are candidate 0.3.0 in
 [public-contracts.md](public-contracts.md), with implementation owners and acceptance
 gates in the matching Plan. The first-round review is retained as historical evidence.
 The product is not implemented or accepted by these documents, and product execution
@@ -30,8 +30,8 @@ ports, manual models and unverified rows keep distinct evidence states.
 | Language and runtime | [Generated raw-NaN repair, modern/official source cases and custom builders/context](language-validation-round3.md); the feature matrix still distinguishes unverified branches |
 | BCL algorithms | [Exact Decimal, ordinal parsing and portable text-to-collation results](bcl-validation-round3.md), with [body/data/admission boundaries](bcl-implementation-round3.md) |
 | TypeScript and React | [Executed complex tuple projections, safe React Compiler regions, current Hooks and foreign exception/Promise boundaries](npm-round3-validation.md) |
-| Stateful JSON | [124 original-STJ/generated-.NET/JS/browser comparisons](full-stack-validation-round3.md), including lazy metadata selection, retained service identity and writer cleanup |
-| Generator inputs | [Actual Roslyn drivers, generated execution and official JSON incremental assertions](toolchain-validation-round3.md) |
+| Stateful JSON | [152 original-STJ/generated-.NET/JS/browser comparisons](full-stack-validation-round3.md), including compiled lazy factories, retained state, failure/reentry publication and writer cleanup |
+| Generators and modules | [Actual drivers, official JSON incremental assertions and ten independently compiled assembly inputs](toolchain-validation-round3.md) |
 | Independent review | [Round-three checkpoint review](review-round3.md); this is incremental research, not a complete product or final research acceptance |
 
 The original round-two failures and bounds remain in their historical ledgers.

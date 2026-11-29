@@ -110,6 +110,17 @@ are separate branches. Generic Math dispatch, object overloads, all smaller
 integer conversions, parsing/formatting, serialization and the complete 192-row
 Decimal surface remain open admission work.
 
+### BCL-R3-E03b: constructor and validation extension
+
+The same caller now passes **6,049 inputs per variant**, provenance
+`bf6f87e626729c9e23287574aea3db25ef4a37b97a6a768daaa0118b7c3cfc96`.
+The 75 additions cover nine UInt64 constructor values, eight invalid bit arrays,
+six explicit scale boundaries, 28 digit/midpoint-mode combinations, and 12 raw
+inputs for each IEEE width. All 30 registered Decimal keys are now actually
+invoked. The original 452 independent Runtime expectations still pass. This
+extends E03 without changing its historical publication or claiming additional
+unexecuted Decimal overloads.
+
 ## BCL-R3-E04: portable text-to-element, sort key and culture comparison
 
 **Observed:** 81,145 generated requests per variant, zero differences. Of these,
@@ -149,3 +160,164 @@ This closes the specified portable text/CE/key/compare experiment. It does not
 register every `CompareInfo`, `SortKey` or `CultureInfo` public overload, certify
 all cultures/data versions, or establish search, reverse offsets and facade
 validation. Those have separate implementation and execution obligations.
+
+## BCL-R3-E05: portable culture search, CE offsets and grapheme boundaries
+
+**Observed:** 71,645 generated requests per variant, zero differences, provenance
+`ba1a8b773fcd00ae5d14fc203eab1a303e7055cdb8a901552a394247056429df`.
+The batch contains 352 root/tailoring initializations and **71,293 independent
+semantic observations**, all agreeing with native ICU 76 or the original Unicode
+16 expected boundaries. The source publication contains 15 files, 51 types,
+369 bound methods and 12,560 typed nodes. Generated JavaScript performs the search;
+native ICU remains a data/oracle producer only.
+
+The search grid is nine cultures (en-US, fr-CA, de-DE, tr-TR, ja-JP, sv-SE, es-ES,
+hu-HU and cs-CZ) × 39 nonnumeric option profiles × 50 text/pattern pairs. Each pair
+checks first-match index/length, last-match index/length and complete forward and
+reverse CE/UTF-16-offset sequences: 70,200 observations. Inputs exercise
+contractions/expansions, shifted ignorables, NUL, combining order, kana/width,
+Turkish case, supplementary/lone surrogates, emoji/ZWJ/RI sequences, Indic
+conjuncts and Hangul. Seven option profiles explicitly enable FCD normalization.
+ICU StringSearch rejects numeric collation; sorting's numeric result is not reused
+as permission to silently implement numeric search differently.
+
+The other 1,093 observations execute every test row in Unicode 16
+[`GraphemeBreakTest.txt`](https://www.unicode.org/Public/16.0.0/ucd/auxiliary/GraphemeBreakTest.txt),
+preserving exact UTF-16 boundary positions. The portable table and UAX #29 rules
+cover control/CRLF, Hangul, Extend/ZWJ/SpacingMark/Prepend, RI parity, extended
+pictographic sequences and Indic-conjunct rule GB9c. These expected boundaries
+are read from the official test, not inferred from the port's own classification.
+
+Actual failures exposed independent layers. ICollection/IList dispatch on the
+owned List implementation needed exact type-policy slot mappings. Long CE packing
+then exposed the shared `conv.u8` source-width defect: an Int32 all-ones value must
+zero-extend its 32 source bits, not become 64 all-ones bits. The language runtime
+now preserves that source category. Native comparison separately found older
+ICU4N signed CE/variable-top comparisons; these are reconciled to ICU 76's uint32
+ordering. A zero-CE pattern's backward result must move one Unicode code point,
+including a surrogate pair, rather than return the target end or decrement one
+code unit. The original failed inputs remain in the passing corpus.
+
+This closes the specified source search/offset/boundary experiment. It does not
+yet bind public CompareInfo IndexOf/LastIndexOf/IsPrefix/IsSuffix overloads, certify
+their null/range/options error order, exercise every SearchIterator state operation,
+or admit arbitrary data/provider revisions. Empty-string public facade rules and
+the all-ignorable-pattern engine rule are separate obligations.
+
+## BCL-R3-E06: BigInteger public arithmetic and byte representation
+
+**Observed:** 3,190 generated inputs per variant, zero differences, provenance
+`97aa1ca7c07a166b590d9907e1b8f1f9d3f239254d4de2a2a23b86efecc7281d`.
+All **38 registered exact BigInteger keys** have observed calls. The C# consumer
+uses public BigInteger APIs; generated C# helper bodies perform Euclidean GCD,
+binary exponentiation and modular exponentiation over exact BigInteger primitive
+operations. Primitive value/byte/bit helpers use BigInt. This is an algorithm
+adaptation, not a claim that the full optimized BigIntegerCalculator has been
+compiled or that its allocation/performance characteristics were retained.
+
+The base 2,794 inputs include 83 signed boundary/random values up to 2,048 bits,
+18 arithmetic/bitwise/shift operations, signed comparison, quotient/remainder,
+sign/parity/power-of-two and bit/byte counts, four byte-layout directions, 450
+modular-power inputs, a 125-input negative/zero argument cross-product and 144
+short-byte layout combinations. BigInteger output is transported as integer byte
+arrays; no JSON Number intermediate can round an arbitrary-precision value.
+
+Official Runtime
+[`ToByteArray.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime.Numerics/tests/BigInteger/ToByteArray.cs)
+supplies the original `FromIntTests_MemberData`, `FromLongTests_MemberData` and
+`FromStringTests_MemberData` methods and their `MatrixGenerator`. Their 228 rows
+retain original signed/unsigned and endian expectations, including 4,096-bit
+string seeds. The adaptation adds 228 exports and 168 successful reverse imports,
+giving **396 independent upstream observations**, all passing. The 60 negative
+unsigned exports require OverflowException rather than accepting the raw expected
+array intended for the other branches of the original test.
+
+The first run exposed 27 unsigned-right-shift differences. The pinned .NET 11
+implementation uses native-size 64-bit limbs on this profile and preserves signed
+results in specific zero/excess/whole-limb branches. For example, `-1 >>> 31`
+is 8,589,934,591, while `-2 >>> 127` is -1 and a shift by zero preserves the input.
+The adapted source branch structure now passes the original unchanged inputs.
+Treating this operator as an ordinary JavaScript unsigned shift or rounding its
+width to 32 bits was incorrect. A separate unresolved Array.Copy dependency in
+the DivRem consumer was fixed by selecting the existing exact BCL provider.
+
+This batch does not admit Int128/UInt128, all BigInteger constructors/conversions,
+formatting/parsing, object equality/hash, generic static-interface dispatch or
+the complete B05 surface. The 38 exact rows and their source/representation
+dependencies are identified in the implementation companion and member inventory.
+
+### BCL-R3-E06b: BigInteger through Generic Math static interface slots
+
+The same 83 values now exercise 18 operations through
+`GenericOperation<T> where T : IBinaryInteger<T>`: **1,494 inputs per variant**,
+zero differences, provenance
+`cb17d37bbc6db00decc5aae5c6cf103cfbfb841d45748694de06643ee054b923`.
+Nineteen exact static interface slots resolve to their concrete BigInteger
+implementations, retaining the concrete parameter and return descriptors. The
+checked addition/multiply/negation default interface bodies delegate to the
+corresponding unchecked operators in the pinned Runtime sources; that selection
+is specific to unbounded BigInteger and cannot be reused for fixed-width types.
+
+The real Roslyn output exposed a verifier defect before execution: legal
+`constrained.` followed by a static interface `call` was rejected by a rule that
+only admitted `callvirt`. The shared gate now checks the target's actual interface
+type header and static method kind. After admission, the unchanged fixture exposed
+all 1,494 unresolved slot calls; the private exact BigInteger type policy then
+closed those 19 slots. No arbitrary static call bypass or name-only fallback was
+added. This is bounded generic-dispatch evidence, not all Generic Math conversions,
+default interfaces or other numeric types.
+
+## BCL-R3-E07: public LINQ grouping, lookup and join source closure
+
+**Observed:** 994 real generated requests per variant, zero differences and zero
+residual EH frames, provenance
+`b8859ffdae34e68bf4ac3662d5084ef0946754c20e22bff12b285be478c087fa`.
+The publication has 12 source files, 60 types, 335 bound methods and 5,336 typed
+nodes, including its consumers and assertion adapter. Eighteen exact public
+Enumerable signatures dispatch to compiled Runtime source bodies: eight GroupBy,
+four ToLookup, two Join, two GroupJoin, Empty and one-argument Count. This is a
+public-facade experiment, not only execution of renamed algorithm consumers.
+
+| Inputs | Count | Required observations |
+|---|---:|---|
+| Grouping, result projection, lookup and joins | 544 | Group/element order, duplicate keys, hash collisions, custom comparer, empty sources, lookup membership/indexing, repeatable value arrays |
+| Original Runtime test methods | 22 | 105 successful assertions, including bool keys with int elements, null keys/elements, grouping IList operations, unsupported mutations, index errors and exact ParamName |
+| Stateful enumeration/callback scenarios | 300 | Acquisition, MoveNext/Current/Dispose, key/element/result/comparer call order, early stop, no iteration, repeat iteration, empty outer/inner, injected failures and cleanup |
+| Simultaneous invalid arguments | 128 | Four facade families × 32 null masks; first rejected parameter and eager validation timing |
+
+The original methods come from
+[`GroupByTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq/tests/GroupByTests.cs),
+[`ToLookupTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq/tests/ToLookupTests.cs)
+and [`JoinTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq/tests/JoinTests.cs).
+The selected groups are six `Grouping_IList`/`ICollection` tests; ToLookup Empty,
+UniqueElementsElementSelector, Count, SingleNullKeyAndElement and all ten selected
+null source/selector variants; Join SkipsNullElements and SelectorsReturnNull.
+Their test bodies and literal expectations are retained. A small compiled assertion
+adapter replaces Xunit invocation, with a successful positive assertion count
+required independently; matching exceptions are not credited as passing tests.
+
+The initial same-type integer matrix passed while 16 official methods failed.
+The bool-key tests exposed caller/callee generic-signature context confusion:
+`Func<!1,!0>.Invoke(!1)` inside `Lookup<bool,int>` copied the caller-substituted
+element type using the callee's parameter positions, turning each nonzero element
+into Boolean true before invoking the Int32 selector. Typed call normalization now
+distinguishes those two signature contexts. Generic exception catches separately
+required the EH frame's closed type/method context. The original official tests
+pass after the shared fixes. Public invocation also imports raw transport arrays
+with declared managed element descriptors, preserving existing managed identities.
+
+A further failed control showed that enumerating a GroupBy result iterator to
+implement Count incorrectly invoked its result selector. One trace had two extra
+callbacks; another threw where .NET returned the group count. Actual Runtime
+Count and the four GroupBy optimized GetCount bodies now execute through the same
+source route. All 300 stateful traces agree after that correction, including
+source disposal before deferred result projection and inner buffering before join
+results. The full signature/dependency join adds 22 selected rows; two exact
+argument-exception constructors are additional dependencies outside the 206 types.
+
+This batch does not admit every Enumerable terminal/ordering/set/reduction overload,
+all Iterator speed paths or all collection operations. AddRange is exercised here
+with materialized arrays; its self-alias/custom-ICollection callback branches need
+their own assertions. Array.Resize/IndexOf are bounded generic dependencies, and
+exception message localization is not asserted. Cost/performance equivalence with
+the full Runtime implementation is not established.

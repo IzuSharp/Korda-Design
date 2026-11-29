@@ -1,10 +1,14 @@
 # Compiled public contracts and implementation boundaries
 
-Direction: **Korda-React-01**, round-two candidate **0.2.0**, Linux only.
+Direction: **Korda-React-01**, round-three declaration candidate **0.3.0**, Linux only.
 This document makes the previously incomplete cross-module declarations concrete.
 It does not accept the experimental compiler as a complete implementation of them.
 These complete candidate declarations supersede the first-round proposed 0.1.0
 snippets. Domain algorithms and the final Plan consume this single assembly layout.
+The round-three change is the evidence-driven C10 service activation extension
+in section 7. Its wire schema is 0.3; the independent C03, runtime, binding, build
+and package protocol versions do not change merely because this declaration
+assembly changes. Historical compilation observations below retain their versions.
 
 ## 1. Complete declaration units
 
@@ -132,7 +136,7 @@ The three-project build completed with **zero warnings and zero errors**. The
 contract assembly references only System.Runtime, System.Collections.Immutable
 and System.Collections; the React authoring class is absent from it.
 
-The complete sixteen-unit Contracts assembly exposes 802 public types. The
+The round-two sixteen-unit Contracts assembly exposed 802 public types. The
 consumer executed **86 explicit structural/protocol checks**: the twenty core
 checks below, fifty wire-contract checks, two binding-index checks and fourteen runtime
 origin/owner checks. The earlier 72-check observation preceded the runtime-origin
@@ -203,7 +207,7 @@ load scope and origin 999 within an otherwise valid module. Then give two execut
 plans the same diagnostic origin, resolve each method/local type and block 1 by its
 explicit PlanOwner, and reject unknown module/method, stale body and block 999.
 Pending transfers must retain their owner even with no cleanup activations. These comprise the
-current 86-check protocol corpus; the additions test origin/execution ownership and do not
+round-two 86-check protocol corpus; the additions test origin/execution ownership and do not
 claim a complete EH activation or dispatch implementation. Later domain verifiers
 extend the corpus without recounting it as generated user-code execution.
 
@@ -217,3 +221,92 @@ producer/consumer build is rerun. Foundation acceptance must instantiate these
 units and the same fixtures, then add the full domain verifier implementations
 under their separate ownership. Temporary compilation projects, binaries and
 raw reports remain outside both documentation repositories.
+
+## 7. Round-three service activation amendment
+
+FS-R3-E02 in [full-stack-validation-round3.md](full-stack-validation-round3.md)
+executes the missing lazy-factory, cached-failure and reentrant-publication
+semantics against the real serializer. WireServiceReference identifies a service
+and its lifetime/fingerprints; it cannot specify when its instance is selected.
+WireDelegatePlan specifies invocation, while FactoryWireCreationTarget creates a
+DTO. Neither is an activation/cache contract. The additive WireServiceBindingPlan
+and required WireContractBundle.Services table express that missing boundary.
+WireServiceReference and existing receiver/call argument declarations are preserved.
+
+The following combinations are the entire admitted matrix. Every other
+combination, unknown enum value, unresolved reference or missing/default/null table is rejected
+before codec generation.
+
+| Activation | Reference lifetime | MetadataType | Factory | Failure | Publication |
+| --- | --- | --- | --- | --- | --- |
+| RetainedConfiguration | SerializerOptions | null | null; explicitly registered live instance | DoNotCache | ExclusiveRegistration |
+| EffectiveTypeContract | SerializerOptions | exact closed managed metadata type | nonempty exact callable list | CaptureAndReplay | FirstPublishedEntry |
+| RootOperation | RootOperation | null | nonempty exact callable list | DoNotCache | ExclusiveRegistration |
+
+Retained configuration registration selects an existing typed object, including
+an explicitly admitted null bound target. It never reconstructs the value from a
+hash. Duplicate registration is an error. An effective-contract entry is keyed
+by the actual owning options/cache scope, the exact closed metadata key and the
+qualified registration identity. Equal configuration hashes do not merge two
+live options instances or captured cells. A registration ID is stable within its
+owning ContractId; linking retains that owner instead of flattening IDs from
+separate bundles. Every service reference resolves to exactly one binding with
+matching service type, lifetime and configuration/implementation fingerprints.
+
+A root operation activates each declared service once and retains its successful
+result for that operation. It does not call the factory on each lookup or promise
+that two factory calls return distinct user objects. A factory failure aborts that
+operation; DoNotCache means no failure entry is reused by later root operations.
+Root activation dependencies must be acyclic. Resource disposal remains with the
+declared reader/writer/transport owner; a service binding alone does not invent
+Dispose calls on arbitrary user services.
+
+FirstPublishedEntry selects the first completed success or captured exception
+dispatch entry. Run the actual compiled factory before attempting publication;
+do not preinstall a recursion sentinel, single-flight task or Lazy object. A
+reentrant factory can execute twice. After either success or failure, consult the
+published winner before returning or throwing. Thus an inner success survives a
+later outer failure, and an inner failure survives a later outer recovery.
+CaptureAndReplay retains the original exception and dispatch state. Recreating an
+exception from its type/message or replacing it with an initialization wrapper is
+incorrect. The runtime's independent EH/origin contract owns dispatch history.
+
+Validate the factory against its exact closed signature and result assignability
+to ServiceType. It is not a constructor call with a fabricated receiver. At
+activation, permitted receiver/argument inputs are retained services and explicit
+SerializerOptions, plus DeclaredValueType for EffectiveTypeContract. A factory
+cannot implicitly consume CurrentObject, MemberValue, JsonReader, JsonWriter,
+constructor argument or reference-traversal slots that do not yet exist. All
+retained dependencies resolve under their declared lifetime. Options-owned
+services cannot capture operation-owned service instances. Factory bodies and
+their dependency closure, all service plans and their fingerprints participate
+in the bundle content hash and reachability roots.
+
+Wire schema 0.3 requires Services, including an explicit empty table when no
+service is used. A 0.2 reader must reject 0.3; a 0.3 reader must reject a missing
+Services table instead of guessing activation from a lifetime. There is no
+automatic 0.2-to-0.3 migration for bundles with service references. Bundles without
+services can be regenerated with an empty table and recomputed content hash.
+The complete sixteen declaration units were rebuilt with SDK 11.0.100, C# 15,
+nullable enabled, deterministic output and warnings as errors. The independent
+Producer and Consumer assemblies were then rebuilt and executed against them:
+**806 public types, 116 protocol checks, zero warnings and zero errors**. The
+Contracts reference set remains only System.Runtime, System.Collections.Immutable
+and System.Collections. The 86 historical checks pass again, together with 30
+new service checks. This is one amended corpus, not 86+116 independent checks.
+
+Reconstruct the service extension with one retained Services object, one lazy
+CallbackSelection for Sample and one per-operation RootState. Give the lazy
+factory an exact retained receiver plus options/type arguments, and the root
+factory explicit retained-provider/options arguments. Transport the bundle between
+the independent producer and consumer and validate the matrix above. Reject
+missing/default/null tables, duplicate or unresolved registrations, mismatched
+fingerprints, old schema, unknown policy discriminants, open metadata keys,
+empty factories, premature DTO arguments/receivers, a nonassignable intermediate
+multicast result and options-to-operation captures. Changing body/configuration
+fingerprints or publication policy changes the canonical hash. This synthetic
+protocol fixture does not recompute an actual executable body closure. An explicit empty table is
+valid only when there are no unresolved service references. Several callbacks
+selected by one resolver retain one aggregate activation object; they do not
+independently rerun its factory. These checks verify a bounded wire protocol,
+not execution of all service factories or complete semantic validation.

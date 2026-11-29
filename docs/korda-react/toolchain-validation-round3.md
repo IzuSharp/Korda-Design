@@ -1,4 +1,4 @@
-# Generator execution and incremental inputs: round three
+# Generator execution, incremental inputs and assembly linking: round three
 
 Status: active Linux x64 research. This extends the original-source debugging
 evidence in [toolchain-validation-round2.md](toolchain-validation-round2.md).
@@ -150,3 +150,100 @@ cache invalidation categories, cancellation/concurrent publication, browser debu
 storage and Vite refresh still require their own recorded experiments. The future
 JS-BUILD and JS-INCREMENTAL acceptance lists remain obligations; this ledger does
 not relabel those lists as executed results.
+
+## 7. TG-R3-05: independent PE compilation and scoped static linking
+
+Ten actual independent assemblies are compiled by the installed official C#
+compiler with portable PDBs, deterministic output and version 1.0.0.0. Each PE is
+decoded independently, then its types, methods, signatures and IL are joined by
+resolved assembly identity before the shared typed-CFG importer and static JS
+emitter. The ordinary and optimized outputs execute the same 45 requests as the
+actual .NET assemblies. Both have zero differences and zero retained EH frames.
+Actual Linux Chromium repeats 45 per variant with no Node Buffer or page errors.
+This is static linking of separate compiled PEs into one executable JS module,
+not concatenating all C# sources before Roslyn compilation.
+
+| Assembly group | Actual contents and boundary |
+| --- | --- |
+| Contracts | ICodec<T>, Base<T>, Box<T>, Cell<T>, generic Counter<T>, abstract Rule and DomainFailure |
+| Codecs | Stateful IntCodec, BoxCodec<T> composing an ICodec<T>, derived AddRule and shared ref/failure helpers |
+| Rules | Independent generic-interface consumer/factory, capturing closure, shared generic static access, virtual dispatch and async Task method |
+| TwinA / TwinB | Identical textual Duplicate.Payload types in different assembly identities, independent statics and module initializer counters |
+| CycleA / CycleB | Real reciprocal IA/IB metadata references and NodeA/NodeB object links; a temporary reference shell assembly is excluded from the final input set |
+| App | A separately compiled consumer referencing both twins through distinct extern aliases, the shared contracts/codecs/rules and the cycle |
+| TypeEqA / TypeEqB | Additional attributed metadata declarations imported without claiming type-equivalence behavior in this lane; the separate language ledger owns that question |
+
+The joined input contains 30 type definitions, 54 method definitions and 812
+instructions. Fourteen synchronous scenarios run with values -1, 0 and 5, and
+one async scenario runs with those same three values: 42+3 requests. The earlier
+eight-assembly/39-input checkpoint is contained in this extension.
+
+| Scenario | Observed requirement |
+| --- | --- |
+| 00 | The separately compiled configured IntCodec adds offset 3 on read; BoxCodec<Int32> dispatches through its retained interface; output and converter read/write counts agree |
+| 01 | Codecs, Rules and App all increment the same Counter<Int32>, producing 1:2:3; Counter<String> separately starts at 1 |
+| 02 | A boxed TwinA instance is A, is not B, and typeof(A).Equals(typeof(B)) is false |
+| 03 | TwinA/TwinB static counters remain independent despite identical FullName |
+| 04 | Both types display Duplicate.Payload; internal assembly identity must not leak into Type.FullName |
+| 05 | An independently returned closure retains and mutates the same captured cell across two calls |
+| 06 | An abstract Rule reference invokes the derived AddRule implementation across assembly boundaries |
+| 07 | A returned managed ref aliases the inherited Box<Int32>.Value field; adding nine changes the original object |
+| 08 | A derived exception constructed in Codecs is caught by its shared contract type, retaining message and public type name |
+| 09 | Unboxing Cell<Int32> copies the value; changing the copy does not change the box |
+| 10 | Copying Cell<Box<Int32>> copies the struct but retains its reference field alias |
+| 11 | Two generic codec reads and writes share one configured converter and exact counters |
+| 12 | Both independent module initializers ran once; all repeated inputs still observe counters 1:1 |
+| 13 | The actual cyclic assembly/type references dispatch through IA/IB and return 2*value+10 |
+| Async | Rules awaits Task.Yield, then calls the retained codec; App awaits that Task and observes result 7+value and one read |
+
+### 7.1 Identity, import admission and negative controls
+
+The temporary host qualifies owned definition keys with a stable assembly-identity
+prefix. That prefix is a hash of AssemblyName.FullName, not a PE content hash.
+This is a transport encoding within one explicitly selected load scope, not a
+replacement for the public ModuleIdentity/LoadScopeId/AssemblyIdentity contract.
+The product resolver retains its full logical module scope and separately checks
+content/profile/ABI compatibility. Same identity with different implementation
+cannot be silently merged; equal input identity and equal bytes can be deduplicated.
+
+Actual negative controls remove Contracts, remove Codecs and add a second PE
+named Multi.Contracts with the same AssemblyName but an altered Counter.Next
+body. The linker rejects the first two unresolved type/method closures and the
+third conflicting implementation before emission. A repeated identical PE input
+does not add duplicate methods. The conflict control is an actual alternative
+compiled implementation, not only mutation of a hash string.
+
+All owned definitions and source method references resolve in the join. Closed
+generic arguments retain their defining identity, including repeated metadata
+tokens in different modules. Reflection display names remain distinct from
+identity keys. Module initializers are explicit exact method roots associated
+with their defining module, so neither assembly-name prefixes nor the DCE pass
+can make them disappear. Cross-module async builder calls retain the closed state
+machine's implicit MoveNext/SetStateMachine roots.
+
+### 7.2 Failures found and implementation consequence
+
+The first real join exposed four semantic defects: the internal identity prefix
+leaked into Type.FullName; Type.Equals(Type) lacked its exact intrinsic; a derived
+exception's base constructor did not initialize the existing receiver's message;
+and optimized reachability omitted the async builder's implicit state-machine
+methods. The added module-initializer scenarios then exposed a fifth requirement:
+the runtime and linker must consume each definition's exact scoped initializer
+key, not a hardcoded single-module name. The repaired shared mechanisms pass the
+45-input Node/browser ordinary/optimized corpus. These observations do not accept
+every cross-module reflection operation or every dynamic loader policy.
+
+Each run binds selected PE and source hashes, decoded input hashes, host binary
+and source hashes, research import/link scripts, exact binding tables and the
+transitive runtime/provider dependency closure to the generated output hashes.
+Browser packaging rechecks that closure before bundling and records the resulting
+bundle, request and oracle hashes. A later core/provider edit invalidates reuse
+of that publication as a current run. This is provenance admission, not an
+incremental compiler cache-hit implementation.
+
+This lane still uses the shared typed CFG. The public canonical C03 producer,
+verifier and emitter remain separately measured. Multi-load-scope duplication,
+netmodules, independent executable ESM chunks, incremental graph publication and
+fully generated cross-module serializer contracts need their own integration
+evidence. The small BoxCodec is a real compiled generic consumer, not proof that
+all Code First policies link across arbitrary libraries.

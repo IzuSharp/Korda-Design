@@ -82,12 +82,25 @@ The reference census above is not copied into the target manifest. The selected 
 | S(suite) | Exact member/accessor statically referenced in a completely passing generated suite | The instruction was executed on an input |
 | O(suite) | Exact final dispatch observed at runtime in that passing generated suite | Success on every call, complete branch coverage or every generic instantiation |
 | BCL-R2-E… | Named compared scenario and semantic observations in the validation ledger | Whole type/family or unrelated overload acceptance |
+| R3(E…) | This exact key is registered, statically referenced and actually invoked in both passing variants of the named round-three publication | All branches, the whole type, or agreement with subsequently modified providers |
 
-The current index joins **179 declaration rows** to exact BCL helper registrations, **362 rows** to static references and **336 rows** to actual attempted invocations. A property/event row joins its explicitly listed accessors; these are row counts, not separate sums of getter/setter calls. Runtime attempts include calls that throw and retain kind/closed type arguments in the local evidence. Counts of asserted behavioral branches are not inferred from these traces.
+The round-two publication joins **179 declaration rows** to exact BCL helper registrations, **362 rows** to static references and **336 rows** to actual attempted invocations. These are historical joins at that publication's provider revisions. A property/event row joins its explicitly listed accessors; these are row counts, not separate sums of getter/setter calls. Runtime attempts include calls that throw and retain kind/closed type arguments in the local evidence. Counts of asserted behavioral branches are not inferred from these traces.
 
-The complete BCL research registry contains **207 exact member keys**, including dependencies outside this selected type set. It is separate from generated managed bodies and the compiler runtime's builtin paths. The checked source census, selected surface, registered keys, static references, observed attempts and asserted semantic cases are six independent quantities.
+The round-two BCL research registry contains **207 exact member keys**, including dependencies outside this selected type set. It is separate from generated managed bodies and the compiler runtime's builtin paths. Round three uses additional private exact bindings; the old 207-key number does not include them. The checked source census, selected surface, registered keys, static references, observed attempts and asserted semantic cases are six independent quantities.
 
-Only suites whose validation lineage, published artifact hashes and current recorded provider hashes agree contribute S/O joins. A historical pass with a changed provider is retained as historical experiment evidence, but omitted from this current join until rerun. The current join includes passing language/BCL compiler suites, the actual source-port reference resolver and generated graph lane, and separately validated Full Stack sync/HTTP/writer artifacts. Private renamed algorithm types are not relabeled as their original public types. The graph member trace is the recorded direct generated invocation lane, not an inferred HTTP/browser call count. Full Stack uses its successful domain reports plus browser-provenance artifact hashes; its exact call traces remain Node observations, not an inferred browser call count. Other independently reported npm/React suites retain their own ledger rather than being silently included in these counts.
+Only suites whose validation lineage, published artifact hashes and recorded provider hashes agree contribute a publication's S/O joins. A changed provider requires a new publication and rerun before a current aggregate can be claimed. The round-two join includes passing language/BCL compiler suites, the actual source-port reference resolver and generated graph lane, and separately validated Full Stack sync/HTTP/writer artifacts. Private renamed algorithm types are not relabeled as their original public types. The graph member trace is the recorded direct generated invocation lane, not an inferred HTTP/browser call count. Full Stack uses its successful domain reports plus browser-provenance artifact hashes; its exact call traces remain Node observations, not an inferred browser call count. Other independently reported npm/React suites retain their own ledger rather than being silently included in these counts.
+
+The [round-three ledger](bcl-validation-round3.md) adds exact `R3` markers to
+**92 declaration rows**: two B02 rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
+one B06 String equality row, two B07 Array rows, one B09 List row and 18 B11
+Enumerable rows. These join E01, E03b, E06 and E07; original signatures, accessor
+links and conversion return discriminators are retained. E07's two exact argument-
+exception constructors are closure dependencies outside the selected types. The
+92 rows are not added arithmetically to the older 336-row count, which may
+overlap and has different provider revisions. Portable collation/search kernels
+retain their algorithm evidence separately until their original public facades
+are registered and exercised. Most of the 11,076 selected declarations still
+require body/dependency closure and semantic assertions.
 
 ## Per-overload strategies and acceptance rules
 

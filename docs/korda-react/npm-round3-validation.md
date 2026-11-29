@@ -29,6 +29,9 @@ silently promoted to a result for the changed provider.
 | R3-N02 current React runtime APIs | Seven paired runtime families, plus per-root useId observations; four Chromium configurations and 196 paired DOM observations | Production/development × ordinary/optimized output; Hook scheduling, subscriptions, suspension, Activity and Fragment refs |
 | R3-N03 official TS declaration projections | 60 selected upstream aliases plus five targeted inputs; 65 roots, 131 type nodes, 77 C# declarations; 25 C# positive/negative consumers; 21 runtime scenarios per emitted variant | Adapted declaration dependency closures, not the full TypeScript conformance harness |
 | R3-N04 native exception and Promise boundaries | 29 checks per emitted variant: 22 generated source scenarios and seven explicit adapter/identity/scheduling controls | Actual generated callbacks and async bodies, with native-host controls and exact boundary policy |
+| R3-N05 browser/Node workers and transfer ownership | Two Node main/worker and two Chromium main/DedicatedWorker executions; 24 root/profile decisions, nineteen admitted and five rejected | Ordinary/optimized output; native DTO copy, buffer transfer and specifically Int32 shared storage |
+| R3-N06 real npm lifecycle and accessible Dialog | 24 Checker roots, 94 type nodes, eleven facade declarations and fifteen C# surface checks; three lifecycle scenarios per Node variant and per browser configuration; 24 paired Dialog observations | Zustand, React Hook Form, React Router and Radix; four browser configurations; explicit application adapters and independent original-library controls |
+| R3-N07 automatic re-export typing and direct package imports | Four roots, 28 type nodes, two facade declarations and ten C# checks; eighteen inputs per Node variant and per four browser configurations | Actual type-only re-exports, bare package imports and direct original React Router functions; no runtime application entry |
 
 The installed baseline remains React 19.3.1, React Compiler 1.0.0, TypeScript
 6.0.3/7.0.2, .NET 11 and Roslyn 5.12.0. New extraction uses the stable TS6 public
@@ -228,7 +231,8 @@ wrapped indiscriminately as an ordinary foreign error.
 ## 6. Reconstructible inputs and continuing work
 
 The scratch suite names are `round3/react-compiler`, `round3/advanced`,
-`round3/types-conformance` and `round3/boundaries`. Each retains source inputs,
+`round3/types-conformance`, `round3/boundaries`, `round3/hosts` and
+`round3/npm-lifecycle` and `round3/direct-bindings`. Each retains source inputs,
 exact-member binding manifests, generated module publications and result records.
 The TS suite also retains its adapted-source lineage and C# consumer diagnostics.
 Browser execution verifies bundle inputs and output hashes before launch. Source
@@ -237,15 +241,171 @@ the React region pass consumes its admitted bound-module publication, then the
 real Babel plugin and esbuild run before Chromium interaction.
 
 These increments close specific gaps in KP-I02–I05, KP-I09, KP-I10, KP-E03,
-KP-E05, KP-E06 and KP-E12. They do not change KP-I06–I08/KP-I11 export evidence,
-independent binding-package distribution, host capability or full-library coverage
-by association. The real router/state/form/component consumers in R2-N11/N14 and
+KP-E05, KP-E06, KP-E07 and KP-E12. They do not change KP-I06–I08/KP-I11 export
+evidence, independent binding-package distribution or full-library coverage by
+association. The real router/state/form/component consumers in R2-N11/N14 and
 Node/resolution controls in R2-N15 remain independent earlier observations.
 
 BrowserMain, DedicatedWorker, ServiceWorker and Node require distinct ambient,
 import and runtime capability tests. Successful Int32 shared-memory queue probes
 do not authorize arbitrary shared managed references, identity, GC or .NET's full
-memory model. Additional worker and npm lifecycle increments must be recorded
-only after their actual generated execution, alongside remaining SSR/hydration
+memory model. Additional worker and npm lifecycle increments below record their
+actual generated execution. Continue the remaining SSR/hydration
 and React Compiler proof boundaries. None of these finite results authorizes a
 product implementation commit or product acceptance.
+
+## 7. R3-N05: actual worker agents and explicit memory ownership
+
+The same generated C# module executes in Node's main thread and an actual
+`node:worker_threads` Worker, and in Chromium's main window and an actual module
+DedicatedWorker. Both emitted variants pass in both host pairs. The module has
+42 types, 64 methods and 218 imported nodes, including a native Payload facade
+generated from the Checker graph. Native adapters bind exact byte-view and
+Atomics operations; no worker executes a handwritten replacement for the C#
+payload transform or arithmetic body.
+
+The window observes document and no process; the DedicatedWorker observes its
+WorkerGlobalScope and no document/process. Node's two agents both observe process
+and no browser document. A generated window-only call returns the actual document
+node type; the generated Node call returns the installed Node version. These
+observations distinguish a browser worker from a Node worker rather than treating
+all workers as one ambient profile.
+
+postMessage copies the native Payload: mutating the sending object's value to 99
+after posting does not change the worker's input one, and its generated transform
+returns value two. Transferring an ArrayBuffer detaches the sender's view; the
+worker's generated byte mutation returns fourteen from input four and transfers
+the result back. An explicit SharedArrayBuffer-backed Int32 view remains shared:
+generated Atomics calls in the two agents produce one then two, observed by the
+sender. That is a narrow native shared-storage contract, independent of managed
+objects and of the separate BCL concurrent-queue experiment.
+
+An actual generated managed envelope containing a Task fails postMessage with
+DataCloneError. This is a concrete counterexample to arbitrary managed-object
+transfer, not a claim that every ordinary object is unclonable. The selected DTO
+adapter, transferred buffers and shared Int32 storage have distinct ownership
+rules. None preserves arbitrary managed heap identity, runtime descriptors,
+delegates, Tasks or garbage-collector coordination across agents.
+
+The browser's positive shared-memory lane uses actual COOP/COEP response headers
+and observes crossOriginIsolated=true. An independent page without those headers
+observes crossOriginIsolated=false and no SharedArrayBuffer while Worker remains
+available. Availability of worker messaging therefore does not imply permission
+for shared memory. The test does not disable browser security.
+
+A bounded admission pass walks exact managed-call metadata from six roots across
+BrowserMain, DedicatedWorker, NodeMain and NodeWorker. Nineteen combinations are
+admitted; five window/Node capability mismatches produce KJSH1001 with the root,
+callee and capability path. This tests a static root-closure algorithm, not the
+complete product linker, dynamic dispatch, ServiceWorker, package-condition
+closure or proof that all incompatible code was removed from a bundle. Those
+remain independent JS-DOM/JS-NODE gates. Workers and loopback hosts are terminated
+after observation; all generated runtime frame stacks are empty.
+
+## 8. R3-N06: real package state, cancellation and Dialog lifecycle
+
+The real TypeScript Checker extracts the declared application entry against
+Zustand 5.1.0, React Hook Form 7.92.0, React Router 8.5.3 and Radix Dialog 1.3.1.
+Its 24 roots produce 94 type nodes, 39 symbols and eleven C# facade declarations.
+The generated declarations compile without warnings or errors, suppressing only
+CS9113 for intentionally unused external-attribute parameters. Fifteen independent
+C# consumer checks exercise required store fields, numeric state, validator and
+listener signatures, asynchronous router calls, controlled open state and Dialog
+event handlers. Positive consumers compile; each negative produces its expected
+Roslyn diagnostic. Actual upstream any/unknown occurrences in ReactNode are
+retained and are not fallback types for unresolved extraction.
+
+Store, form and router entry points are explicit typed application adapters.
+They call the installed packages' real algorithms and expose their selected
+operations. Radix Props use selected ComponentProps members from the installed
+package. The extraction and execution therefore cover these declared surfaces;
+they do not imply that the complete underlying package API has been projected.
+The source-to-IL module contains 78 types, 264 methods and 2,103 imported nodes.
+Native bindings map the exact generated facade members, including typed callbacks
+and Task/Promise results. The generated C# methods control the state changes,
+awaiting, validation, subscription disposal and comparison observations.
+
+| Package scenario | Actual observation and independent control |
+| --- | --- |
+| Zustand selector and state replacement | fireImmediately observes 1/1; a label-only update does not notify the count selector; count and replacement produce 3/1 and 7/3; unsubscribe prevents a later count-nine notification. The previous state object still holds one/start and repeated unchanged reads preserve identity. |
+| React Hook Form validation/reset/retention | Twelve fails validation; twenty-five passes with dirty/touched state; reset restores twelve and clean/untouched state. The field is explicitly registered again after reset, so a third validation after unsubscribe really invokes the validator while producing no retained notification. |
+| React Router superseded loader | Fast navigation commits seven. A slow loader starts; a following fast navigation aborts its actual Request signal once. Resolving the obsolete loader with ninety-nine does not replace the committed fast route or its seven. |
+
+The three scenarios pass in both emitted variants under Node and in each of four
+Chromium configurations, production/development React times ordinary/optimized
+managed output. Each result is compared with an independently written control
+calling the original package directly. Controls do not call the application
+adapter methods or reuse their expected-result constants. Repeating the same
+scenario in another host or variant is reported as an execution lane rather than
+another supported API.
+
+The generated controlled Radix Dialog additionally uses actual managed UseState,
+Portal, Trigger, Content, Title, Description and Close. Each native/generated
+pair opens, closes with Escape, reopens, closes with the Close button, reopens and
+unmounts. The test waits for the actual focus target to be the Trigger button;
+matching body text is insufficient to prove focus restoration. Native and
+generated dialogs run sequentially so two focus traps do not interfere. Six
+paired checkpoints per configuration give 24 paired observations. Each side
+records five controlled-open changes, one Escape callback and three close-auto-
+focus callbacks, including unmount cleanup. All four configurations have zero
+page errors, zero console errors and zero retained managed EH frames.
+
+These tests add actual library semantics beyond successful calls and initial
+rendering. They leave the rest of each package's API, arbitrary resolver/form
+options, router fetchers and revalidation, exhaustive Dialog accessibility,
+package distribution and tree-shaking costs as separate gates. The selected
+original source algorithms and existing package identities are recorded in
+[typescript-sources.md](typescript-sources.md); this increment does not claim to
+run the complete upstream test harnesses.
+
+## 9. R3-N07: automatic aliases and direct package calls
+
+The automatic extraction audit found a real type-loss defect. A source entry
+re-exporting React Router's Path and Zustand's StoreApi as types produced any for
+both roots, despite zero TypeScript diagnostics. The research adapter queried the
+export alias as a value before checking its target's declaration flags. That
+Checker result was incorrectly labelled as explicit upstream any. It was neither
+an intentional upstream annotation nor an acceptable projection fallback.
+
+The corrected root traversal resolves an Alias through the public
+TypeChecker.getAliasedSymbol API, queries the resolved declaration's type side or
+value side as appropriate, and retains both exported and target symbol identities.
+The same four roots now produce 28 nodes with no any, unresolved node or TypeScript
+diagnostic. Path is a required three-field object; the open StoreApi declaration
+retains its actual type parameter and callable structure. The latter is extraction
+evidence, not acceptance of an arbitrary open-generic C# projection. The before
+and after graphs remain separate reconstructible inputs.
+
+A second defect was in import generation: every import specifier was treated as
+a path relative to the compiled directory. Bare `react-router` must remain a
+package specifier so the actual host or bundler resolves its conditions. Relative
+and absolute path inputs retain their separately defined path treatment.
+
+The repaired route facade has two declarations and ten independent Roslyn
+consumer checks. Required fields, incorrect field types, optional read access and
+wrong function argument types have concrete negatives; converting Path to
+JsExplicitAny is also rejected. The actual generated C# module has 37 types,
+58 methods and 254 imported nodes. Generated bindings import parsePath/createPath
+directly from the installed original React Router package. The TypeScript source
+entry contains declarations/re-exports only and is not executed as a runtime
+application adapter.
+
+Eighteen inputs exercise parse/create round trips, empty partial objects, optional
+field presence, query/hash normalization, embedded Unicode, a lone surrogate and
+NUL. Both Node variants and four Chromium production/development ×
+ordinary/optimized configurations agree with independently invoked original
+functions, with zero retained EH frames and browser errors. These counts describe
+eighteen inputs to two original exports, not eighteen independent APIs.
+
+The audit also exposed a separate publication issue: resolving an ESM bare import
+with CommonJS require.resolve can hash the wrong conditional export. The installed
+Zustand vanilla entry is `vanilla.js` for require and `esm/vanilla.mjs` for import;
+the selected React Router entry happens to be identical for both modes. The shared
+research walker now records import/require mode, uses actual Node
+import.meta.resolve with the importing parent for ESM, retains require resolution
+for CommonJS, and hashes the selected files and package manifests. Rebuilt
+R3-N06/R3-N07 consumers pass again; the N06 publication explicitly resolves
+Zustand's ESM file and validates its hash and package.json. The before-repair
+counterexample remains preserved. Browser bundles independently hash their
+actual esbuild inputs. This closes that concrete static-import provenance defect;
+it does not establish arbitrary dynamic resolution or canonical C07 publication.
