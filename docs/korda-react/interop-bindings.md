@@ -1,7 +1,13 @@
 # JavaScript interoperability and npm binding contracts
 
-Contracts: **JS-C06 interop, JS-C07 bindings, JS-C09 host bindings; version 0.1.0**.
+Contracts: **JS-C06 interop, JS-C07 bindings, JS-C09 host bindings; version 0.2.0**.
 Status: proposed implementation contracts with source and finite local evidence.
+The normative C# records/interfaces are in
+[public-contracts-ecosystem.md](public-contracts-ecosystem.md); common ID/owner
+rules are in [public-contracts.md](public-contracts.md). This article defines
+semantics and algorithms, not a second abbreviated schema. Round-two mechanisms
+and evidence are in [interop-implementation.md](interop-implementation.md) and
+[npm-round2-validation.md](npm-round2-validation.md). The host scope is Linux.
 The compiler's internal C# support, BCL compatibility, JS imports and JS/TS exports
 are four independent acceptance dimensions. Success in one never accepts another.
 
@@ -39,7 +45,8 @@ lossy `Any` fallbacks that Korda must not inherit.
 | `Korda.JavaScript.Interop` / JS-INTEROP | External symbol contracts, conversions, native calls, export ABI | Consumes C# semantic symbols and binding manifests; no TS compiler object, React or npm package hardcoding |
 | `packages/javascript/typescript-extractor` / JS-TS-EXTRACT | Actual TS project, package resolution, declaration checking and graph extraction | Versioned request/response process; no arbitrary npm runtime execution to discover types |
 | `Korda.JavaScript.BindingModel` / JS-BINDING-IR | Canonical graph, provenance, specialization and schema validation | Owns stable IDs and serialization; accepts frozen fixtures without a running Checker |
-| `Korda.JavaScript.BindingGenerator` / JS-BINDING-GENERATOR | C# facades, diagnostics, closed projections and manifest generation | Accepts the graph; does not reparse printed TS type strings |
+| `Korda.JavaScript.BindingProjection` / JS-BINDING-PROJECTION | Closed/dependent projection, literal/template and assignment analysis | Consumes the canonical graph and Checker requests; owns no duplicate schema |
+| `Korda.JavaScript.BindingGenerator` / JS-BINDING-GENERATOR | C# syntax, metadata, manifests and independent package generation | Consumes verified projection plans; no printed-type reparsing |
 | `Korda.JavaScript.Browser` / JS-DOM | Web/DOM/worker declarations and capability partitioning | Real platform calls; no browser implementations of absent OS APIs |
 | `Korda.JavaScript.Node` / JS-NODE | Node declarations and host-specific adapters | Node package/version conditions; separate deployment target |
 
@@ -49,15 +56,17 @@ NuGet packages carry C# declarations and metadata; npm packages supply upstream
 runtime code. Their versions and compatibility ranges are coordinated by an
 explicit manifest, not by making npm installation a side effect of the C# compiler.
 
-```text
-ResolvePackages(PackageRequest, LockState, EnvironmentProfile) -> ResolvedPackageSet
-ExtractBindings(ExtractionRequest) -> CheckerGraph + Diagnostics
-NormalizeBindings(CheckerGraph, NormalizationPolicy) -> BindingGraph
-ProjectBindings(BindingGraph, ProjectionRequests) -> CsSources + BindingManifest
-BindExternal(SymbolId, BindingManifest) -> ExternalSymbolContract
-PlanNativeCall(BoundCall, ExternalSymbolContract) -> NativeCallPlan
-BuildPublicAbi(ExportRoots, CSharpSemanticModel, AbiPolicy) -> PublicAbiModel
-```
+The workflow resolves packages, invokes the Checker service, normalizes its graph,
+plans representable C# projections, emits declarations/manifests, binds exact
+native symbols, plans calls and constructs the public export ABI. The canonical
+interfaces and records define each wire shape. `ExternalBinding` is the one
+external-symbol declaration name; the superseded `ExternalSymbolContract` spelling
+must not survive as a parallel public model.
+
+Pure records for C06/C07/C09 belong to
+`Korda.JavaScript.Contracts/{Interop,Binding,Host}/`, with their existing domain
+owners. Algorithm projects retain the namespaces in the table; a compiler core
+reference to immutable contracts does not create a provider/React dependency.
 
 Protocol messages carry schema version, request ID, exact tool identity, input
 hashes, target/condition set, origins and diagnostics. They contain values and
@@ -66,18 +75,12 @@ are explicit; partially extracted output cannot be published as successful outpu
 
 ## Binding graph and extraction algorithm
 
-```text
-BindingGraph = { SchemaVersion, Inputs, Modules, Symbols, Types, Diagnostics }
-Symbol = { Id, ExportNames, DeclarationOrigins, Kind, TypeId, MergeMembers }
-Type = Primitive | Literal | Union | Intersection | Object | Function | Constructor
-     | Tuple | Array | GenericParameter | NamedInstantiation | Conditional
-     | Mapped | IndexedAccess | KeyOf | TemplateLiteral | Symbol | Never
-     | Unknown | ExplicitAny
-Property = { JsKey, CanOmit, ReadTypeId, WriteTypeId, Readonly, Origins }
-Signature = { TypeParameters, ThisParameter, Parameters, Rest,
-              ReturnTypeId, Predicate, CallKind, Origins }
-Module = { Specifier, ResolvedEntry, ConditionSet, ExportKind, SideEffects, Hash }
-```
+The canonical `BindingGraph` contains independent type/symbol/signature/module
+identities, inputs, scopes and diagnostics. `BindingProperty` retains native
+string/symbol keys, CanOmit, independent read/write types and origins. Signature
+order, tuple positions, generic scopes and symbolic operands are preserved.
+Use the exact declarations in the ecosystem contract; there is no alternate
+short-form Property/Signature/Module serialization.
 
 An unresolved symbolic type is retained with its operands, declaration and
 instantiation requirements. It is never replaced by `object`, `dynamic` or `any`
@@ -122,11 +125,11 @@ described here; its named-reference and symbolic-conditional boundaries are expl
 | --- | --- | --- |
 | `number`, `boolean`, `string`, `bigint` | Native number is `double`; integral C# types require checked/range policy; BigInt has an explicit C# 64-bit or arbitrary-integer policy | TS/React native values locally exercised; complete numeric conversion belongs to JS-C06/runtime |
 | null, undefined, optional property | Nullable value/reference plus explicit `JsOptional<T>` and `CanOmit/ReadType/WriteType` metadata | Real exact-optional TS negative and generated C# facade negative passed |
-| Finite literal union | Named transparent literal value type with constants and checked constructors; no unrelated arbitrary string acceptance | Actual button literal negative passed in both TS compilers; full C# literal generator is an acceptance task |
+| Finite literal union | Named transparent literal value type with constants and checked constructors; no unrelated arbitrary string acceptance | Actual button literal negative passed in both TS compilers; generated literal-family positive/negative C# consumers pass in R2-N04; complete runtime/profile acceptance remains scoped |
 | General union | Explicit interop sum with native value representation, typed construction and narrowing; preserve overlapping alternatives | Graph retains actual TanStack six-way result union; never erase an ordinary C# 15 union |
 | Discriminated union | Generate variant views and discriminator predicates; use all required tags, not just a convenient first property | Determine overlap from the Checker; reject a purported exhaustive Match when tags do not distinguish all alternatives |
 | Intersection and merged interface | Preserve constituents, resolve effective fields/indexers/signatures; C# interface or generated composition shape | Real intersection projected and compiled; conflicting names remain diagnostics |
-| Function/constructor overloads | Generated methods/delegates and overload metadata; preserve native receiver, optional/rest and actual selection rules | Actual two-signature function extracted; C# overload resolution must be revalidated at the boundary |
+| Function/constructor overloads | Generated methods/delegates and overload metadata; preserve native receiver, optional/rest and actual selection rules | Actual two-signature extraction and C# overload positives/negatives pass; source argument presence remains a separate native-call obligation |
 | Generic functions/classes | C# generics when their constraints and result relations are representable; explicit native type arguments stay compile-time where possible | Actual QueryObserverOptions instantiation checked; no blanket `object` parameter replacement |
 | Conditional/infer/indexed/keyof | Closed specialization via Checker; open expression graph plus a verified projection/facade | Closed conditional and mapped roots exercised; arbitrary open TS dependent relationships are not claimed expressible as ordinary C# generic properties |
 | Mapped types and template names | Generate the finite closed field set; preserve optional/readonly modifiers and remapped names | Actual `onSave`/`onClose` fields and callback types generated into compiling C# |
@@ -155,16 +158,12 @@ is a rejected implementation choice.
 
 ## Native call ABI (JS-C06)
 
-```text
-ExternalSymbolContract = {
-  ModuleIdentity, ImportKind, ExportPath, NativeKind, ReceiverPolicy,
-  Signatures, PropertyPolicy, ConversionPolicy, CapabilityRequirements, Origin
-}
-NativeCallPlan = {
-  Callee, Receiver, OrderedArgumentEvaluations, ArgumentPresence,
-  Conversions, ResultConversion, ExceptionPolicy, Lifetime, Origin
-}
-```
+`ExternalBinding`, `NativeCallPlan`, typed conversions, callback contracts and
+`PublicAbiModel` are the normative C06 records. NativeEvaluation stores source
+order and C03 node references; NativeArgument stores native position and a nullable
+evaluation index. Omitted arguments have no index; other states require one.
+Detached plans use ScopedNativeCallPlan with the exact PlanOwner, including module,
+method, body hash and schema. Never resolve a bare NodeId across methods or revisions.
 
 Imports distinguish named/default/namespace/CommonJS/global members and
 constructors. Dynamic import returns a typed Promise of a module namespace and
@@ -273,13 +272,9 @@ not an assertion that every runtime object is frozen.
 
 ## Browser, worker and Node profiles (JS-C09)
 
-```text
-EnvironmentProfile = {
-  HostKind, EcmaFeatures, AmbientLibraries, ModuleConditions,
-  Capabilities, RuntimeVersions, NativeDependencies
-}
-HostBinding = { SymbolId, ProfilePredicate, NativeModule, Adapter, Lifetime }
-```
+Use the canonical EnvironmentProfile, HostCapability and HostBinding records.
+They separate Linux host kind, architecture, ambient libraries, resolution
+conditions, capabilities and actual runtime version.
 
 Browser main-thread, Web Worker, service worker and Node profiles have distinct
 ambient sets. DOM/URL/fetch/streams/AbortController and Node globals may overlap,
@@ -360,3 +355,20 @@ for a warm unchanged graph is zero rewritten outputs and zero repeated declarati
 traversal beyond hash verification. Direct compatible native calls add no wrapper
 allocation; required conversion/snapshot/subscription work is separately budgeted.
 No arbitrary absolute throughput claim is inferred from the research probes.
+
+## Round-two execution and division of work
+
+R2-N04/N05 add actual broad C# projections, dependent key witnesses, closed Checker
+requests and source-derived template validation. R2-N08 independently connects C#
+exports to generated JS facades, generated declaration ASTs, strict TS6/TS7
+consumers and runtime identity/exception/Task/numeric checks. These do not remove
+the remaining per-API conformance obligations. The original nineteen upstream
+declaration diagnostics remain a negative baseline;
+R2-N13 independently accepts the tested seven-file, version/hash-limited correction
+lane. R2-N14–N16 add compiled library/Node consumers, separate index read/write
+domains, receiver-aware callback identity and resolver/fingerprint evidence.
+
+JS-BINDING-PROJECTION owns semantic projection algorithms; JS-BINDING-GENERATOR
+owns syntax/metadata/package emission; JS-NPM-CONFORMANCE owns the independent
+real-package corpus and correction/resolution evidence. None accepts itself by
+replacing the compiler-generated runtime lane with declaration compilation.

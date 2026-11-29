@@ -195,3 +195,17 @@ ran the outer filter before the callee's finally. All eight cases ended with zer
 activations and no internal Token reaching a host catch/rejection. A separate
 reviewer read and reran the probe successfully. Product acceptance must reproduce
 these traces through actual compiled C# and the real exception/async modules.
+
+## Round-two continuation
+
+This ledger preserves the first-round observations and their finite scopes.
+The Linux-only connected compiler, broader Checker/projection corpus, compiled
+React lifecycle, exports, React Compiler and source-preserving native-presence
+experiments are recorded separately in
+[npm-round2-validation.md](npm-round2-validation.md). Do not add those later
+scenario counts to earlier totals without joining their distinct case identities.
+
+R2-N14–N16 additionally record compiled component libraries, actual Node consumers,
+conditional exports and corrected stable graph identities. The final source/binding
+outputs and browser bundles pass publication/provenance admission before execution.
+First-round model/native results remain labelled at their original layer.

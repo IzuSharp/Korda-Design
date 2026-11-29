@@ -1,7 +1,7 @@
 # TypeScript, Kotlin Wrappers and React source map
 
 Status: maintained research conclusions for Korda-React-01; contract inputs for
-JS-C06–JS-C09, version 0.1.0. The observations below are source reads and bounded
+JS-C06–JS-C09, version 0.2.0. The observations below are source reads and bounded
 local experiments. They do not accept a production Korda compiler or a complete
 npm binding catalogue.
 
@@ -161,3 +161,111 @@ not proof that a particular browser implements View Transitions.
 Keep source provenance, copied-file notices and behavioural test lineage with each
 future adaptation. Package-level Apache/MIT labels are an initial inventory; a
 source-copy task must also inspect file headers and bundled third-party notices.
+
+## Round-two source and package additions
+
+The version-specific evidence and connected source-compilation limits are in
+[npm-round2-validation.md](npm-round2-validation.md); the exact semantic interfaces
+are in [public-contracts-ecosystem.md](public-contracts-ecosystem.md). The first-round
+source observations above remain historical evidence, not expanded runtime claims.
+
+The inspected Wrappers `kotlin-node` and `kotlin-typescript` Karakum package locks
+resolve TypeScript 6.0.3. Karakum alpha.133 `gradle.properties` selects
+TypeScript `^6.0.3` and Wrappers 2026.11.2. The separately released Wrappers
+2026.11.5 selects its own versions. A wrapper module/group name mentioning TS7
+does not establish that its generator embeds a stable TS7 Checker API.
+
+Additional targeted TypeScript algorithms were read at the fixed TS6 SHA:
+`checker.ts:isValidNumberString`, `isValidTypeForTemplateLiteralPlaceholder`,
+`inferTypesFromTemplateLiteralType`, `inferFromLiteralPartsToTemplateLiteral`,
+and `utilities.ts:isValidBigIntString`. The bounded membership adaptation was
+compared with the actual Checker on 186 inputs. That is literal-membership
+evidence, not a port of symbolic TypeScript inference. Separate accessor
+`getTypeOfAccessors`/`getWriteTypeOfAccessors` semantics are obtained through the
+public getter-return/setter-parameter APIs.
+
+React Compiler is independently pinned to `babel-plugin-react-compiler@1.0.0`,
+MIT, source `5c15c1cd3442f28044217703b5625f98c40042ee`. The inspected
+[Program entry point](https://github.com/facebook/react/blob/5c15c1cd3442f28044217703b5625f98c40042ee/compiler/packages/babel-plugin-react-compiler/src/Entrypoint/Program.ts)
+contains `findFunctionsToCompile`, `getReactFunctionType`,
+`applyCompiledFunctions` and `OPT_OUT_DIRECTIVES`. Its actual inference fixtures
+cover components with Hook calls, JSX and skipped opaque functions. R2-N09 records
+the measured stale-state counterexample when an opaque managed dispatcher is
+forced through memoization. Successful transformation alone does not prove
+compatible component semantics.
+
+The following npm artifacts are original installed inputs, not vendored bindings
+or a claim to have built their tarballs from an inspected source checkout. Their
+package licenses are MIT; file/bundled notices still require review before any
+source adaptation. Package identity and integrity remain distinct from optional
+registry gitHead metadata.
+
+| Package | Exact version | Registry artifact integrity |
+| --- | --- | --- |
+| `@mui/material` | `9.6.0` | `sha512-9nWGE9z2fqHBbf66jrC++VyoK74Hpts7g1k95yCOTHhY6mib4YnYYX74vILoJEapCpfZ6gNNa8EE5jLF9Xhefg==` |
+| `antd` | `6.7.2` | `sha512-pOYblXwhVNTUMpRcp2765YYW4i8aq8s3SOZYlP0I/ALI7l9zynXCfofLn+oaEezQeZlvFQFJXXmzK4qr0dXHLw==` |
+| `@tanstack/react-router` | `1.170.46` | `sha512-ez1iNIhsPjGlaDHg3BXWs67EWVIYzB2tbopEHYDESdkO7owgkGb5de52+5Kv2v1fxdkggcNzo35bdk4arTVGQw==` |
+| `@tanstack/react-table` | `9.3.1` | `sha512-E6Ya5TnY6EaGyZYIUqig/29Lr/gJSAubQkLJFqiWkUl5nRCr0Xr9hvJot+NiRTtG+TzGxHTiqUW3bnLtQxlHug==` |
+| `react-router` | `8.5.3` | `sha512-oPYDMFH4CFeJ8n2dKvKHPAByYQhEikuvUf6OruNMuxgrq2hvZn7jz0cO/IdFW//EH1a/Vcwi84v405B2Q/gxTw==` |
+| `zustand` | `5.1.0` | `sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==` |
+| `@reduxjs/toolkit` | `2.15.0` | `sha512-tHrFdR/AAbhhnL0/D3Abu60mAeyRqMAaq3pMeIKWRFWpzZek9LbGKk9J2U+Cl43FixzEDaYKk3zUoK7sFl98FA==` |
+| `react-hook-form` | `7.92.0` | `sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==` |
+| `zod` | `4.6.7` | `sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==` |
+| `recharts` | `3.11.2` | `sha512-Shr5Cj5YoZWwxQozz1kLjXeKeupyxOP+VgOkbeEiY5SXM+HI3hruH4VIRH4ShGNS/GNKuuZxKEfvxiVcVrX/Jw==` |
+
+Actual declaration constructs include Button's overrideable literal family,
+Select's generic callback/value relation, feature-indexed Table column types,
+Router parameter/search inference, Zustand callable SetState overloads, Redux
+action/thunk constraints, form field-path indexed types, Zod schema input/output
+and chart callback intersections. Native runtime source is selected by the
+package's real exports/conditions. In particular Table 9.3.1 uses `useTable` and
+feature configuration around `constructTable`; v8 `getCoreRowModel` option examples
+are not its current public API. The inspected `constructTable.js`,
+`coreRowsFeature.types.d.ts`, `tableFeatures.d.ts` and React `useTable.js` explain
+that distinction. The nineteen original upstream declaration failures remain the
+unmodified-package negative baseline. R2-N13 independently validates a
+version/hash/AST-scoped overlay for seven declaration files: the corrected input
+passes strict checking, four Cascader type-equality obligations and ten negative
+consumer lines. Original and corrected package-input observations remain separate;
+the overlay does not claim every affected native component has executed.
+
+## Resolver, index and identity closure sources
+
+At the same fixed TS6 source, the additional inspected chain is
+[`moduleNameResolver.ts`](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/moduleNameResolver.ts):
+`resolveModuleName` selects Node16/NodeNext/Bundler, `getConditions` constructs
+condition membership, `loadModuleFromExports`/`loadModuleFromImports` apply the
+package export/import map, and `tryLoadModuleUsingPaths` applies path substitutions.
+Condition membership is set-like; export-object key order supplies priority.
+Preserving input arrays is not permission to sort the package's conditional map.
+[`program.ts:getModeForUsageLocation`](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/program.ts)
+accounts for import/require syntax and explicit type-import resolution mode using
+the owning Program's options. The research adapter calls these public Program
+interfaces and consumes the resulting symbols; private resolver functions above
+are inspected semantic sources rather than directly imported internals.
+
+`TypeChecker.getIndexInfosOfType` supplies the declared index value/write domain.
+The access expression's unchecked-read policy additionally admits undefined.
+That distinction now appears in canonical `BindingIndexSignature` and is tested
+through generated C# index reads and writes in R2-N14. Stable graph fingerprints
+in R2-N16 are Korda-owned research algorithms. They are not copied from a claimed
+public TypeScript structural-equivalence function.
+
+The actual transitive runtime selected for TanStack React Router 1.170.46 is
+`@tanstack/router-core@1.171.39`, independently locked at
+`sha512-qUhoJ0meuSUqGYQbHbcJYdASr06YtK+bulbj6vtrhKYFkLgkSsZ6tXmMyym7sFxiSJSPYgasgozrL01LyyR/6A==`
+(MIT). The inspected artifact's `package.json` maps `./isServer` through
+node/browser/import/require conditions. `dist/esm/isServer/server.js` selects
+server mode outside its test special case; `client.js` selects client mode.
+`dist/esm/router.js` guards `commitLocation`, `buildAndCommitLocation` and
+`navigate` with that mode. The actual browser bundle records the client input;
+Node resolves the server input. R2-N14/N15 record the resulting different behavior
+without attributing this transitive version to the parent package's source tag.
+
+The Node source baseline above remains unchanged. R2-N15 now connects actual
+compiled C# to EventEmitter registration/removal and receiver views,
+fs/promises read/write/rejection, path.basename and Buffer.byteLength. Buffer
+storage aliasing, cancellation and stream enumeration still have their own native
+and future compiler acceptance scopes. The generated binding and application
+adapter provenance distinguish these new executed operations from the larger
+Node declaration catalogue.

@@ -1,6 +1,12 @@
 # React Props contract and lowering
 
-Contract: **JS-C08, version 0.1.0**. Status: proposed product design backed by the
+Contract: **JS-C08, version 0.2.0**.
+The immutable ElementPlan/PropsOperation/ScopedElementPlan records are defined
+only in [public-contracts-ecosystem.md](public-contracts-ecosystem.md); the authoring
+facade below remains a separate assembly. See
+[interop-implementation.md](interop-implementation.md) for round-two algorithms and
+[npm-round2-validation.md](npm-round2-validation.md) for connected Linux evidence.
+Status: proposed product design backed by the
 bounded experiments in [npm-validation.md](npm-validation.md). The actual npm
 React runtime owns rendering, scheduling and Hooks. A source-level Props probe
 does not establish production compiler acceptance.
@@ -143,9 +149,8 @@ for construction. A required property whose value includes undefined is still
 required. Nullable reference annotations alone do not encode JavaScript omission.
 The binding model therefore carries these independently:
 
-```text
-Property = { JsName, CanOmit, ReadType, WriteType, Readonly, Origin }
-```
+Use the C07 BindingProperty record's native key, CanOmit, ReadType, WriteType,
+readonly flag and origins; do not serialize a React-only substitute.
 
 | JavaScript declaration | C# surface | Presence and write rule |
 | --- | --- | --- |
@@ -176,9 +181,10 @@ For `exactOptionalPropertyTypes`, Roslyn checking alone is insufficient because
 one C# property cannot have different getter and init value types. A binding-aware
 assignment pass checks `WriteType`. It accepts known-defined conversions and
 proven narrowed values; a possibly undefined source is rejected unless the
-original declaration allows it. It does not silently drop the write. The local
-probe implements the explicit `Undefined` negative case only; full branch and
-assignment flow is an implementation gate, not claimed existing functionality.
+original declaration allows it. It does not silently drop the write. The
+first-round probe checked explicit Undefined only. R2-N04 additionally checks
+local aliases, conditional values and opaque calls through real Roslyn operations.
+Full CFG joins/loops and interprocedural summaries remain product gates.
 
 Optional callbacks use `JsOptional<Action<T>>` or the exact generated delegate.
 Required callbacks can receive Lambdas directly. A callback's native function
@@ -274,18 +280,13 @@ It must not apply a global "Props are immutable" assumption to incoming JS objec
 The React library registers an intrinsic with the general compiler extension
 contract. The compiler core does not reference React packages or a DOM model.
 
-```text
-AnalyzeElement(boundCall, BindingCatalog) -> Result<ElementPlan, Diagnostics>
-LowerElement(ElementPlan, LoweringContext) -> JsCreateElement
-
-ElementPlan = {
-  ComponentExpression, ArgumentEvaluationOrder, PropsShapeId,
-  Operations: [Field | Spread | Children | Key],
-  Ownership: FreshUnique | SnapshotRequired, RuntimeMode, Origin
-}
-Operation = { SourceIndex, JsPropertyKey, ValueExpression, Origin }
-JsCreateElement = { RuntimeImport, Component, PropsObject, Key, Origin }
-```
+JS-REACT-LOWERING analyzes the resolved Element invocation into the canonical
+ElementPlan and lowers it through C03's registered intrinsic and C04's JS AST.
+PropsOperation carries operation kind, SourceOrdinal, native key, NodeId,
+BindingTypeId and OriginId. ElementPlan carries the component NodeId, actual Props
+TypeId, ordered operations, ownership and static-children flag. Runtime mode belongs
+to emission context. Detached plans require ScopedElementPlan/PlanOwner; these are
+not separate competing ElementPlan layouts.
 
 This is JS-C08's library-owned specialization of JS-C03's general `IntrinsicCall`.
 Its operations are ordered, not a sorted dictionary. The lowering algorithm is:
@@ -304,7 +305,7 @@ Its operations are ordered, not a sorted dictionary. The lowering algorithm is:
 6. Optimize temporaries and copies only after effect and escape analysis. Keep
    diagnostics and key/ref behavior consistent in development and production.
 
-The bounded prototype follows this route from real IOperation trees. It retains
+The first-round bounded prototype follows this route from real IOperation trees. It retains
 temporary variables and IIFEs and uses a fresh-object key extraction/delete step;
 these are correctness evidence, not the final optimized shape. A production pass
 should omit key from construction when its evaluation can be captured separately,
@@ -367,7 +368,41 @@ Never describe the prototype or the entire application as zero allocation.
 
 Source authority and licenses are indexed in
 [typescript-sources.md](typescript-sources.md). The implementation owners are
-JS-REACT and JS-REACT-ECOSYSTEM, with JS-INTEROP, JS-BINDING-GENERATOR,
+JS-REACT, JS-REACT-LOWERING and JS-REACT-ECOSYSTEM, with JS-INTEROP, JS-BINDING-GENERATOR,
 JS-ITERATORS, JS-DOM and JS-NODE as acceptance integrations. Contract mocks permit
 all of them to start before a complete compiler exists; final acceptance uses
 the real dependencies specified in the packets.
+
+## Hook dependencies and compiler eligibility
+
+DependencyList is a distinct typed interop value, not ReactNode. Dependency.From<T>
+retains the chosen managed/native identity; explicit scalar conversions preserve
+primitive React comparison. No dependency argument, explicit undefined, explicit
+null and [] retain distinct native input/arity. UseReducer returns
+ReducerState<TState,TAction>, keeping Dispatch's action type independent of state.
+The concrete facade and compiled lifecycle consumers are documented in R2-N07.
+
+The shared second-round compiler executes actual C# component/Hooks/ref/async
+bodies and collection builders in Linux Chromium, with native React comparison.
+Its conservative ownership proof removes redundant fresh Props snapshots and
+retains reused-object copies. That finite result does not accept all React APIs or
+final backend performance.
+
+React Compiler eligibility is a semantic lowering decision. R2-N09 demonstrates
+that forcing memoization around an opaque managed invocation can retain stale
+state without throwing. A public wrapper must preserve `use no memo` until its
+actual emitted Hook and dependency operations are visible and validated. An
+eligible direct component region can use the actual stable plugin and must pass
+state/effect/ref/suspense regressions in both modes.
+
+## Connected library Props evidence
+
+R2-N14 imports MUI Button, AntD Select<number,Choice> and typed Recharts components
+as Component<TProps> handles through the same generated binding model. Their
+C# consumers use the single React.Element initializer API. Real Hook state,
+callbacks, options, form validation and SVG chart output execute through the
+shared compiler and compare against native React in SSR and Linux Chromium.
+R2-N11 independently retains Table and a closed generic C# component. These
+selected views do not accept every upstream generic overload or lifecycle API.
+Presence/index reading and native callback receiver policies are the C06/C07
+contracts; React does not define competing Optional or binding rules.
