@@ -465,3 +465,9 @@ experiment with controlled asynchronous snapshots and negative boundary tests.
 Those results do not convert SV-04/05/08/09/10's explicitly hand-lowered models into
 generated evidence, and the direct-operation numerical lane remains separately
 attributed from the selected hybrid Emit/static-import route.
+
+R2-L17 separately records the repaired floating unary operation, two remaining
+Single signaling-NaN Number-carrier failures, a no-negation control and a 550-input
+isolated RawSingle model. SV-09's earlier conversion observation and normalized
+SV-02/03 NaNs remain scoped to their original paths; they do not override the new
+source-level bit-roundtrip counterexample or establish generated raw-bit support.

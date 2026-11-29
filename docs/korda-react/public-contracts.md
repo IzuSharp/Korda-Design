@@ -3,8 +3,8 @@
 Direction: **Korda-React-01**, round-two candidate **0.2.0**, Linux only.
 This document makes the previously incomplete cross-module declarations concrete.
 It does not accept the experimental compiler as a complete implementation of them.
-The revised research remains in progress; the first-round proposed 0.1.0 snippets
-must be reconciled with this candidate before the final graph pin is published.
+These complete candidate declarations supersede the first-round proposed 0.1.0
+snippets. Domain algorithms and the final Plan consume this single assembly layout.
 
 ## 1. Complete declaration units
 
@@ -92,7 +92,21 @@ fixture reconstruction. JS-INTEGRATION owns solution and dependency registration
    dependencies. A source-map-only change can invalidate emission without changing
    logical symbols. Inline-body changes propagate through recorded body edges.
 9. The exact imported metadata includes full type/method/field accessibility, immutable RVA bytes, method code/implementation flags, ordered custom modifiers at their complete signature positions, vararg sentinel position, MethodImpl declaration/body associations, InlineArray length, fault and finally bodies, and property/event/accessor/attribute metadata. A later backend does not recover missing semantics by reaching back into Roslyn.
-10. Cross-module origins are qualified by ModuleIdentity. Plans cached outside a body carry PlanOwner (module, method, body hash and schema); embedded plans inherit the containing body scope. A detached suspension activation retains its logical exception phase independently of its attachment state.
+10. Cross-module origins are qualified by ModuleIdentity. Exception activation
+    definitions, original throws and ordered rethrow histories retain that owner;
+    two modules' OriginId(1) values cannot alias in a runtime exception trace.
+    Diagnostic provenance does not determine execution scope. Activation
+    definitions and pending transfers separately carry PlanOwner; local region,
+    handler, type and target-block references resolve against its exact module,
+    method, body hash and schema. Closed MethodReference type arguments use that
+    execution module's intern table. A pending transfer's target is not inferred
+    from its possibly empty cleanup list. Each cleanup activation has its own
+    execution owner, and stale owners are rejected before resumption.
+    Plans cached outside a body carry PlanOwner (module, method, body hash and
+    schema); embedded plans inherit the containing body scope. A detached
+    suspension activation retains its logical exception phase independently of
+    its attachment state. Detach/attach tracks the same runtime activation ID;
+    neither the diagnostic origin nor the shared plan owner identifies an instance.
     Pre-Emit source plans use stable source type/method references and explicit
     source module/origin ownership. Import records exact carrier consumption and
     a source-type-to-local-ID remap; neither PDB proximity nor accidental numeric
@@ -119,8 +133,10 @@ contract assembly references only System.Runtime, System.Collections.Immutable
 and System.Collections; the React authoring class is absent from it.
 
 The complete sixteen-unit Contracts assembly exposes 802 public types. The
-consumer executed **72 explicit structural/protocol checks**: the twenty core
-checks below, fifty wire-contract checks and two binding-index checks. These
+consumer executed **86 explicit structural/protocol checks**: the twenty core
+checks below, fifty wire-contract checks, two binding-index checks and fourteen runtime
+origin/owner checks. The earlier 72-check observation preceded the runtime-origin
+amendment; its result does not substitute for rebuilding the amended assembly. These
 counts describe bounded schema/protocol observations, not compiler feature passes.
 
 | Check group | Actual observation |
@@ -137,6 +153,8 @@ counts describe bounded schema/protocol observations, not compiler feature passe
 | Delegate controls | Actual .NET closed-static delegates, including a null bound target, establish that a retained service can occupy parameter zero without an instance receiver; contradictory receiver/argument plans are rejected |
 | Reader and stream ownership | Independent copies, input leases, TrySkip versus final-only Skip, real final-block flags and explicit buffer-capacity/provider policy remain separate protocol fields |
 | Binding indexes | Read and write domains remain independent, and a readonly index has no write domain |
+| Runtime exception origins | Two activation definitions reuse local region/origin ID 1 while resolving different module documents; original throw and ordered rethrow owners survive roundtrip; unknown owner and missing local origin fail resolution |
+| Runtime execution owners | A shared diagnostic origin does not alias two execution owners; method/type and target block resolve by PlanOwner; unknown module/method, stale body and missing block fail resolution, including an empty cleanup list |
 
 The fixture validator checks those named structural cases only. It is not the
 complete future IR verifier. The producer is explicitly a contract fixture, not
@@ -177,15 +195,23 @@ both non-null and null bound parameter zero, constructor/factory/populate varian
 reference/polymorphism policies, arbitrary wire-name code units and reader leases.
 Roundtrip their closed variants and reject the stated invalid receiver, argument,
 metadata-order and lifetime combinations. Add two C07 index cases with an optional
-read and narrower write, and a readonly index. These comprise the final 72-check
-protocol corpus; later domain verifiers extend it without recounting it as generated
-user-code execution.
+read and narrower write, and a readonly index. For the fourteen C05 additions, construct
+RuntimeA and RuntimeB with equal local region/origin ID 1, serialize activation
+definitions and a dispatch containing an A throw followed by B/A rethrow origins,
+and resolve every qualified origin against its own module table. Reject an unknown
+load scope and origin 999 within an otherwise valid module. Then give two execution
+plans the same diagnostic origin, resolve each method/local type and block 1 by its
+explicit PlanOwner, and reject unknown module/method, stale body and block 999.
+Pending transfers must retain their owner even with no cleanup activations. These comprise the
+current 86-check protocol corpus; the additions test origin/execution ownership and do not
+claim a complete EH activation or dispatch implementation. Later domain verifiers
+extend the corpus without recounting it as generated user-code execution.
 
-## 6. Remaining integration work and acceptance
+## 6. Implementation handoff and acceptance
 
-Before final design closure, reconcile every owner packet and final write scope
-with this assembly layout, review complete declarations across domain boundaries,
-and keep the compiled units synchronized with the published code fences. A changed
+The final owner packets and write scopes use this assembly layout. Keep complete
+declarations reviewed across domain boundaries and compiled units synchronized
+with the published code fences through every subsequent amendment. A changed
 record invalidates the previous compilation observation until the affected
 producer/consumer build is rerun. Foundation acceptance must instantiate these
 units and the same fixtures, then add the full domain verifier implementations

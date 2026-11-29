@@ -107,6 +107,14 @@ equality; literal interning, first-insertion Intern behavior and native string
 boundaries follow JS-C05. Exact floating constants and bit-observable values retain
 their declared raw-bit policy, including NaN patterns; plain Number is not a
 universal identity/bit-preserving representation.
+R2-L17 confirms why the distinction is necessary: the current generated prototype
+still quiets two tested Single signaling-NaN patterns on direct roundtrip, while
+an isolated raw-bit model preserves copy/box/ref/negation and matches 550 .NET
+observations. The target retains the complete raw-bit obligation; the model is
+not credited as shared generated support. Exact mathematical helper selection,
+including fused versus unfused estimate operations, belongs to LibraryManifest
+and SemanticContent. Explicit FMA and BCL reduction order remain separately
+specified; neither ambient host hardware nor typed-array storage chooses them.
 
 The profile must model C# exception filters before unwind, completed-await
 synchronous continuation, iterator disposal, checked overflow, numeric conversions,

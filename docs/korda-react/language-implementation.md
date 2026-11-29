@@ -467,11 +467,31 @@ observations and three controlled suspension snapshots match .NET, and fifteen
 adversarial boundary inputs are rejected. The full fixtures, exact observations
 and remaining boundaries are in R2-L16 of the validation ledger.
 
-## 14. Current implementation work still open
+## 14. Floating negation and the raw-value boundary
+
+The R2-L17 source-port counterexample is repaired at the typed unary operator.
+Single/Double negation flips the sign, including zero and NaN. The experimental
+Number route emits true unary minus, with Single rounding, instead of `0-value`;
+integer checked/unchecked lowering remains separate. A raw-bit value negates by
+XOR with its width's sign mask and never enters Number merely to flip that bit.
+DS-38 records the same distinction in the pinned JIT implementation.
+
+The selected target representation carries width and exact bits through copies,
+fields/arrays, generic dictionaries, typed boxing and observable ref-unbox stores.
+Arithmetic/conversion is an explicit boundary with its own quieting, payload,
+rounding and invalid-result policy. Number erasure is permitted only after
+observability analysis; producer transport must retain exact words regardless.
+The isolated Single carrier experiment supplies a concrete 550-input model/oracle
+comparison. It does not retrofit the shared prototype: that prototype still fails
+two signaling-NaN direct-roundtrip cases. JS-NUMERICS must implement the carrier
+and JS-LOCATIONS must preserve it at storage/box/ref boundaries; the generated
+regressions remain mandatory acceptance rather than normalized NaN comparisons.
+
+## 15. Current implementation work still open
 
 The next increments must expand remaining compile-time/runtime rows, full layouts
 and suspension safety, custom builders/context, the remaining dynamic-library
-families, cross-module identity and canonical/IL verifier coverage. The bounded
+families, cross-module identity, exact floating storage and canonical/IL verifier coverage. The bounded
 canonical seam has now executed; it does not accept every opcode or region shape.
 Actual C# breakpoint/value/throw mapping and explicit generated-control attribution
 have separately passed the root-owned toolchain experiment; its ledger owns those

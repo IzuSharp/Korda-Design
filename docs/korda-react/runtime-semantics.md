@@ -2,7 +2,7 @@
 
 Status: proposed design, round-two candidate version 0.2.0; contract JS-C05. This is the runtime and
 semantic-lowering contract consumed by JS-C03. It is not a claim of completed
-production implementation. Source evidence DS-01 through DS-37 is defined in
+production implementation. Source evidence DS-01 through DS-38 is defined in
 [dotnet-sources.md](dotnet-sources.md); actual bounded results are in
 [semantic-validation.md](semantic-validation.md) and the separately attributed
 [round-two language ledger](language-validation-round2.md).
@@ -94,6 +94,27 @@ arbitrary operations. JS numeric import/export is value-level unless the boundar
 explicitly carries raw bits. The initial 6,225-case probe normalized all NaNs and
 does not establish this bit-level capability.
 
+R2-L17 makes the selected raw representation concrete for Single: retain immutable
+UInt32 payloads through locals, fields, arrays, generic copy and typed boxes;
+value-unbox copies the payload, while ref-unbox addresses its box slot. Negation
+flips only the sign bit and must not quiet a signaling NaN. Floating negation is
+therefore not subtraction from zero, as the pinned JIT sign-mask implementation
+also shows (DS-38). For the tested Linux/.NET 11 five binary operators, a NaN operand
+retains sign/payload with its quiet bit set; when both are NaN the tested oracle
+selects the left operand. Invalid non-NaN operations use the profile's selected
+NaN result. Keep this policy attached to exact operations and profile content;
+do not extrapolate it to conversions, all widths or other runtime profiles.
+
+An isolated RawSingle model matches 550 actual .NET observations, including
+copy/box/ref/negation and 420 arithmetic cases. It is a hand semantic model, not
+generated compiler support. The shared prototype's repaired floating unary
+operation passes 46 of 48 generated regression inputs; two Single signaling-NaN
+patterns already quiet on a direct BitConverter roundtrip, which passes six of
+eight inputs. That Number-carrier limitation remains a product acceptance failure.
+Plain Number erasure requires proof that the raw representation is unobservable;
+a passing value-only NaN comparison is insufficient. Full exact arithmetic and
+conversion cases remain JS-NUMERICS obligations, not excluded capabilities.
+
 For `int >>> count`, JavaScript's unsigned result must be normalized back to
 signed Int32; shifting a negative int by zero is a revealing case. Overloaded
 operators invoke the selected bound method and conversion sequence; emitting a
@@ -107,6 +128,29 @@ floating-to-integer edge behavior is runtime/profile dependent, so tests record
 the chosen .NET oracle instead of guessing from a JavaScript cast. JS BigInt to
 Number is only implicit inside a proven lossless conversion; public boundaries
 must declare possible precision loss or reject it.
+
+### Mathematical implementation profiles
+
+Explicit Math/MathF FusedMultiplyAdd has one final rounding. An exact software
+kernel decomposes IEEE significands/exponents, forms the exact BigInt product and
+aligned sum, then applies the required single rounding and special-value policy.
+An estimate operation such as Single/Vector128.MultiplyAddEstimate has a separately
+selected fused or unfused implementation. The named Linux reference profile can
+select the fused helper; an unfused profile rounds the Single product and then
+rounds the sum. LibraryManifest and SemanticContent include that exact helper's
+identity/content. Ambient JS CPU detection cannot silently change the choice.
+Reduction order, lane width and explicit FMA remain separate policy dimensions.
+
+The BCL [E17 source-port experiment](bcl-validation.md#bcl-r2-e17-compiled-complex-hypot-matrix-and-exact-fma)
+tests Complex/Hypot/matrix bodies and software FMA. Disabling the .NET oracle's
+hardware intrinsics or AVX changes 996 of 1,601 matrix-multiply inputs, while all
+10,592 explicit FMA observations remain unchanged. A separately selected unfused
+helper matches its no-hardware oracle. These observations prohibit treating
+`a*b+c` or Float32Array storage as a complete fusion/reduction policy. Hardware
+acceleration reports actual available execution capability; matching an emulated
+reference precision does not make it hardware accelerated. Platform libm-backed
+transcendentals retain per-function accuracy envelopes and tested special values;
+there is no blanket cross-platform bit-identity promise.
 
 ### Decimal implementation
 
@@ -578,6 +622,15 @@ ID, ProtectedBody/Filter/Catch/Finally/Fault phase and pending transfer. Reconne
 uses the current caller chain rather than reviving expired caller activations.
 The complete C05 declarations retain this distinction and use C03's exact
 MethodImplementation pairs for external value-type dispatch policies.
+Activation definitions and pending transfers also retain their exact execution
+PlanOwner. Local region/handler/type IDs, closed method arguments and transfer
+blocks resolve against that module/method/body hash/schema. Diagnostic
+QualifiedOrigin may point into another source module after inlining and cannot
+replace the execution owner. Throw/rethrow histories retain qualified diagnostic
+origins; cleanup IDs identify live runtime activations, each with its own owner.
+Detach/attach preserves the activation instance ID, and resumption rejects stale
+body owners. The separate fourteen ownership protocol checks do not prove a full
+EH runtime implementation.
 
 The BCL reduction schedule is separately observable from C# checked operators.
 For the pinned Linux .NET 11 oracle, Int32 Enumerable.Sum over a sufficiently long

@@ -2,8 +2,9 @@
 
 Direction: Korda-React-01. Contract baseline: proposed 0.1.0. Date: 2026-11-29.
 This record preserves the first-round review of bounded mechanisms. Round-two
-implementation-level research is now in progress; the earlier closure statements
-below apply only to that earlier review scope. They do not establish completion of
+implementation-level conclusions and review are recorded in
+[review-round2.md](review-round2.md); the earlier closure statements below apply
+only to that earlier review scope. They do not establish completion of
 the expanded generated-code, exact-member and compiled-contract mandate. Neither
 round authorizes product implementation or accepts the future product.
 

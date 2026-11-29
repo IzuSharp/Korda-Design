@@ -68,9 +68,10 @@ scenario and separately by input count.
 | R2-L14 | 9 / 9 | 18 / 770 | Actual Roslyn CallSite/Binder payloads; dynamic arithmetic/text/member calls, compile-time argument flags, overloads, named evaluation order, checked overflow, failures and polymorphic rule selection |
 | R2-L15 | 4 / 4 | 6 / 139 | Exact scalar/array/ReadOnlySpan String.Concat overloads, identity-sensitive empty fast paths, null-array failure and five-part interpolation-like concatenation |
 | R2-L16 | 4 / 18 | 9 / 247 input nodes; 337 canonical expressions | Independent public C03 region import, compiled verifier and C03-only static consumer; loops, refs, filters/finally, actual synthesized await state and effects; two Babel formatting variants |
+| R2-L17 | Separate regression/model lanes: 48 negation inputs, 8 direct roundtrips, 550 model inputs | Generated negation 6 / 90; roundtrip 1 / 4; isolated model has a separately emitted .NET oracle | Generated 46/48 and 6/8 per variant; two Single signaling-NaN losses remain in each lane. Isolated typed RawSingle model matches all 550 .NET observations; it is not generated compiler support |
 
 
-All listed inputs passed their stated two output variants against .NET, with zero remaining
+All R2-L01–L16 inputs passed their stated two output variants against .NET, with zero remaining
 active EH frames. Method counts include abstract declarations and compiler-generated methods in
 those assemblies, including bodies not reached by a particular scenario. They are not
 additional language feature counts. R2-L01–L15 total **120 distinct entry scenarios and 123 input cases per variant**.
@@ -79,6 +80,19 @@ The separately attributed canonical lane R2-L16 adds four source scenarios and
 optimization evidence. No scenario, metadata definition, assertion or input count
 is a language-feature or branch-coverage count. The earlier published 83/86 was
 the L01–L11 checkpoint, not a claim that the later runs had already happened.
+R2-L17 is an explicitly separate regression and representation experiment; its
+remaining generated failures are not included in that all-passing statement or
+the 120-scenario/123-input count.
+
+After the typed floating-negation correction, all 27 publications underlying
+R2-L01–L15 were regenerated and admitted at the same frozen lowerer
+SHA-256 `7b6a9e92bd7e8f642f8b44d7fa0433dea13f7d9934b6074959284bad89c60a48`.
+Their unchanged 123 inputs per variant passed with zero remaining EH frames.
+The runtime module remained
+`aef92a34e17304c63cf0e6fb33ea83781ebb4f735e1b788a0d2259c452cf7e93`.
+R2-L16 was separately reconstructed and reverified against the final amended
+Contracts assembly, then passed the same 18 inputs, three scheduler snapshots per
+variant and fifteen negative cases. Publication count is not scenario or feature count.
 
 R2-L04 consumes actual BCL owner bindings for comparer/StringBuilder members; an
 explicit helper binding is recorded independently from the generated source body.
@@ -430,14 +444,94 @@ irreducible/exception combinations and general module loading remain explicit
 implementation gates. The source plan/canonical algorithms are specified in
 [language-implementation.md](language-implementation.md).
 
-## 13. Outstanding coverage and next gates
+## 13. R2-L17: typed negation and raw floating-point storage
+
+The real source-port mathematical corpus exposed a general lowering error:
+floating IL `neg` had been emitted as `0 - value`. Positive zero consequently
+remained positive, and NaN sign/quieting behavior differed from true unary negation.
+The pinned x64 JIT source uses a sign-bit XOR for floating negation, DS-38.
+The shared lowerer now selects unary minus for Double, `fround(-value)` for its
+current Single Number representation, and retains the existing typed integer
+checked/unchecked paths. This repair changes the general typed operation, not
+the mathematical fixture or its oracle.
+
+The six actual C# negation methods use BitConverter to expose exact words. Fourteen
+patterns each for Single and Double cover both zeros, infinities, least subnormals,
+largest finite values, ±1, two quiet payloads and two signaling payloads. Five values
+each exercise checked and unchecked Int32/Int64 negation: minimum, maximum, -1, 0
+and 1. Before repair, ten of the 48 inputs failed in each output variant. After
+repair, 46 pass and the two Single signaling-NaN cases below still fail. All twenty
+integer controls pass, including checked minimum overflow. No NaN normalization
+is used in these bit observations.
+
+| Actual generated operation | .NET expected bits | Current generated bits | Classification |
+| --- | --- | --- | --- |
+| `-Single` from `00000000` | `80000000` | `80000000` | Repaired |
+| `-Double` from `0000000000000000` | `8000000000000000` | `8000000000000000` | Repaired |
+| `-Single` from `7fc01234` | `ffc01234` | `ffc01234` | Tested quiet payload/sign preserved |
+| `-Single` from `7f800001` | `ff800001` | `ffc00001` | Signaling state lost in current Number carrier |
+| `-Single` from `ff800001` | `7f800001` | `7fc00001` | Same representation gap |
+| Direct Single BitConverter roundtrip of `7f800001` / `ff800001`, with no negation | Original inputs unchanged | `7fc00001` / `ffc00001` | Independent control isolates prior representation loss |
+
+The one-method direct-roundtrip control has eight inputs: both zeros, infinities,
+quiet NaNs `7fc01234`/`ffc05678` and signaling NaNs `7f800001`/`ff800001`.
+Six pass and two fail in both generated variants. This prevents attributing a
+preexisting Number conversion loss to the repaired unary operation. The current
+experimental Number implementation does not satisfy the target's complete raw-bit
+obligation. The passing Double patterns also do not prove portable preservation
+through every ECMAScript operation or host.
+
+### Isolated RawSingle representation experiment
+
+The selected C01/C05 design already requires raw-bit values where bit observations
+are possible. A separate, explicitly manual model now exercises that choice
+against an actual emitted .NET source oracle. It keeps an immutable UInt32 payload
+for Single and never sends copy, field/array storage, boxing, unboxing or negation
+through Number. Copy preserves the bits; negation XORs `80000000`; a box has distinct
+managed identity and a typed payload; value-unbox copies it, while ref-unbox exposes
+the box's payload location. Null and wrong-type unbox have distinct exceptions.
+
+For the tested Linux/.NET 11 arithmetic profile, an input NaN is quieted by setting
+`00400000` while retaining sign/payload. If both operands are NaN, the left operand
+wins for each tested operator; otherwise the NaN operand wins. Non-NaN invalid
+arithmetic returns the profile's `ffc00000`. Only the selected finite arithmetic
+path converts to Number and rounds its result to binary32. This is a named-profile
+algorithm, not a claim that NaN propagation is universally fixed across runtimes.
+
+The complete 550-input construction is reproducible:
+
+| Group | Inputs and expected observation |
+| --- | --- |
+| Eight storage/identity operations × 16 patterns = 128 | Roundtrip; Copy through local, field and array; GenericCopy; Box/value-unbox; BoxIdentity; Negate; BoxCopy mutation; UnboxRef mutation |
+| Five binary operators × 84 operand pairs = 420 | `+`, `-`, `*`, `/`, `%`; 12 pairs place each of six NaNs beside +1 in either order, 36 pairs cross six finite zero/unit/subnormal values, and 36 pairs cross the six NaNs |
+| Two invalid unbox operations | Double box to Single throws InvalidCastException; null to Single throws NullReferenceException |
+
+The sixteen storage patterns are `00000000`, `80000000`, `7f800000`, `ff800000`,
+`00000001`, `80000001`, `7f7fffff`, `ff7fffff`, `3f800000`, `bf800000`,
+`7fc01234`, `ffc05678`, `7f800001`, `ff800001`, `7f812345`, `ff812345`.
+The finite arithmetic set is ±0, ±1 and ±least-subnormal; the NaN set is the final
+six patterns. Box identity observes separate boxes unequal by reference, an alias
+equal, and the original managed Single type. Unboxed-copy mutation leaves the box
+unchanged; ref-unbox mutation changes the box and leaves the original unboxed value
+unchanged. All 550 actual .NET comparisons pass. The 180 both-NaN comparisons
+establish the stated left-operand selection only for these five operations and
+patterns on the named oracle.
+
+This model proves a concrete representation mechanism, not a completed shared
+compiler retrofit. Full Single/Double/Half transport, conversions, all arithmetic
+special values and flow analysis still require the JS-NUMERICS/JS-LOCATIONS gates.
+The generated failing cases remain permanent expected-to-pass product obligations;
+they cannot be normalized away, replaced by this manual model, or declared unsupported.
+
+## 14. Outstanding coverage and next gates
 
 The historical matrix remains the source of individual feature obligations.
 This ledger does not mark an entire family complete because one scenario passed.
 The generated, compile-time, canonical and library increments close only their
 named subsets. Additional stable rows, custom builders/context scheduling, full
 dynamic/expression/reflection behavior, complete canonical/IL verification and
-cross-module identity remain active work. Native presence has a bounded generated
+cross-module identity and the exact floating representation gap above remain
+active work. Native presence has a bounded generated
 marker experiment; source-level maps have a separate debugger experiment. Neither
 claim extends automatically to untested source shapes or modules.
 

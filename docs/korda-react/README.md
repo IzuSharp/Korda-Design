@@ -5,9 +5,10 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: round-two implementation-level research and local validation in progress;
-contracts remain proposed 0.1.0 until the revised boundary review. The first-round
-review is retained as historical evidence, not completion of the expanded mandate.
+Status: round-two proposed design and bounded implementation-level validation.
+The complete compiled declarations are candidate 0.2.0 in
+[public-contracts.md](public-contracts.md), with implementation owners and acceptance
+gates in the matching Plan. The first-round review is retained as historical evidence.
 The product is not implemented or accepted by these documents, and product execution
 is not authorized. Historical database/ORM contracts and acceptance remain intact.
 
@@ -21,6 +22,23 @@ real npm/Props consumers, compiled shared contracts and implementation packets.
 An inventory entry, a proposed acceptance case and an input-permutation assertion
 are never counted as separate implemented features. Source compilation, algorithm
 ports, manual models and unverified rows keep distinct evidence states.
+
+## Round-two implementation-level increments
+
+| Area | Concrete design and actual evidence |
+| --- | --- |
+| Shared public declarations | [Compiled contract index](public-contracts.md), [core](public-contracts-core.md), [backend](public-contracts-backend.md), [ecosystem](public-contracts-ecosystem.md) |
+| Actual C# compilation | [Implementation](language-implementation.md), [attributable language/diagnostic corpus](language-validation-round2.md) |
+| Compatible standard library | [Exact member index](bcl-members.md), [source algorithms and representations](bcl-implementation.md), [bounded generated/model evidence](bcl-validation.md) |
+| TS/npm/Props and exports | [Implementation](interop-implementation.md), [independent import/export/runtime evidence](npm-round2-validation.md) |
+| Code First and JSON | [Materialization/reader/async implementation](full-stack-implementation.md), [generated and algorithm evidence](full-stack-validation-round2.md) |
+| Original-source debugging | [Actual C# maps and Node Inspector](toolchain-validation-round2.md) |
+
+These records specify the selected mechanisms and their actual finite evidence.
+Unimplemented product branches retain explicit owners, source algorithms and
+acceptance tests. A bounded source port or semantic model does not mark an entire
+capability family implemented. [Round-two review](review-round2.md) records the
+independent corrections and the research/product boundary.
 
 ## Start with the target and architecture
 
@@ -87,8 +105,9 @@ are deliberately excluded from this repository.
 
 ## Review, Plan and authority
 
-[review.md](review.md) records independent review scope, concrete findings and fixes,
-evidence limits and research acceptance gates. The corresponding independent Plan
+[review-round2.md](review-round2.md) records current independent review scope,
+concrete findings and fixes, evidence limits and delivery gates;
+[review.md](review.md) preserves the first-round review. The corresponding independent Plan
 lives under [IzuSharp/Plan/docs/korda-react](https://github.com/IzuSharp/Plan/tree/task/Korda-React-01/docs/korda-react).
 Its graph and packets pin one exact reviewed Design commit and distinguish
 start dependencies from real acceptance dependencies.

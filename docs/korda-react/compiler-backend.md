@@ -440,6 +440,13 @@ stale overload binding, metadata or type initialization.
 
 ## 8. Source maps and debugging seam
 
+JS-JS-AST preserves node origins under each EmissionUnit's module and origin table.
+JS-SOURCE-MAPS is the single algorithm owner for document resolution, UTF-16
+coordinate projection, generated map regions and composition. The downstream
+map/build join supplies those source locations to the actual printer; the AST
+builder does not maintain a second coordinate projector or require a reverse
+dependency on the source-map implementation for its own structural acceptance.
+
 Original C# locations come from the relevant `EmissionUnit`'s JS-C03 origins. The selected frontend retains exact source-plan identity separately from Portable PDB sequence points; a sequence point alone is not a unique join key for native presence/Props semantics. Convert UTF-16 offsets to one-based
 lines and zero-based columns for Babel; preserve exact source paths relative to
 the project root. Map generated expressions/statements to useful original spans.
@@ -450,7 +457,7 @@ Use ordinary source-map v3 output with range extensions disabled by default.
 Development builds can embed source content. Production source embedding is an
 explicit build option. Runtime/vendor source entries can be placed on an ignore
 list. Stable project-relative paths and path remapping make builds reproducible
-across worktrees and operating systems.
+across Linux worktrees and build hosts.
 
 Babel's input-map composition was verified through a CommonJS transform in
 KV-10. The independent Vite/Chromium follow-up retained the original C# throw

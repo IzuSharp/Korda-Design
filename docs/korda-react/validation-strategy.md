@@ -1,6 +1,9 @@
 # Conformance, integration and performance contract
 
-Status: proposed **JS-C13 version 0.1.0**, Korda-React-01.
+Status: proposed **JS-C13 candidate version 0.2.0**, Korda-React-01.
+Complete canonical declarations are in
+[public-contracts-ecosystem.md](public-contracts-ecosystem.md); domain fixtures
+consume that protocol rather than defining a parallel report schema.
 The research records bounded evidence; future implementation acceptance requires
 maintained product suites. Green document CI, fixture counts and successful React
 rendering are not substitutes for language or runtime conformance.
@@ -43,7 +46,14 @@ io-host, math, bcl, portable-il, dynamic, language, ir, lowering,
 module-link, dce, js-ast, emitter, incremental, interop, ts-extract, binding-ir,
 binding-generator, dom, node, react, react-ecosystem, wire-model, wire-codecs,
 client, server, shared, build, vite, debug, packages, integration, performance
-and acceptance suites.
+and acceptance suites. Round-two owner splits additionally register static-il-import,
+type-dispatch, closures-delegates, memory-spans, tasks-cancellation,
+metadata-reflection, expression-trees, dynamic-binder, sequence-collections,
+hash-collections, ordered-collections, persistent-collections,
+concurrent-collections, linq, unicode, encoding, calendar, collation,
+regex-parser, regex-engine, binding-projection, react-lowering, npm-conformance,
+json-reader, json-writer, wire-materialization and source-maps. The final pinned
+Plan packets define each suite's ownership and actual dependency gates.
 `--suite all` expands an explicit suite registry; it does not discover arbitrary
 scripts and execute them. `--profile Browser|Node|Portable` restricts host lanes.
 The runner rejects unknown options, unavailable required tools and empty suites.
@@ -107,8 +117,15 @@ The present local evidence includes actual source-to-IR numeric cases, decimal
 and semantic models, Kotlin compiler/KLIB/stdlib/import/export tests, actual
 TS Checker and declaration consumers, compiled C# Props, real React/npm behavior,
 wire codecs, Native AOT servers, shared business rules and real browser tooling.
-Their precise counts and limits remain in semantic-validation.md,
-kotlin-validation.md, npm-validation.md and full-stack-validation.md.
+Their first-round counts and limits remain in semantic-validation.md,
+kotlin-validation.md, npm-validation.md and full-stack-validation.md. The separate
+round-two records are [language](language-validation-round2.md),
+[BCL](bcl-validation.md), [npm/Props/exports](npm-round2-validation.md),
+[Full Stack](full-stack-validation-round2.md) and
+[source debugging](toolchain-validation-round2.md). These ledgers separate source
+scenarios, inputs, emitted variants, host executions, exact members, attempted
+invocations and asserted behavior. A current-provider rebuild is required before
+old output can be reused as evidence after a semantic/provider change.
 
 Research model tests are useful design evidence. Product acceptance migrates them
 into actual compiled public-path fixtures. It does not relabel a hand-lowered

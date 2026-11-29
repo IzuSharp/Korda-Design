@@ -1,7 +1,7 @@
 # Kotlin/JS and JavaScript backend source map
 
 Status: research conclusions for Korda-React-01; implementation contracts are
-proposed version 0.1.0. This is a map of inspected implementation and selected
+proposed candidate version 0.2.0. This is a map of inspected implementation and selected
 executed fixtures, not a claim that Korda already implements these capabilities.
 The capability inventory is [kotlin-parity.md](kotlin-parity.md), the actual
 experiments are [kotlin-validation.md](kotlin-validation.md), and the proposed

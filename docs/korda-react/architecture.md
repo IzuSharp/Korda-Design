@@ -203,8 +203,9 @@ semantic models, source inspection and design inference. Exact results are in
 the domain validation records. First-round independent review found and drove
 fixes to generator staging, optional Props, identity, EH host boundaries and
 numeric wire behavior; [review.md](review.md) preserves that bounded review.
-The expanded second round requires fresh generated-code evidence and complete
-implementation contracts before it can claim closure.
+The [second-round review](review-round2.md) records actual generated-code and
+source-port increments, complete compiled implementation contracts and remaining
+product acceptance boundaries.
 
 Linux is the only current operating-system target. Other operating-system ports
 are not current work or acceptance prerequisites. Linux-hosted browser and Node

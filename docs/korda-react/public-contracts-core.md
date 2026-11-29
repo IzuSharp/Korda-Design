@@ -755,18 +755,22 @@ public enum HandlerKind { TypedCatch, Filter, AsyncCompletion }
 public enum SearchBarrierKind { Filter, ForeignCall, ForeignEntry }
 public sealed record RuntimeHandler(HandlerId Id, HandlerKind Kind, TypeId? ExceptionType,
     MethodReference? Filter, MethodReference Body);
-public sealed record ExceptionActivationDefinition(ExceptionRegionId Region,
+// Owner scopes local region/handler/type IDs and closed MethodReference arguments.
+// Origin is diagnostic provenance and may belong to a different module after inlining.
+public sealed record ExceptionActivationDefinition(PlanOwner Owner, ExceptionRegionId Region,
     ImmutableArray<RuntimeHandler> Handlers, MethodReference? Finally,
-    MethodReference? Fault, OriginId Origin);
+    MethodReference? Fault, QualifiedOrigin Origin);
 public sealed record ExceptionActivationState(ExceptionActivationId Id,
     ExceptionActivationId? Parent, ExceptionActivationDefinition Definition,
     ExceptionActivationPhase Phase, ExceptionActivationAttachment Attachment, RuntimeObjectHandle? Frame,
     DispatchTokenId? SelectedTransfer);
 public sealed record ExceptionDispatchState(DispatchTokenId Id,
     RuntimeObjectHandle Exception, ExceptionActivationId? SelectedActivation,
-    HandlerId? SelectedHandler, OriginId ThrowOrigin,
-    ImmutableArray<OriginId> RethrowHistory);
-public sealed record PendingTransfer(BlockId? Target, RuntimeObjectHandle? ReturnValue,
+    HandlerId? SelectedHandler, QualifiedOrigin ThrowOrigin,
+    ImmutableArray<QualifiedOrigin> RethrowHistory);
+// Target is local to Owner's exact method/body/schema, independently of cleanup frames.
+// Each Cleanup activation resolves its own definition owner. Resumption rejects stale owners.
+public sealed record PendingTransfer(PlanOwner Owner, BlockId? Target, RuntimeObjectHandle? ReturnValue,
     ExceptionDispatchState? Exception, ImmutableArray<ExceptionActivationId> Cleanup);
 // Suspension detaches only the current MoveNext segment. It preserves logical IDs,
 // Phase, SelectedTransfer, and cleanup state. Resume reconnects Parent to the

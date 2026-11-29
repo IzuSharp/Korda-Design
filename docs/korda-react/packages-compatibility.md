@@ -1,6 +1,6 @@
 # Package compatibility, source reuse and maintenance
 
-Status: proposed **JS-C14 / JS-C15, version 0.1.0** for Korda-React-01.
+Status: proposed **JS-C14 / JS-C15, candidate version 0.2.0** for Korda-React-01.
 Package names below are the intended product layout, not a claim that these
 packages have already been published. This direction is independent of historical
 Korda and ORM release/acceptance records.
@@ -75,6 +75,14 @@ This uses ordinary managed calls, never a native import or foreign-entry wrapper
 A matching facade assembly supplies C# binding, while the semantic artifact
 supplies implementation. Both share a contract identity. The linker rejects a
 metadata/implementation mismatch before running the app.
+
+Version ranges are ecosystem-specific expressions with the exact parser package,
+version/content and prerelease policy in the canonical JS-C14 declaration. Do not
+flatten a union into one minimum/maximum interval. A local check using actual
+npm-semver 6.3.2 and RTK's peer expression `^7.2.1 || ^8.1.3 || ^9.0.0` accepted
+7.2.1, 8.1.3 and 9.0.0, and rejected 8.0.0, 9.1.0-beta.1 and 10.0.0. This is one
+range-algorithm counterexample, not package-wide compatibility acceptance. NuGet
+ranges use the independently pinned NuGet parser rules.
 
 ## 3. .NET and npm compatibility categories
 

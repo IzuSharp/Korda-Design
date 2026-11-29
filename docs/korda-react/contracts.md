@@ -86,6 +86,7 @@ trace where relevant. Proposed families are:
 | KJSBE0001–0008 | JS-C04 backend/link/reachability/cache failures |
 | KJSI1000–1299 / KJSX1000–1099 | JS import/conversion and JS/TS export failures |
 | KJSB1000–1499 | Checker extraction, graph, projection and package generation |
+| KJSB2100–3299 | BCL algorithm diagnostics in the disjoint owner ranges below; ordinary invalid API arguments retain managed exceptions |
 | KJSH1000–1099 | Host capability/profile failures |
 | KJSR1001–1501 | Invalid component/Props representation or lowering |
 | KJSWIRE0001–0005 | Wire extraction/schema/converter/compatibility failures |
@@ -96,6 +97,14 @@ Prefix allocations are distinct even where numeric portions coincide. A prototyp
 error label such as JS1001 or JS1101 is not an independently released diagnostic
 registry. Exact owner codes are frozen in implementation without changing the
 meaning of the named failure or colliding with another owner.
+
+The BCL child ranges are fixed separately from binding-generation diagnostics:
+2100–2199 sequence collections, 2200–2299 hash collections, 2300–2399 ordered
+collections, 2400–2499 persistent collections, 2500–2599 concurrent collections,
+2600–2699 LINQ, 2700–2799 Unicode, 2800–2899 encoding, 2900–2999 calendar,
+3000–3099 Regex parser, 3100–3199 Regex engine and 3200–3299 collation.
+Their packets define the named failures; consumers can report an owner's code
+without creating a second code definition.
 
 Unknown semantic operations, unresolved symbols, unsupported boundary shapes,
 missing helpers and incompatible schemas fail before artifact publication.
@@ -110,6 +119,6 @@ carries the same pin; the graph is the machine-readable authority for direction,
 status, start/acceptance dependencies and packet ownership. All future tasks
 remain planned_candidate with implementation_authorized false in this study.
 
-The proposed 0.1.0 version may be accepted as a research/design baseline while the
+The proposed 0.2.0 version may be accepted as a research/design baseline while the
 product remains unimplemented. Subsequent product execution or a contract revision
 requires its own explicit authority and evidence; document CI cannot grant it.
