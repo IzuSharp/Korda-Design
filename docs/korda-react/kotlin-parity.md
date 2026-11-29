@@ -339,3 +339,106 @@ later requires all of the following independently:
 
 No single React render, arithmetic benchmark, `.d.mts` file, or document-CI
 success is sufficient to mark this matrix complete.
+
+## 10. Round-three evidence joined to the same sixty baseline rows
+
+This is an additional evidence join, not a new scope or a replacement for the
+Kotlin source study. It contains each of the twenty language, fourteen library,
+twelve boundary and fourteen ecosystem IDs exactly once. The historical
+round-two join remains in section 7. A generated-associated language row and an
+exact BCL member join are different measurements; neither accepts a whole family.
+
+The current sources for this join are
+[language-validation-round3.md](language-validation-round3.md),
+[bcl-validation-round3.md](bcl-validation-round3.md),
+[npm-round3-validation.md](npm-round3-validation.md),
+[full-stack-validation-round3.md](full-stack-validation-round3.md) and
+[toolchain-validation-round3.md](toolchain-validation-round3.md).
+Their source revisions, ordinary/optimized distinctions and host boundaries
+apply to every row below. No experiment is counted again merely because it
+supports several capabilities.
+
+### Language rows
+
+| ID | Actual round-three evidence association | Boundary still requiring distinct evidence |
+| --- | --- | --- |
+| KP-L01 | Actual shared compiler repairs the original Single controls and executes the 550-input carrier corpus, 2,947 cross-width inputs and 927 conversion inputs; BCL E03/E06 add compiled Decimal/BigInteger algorithms | Each numeric operator, raw-bit operation and conversion retains its exact assertion domain; family-wide conformance is not inferred |
+| KP-L02 | Additional generated source cases exercise nullability, lifted/value behavior and conditional control; N03 checks absent/undefined/null projection and tuple optionality | Native presence and managed nullable values remain separate representations; all null-flow combinations are not one accepted feature |
+| KP-L03 | Modern generated cases and actual cross-module TG05 cover inherited/interface/virtual dispatch and shared identity | Every default/static interface/variance interaction still follows its exact language row and generic context |
+| KP-L04 | Generated initializer/required/partial cases and TG05 independently scoped module initializers execute; E03 retains original service construction state | Module initialization is not a substitute for every recursive/faulting generic type initializer policy |
+| KP-L05 | Shared caller/callee generic-context and EH-context repairs execute; TG05 tests generic statics, generic interfaces, inherited refs and struct copies across PEs | Public-C03 generic-owner/substitution integration and all open/closed reflection contexts remain separately reviewed |
+| KP-L06 | Real binding/Emit diagnostics and supplemental lexical/name tests use official Roslyn; N07 calls actual selected React Router imports | C# binding reuse does not establish every JS export overload dispatcher or named/default boundary |
+| KP-L07 | Actual closure/delegate bodies execute in E01–03 and TG05; TG07 inspects the same captured cell changing at real pauses | Complete multicast/event/callback lifetime combinations retain their own corpus |
+| KP-L08 | Generated local-function/generic cases remain associated; TG08 proves private-body dependency invalidation and bounded backend reuse | No new claim of whole-program inlining or reified JavaScript export follows from backend cache results |
+| KP-L09 | Modern and supplemental generated cases execute extension forms, indexers, operators and conversions with selected official diagnostics | Receiver order, ref mutation and every checked/custom operator combination remain explicit semantic obligations |
+| KP-L10 | Official Roslyn-generated record/tuple/anonymous forms remain in the expanded executable inventory; N03 adds real C# tuple projection | TS tuple carriers and managed ValueTuple copies are separate boundaries; all record-inheritance combinations are not accepted by a tuple test |
+| KP-L11 | Additional lifetime/layout cases and TG05 observe mutable/nested generic struct copy, boxing and retained reference fields | All unsafe layout/alignment and readonly defensive-copy contexts retain independent checks |
+| KP-L12 | Expanded real-source corpus includes modern union/pattern/enum behavior and binding negatives | Ordinary managed unions do not become native TS unions implicitly; exhaustiveness and getter-order branches remain explicit |
+| KP-L13 | Actual generated control-flow cases and public-C03 integrated region execution extend prior evidence; malformed PE controls exercise stack/control admission | C03 admission defects discovered by independent mutation review must be repaired; executable positives alone do not accept a verifier |
+| KP-L14 | Custom builder/context and native-boundary N04 extend real filter/finally/reentry behavior; TG05 fixes derived-exception construction across assemblies | Arbitrary foreign errors, async disposal and every filter/unwind composition keep their exact scope |
+| KP-L15 | Custom async builders and logical context execute in the shared chain; N02/N08 exercise Task-backed real Hooks, Suspense and stream lifecycles | React stream abort plus an owned gate is not arbitrary Task cancellation; complete scheduler/context behavior remains distinct |
+| KP-L16 | Expanded generated iterators/async iterators, E07 real LINQ enumeration and TG07 paused iterator storage execute | Native iterable adapters and managed async cancellation/disposal are not interchangeable claims |
+| KP-L17 | Stateful multicast callbacks, retained converters and reentrant factories execute in E01–03; N06/N08 test real callback/ref cleanup | All managed delegate equality/removal and cross-host lifetime policies remain individually testable |
+| KP-L18 | Actual PIA/NoPIA metadata and Linux identity checks extend the reflection evidence; existing dynamic/expression lanes are retained | Linux CLR's disabled cross-identity equivalence does not validate Korda's portable enabled-equivalence path; broader dynamic/runtime-created types remain active work |
+| KP-L19 | Additional fixed-buffer, cpblk and ref/location cases execute; N05 runs actual workers, transferable buffers and shared atomics | Process addresses and arbitrary CLR object sharing are not browser capabilities; TypedReference/managed __arglist in CB-23 still has projection-only evidence, and typed arena/cross-worker lifetimes remain explicit |
+| KP-L20 | The 193-row inventory now has no wholly unassociated row; all 24 supplements have an evidence association, with two deliberately projection-only; actual generator/MSBuild sequences execute | Association categories are not full-feature acceptance. Compile-only/version-negative rows and remaining semantic branches keep their own status |
+
+### Managed-library rows
+
+| ID | Actual round-three evidence association | Boundary still requiring distinct evidence |
+| --- | --- | --- |
+| KP-S01 | Exact scalar comparison/parsing calls, cross-module type identity and E06 generic math execute | Equals, comparer, identity, hash and ordering remain different contracts; 195 joined declarations are not 11,076 accepted declarations |
+| KP-S02 | Existing collection evidence is retained; E07 source closure executes actual Lookup/grouping/join structures and null/disposal traces | Wider List/Dictionary/set bulk, mutation, aliasing and concurrent collection branches remain active |
+| KP-S03 | E07 has 994 per-variant inputs, including 22 adapted official methods, 105 upstream assertions and independent callback/disposal/null-order checks | Other ordering, set and reduction source closures require their own exact public tests |
+| KP-S04 | Generated array/ref/fixed-buffer paths and N05 ArrayBuffer transfer/SAB sharing execute | Managed covariance/bounds/copy semantics do not automatically inherit JS typed-array behavior |
+| KP-S05 | E01 ordinal/parsing, E04 text-to-CE/key, E05 search and E08 actual CompareInfo facades execute against fixed native/official expectations | Culture formatting, calendars, all string/builders and all locale/data versions remain member-specific |
+| KP-S06 | E10 executes 2,242 inputs through real public Regex/capture/collection/split source and exact native slots | Replacement/Result, complete timeout/resource behavior and other Regex engines remain active beyond this matching/split profile |
+| KP-S07 | E02 rechecks 52,243 mathematical and 12,193 selected unfused-estimate inputs per variant after raw-carrier changes; E03/E06 add exact numeric algorithms | Random/crypto profiles, untested overloads and all NaN payload behavior are separate from these numerical comparisons |
+| KP-S08 | Prior DateTime/TimeSpan/Guid evidence and fixed algorithm routes are retained | No new round-three whole-date/parser/timezone acceptance is inferred from collation or browser clock use |
+| KP-S09 | E09 executes 605 UTF-8 Decoder inputs per variant with cross-block state, fallback, overflow, Reset and official method assertions | Encoder state, other encoding families, Base64/hex and all span overloads retain separate exact closure |
+| KP-S10 | Custom builder/context source cases and actual Promise/Task Hook/stream boundaries extend async-library evidence | Structured concurrency, arbitrary scheduler and cancellation races are not accepted by a Promise bridge |
+| KP-S11 | E02/E03 compiled factories preserve cached exception identity and both reentrant terminal orders; N04 preserves foreign error values | The measured same-agent resolution policy is not every Lazy mode or a multi-worker shared-object policy |
+| KP-S12 | Actual assembly/MVID/token extraction and cross-module identity supplement retained metadata experiments | Full reflection retention, dynamic binder and separately loaded Portable IL remain independent modules |
+| KP-S13 | E01–03 compare real official STJ with generated .NET and JS; E03 uses actual separate Services/Bridge/Codecs/App PEs | Arbitrary runtime modifier introspection and all serializer format/policy families are not established by 38 stateful scenarios |
+| KP-S14 | N05 executes Node worker_threads and Chromium DedicatedWorker cloning, transfer and shared-memory cases with positive/negative profiles | Native filesystem/process services stay Node/host-specific; ordinary managed Tasks are not structured-clone objects |
+
+### Native-import and export rows
+
+| ID | Actual round-three evidence association | Boundary still requiring distinct evidence |
+| --- | --- | --- |
+| KP-I01 | N07 resolves actual type-only aliases through Checker and calls bare-package React Router exports from compiled C# | Named/default/namespace/side-effect imports still retain distinct binding kinds and package conditions |
+| KP-I02 | N03/N06/N08 execute typed tuple/object consumers, real component/ref handles and package lifecycle methods | Structural views do not establish native constructor identity or every detached receiver/accessor case |
+| KP-I03 | N03 complex types, N07 aliases and N09 public-C07 producer/consumer execution extend automatic projection | N09 now specifically rejects four malformed shapes and preserves predicate/module-export identity in the six original review inputs; general TS assignability remains separate |
+| KP-I04 | N04 executes 29 generated/native fault/reentry observations per variant; N08 runs real Tasks, Hooks and streaming boundaries | Callback identity, raw thrown values and Promise fault propagation each keep their own ABI rules |
+| KP-I05 | N03/N09 use explicit checked finite-shape/union projections and preserve explicit upstream any | Unknown shapes cannot silently become any; a finite guard is not a general runtime TypeScript checker |
+| KP-I06 | The existing 17-scenario ordinary/optimized export corpus is retained | N07 import success does not add a new export scenario or accept every class/function export shape |
+| KP-I07 | Existing generic/export and TS consumer results remain the evidence | New internal generic calls and N09 closed projections do not prove arbitrary generic/reified export |
+| KP-I08 | Raw integer/floating and tuple carrier tests improve internal/boundary mechanisms | No additional blanket Long/value/special-type export acceptance is inferred; exact existing export profiles remain |
+| KP-I09 | Actual Task/Promise imports and lifecycle use are extended in N02/N04/N08 | Those imports are not a new suspend/async export corpus; the prior export lane retains its own scope |
+| KP-I10 | N03 executes optional/rest/readonly tuple paths; N05 proves buffer transfer ownership | Tuples, managed collections, JS arrays, native Iterable and transferable buffers are separate conversion policies |
+| KP-I11 | N03/N07/N09 produce and compile typed C# binding facades; prior strict TS6/TS7 export consumers remain | Binding extraction/facades are not new TypeScript declaration-export validation; both directions stay separately measured |
+| KP-I12 | Existing exported-interface constraints remain; worker/native object boundaries are explicitly checked | No new claim of complete well-known-symbol or host-implemented managed-interface export follows from this round |
+
+### Product and toolchain rows
+
+| ID | Actual round-three evidence association | Boundary still requiring distinct evidence |
+| --- | --- | --- |
+| KP-E01 | Expanded real C# → official Emit → verified static IL → owned typed representation → ordinary/optimized JS corpus, plus independently consumed public C03 | Generic C03 integration and review-discovered malformed-record rejection remain active; the research backend is not a shipped compiler |
+| KP-E02 | Mature Decimal, BigInteger, ICU search/CompareInfo, LINQ and UTF-8 state algorithms now execute through generated callers | Exact selected joins, required target inventory and historical registrations remain separate totals |
+| KP-E03 | Actual Checker aliases and public C07 graph feed the same facade generator and compiled package consumers in N07/N09 | Independent Type/Signature/Scope recomputation and eleven identity controls now pass, with a real twelve-export/two-module Checker corpus; open/symbolic scope and general projection remain separate |
+| KP-E04 | Existing package architecture and direct-package consumers remain the basis | Normal local NuGet/npm packing, restore/install and independent binding-package consumption still need their own recorded integration |
+| KP-E05 | N01 safe React Compiler regions, N02 current APIs and N08 Hooks/ref/stream controls use actual official React | Opaque-wrapper unsafe optimization remains rejected; one declarative typed Props API is retained |
+| KP-E06 | N06 actual Zustand/router/form/Dialog lifecycle and N08 hydration/store/ref/optimistic checks execute | Application adapters, automatic bindings and framework protocols retain separate scopes |
+| KP-E07 | N05 actual Node and browser worker hosts, package/runtime conditions and forbidden clone/profile controls execute | Node native modules and OS services remain capability-specific; no browser equivalence is assumed |
+| KP-E08 | E03 shares unchanged DTO/service/converter bodies across original STJ, generated .NET and linked JS assemblies | This is compatible shared code, not automatic admission of arbitrary server dependencies |
+| KP-E09 | E02/E03 extend effective metadata, retained state, lazy factories, error identity and generated cross-module codecs | All remaining serializer policies, client/server transport formats and arbitrary modifiers retain their own acceptance |
+| KP-E10 | TG05 independently compiles ten PEs; E03 independently compiles four service/codec PEs and validates negative joins | One linked static JS module is not independent ESM chunk loading or every multi-load-scope policy |
+| KP-E11 | TG06 real MSBuild invalidation plus TG08 measured backend reuse, corruption recovery and concurrent publication execute | Frontend/public-C03 caching, all invalidation categories and watcher coalescing remain separately owned |
+| KP-E12 | N01 safe React optimization, TG05 implicit async/module roots and E03 exact native selection before DCE are tested | No optimization may drop observable semantics; these results do not establish all inlining/DCE or performance budgets |
+| KP-E13 | TG07 actual PE/PDB matching, Vite composition and five storage classes pass 30 breakpoint checks/60 pauses on each host | Complete IDE expression evaluation, all optimized locals and every debug policy require distinct work |
+| KP-E14 | TG06–08 exercise local MSBuild, Node, actual Vite/Chromium, clean-equivalent results and durable generation publication | Local package installation, end-to-end SDK/watch workflows and final product acceptance remain open; no deployment is authorized here |
+
+The row join is complete as an inventory operation. Product/research acceptance
+is still open wherever the linked ledgers identify an unresolved technical or
+validation branch. No capability is removed because Kotlin lacks it, and no
+unfinished C# obligation is converted into a host impossibility.

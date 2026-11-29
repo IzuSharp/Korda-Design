@@ -313,3 +313,35 @@ implement the actual portal, Escape handling and focus restoration. The generate
 consumer and independent direct-package control execute those algorithms; no
 selected runtime method is replaced with a handwritten state machine. These are
 package behavior tests, not runs of the upstream packages' complete harnesses.
+
+R3-N08 reads the same pinned React tree's
+`ReactHooksWithNoopRenderer-test.js` imperative-handle cases for unchanged and
+changed dependencies, and `ReactAsyncActions-test.js`'s custom optimistic reducer
+inside an async transition. Generated C# and independent native components adapt
+those questions into actual Chromium observations. ReactDOMUseId and the
+installed Fizz server/browser implementations supply the server/client ID,
+Suspense stream and hydration context. The suite executes the installed
+renderToPipeableStream and renderToReadableStream, including controlled failure
+and abort; it does not claim a port of Fizz or execution of all upstream tests.
+
+
+R3-N09 uses the same installed TypeScript 6.0.3 implementation and React Router
+8.5.3 declarations/runtime. The canonical producer records the provider entry's
+actual file hash, package integrity, parsed options and 245 actual input hashes.
+It serializes the existing public C07 declarations, and a separately compiled
+.NET consumer references the actual Contracts assembly. The targeted declarations,
+36 corrupted protocol inputs, source perturbations, relocation and generated C#
+checks are authored research fixtures, not newly claimed upstream conformance
+tests. Direct parsePath/createPath controls continue to call the original library.
+Raw UTF-16 and IEEE payloads use the existing typed protocol carriers; no provider
+object or typeToString expression becomes the public wire representation.
+
+The N09 review repair adds a separate actual Checker program with twelve exports
+in two modules, twenty-four types and six signatures. Its five predicates span
+all four C07 predicate kinds, including targetless assertion and a non-ASCII
+parameter name. The independent consumer preserves them; unsupported C# narrowing
+requests are explicitly diagnosed. Same-name exports retain distinct module/type
+identities and compile to distinct facades. Eleven closed-identity controls test
+recomputed C07 type/signature IDs, exact IEEE bits, table order and equivalent
+recursive sharing. These controls and the saved six review counterexamples are
+research fixtures, not additional official TypeScript test rows or npm libraries.

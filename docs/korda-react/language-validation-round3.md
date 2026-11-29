@@ -56,6 +56,7 @@ and oracle do not require metadata-service or package-network access.
 | R3-L07 | 25 entry methods / 28 inputs | 66 / 600 | Nested stackalloc, movable fixed buffers, three-level covariant return, overlapping Span operations, copied Lock scopes, binding-dependent branches and declarations; 28/28 per variant |
 | R3-L08 | 2 / 2 | 6 / 92 | Verbatim keyword identifiers and the source async Main body execute; 2/2 per variant. The synthesized host entry wrapper is inspected separately, not claimed as an executed synchronous JS startup |
 | R3-L09 | 7 operation shapes / 22 inputs | 3 linked assemblies, 13 types, 31 methods / 190 nodes | Actual PIA /link embedding into two consumers; selected Linux identity, Type.IsEquivalentTo, names, same/cross-assembly casts and tests match .NET; 22/22 per variant. Enabled portable equivalence positive cases remain open |
+| R3-C01 | 18 scenarios / 65 inputs, including the unchanged R2-L16 18; three additional ref scenarios / nine inputs; eight operator entry methods / 224 inputs | Main suite: 29 source methods / 453 imported nodes; 44 canonical types / 593 expressions / 76 regions. Ref supplement: five methods / 59 imported nodes. Operator supplement: eight methods / 340 imported nodes / 459 canonical expressions | Public C03 producer, actual declaration materialization, independent compiled verifier and C03-only static consumer: 65/65, 9/9 and 224/224 in each formatting variant and both typed baselines. 112 boundary negatives, three publication/admission controls and six separate build-input controls are rejected; the five original review false acceptances and producer repairs are retained in §§15.1–15.2 |
 
 Every passing entry above reports zero remaining active EH frames. These counts
 do not count language features, source branches or BCL families. R3-L01b upgrades
@@ -184,10 +185,16 @@ R3-L04 defines a real generic ProbeTask<T>/ProbeBuilder<T>, selected through a
 method-level AsyncMethodBuilder attribute, forwarding to AsyncTaskMethodBuilder<T>.
 Its source methods record Create=1, Task getter=2, Start=3, SetResult=4,
 SetException=5, AwaitOnCompleted=6 and AwaitUnsafeOnCompleted=7. Completed execution
-returns result 9 with trace 1342; a pending Task.Yield path returns 9/13724;
-a pending fault reaches the caller catch with 1/13725. A filter and awaited finally
-retain the selected exception path and extend the trace to 1372589. These are
-actual emitted builder and state-machine methods.
+observed result 9 with trace 1342 in the recorded run; the pending Task.Yield,
+pending-fault and filter/awaited-finally paths then observed 9/13724, 1/13725 and
+1372589. These are actual emitted builder and state-machine methods, but those
+Task.Yield traces are single-run observations, not a promised fixed total order.
+Fifty later .NET runs of the unchanged BuilderPending PE observed 13724 in 27
+runs and 13742 in 23, all with result 9. Task.Yield and the static trace have no
+completion synchronization, so that fixture cannot establish a
+deterministic ordering oracle. Its original source and differing observations
+are retained; a controlled completion gate is required for the deterministic
+supplement. This finding does not relax the logical-context assertions below.
 
 The logical ExecutionContext implementation uses immutable captured maps and
 copy-on-write AsyncLocal updates. Builder.Start runs the initial MoveNext with
@@ -440,3 +447,210 @@ interface constrained.call and generic-element arrays exposed two overly narrow
 new gate rules; the actual source programs were retained while the gate was fixed.
 Public C03 verification remains a separate boundary described in the next
 canonical increment, not a renamed result of this typed-CFG gate.
+
+## 15. Integrated public C03 generation and independent consumption
+
+R3-C01 extends the unchanged R2-L16 corpus with 14 source scenarios and 47 inputs.
+The complete 65-input suite is actual C# compiled by Roslyn.Emit: 29 methods and
+453 imported instruction nodes become the existing public C03 records, with
+44 types, 593 semantic expressions and 76 region bodies after the producer repairs
+in §§15.1–15.2. The C# producer actually
+deserializes and reserializes Contracts.BoundModule. A separate compiled C#
+consumer verifies that module and its exact-member catalog before a JS consumer
+emits static code from C03 alone. The latter never reads the original IL body or
+typed-CFG transport. No public node or private transport payload was added.
+
+The producer and verifier were rebuilt against the current 16-unit declaration
+assembly, SHA-256 `03d2d53efc06cdb06dda25ce66b4d60abf18632e36132132cfb638c1f2ff3e5f`.
+C03 retains schema 0.2; the separate C10 additions do not silently rename that
+schema. The catalog records the actual loaded declaration assembly hash, and the
+verifier checks that identity against its own loaded declaration assembly.
+
+| Added source boundary | Actual observation |
+| --- | --- |
+| Array allocation, element locations and ref aliases | Mutation reaches the original element; array length has an explicitly registered typed intrinsic; invalid covariant reference storage throws |
+| Struct arrays and boxing | Array loads and unboxing copy value storage; changing the copy leaves the stored/boxed value unchanged |
+| Literal identity and exact values | Interned literal identity, a lone UTF-16 surrogate, negative-zero bits and Single signaling-NaN negation match .NET |
+| Numeric representation and conversions | Unsigned i4-to-i8 zero extension and checked Byte conversion preserve source category and overflow behavior |
+| Static and virtual control | Dense switch labels/default, virtual dispatch and the real static constructor execute; checked arithmetic and nullable selection preserve their branches |
+| Existing EH and suspension controls | Loop/ref/filter/finally inputs remain unchanged; three controlled async snapshots still match .NET and leave zero EH frames |
+
+The shared research compile command now accepts an explicit additional C03 route.
+Its staging transaction publishes the canonical candidate/materialization,
+verified bytes/proof, exact catalog and two generated C03 outputs together with
+the existing typed-CFG baseline. A C03 failure marks the whole requested
+publication failed; the command does not publish its earlier intermediate JS as
+a successful fallback. Runtime execution first checks the artifact, source,
+compiler, C03 producer/verifier/contract and transitive runtime hashes.
+
+All 65 inputs pass in typed ordinary and optimized output, and in C03 printed
+and compact output. The two C03 outputs are **formatting variants of one semantic
+program**, not two optimization implementations. The controlled suspension test
+is also rerun independently of those result comparisons. These observations do
+not transfer the typed optimizer's proof obligations to C03.
+
+The independent boundary controls increase from 15 to 28. Thirteen new mutations
+exercise array element/index/vector-rank consistency, numeric conversion type
+and value category, box/unbox category, unknown intrinsic and wrong operand kind,
+switch target/duplicate labels, static-initializer ownership and floating-constant
+width. All are rejected. The retained controls include canonical records, catalog
+identity and a typed-input operation that cannot yet be represented; they are not
+28 malformed PEs. Three additional integrated controls verify that a real emitted
+generic source fails with CANON0002 before publication, altered canonical bytes
+fail the publication hash gate, and a stale semantic proof fails the C03 emitter.
+The generic input is a preserved capability gap, not successful generic execution.
+
+### 15.1. Independent type-consistency counterexamples and repaired producer
+
+Independent review changed only Info.Type to Boolean on an existing local, call
+result and field expression. The previous verifier accepted all three and issued
+proofs despite their declaration/result types being different. Those are real
+false acceptances. A matching semantic hash establishes byte identity; it cannot
+establish semantic type correctness. The unchanged original three inputs now
+reject with CANONV043, CANONV051 and CANONV049 respectively.
+
+The repaired verifier checks declaration type and value category for locals,
+parameters and this; load/store/copy relationships; field context and receiver;
+call result, receiver, ref-return and argument contracts; method return and exact
+source signature; and conditional branch/result agreement. Twenty-six additional
+mutations exercise these relationships, including wrong ref argument/category,
+missing return values, static/instance receiver misuse and an altered source
+signature. All reject with their asserted diagnostics. These extend the previous
+28 boundary controls to 54; the reviewer's three original files are rerun
+separately but are not counted a second time as new mutation classes.
+
+The stronger store check also rejected a valid source program's produced C03:
+the adapter had spilled a Boolean comparison result directly into an Int32 local.
+The producer now emits an explicit public ConditionalExpression yielding integer
+1 or 0, rather than relabeling the Boolean. This adds four semantic expressions
+and two region bodies to the unchanged 65-input corpus. All 65 inputs and the
+three controlled suspension snapshots pass again. A separate real source
+supplement tests a ref-return write, branch-selected local ref reassignment and
+ref parameter reassignment: nine inputs pass both typed variants and both C03
+formatting variants, with no residual EH frame. Ref slots retain ReferenceShape
+storage, while the resulting managed reference carries the referent type and
+ManagedRef category. This does not establish every readonly-ref or lifetime rule.
+
+A failed verifier rebuild during the repair also exposed a research workflow
+hazard: a subsequently invoked command could execute the previous DLL. That
+provisional run is explicitly excluded from repaired-verifier evidence. Successful
+rebuilds now publish a local manifest of source inventory, project/reference
+inputs and actual DLL/dependency outputs. The integrated path checks those hashes
+before invoking either tool, rejects an unbuilt source or binary with CANON0008,
+and binds the proof to the actual verifier DLL hash. Six independent copied-input
+controls cover changed producer/verifier source, an added source file, changed
+DLL, failed-build status and missing manifest. They all reject through the same
+gate; they are build controls, not additional language inputs or malformed PEs.
+This is trusted local build lineage, not a cryptographic proof of compiler
+correctness. The final 65- and nine-input publications were rebuilt and executed
+after that gate was installed.
+
+### 15.2. Constant payloads, operation matrices and missing loads
+
+A second independent review supplied two further actual false acceptances: an
+Int32 ConstantExpression whose payload was StringConstant, and an Add whose
+operand was a local/parameter Location without a Load. The unchanged original
+files now reject with CANONV059 and CANONV060. Both failures showed why checking
+that an operand exists, or hashing its serialized record, is insufficient.
+
+The admitted constant profile checks payload family against semantic type,
+Value category, integer width/signedness/exact hexadecimal length, floating
+width/bits, Boolean type, null reference type and string creation policy. Fresh
+string creation requires allocation effects, and EmptyCanonical requires empty
+content. The current consumer explicitly rejects CharacterConstant,
+DecimalConstant, EnumConstant, TypeConstant and ArrayConstant instead of issuing
+a proof for payloads it cannot lower. The existing constructor/conversion paths
+are separate from these unimplemented constant record families.
+
+Binary arithmetic, bitwise operations, shifts, equality and ordered comparisons
+have distinct operand/result matrices. Operands and results must be values;
+shift counts are Int32; comparisons return Boolean; reference operands admit only
+the selected identity equality operations. Unary negation, complement and logical
+negation likewise check operand/result type and category. Checked flags require
+an admitted overflowing operation and Throw effects. User-defined/lifted nodes,
+short-circuit/coalesce records and other unsupported forms reject explicitly in
+this bounded consumer. If/filter/loop/conditional controls require Boolean values,
+not Boolean locations. Adjacent conversion, type-operation and array rules also
+check their operand/result categories and reject unimplemented forms.
+
+The producer now makes IL stack conventions explicit: Boolean comparisons against
+integer zero use a Boolean constant, and Char comparison operands are promoted to
+Int32 with a conversion. Those changes add three constants and one conversion to
+the previous 589-expression main corpus. Bitwise complement uses the declared
+integer width, including UInt32 and UInt64. A new actual source supplement runs
+224 inputs across arithmetic, division/remainder, signed/unsigned shifts and
+complements, Boolean operations, Char comparison, floating operations, division
+by zero and checked overflow. Its eight methods/340 imported nodes become 459
+canonical expressions. All inputs match .NET in both typed variants and both
+C03 formatting variants; the original 65 and nine inputs also pass again.
+
+Fifty-eight additional mutation controls exercise these payload/operator/category
+relations and explicit profile rejections. All reject, bringing the boundary
+corpus to 112 (28 + 26 + 58). The original array-index type mutation now fails
+earlier because its IntegerConstant payload is inconsistent with Boolean; its
+bytes are not made valid merely to retain the older diagnostic. A separate valid
+Location operand isolates the array index category check. The five independent
+review files remain unchanged and are rerun separately, without counting their
+rechecks as additional mutation classes. The three publication controls and six
+build-lineage controls remain separately counted.
+
+This establishes a broader integrated seam, not complete C03 acceptance. Source
+owned generic-parameter identities/contexts, complete lifetime and alias proofs,
+pointer/typed-reference families, broader unsigned/unordered comparisons, all
+canonical node families, cross-module canonical linking and optimizer legality
+remain open. The earlier scoped multi-assembly result is still typed-CFG evidence;
+it is not relabeled as cross-module C03 execution.
+
+## 16. Base-language lexical/name boundaries and old target references
+
+R3-CB01 has two distinct evidence strata. The source runtime lane compiles four
+files with 10 methods/117 instruction nodes and executes 24 inputs in both
+ordinary and optimized JS. The compiler lane has 23 asserted Roslyn cases:
+ten Emit successfully and thirteen reject during binding. Eleven literal-type
+facts and two explicit extern-alias assembly identities are asserted inside
+those cases, not counted as additional runtime inputs.
+
+| Supplement | New actual boundary |
+| --- | --- |
+| CB-01 | Escaped identifiers bind to the same identifier; Unicode formatting characters are ignored within identifiers; precomposed and combining spellings remain distinct. Source files use LF, CRLF and CR, comments separate tokens and disabled sections contain deliberately invalid source. Literal execution preserves UTF-16 NUL/lone-surrogate/supplementary units and verbatim/raw spelling; compile-time facts separately check integer suffix/range and floating/decimal/char/string types. Invalid tokens produce CS1056/CS1519 and #error produces CS1029 |
+| CB-02 | Namespace/using-static and named-tuple aliases execute. New compiler negatives distinguish ambiguous names CS0104, absent names CS0103, inaccessible members CS0122, missing extern alias CS0430, duplicate full-name types CS0433 and missing aliased type CS0234. Two bound invocation symbols retain the actual Multi.TwinA versus Multi.TwinB assembly identities. TG-R3-05 separately supplies the already-executed independent-assembly identity/cast/static-state cases; those inputs are not counted again here |
+| CB-22 | The actual SDK-supplied netstandard, Version=2.0.0.0 reference assembly advertises neither default-interface nor virtual-static-interface runtime capability. The same ordinary static-interface source fails with three CS9327 diagnostics in C# 14 and emits in C# 15. Current references accept it under C# 14. The old reference still rejects instance default bodies (CS8701), abstract/virtual static members (CS8919) and protected static access (CS8707) |
+
+Four C# 15 libraries emitted against those actual old references exercise ordinary
+static methods/fields/properties, a private helper, a static constructor and a
+closed generic interface helper. Their original emitted PEs enter the shared
+binary importer without source recompilation. Ten inputs pass ordinary and
+optimized JS against those same PEs running on the current .NET 11 oracle, with
+zero residual EH frames. This combines the real old-target compilation gate with
+actual generated execution; it does not claim that an old CLR was installed or
+executed. The source authority for the distinction is the pinned Roslyn
+[SourceMemberMethodSymbol.CheckFeatureAvailabilityAndRuntimeSupport](https://github.com/dotnet/roslyn/blob/1324e1d34a0490454837a22370e75bbaeecffb87/src/Compilers/CSharp/Portable/Symbols/Source/SourceMemberMethodSymbol.cs)
+and its separate static-member, default-interface and protected-access checks.
+
+The matrix now associates CS-001/024/026/040/098 with the precise runtime branches
+already recorded in R3-L02/L05/L07, and CS-031 with this actual tuple-alias source.
+This is an evidence-join correction, not six new feature implementations. The
+193 mutually exclusive row strata become 181 generated-associated, ten
+compiler/.NET-only and two non-executable, with no model-only or blank row.
+The 24 supplements have 22 generated-subset associations and two projection-only
+entries. CB-23 typed-reference/managed-vararg execution and CB-24 source-operation
+adaptation remain distinct pending work; all rows still retain their untested
+semantic branches and combination requirements.
+
+## 17. Shared string/array Span boundary regression
+
+The real Regex lane exposed two unchanged failing inputs in the shared
+MemoryExtensions.AsSpan(String, Int32, Int32) boundary: the exception type was
+correct but ParamName was lost. The repair follows the pinned
+[MemoryExtensions numeric overloads](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/MemoryExtensions.cs).
+String range failures retain ParamName=start; a null string accepts only the
+zero range. The separate array overload retains its unnamed range exception and
+rejects a covariant array whose actual element type differs from the writable
+span element type. Index/Range overloads are not treated as numeric arguments.
+
+A separate real five-method/133-instruction source executes 61 inputs in ordinary
+and optimized JS: null/non-null strings and arrays, negative/start/end/length
+combinations, large combined ranges and the covariant-array case. All match .NET,
+including the observed parameter names, with zero EH frames. These are additional
+shared-boundary inputs; the Regex lane retains and reruns its own original failure
+inputs. This does not establish every MemoryExtensions overload or storage rule.

@@ -248,3 +248,94 @@ The evidence requires the additive C10 activation/binding contract and wire sche
 0.3 in [public-contracts.md](public-contracts.md#7-round-three-service-activation-amendment).
 Its separate 116-check producer/consumer corpus validates the data protocol;
 those checks are not recounted as generated serializer inputs.
+
+## 7. FS-R3-E03: effective metadata and codecs across actual assemblies
+
+Compile four independent, versioned PEs with the official C# compiler before
+joining their verified imports. Wire.Services contains the unchanged DTOs,
+configured converters, captured state and resolution factory. Wire.Bridge contains
+the declared cursor/writer and options-storage boundary. Wire.Codecs contains the
+generated serializer, and Wire.App contains the independently compiled scenario
+caller. Codecs references the actual Services and Bridge PEs; App is compiled
+with all three reference inputs. Its emitted AssemblyRef table retains Services
+and Codecs, because its body has no direct Bridge dependency. No source
+concatenation precedes the cross-module import.
+
+The metadata producer now references the already emitted Wire.Services.dll.
+The installed official System.Text.Json source generator produces eight files
+for its actual Metadata context, and the emitted original-STJ oracle executes
+all 152 requests. Its two effective object plans record their actual declaring
+assembly, module MVID and metadata tokens, including the inherited
+GenericBase<Int32>.BaseValue property. Both roots and all five selected properties
+belong to Wire.Services, Version=1.0.0.0. The generator consumes those newly
+extracted plans and explicit admitted service identities to create Codecs.cs;
+it never reads the original results. The codec PE is then compiled against the
+same defining Services PE. This replaces the preliminary experiment's reuse of
+metadata previously extracted from a single assembly.
+
+| Actual lane | Inputs and result |
+| --- | --- |
+| Original STJ over the separate Services PE | 152 original outcomes; eight actual source-generator outputs; zero oracle-build warnings/errors |
+| Generated codecs on .NET over four PEs | 152 complete trace/value/path/error/identity records agree with original STJ |
+| Ordinary and optimized static JS | 152 per variant, zero differences and zero retained EH frames |
+| Actual Linux Chromium | 152 per variant, zero differences/page errors/EH frames; no Node Buffer |
+| Owned writer lifetime, across the two variants | 208 creations, 208 disposals, zero active leases in Node and independently in Chromium |
+
+The imported set contains 19 types, 79 methods and 2,522 instructions. The
+behavioral corpus is E02's same 38 scenarios and four offsets, so these inputs
+are not added as 152 new independent semantics. They establish that the same
+service/failure/reentry behavior survives actual assembly boundaries. Observed
+member invocations in each JS variant include 144 generated calls to
+Services.ResolveSample, 60/57 generated configured-integer Read/Write calls,
+16/16 generated configured-token Read/Write calls and 48/92 generated
+ReadSample/WriteSample calls. These user bodies are ordinary compiled methods,
+not native replacements or precomputed oracle results.
+
+### 7.1 Native implementation selection precedes reachability
+
+The first actual optimized link failed with KJSLINK0004: it traversed the managed
+GraphNative.AttachPath fallback body and reached Type.GetProperty even though
+the exact native implementation had already been registered. Preserve this
+failed control. Broad reflection roots or open-world linking would conceal the
+selection error and incorrectly retain dependencies of an unselected body.
+
+After PE and typed-import validation, resolve each exact implementation binding
+before traversing method-body dependencies. In this admitted Bridge profile,
+select exactly ten methods: GraphNative's Open, OpenWriter, FinishWriter,
+DisposeWriter and AttachPath, plus OptionsAdmission's Register, Freeze, Get, Find
+and Cache. Retain their exact declaration/signature identity, mark the selected
+provider and omit only the ten unselected managed fallback bodies from subsequent
+reachability. All 69 other method records remain unchanged. Providers still own
+their explicit dependency/retention declarations; selecting a provider does not
+make arbitrary hidden managed callbacks discoverable.
+
+The provider adapter relocates exactly three private bridge ABI types:
+GraphNative, GraphOutput and OptionsAdmission. Each target resolves to the Bridge
+PE, and the mapping is one-to-one. It translates only those exact leaf-dispatch
+and field/allocation ABI identities. It does not strip assembly identity from
+DTOs, services, generic arguments or user methods. The relocation table is part
+of the transitive provider hash closure. This is a bounded bridge adaptation,
+not a second general type-equivalence or assembly-unification rule.
+
+Six negative controls pass before JS publication: removing Services, removing
+Codecs, adding an independently compiled different Wire.Services implementation
+with the same assembly identity, omitting one required bridge provider, registering
+two providers for one owned method, and attempting to replace the user
+ResolveSample body. The first three are real PE joins; the last three are exact
+implementation-selection controls. Repeated identical PE input is deduplicated.
+
+Independent reviewers checked the imported and selected method records, exact
+bridge ownership, relocation injectivity, transitive hashes and absence of
+open-world/reflection roots. A separate metadata reader matched both roots and
+all five property assembly/MVID/token identities to the actual Services PE,
+including the inherited generic property's declaring type; it also verified
+the actual oracle and codec AssemblyRef tables. No identity or DCE defect
+remained in this profile. Later shared memory-provider changes invalidated
+the prior executable's fresh-admission hash. Re-emission and the complete
+Node/browser rerun pass under provenance
+9c499fa86e15236f44bc7509b8d4ac3436a21ea60753bdd573d768cf5733f313,
+with browser bundle e1159e5d159bdc1f5e446b090544512a428c9346e208fb74eb942771155c0408.
+As in TG-R3-05, the current executable joins
+typed CFGs into one static JS module. General C03 multi-module acceptance,
+independent ESM chunk publication, arbitrary provider dependency discovery and
+concurrent metadata initialization remain separate tests, not claims of E03.

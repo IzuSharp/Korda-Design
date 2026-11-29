@@ -16,8 +16,10 @@ separate execution records. React and npm retain their actual native runtimes.
 The binding experiment additionally runs the real TypeScript 6.0.3 Checker,
 normalizes its types and generates the C# facade consumed by that compiler.
 
-The compact research graph is still not a complete implementation of canonical
-C07 serialization. Successful source/IL execution also does not discharge every
+Earlier increments use a compact research graph. R3-N09 below now executes a
+closed producer/consumer route through the actual public C07 records; complete
+C07 variant and service coverage remains planned. Successful source/IL execution
+also does not discharge every
 C03 region invariant or production optimization gate. Compiler, binding, adapter
 and browser input/output hashes are checked before execution. A later provider
 change invalidates admission of the earlier output; a checkpoint result is not
@@ -32,6 +34,8 @@ silently promoted to a result for the changed provider.
 | R3-N05 browser/Node workers and transfer ownership | Two Node main/worker and two Chromium main/DedicatedWorker executions; 24 root/profile decisions, nineteen admitted and five rejected | Ordinary/optimized output; native DTO copy, buffer transfer and specifically Int32 shared storage |
 | R3-N06 real npm lifecycle and accessible Dialog | 24 Checker roots, 94 type nodes, eleven facade declarations and fifteen C# surface checks; three lifecycle scenarios per Node variant and per browser configuration; 24 paired Dialog observations | Zustand, React Hook Form, React Router and Radix; four browser configurations; explicit application adapters and independent original-library controls |
 | R3-N07 automatic re-export typing and direct package imports | Four roots, 28 type nodes, two facade declarations and ten C# checks; eighteen inputs per Node variant and per four browser configurations | Actual type-only re-exports, bare package imports and direct original React Router functions; no runtime application entry |
+| R3-N08 imperative/optimistic Hooks, server streams and hydration | 24 Node native/generated stream pairs, four exact server HTML pairs; twelve browser stream pairs and 44 paired lifecycle checkpoints | Production/development × ordinary/optimized; pipeable and Web readable streams; actual server snapshot/ID hydration and independently controlled task completion |
+| R3-N09 real Checker through canonical C07 and independent consumer | 16 roots, 30 canonical types, two signatures, nineteen symbols and 245 inputs; eighteen C# declarations, thirty C# checks, 36 protocol rejections, eleven identity controls, and 44 runtime scenarios per Node variant/per browser configuration | Actual shared record assembly; closed types only; separate twelve-export/two-module predicate fixture, source perturbation, relocation and upstream-diagnostic controls |
 
 The installed baseline remains React 19.3.1, React Compiler 1.0.0, TypeScript
 6.0.3/7.0.2, .NET 11 and Roslyn 5.12.0. New extraction uses the stable TS6 public
@@ -232,7 +236,9 @@ wrapped indiscriminately as an ordinary foreign error.
 
 The scratch suite names are `round3/react-compiler`, `round3/advanced`,
 `round3/types-conformance`, `round3/boundaries`, `round3/hosts` and
-`round3/npm-lifecycle` and `round3/direct-bindings`. Each retains source inputs,
+`round3/npm-lifecycle`, `round3/direct-bindings`, `round3/react-streams` and
+`round3/canonical-bindings`.
+Each retains source inputs,
 exact-member binding manifests, generated module publications and result records.
 The TS suite also retains its adapted-source lineage and C# consumer diagnostics.
 Browser execution verifies bundle inputs and output hashes before launch. Source
@@ -409,3 +415,259 @@ Zustand's ESM file and validates its hash and package.json. The before-repair
 counterexample remains preserved. Browser bundles independently hash their
 actual esbuild inputs. This closes that concrete static-import provenance defect;
 it does not establish arbitrary dynamic resolution or canonical C07 publication.
+
+## 10. R3-N08: remaining Hook and server/client lifecycle controls
+
+The generated module contains 43 types, 228 methods and 1,656 imported nodes.
+Its actual C# bodies call useImperativeHandle, useOptimistic, async
+startTransition, use(Task), Suspense, useId and useSyncExternalStore. Exact native
+bindings retain the original React implementation. Independent native components
+implement the same observable scenarios without calling the generated bodies.
+
+The imperative handle remains the same object after a title-only render with
+unchanged dependencies. Two state changes replace it and expose values one and
+two; the earlier object still holds zero. Each side creates three handles, and
+the ref becomes null on unmount. The optimistic reducer displays ten while its
+first application task is pending, then commits base value one. A second pending
+action displays eleven; completing that action without a base-state commit
+reverts the optimistic value to one. This is an observed rollback after an
+explicit no-commit result, not an uncaught-error or cancellation test. The async
+action is a compiled C# body whose Task crosses the declared Promise adapter.
+
+For each emitted variant in production and development React, Node executes
+renderToPipeableStream and the edge renderToReadableStream against a generated
+Suspense tree. Success, rejection and explicit abort produce 24 native/generated
+pairs across those lanes. The pending shell is observed before application task
+completion. Success later publishes forty-two; rejection/abort report the same
+controlled error object as the native control and finish the stream with the
+boundary recovery representation. Callback order and initial shell agree; success
+also compares the complete emitted HTML. Development error component stacks are
+not required to have identical text across two different component bodies.
+
+Abort has two owners in this fixture: the renderer is explicitly aborted and the
+application-owned pending task is explicitly settled by its cancellation path.
+The test checks both stream completion and application-task settlement. React
+stream abort alone is not a promise to cancel arbitrary managed Tasks or network
+operations. Node buffers and browser Uint8Array/Web stream operations retain
+their actual host representations. The actual browser renderer additionally
+executes success/rejection/abort in each of four configurations, adding twelve
+native/generated Web-stream pairs.
+
+The separate hydration tree renders the server snapshot seven and an escaped
+`A&B` title. Four Node native/generated HTML pairs are exactly equal. Chromium
+loads those actual server outputs with the same identifierPrefix, hydrates both
+trees without a recoverable mismatch, preserves the server-generated ID, and
+updates to the live client snapshot nine. A click changes local state to one;
+the external store then changes to eleven. Effects do not run during server
+rendering. Each client side records one effect and one cleanup, no retained
+subscription and a null imperative ref after unmount.
+
+Eleven paired checkpoints per browser configuration give 44 lifecycle checkpoints;
+each checkpoint observes the imperative, optimistic and hydrated roots. All four
+configurations have zero page/console errors, zero hydration recovery errors and
+zero retained managed EH frames. Observable state, ref and stream conditions
+drive the waits. Initial missing list keys were repaired in both source trees
+before these development-mode passes; warnings are not treated as successful
+clean execution.
+
+The upstream imperative-dependency and optimistic-reducer tests inform these
+behavioral questions, while the installed renderer supplies streaming behavior.
+This is an adapted source-consumer suite, not the complete upstream harness.
+Pre-shell abort/failure, arbitrary stream backpressure/resource limits, resumable
+prerendering, ViewTransition and full application-level cancellation remain
+separate acceptance work.
+
+
+## 11. R3-N09: actual canonical binding transport and generated execution
+
+This increment replaces a concrete gap in the binding evidence: the real Checker
+now produces the existing public C07 BindingGraph records, an independent .NET
+process consumes those records, and facade generation/execution proceeds from
+that admitted transport. The positive graph is not a hand-authored protocol
+fixture or a renamed compact JSON envelope. The consumer's only explicit
+non-framework assembly reference is the separately compiled Contracts.dll; it
+calls no Checker or Roslyn service and receives no live provider objects.
+
+### Actual producer and independent admission
+
+The source entry re-exports React Router parsePath/createPath and its Path type,
+then declares targeted optional/explicit-undefined/readonly/rest tuples, a
+number index signature, a closed mapped object, a recursive interface, a tagged
+object union, a readonly array, a numeric template, and exact string/number
+literals. The actual TS6 Program has sixteen roots and 37 snapshot nodes. Owned
+normalization produces thirty canonical types, two independent signatures and
+nineteen symbols, with 245 content-labelled source/configuration/package inputs.
+The graph uses the existing C07 0.2.0 declaration shapes without a contract edit.
+
+Type IDs derive from the canonical graph descriptors described below, while
+symbol keys use package/module and lexical identities. Module exports retain
+type-only status and alias targets; their identity includes the module and exact
+export name, so equal names in different modules cannot overwrite each other.
+The producer records the actual parsed compiler options, represented flags and
+additional option values, configuration inputs, resolved library inputs, package
+integrities and source spans. It rejects upstream declaration diagnostics rather
+than relabelling the resulting Checker any as an intentional declaration. One
+actual failing declaration under a synthetic dependency path produces TS2304 and
+prevents canonical publication; that dependency is a rejection fixture, not
+another npm-library success.
+
+Native property/literal text travels as ImmutableArray<ushort>. The independent
+consumer's private projection input preserves that text with an explicit code-unit
+carrier until JavaScript reconstructs it. Isolated high surrogate, NUL and isolated
+low surrogate therefore remain the exact sequence 55296/0/56320. Numeric literals
+carry the signed 64-bit IEEE payload; the producer writes that integer without
+first rounding it through a JavaScript Number. The executed numeric literal is
+9,007,199,254,740,991. Neither test substitutes a Unicode-scalar string for raw
+native UTF-16.
+
+The .NET process validates required tables/constructor fields, registered record
+kinds, references, origins, supported enum values, read/write rules, module/input
+content, tuple/template shape and its explicitly closed type profile. It
+independently recomputes complete-options, public-shape and content hashes from
+the wire values, then emits an admitted projection input. This conversion is a
+private implementation stage after public transport, not another public schema.
+Generation in this mode cannot silently fall back to the live Checker.
+
+Thirty-six individually corrupted wire inputs are rejected with their expected
+diagnostic, without incidental input-hash failures. They include missing/null/
+duplicate tables or entries, unknown records/fields/enums, dangling type/symbol/
+signature references, invalid origin ranges and UTF-16 units, readonly-write
+conflicts, multiple tuple spreads, invalid template arity, mismatched hashes,
+duplicate exports, misclassified call signatures, an upstream error diagnostic,
+an open generic type outside the admitted profile, duplicate native property keys,
+invalid BigInt digits, a required tuple element after an optional element, and a
+scalar rest parameter. These are protocol negatives; they are not thirty-six
+compiled C# scenarios.
+
+### Independent semantic review and module/predicate controls
+
+Independent review retained six exact counterexample inputs before repair. Four
+invalid forms had been admitted: conflicting duplicate native properties, the
+BigInt spelling 12x, optional-before-required tuple order and a scalar rest
+parameter. The repaired structural checks reject each with its specific diagnostic.
+BigInt decimal spelling is normalized, tuple optional/spread order is checked,
+and a function rest parameter must be final, non-optional and sequence-typed.
+Duplicate properties compare exact UTF-16 or unique-symbol keys. Both agents
+replayed the saved inputs without changing their bytes; these repairs were first
+verified under the previous ID profile, before stronger ID checks were enabled.
+
+The other two counterexamples exposed information loss. A non-null type predicate
+became null during lowering, and two modules containing the same sixteen export
+names became only sixteen roots. The repaired consumer preserves predicate kind,
+parameter position/name and target type, and retains all thirty-two module/export
+identities. Projector lookup accepts an explicit module identity and diagnoses an
+ambiguous unqualified export. It does not choose the last matching module.
+
+A separate actual Checker fixture exercises those rules with twelve exports from
+two source modules, twenty-four canonical types and six signatures. Five real
+predicates cover IsParameter, IsThis, AssertsParameter with and without a target,
+and AssertsThis. Every predicate field survives independent admission, including
+a non-ASCII parameter name. Their C# projection requests receive KJSB1214 because
+this profile has no equivalent explicit narrowing projection; they cannot quietly
+be emitted as ordinary functions. The remaining seven roots project successfully.
+Two different Shared exports become distinct typed facades; five ordinary consumer
+declarations using their actual fields, rest calls and tuple constructors compile,
+while cross-module wrong-field accesses produce CS1061. An unqualified Shared
+request produces KJSB2008. A negative large BigInt and a string containing a CJK
+character plus a supplementary-plane character also pass canonical admission.
+These are authored protocol/surface controls, separate from the 44 executed
+baseline scenarios and from upstream library conformance tests.
+
+### Generated C# and actual native execution
+
+The same projector consumes the independently admitted graph and generates
+sixteen roots into eighteen declarations. Its thirty independent Roslyn cases
+check required/optional fields, typed imports, exact optional writes, explicit
+undefined, readonly/rest tuples, numeric indexing, recursive members, union tags,
+raw native keys and literal/template surfaces. The template Parse member is a
+compilation/transport observation in this increment, not an executed membership
+implementation; earlier literal-membership evidence remains separate.
+
+The source consumer and facade compile to 53 types, 153 methods and 612 imported
+typed nodes. Exact bindings include 43 members and 21 native type policies. Both
+Node variants and all four production/development × ordinary/optimized Chromium
+configurations pass the same 44 scenarios, with zero retained managed EH frames
+and no browser page errors. Eighteen scenarios invoke the original React Router
+exports directly. The remaining twenty-six execute generated C# bodies over
+native tuples, objects, arrays and literal values:
+
+| Behavior | Actual observation |
+| --- | --- |
+| Tuple presence and writes | Omission has no own array slot; explicit undefined has a present slot. Writes preserve native identity and exact declared value domains. |
+| Rest/suffix and readonly views | Empty and nonempty rest spreads retain the required suffix; suffix reads/writes follow actual length. A rest snapshot can change independently of its source. Readonly mutation is a C# negative. |
+| Mapped/indexed values | An omitted mapped property stays absent; unchecked numeric reads expose undefined, while writes accept the declared string domain. |
+| Raw text and number | Native property creation/read and literal return preserve all three UTF-16 units; the numeric literal retains its exact value. |
+| Recursive/native identity | Absent next remains absent, nested values are read, and an actual native self-cycle crosses the handle boundary with identity intact. This does not test general recursive assignability. |
+| Tagged union | Compiled constructors, guards and alternative extraction agree on the selected opened/closed shapes; wrong discriminants and wrong field types are rejected. |
+| Readonly array | Generated count/index access reads the original native array without copying it. |
+
+The union controls found a real defect: checking only required-key presence
+accepted four invalid native values, including kind closed with an opened id and
+an opened id containing a string. The preserved before-results name the actual
+compiled run and helper hash. The repaired bounded guard checks the admitted
+property read domains and discriminants. The four invalid values are covered by
+two of the 44 scenarios, not added again to that count. This finite repair does
+not establish general TypeScript assignability or recursive union validation.
+
+### Stable identity, provenance and remaining work
+
+The closed identity profile is independently implemented by the JavaScript
+producer and the typed .NET consumer. Type/signature IDs are no longer accepted
+because their prefix and length look plausible. Its construction is explicit:
+
+1. Build descriptors from the admitted C07 record variants. Follow only declared
+   type/signature edges, including closed named expansions and predicate targets.
+   Preserve parameter order, overload order, read/write domains, literal payloads
+   and other represented fields. Replace nominal references with canonical symbol
+   keys and symbol kind. Exclude existing IDs, origins and closed signature scopes.
+2. For each requested type or signature, consider only its reachable graph.
+   Refine descriptor partitions using the previous class and each outgoing edge's
+   class until no class splits. This collapses equivalent shared/duplicated cycles
+   without depending on allocation IDs or unrelated table entries.
+3. Traverse the resulting rooted quotient in ordinal field order and original
+   array order. Number a class on its first visit and emit a reference thereafter.
+   Encode strings as exact UTF-16 using a fixed ASCII JSON escape form; preserve
+   integer tokens, including all signed 64 IEEE bits, without Number rounding.
+4. Hash the encoded root and explicit closed-profile name with SHA-256. Compare
+   every incoming TypeId and SignatureId with this result, and derive the closed
+   signature Scope from the same signature digest. Wire content/origins remain in
+   their separately recomputed complete-options, PublicShape and Content hashes.
+
+Eleven controls exercise this verifier: six reject changed full-length type IDs,
+signature IDs, scopes, one exact IEEE bit, a signature body and an object shape
+with stale IDs; five admit reordered tables, the correctly reindexed signature
+change, one-node and equivalent two-node recursion, and a distinct recursive
+property shape. Equivalent cycles share an identity; the changed property does
+not. These controls use the independent consumer and remain separate from runtime
+coverage. This is a defined closed structural identity profile, not a solver for
+all TypeScript equivalence, generic scopes or assignability.
+
+Two fresh Checker runs perturb the source. Adding only a leading comment changes
+content and origin offsets while preserving PublicShape and every prior root
+TypeId. Adding an unrelated export changes PublicShape while preserving all
+sixteen prior root TypeIds. Restoring the original source reproduces the canonical
+bytes exactly. A separate local-checkout relocation also reproduces byte-identical
+C07 output and passes the independent consumer; no absolute checkout path enters
+this fixture's public identity. These are actual source perturbations, not two
+serializations of the same constructed object.
+
+The canonical admission records the original transport, input sidecar, exact
+Contracts assembly and consumer binary. A separate publication chain joins 278
+actual files: the producer/provider/configuration/declaration inputs, independent
+consumer build, admitted graph, generated facade, binding implementation and
+compiler publication. Node execution and browser bundling verify that chain;
+Chromium additionally checks the actual bundle inputs/output. Changing a recorded
+provider or input invalidates the prior admission. Source/compiler evidence and
+wire-admission evidence remain separately inspectable.
+
+This closes a real closed C07 producer-to-consumer-to-execution path. Full generic
+scopes, symbolic conditional/mapped/query variants, merged declaration graphs,
+arbitrary module/profile combinations, cancellation/resource publication,
+incremental failed-lookup watchers and independent package distribution remain
+separate product gates. The consumer verifies the defined closed graph identity
+without invoking the Checker; it does not independently prove every upstream
+TypeScript typing decision. Full C07 conformance still requires open/symbolic
+identity, complete semantic-validation and service tests. The reviewed repair was
+recompiled through both Node variants and all four Chromium configurations with
+the same 44 passing scenarios; the extra protocol controls do not enlarge that
+runtime count.

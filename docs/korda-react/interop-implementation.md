@@ -380,6 +380,23 @@ Binding IDs, scopes, inputs and signatures; the compact JSON is not a completed
 serialization implementation of that contract. Its public C# names use the stable
 fingerprint above, while its internal IDs remain scoped to the recorded snapshot.
 
+R3-N09 adds a real producer from those Checker facts into the existing public C07
+records, with package-relative identities, exact native-text/number carriers and
+independent signature/module tables. An independent .NET consumer referencing the
+actual shared assembly validates the closed profile, wire hashes and independently
+recomputed type/signature identities before lowering to a private projector input. The projector does not reopen the Checker
+in this route. Source offset and unrelated-export changes plus local relocation
+exercise identity stability; compiled C# and direct npm execution test the result.
+The closed identity descriptors include only schema-declared edges and collapse
+equivalent reachable cycles by partition refinement. Origins/allocation IDs are
+excluded; exact literal payloads, predicates, nominal symbol keys and signature
+order remain. Module/export pairs survive lowering; unqualified duplicate names
+are diagnosed. Predicate data is retained, while unsupported C# narrowing requests
+receive an explicit projection diagnostic. The detailed counts, construction,
+review counterexamples, profile limits and invalid-input diagnostics are in
+[npm-round3-validation.md](npm-round3-validation.md). Full C07 generic/symbolic
+variants, scope validation and service orchestration are still acceptance work.
+
 The actual extraction identity now includes the pinned provider version, all
 parsed option values, root/extended configuration content, Program source inputs,
 package manifests, resolved import/require declarations and the correction

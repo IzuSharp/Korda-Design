@@ -574,3 +574,39 @@ that success within the operation; a failed activation aborts that operation and
 does not populate a cache for later roots. Do not dispose an arbitrary service
 merely because its root ended. Cursor, writer and transport ownership follow their
 explicit protocols and managed finally paths.
+
+### 13.2 Metadata ownership and separately compiled codec bodies
+
+Build the shared DTO/service assembly first. Run the official serializer metadata
+producer against that exact reference, recording its assembly/module identity,
+content/MVID, closed generic arguments and each accessor's defining member. For
+an inherited generic property, retain the constructed declaring base type; do not
+relabel it as a property declared on the most-derived DTO. Code generation consumes
+the admitted effective plan and provider identities, then the ordinary C# compiler
+binds generated accessor/converter/factory calls against the same selected PE.
+Original serializer observations are validation data and never generator input.
+
+At link admission, resolve logical assembly identity separately from content hash.
+Deduplicate identical identity/bytes; reject different implementations under an
+already selected identity in the same load scope. Verify all method/type references
+before emission. Apply exact native implementation selection after typed import
+validation and before body reachability: traverse either the selected managed body
+or the selected native provider's declared dependencies. Retain declaration,
+signature, generic context, initialization policy and ABI identity in either case.
+Do not traverse an unselected managed fallback merely because its source was
+present in the PE, and do not silently delete unresolved dependencies of an active
+implementation.
+
+A private bridge ABI may have a finite, explicit relocation table. Validate every
+source/target, require an injective mapping, and hash it with the provider closure.
+Never generalize this to stripping assembly qualification from managed objects.
+Missing or duplicate required providers and replacement of nonadmitted user bodies
+are publication errors. Any helper which can call a managed callback, allocate a
+managed type or trigger its initializer must declare that retained dependency.
+
+FS-R3-E03 executes this sequence with four real PEs and effective metadata from the
+separate defining assembly. The unchanged 152-input service corpus agrees across
+original STJ, generated .NET, both JS variants and real Chromium. It specifically
+settles independently compiled configured-service/callback/generic-accessor and
+writer-lifetime behavior for the admitted profiles; it is not a claim that every
+serializer policy or native implementation has already been validated.

@@ -321,3 +321,203 @@ with materialized arrays; its self-alias/custom-ICollection callback branches ne
 their own assertions. Array.Resize/IndexOf are bounded generic dependencies, and
 exception message localization is not asserted. Cost/performance equivalence with
 the full Runtime implementation is not established.
+
+## BCL-R3-E08: public CompareInfo validation and Runtime search boundaries
+
+**Observed:** 5,606 requests in each generated variant, zero differences in the
+declared comparison domain and zero remaining EH frames. The runner compares
+returned observations and uncaught exception types, excluding localized uncaught
+message text. There are 486 uncaught message-text differences per variant; this is
+not whole-record equality or positive message-compatibility evidence. ParamName
+and validation-order assertions are checked where the fixture catches and records
+them as returned observations. Provenance:
+`6ad1b5f528f4856b3e7cac25913eaebd3c28c09cc4da7057ca99a1e002353a73`.
+The publication contains 21 source files, 63 types, 659 bound methods and 18,620
+typed nodes. Of the requests, 115 initialize the root and 57 culture/option packs;
+5,491 execute semantic observations. Thirty-two exact original CompareInfo keys
+are registered, statically referenced and invoked in both variants: six String
+Compare overloads, twelve String/Char IndexOf overloads, twelve corresponding
+LastIndexOf overloads, GetCompareInfo(String), and the Name getter.
+
+| Dataset | Semantic requests | Independent or differential observation |
+|---|---:|---|
+| Original Runtime data | 2,196 | Literal compare-sign/search-index expectations from 517 rows of ten original data methods, across applicable public overloads |
+| Exact-overload matrix | 150 | All six compare and 24 search entries across five cultures |
+| Empty/ignorable/surrogate/range intersections | 840 | Six option modes, both directions and seven range combinations across ten input classes |
+| Profile names | 6 | Explicit canonical-name expectations, including case-insensitive lookup |
+| Original invalid-argument methods | 4 | 218 original exception-type/ParamName assertions; 24 additional span/out assertions remain excluded |
+| Combined invalid arguments | 192 | Compare/search first-failure ordering under intersecting null/range/options errors |
+| Runtime-specific break rules | 1,911 | Independent native ICU 76 ubrk_openRules expectations for the exact Runtime rule text |
+| Public custom-boundary integration | 192 | Actual .NET public searches through control, mixed-script Indic, RI and pictographic sequences |
+
+The original data and negative methods come from Runtime's
+[`CompareInfo` tests](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Globalization.Tests/CompareInfo).
+All ten selected data methods execute their original conditional/literal bodies
+under the declared Linux/ICU76 profile. The 517 rows include eight cultures and
+sort aliases; the complete experiment uses ten named cultures and 57 admitted
+option packs. The 2,196 literal observations and 218 exception assertions are
+checked independently against the .NET oracle and each generated variant.
+Their success is not inferred merely from generated/oracle equality.
+
+The public path preserves Runtime CompareInfo's null/range/options order, span
+slicing and backward-search legacy adjustments. Native-facade behavior is also
+explicit: an empty source uses culture comparison with the target, and a successful
+zero-length backward match advances to the UTF-16 end only when its original
+index is at least source.Length - 2. This is distinct from E05's default usearch
+engine result for all-ignorable patterns.
+
+The first full public run failed **12 overload observations** of the original
+CRLF test: searching for LF in CRLF returned -1 instead of 1. Runtime's
+[`pal_collation.c`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/native/libs/System.Globalization.Native/pal_collation.c)
+passes a customized external break iterator to usearch. Its BreakIteratorRuleNew
+omits CR×LF while retaining the other control exclusions; its Indic rule uses
+Consonant/Virama from six scripts and Extend with nonzero combining class or ZWJ.
+It has no same-script requirement. This differs from Unicode 16's general GB9c.
+The portable implementation now selects that separate profile and supplies it as
+the external iterator, disabling default-only midcluster matches. E05's standard
+Unicode/default-usearch implementation and original evidence remain unchanged.
+
+The custom table's 223 intervals are independently checked against ICU UnicodeSet
+membership over all 1,114,112 code points. Of 1,911 boundary inputs, 1,093 reuse
+GraphemeBreakTest text as input only; their expected results come from the actual
+Runtime rule text. The 818 additions cover cross-script consonant/virama chains,
+CCC-zero Extend/ZWNJ versus ZWJ, CRLF, and odd/even RI runs after text and Prepend.
+The independent native audit agrees with the compiled-source .NET implementation
+and both generated variants on every boundary. Standard Unicode expected results
+are not mislabeled as expectations for the customized profile.
+
+A separate failed control retained the official near-match with more than 5,000
+pattern characters:
+the unoptimized source CE scan exceeded the research per-request diagnostic window.
+The implementation now uses Runtime's exact locale/options/HighCharTable policy
+under a conservative all-regular-ASCII guard; other text still takes portable CE
+search. The original ReadOnlySpan<Boolean> table exposed a shared one-byte Boolean
+memory-read defect. The compiler's memory mechanism was corrected, and the original
+Boolean table was retained. Neither a byte-table workaround nor a dropped long
+input supplies the passing result. No general search-complexity improvement or
+performance parity claim follows from this bounded shortcut.
+
+GetCompareInfo/Name evidence is bounded to the registered profiles. It does not
+admit arbitrary cultures, LCIDs, cache invalidation or data-provider discovery.
+IsPrefix/IsSuffix, SortKey/hash APIs, Rune/span/out-match-length public overloads,
+all iterator state operations and old-ICU break-rule fallback remain separate
+obligations. Numeric sorting does not imply numeric search admission. The exact
+32 B18 row joins retain these profile and branch limits.
+
+## BCL-R3-E09: public UTF-8 Decoder state and fallback closure
+
+**Observed:** 605 requests in each generated variant, zero differences and zero
+remaining EH frames. Provenance:
+`465e8d3426e2e6a4a4eb3dfa491557f80913430edc4396bd2092ac61d515a3b8`.
+The publication contains 14 source files, 30 types, 154 bound methods and 3,754
+typed nodes. All 34 private exact bindings have static references and positive
+invocation counts in both variants. Twenty keys join 19 selected declaration rows;
+the Decoder.Fallback getter and setter belong to one property row. Thirteen
+public dependency keys are outside the selected type set, and one private scalar
+decode key remains an internal source dependency.
+
+| Dataset | Requests | Observations |
+|---|---:|---|
+| Incremental UTF-8 and destination sequences | 438 | GetCharCount/GetChars/Convert/Reset; input and output counts, completion, exact UTF-16 units, pending bytes, retry and buffer guards |
+| Fallback property sequences | 2 | Getter/buffer identity, null assignment, pending-buffer assignment rejection and reset/replacement behavior |
+| Compiled custom fallback objects | 28 | Fallback/Create/GetNext/Move/Remaining/Reset callback traces, exceptions, surrogate output and original object identity |
+| Invalid-argument combinations | 119 | Null/range/count intersections and exact first exception type/ParamName |
+| Original Runtime test methods | 18 | Fourteen methods, 331 original-test assertions and two separately identified completion-only Reset invocations |
+
+The state corpus includes valid ASCII/NUL/BMP/supplementary input split at byte
+boundaries, overlong/surrogate/out-of-range scalars, stray continuation bytes and
+truncated prefixes. Destination capacities 0–3, strict and replacement policies,
+empty/multicharacter/supplementary/NUL-containing replacement strings, partial
+progress, no-progress overflow and retry after failure remain distinct. Exception
+fallback observations preserve the actual unknown bytes and index, including a
+negative index when bytes originated in a previous call. GetCharCount observes
+pending input without consuming it; Reset clears both pending input and fallback
+state. Custom subclasses execute as generated C# through their real virtual slots.
+
+The independent upstream expectations come from Runtime's
+[`System.Text.Encoding.Tests`](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests):
+DecoderConvert2 PosTest3/5/11 and their VerificationHelper;
+DecoderGetCharCount2 PosTest1/6/8; DecoderReset PosTest1/2;
+DecoderReplacementFallback Ctor_Invalid/CreateFallbackBuffer/Fallback_Char/
+MultipleFallback; DecoderExceptionFallback.CreateFallbackBuffer; and
+UTF8EncodingGetDecoder.GetDecoder. Original bodies and literal expectations are
+retained through the assertion adapter. The independent audit requires the
+expected assertion count and successful return for every invocation in the .NET
+oracle and both generated variants; equal exceptions cannot satisfy it.
+
+The [implementation companion](bcl-implementation-round3.md#utf-8-decoder-state-and-fallback)
+records the original DecoderNLS/Encoding/fallback bodies and mechanical adaptations.
+This batch covers the listed array-based Decoder entry points for UTF-8. It does
+not admit Encoder state, UTF-16/UTF-32/ASCII or arbitrary custom Encoding subclasses,
+all public span/pointer overloads, every fallback subclass contract, localized
+exception messages, or the full B21 surface. SIMD performance equivalence is not
+claimed for the selected scalar reference loops.
+
+## BCL-R3-E10: public Regex matching, capture objects and split
+
+**Observed:** 2,242 requests in each generated variant, zero differences in the
+declared comparison domain and zero remaining EH frames. Returned observations
+and uncaught exception types are compared; localized uncaught messages are
+excluded. One invalid-pattern request has different uncaught message text in each
+variant. The argument/state fixtures separately catch and record exception types,
+ParamName and RegexParseException Error/Offset, so those asserted fields remain
+inside the comparison. This does not establish message-text compatibility.
+Provenance:
+`75e50659a012017539bdbf2210c0f888baeca0045fbb90f4d22908358fc90902`.
+The publication contains 33 source files, 66 types, 502 bound methods and 18,383
+typed nodes. All 60 private exact bindings have positive invocation counts in
+both variants. Fifty-eight have direct method references, yielding 51 B20 rows
+and one B09 List.Reverse dependency row. The additional Regex.ToString and
+Capture.ToString bindings execute through exact Object.ToString virtual-slot
+policies, respectively 109 and 2,731 times per variant; they remain separate from
+the direct-reference row count.
+
+| Dataset | Requests | Independent observations or purpose |
+|---|---:|---|
+| Initial public facade scenarios | 24 | Construction, metadata, matching, capture identity, collections and split |
+| Original collection test calls | 16 | Twelve original methods, 73 literal assertions, exact enumerator/indexer behavior |
+| Original Split data | 81 | Thirty-two upstream rows expanded only into applicable public overloads, literal string-array expectations |
+| Original match inputs through the public facade | 1,101 | The round-two upstream inputs and independently recorded .NET capture arrays, now reached through public Regex.Match |
+| Stateful match/collection cases | 136 | Seventeen pattern/input pairs, both directions, three Match overload shapes and collection traversal |
+| Group-name boundary cases | 36 | Null/missing/numeric names, sparse groups, signs/whitespace/NUL and UInt32 overflow |
+| Combined invalid arguments | 768 | Six operations, 64 combinations and both directions; exact exception ordering, ParamName and parse Error/Offset |
+| Range intersections | 80 | Five operations, eight start/length intersections and both directions |
+
+The original collection methods are GetEnumerator, GetEnumerator_Invalid,
+Item_Get and Item_Invalid/Item_Get_InvalidIndex from Runtime's
+[`GroupCollectionTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/GroupCollectionTests.cs),
+[`CaptureCollectionTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/CaptureCollectionTests.cs)
+and [`MatchCollectionTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/MatchCollectionTests.cs).
+Original method bodies, helpers, assertions and method/file hashes are retained
+locally. The independent audit checks every expected assertion count and successful
+return. Split expectations come directly from
+[`Regex.Split.Tests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/Regex.Split.Tests.cs)
+Split_TestData, including captured separators, right-to-left results, long input
+and `\G`/empty-match cases. The 1,101 match capture arrays are recorded oracle
+observations, not relabeled literal upstream assertions. The separate audit
+checks all 1,198 expected results against .NET and both generated variants.
+
+State observations retain empty-match advancement, balancing captures, sparse and
+named group lookup, lookbehind, isolated surrogates and UTF-16 indices. They inspect
+Value/ValueSpan/ToString, repeated object identity, Group/Match.Synchronized,
+Match.Empty and NextMatch, lazy collection Count/indexing, reset and exhausted
+enumerators, IDisposable forwarding and collection synchronization properties.
+The fixture does not call GroupCollection.ContainsKey on Match.Empty as a generic
+success case: the original .NET object throws there, and empty-match identity is
+observed separately. No untested generic interface or CopyTo overload is admitted.
+
+Two retained failure controls changed shared integration. The first public batch
+had 17 differences because carriers lacked the exact Object.ToString virtual-slot
+mapping; original collection literal assertions exposed this too. The expanded
+batch then had two differences in invalid Match slice combinations: the shared
+String.AsSpan helper lost the original `start` exception parameter. The compiler
+owner corrected String/null/array-specific range behavior from MemoryExtensions
+source and independently checked 61 boundary inputs in both variants. E10's
+original requests then passed unchanged; no regex-local exception patch was used.
+
+The [implementation companion](bcl-implementation-round3.md#regex-public-matching-captures-and-split)
+records the source integration, invariant-culture profile, fresh-runner policy and
+public identity adapters. This evidence does not close replacement/Result,
+arbitrary current-culture behavior, static caches, all interfaces/overloads,
+NonBacktracking, GeneratedRegex, RegexRunner extensibility or timeout/resource
+acceptance. The interpreter's diagnostic step guard is not a public timeout.

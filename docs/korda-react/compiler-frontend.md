@@ -299,3 +299,18 @@ requires the real importer to consume its source carriers and emitted synthesis;
 this avoids both a dependency cycle and postponing marker consumption to an
 unrelated integration gate. Runtime/type, closure, memory, task, reflection,
 expression and dynamic-binder tasks own separate algorithms and write scopes.
+
+## Round-three source-to-canonical publication
+
+[R3-C01](language-validation-round3.md#15-integrated-public-c03-generation-and-independent-consumption)
+adds a requested C03 path to the same staged source/Emit publication. The producer
+uses actual PE owners and the current compiled public declarations; the independent
+verifier precedes static C03 consumption. Source inventory, project/reference
+inputs and actual tool DLLs must match successful build manifests before tool
+invocation; an edited source with an old DLL fails CANON0008. The actual verifier
+hash is retained in its proof. Sixty-five source inputs and nine separate
+ref-return/reassignment inputs pass alongside
+the ordinary/optimized typed baseline. A real unrepresented generic source causes
+CANON0002 and a failed publication with no published JS, rather than returning the
+earlier typed intermediate as successful canonical output. This remains a bounded
+research route; all-operation frontend acceptance above is unchanged.

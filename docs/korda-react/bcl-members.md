@@ -91,15 +91,25 @@ The round-two BCL research registry contains **207 exact member keys**, includin
 Only suites whose validation lineage, published artifact hashes and recorded provider hashes agree contribute a publication's S/O joins. A changed provider requires a new publication and rerun before a current aggregate can be claimed. The round-two join includes passing language/BCL compiler suites, the actual source-port reference resolver and generated graph lane, and separately validated Full Stack sync/HTTP/writer artifacts. Private renamed algorithm types are not relabeled as their original public types. The graph member trace is the recorded direct generated invocation lane, not an inferred HTTP/browser call count. Full Stack uses its successful domain reports plus browser-provenance artifact hashes; its exact call traces remain Node observations, not an inferred browser call count. Other independently reported npm/React suites retain their own ledger rather than being silently included in these counts.
 
 The [round-three ledger](bcl-validation-round3.md) adds exact `R3` markers to
-**92 declaration rows**: two B02 rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
-one B06 String equality row, two B07 Array rows, one B09 List row and 18 B11
-Enumerable rows. These join E01, E03b, E06 and E07; original signatures, accessor
-links and conversion return discriminators are retained. E07's two exact argument-
-exception constructors are closure dependencies outside the selected types. The
-92 rows are not added arithmetically to the older 336-row count, which may
-overlap and has different provider revisions. Portable collation/search kernels
-retain their algorithm evidence separately until their original public facades
-are registered and exercised. Most of the 11,076 selected declarations still
+**195 declaration rows**, joined from 196 exact keys: one B01 argument-exception
+row, two B02 rows, 30 B04 Decimal rows, 38 B05 BigInteger rows, five B06 String/
+Char/Rune rows, two B07 Array rows, two B09 List rows, 18 B11 Enumerable rows,
+32 B18 CompareInfo rows, 51 B20 Regex/capture/collection rows and 14 B21
+Encoding/Decoder/fallback rows. These join E01, E03b, E06, E07, E08, E09 and E10.
+Decoder.Fallback's getter and setter share one property
+row; original signatures, accessor links and conversion return discriminators
+remain intact. Fifteen distinct public dependency keys outside the selected
+206 types and three private decode/representation/throw keys remain separate from
+these rows. E10 additionally invokes Regex.ToString and Capture.ToString through
+exact Object.ToString virtual-slot policies; their two slot-only keys are reported
+in the ledger without being added to this direct-method-reference row count.
+
+The 195 rows are not added arithmetically to the older 336-row count, which may
+overlap and has different provider revisions. E08 now joins the specified public
+CompareInfo facade while preserving E04/E05's separate portable algorithm evidence;
+E09 joins selected public UTF-8 Decoder state routes; E10 joins selected invariant
+Regex match/capture/collection/split routes. These bounded profiles do not establish
+whole-type coverage. Most of the 11,076 selected declarations still
 require body/dependency closure and semantic assertions.
 
 ## Per-overload strategies and acceptance rules

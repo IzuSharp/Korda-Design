@@ -303,6 +303,15 @@ contract permits uninitialized contents, not a requirement to disclose arbitrary
 host memory. The profile must document layout-dependent behavior, range checks
 and the defined subset of MemoryMarshal/Unsafe members in its symbol manifest.
 
+The round-three shared boundary regression in
+[R3 language evidence §17](language-validation-round3.md#17-shared-stringarray-span-boundary-regression)
+executes 61 additional inputs after real Regex callers exposed lost exception
+parameter names. Numeric string AsSpan ranges retain ParamName=start, including
+invalid null-string ranges; array ranges retain their distinct exception contract
+and writable spans reject covariant element storage. These checks belong at the
+shared typed boundary. The result does not admit unrelated Index/Range overloads
+through an integer-argument fallback.
+
 ## Exception search, filters and unwind
 
 C# handler search and unwind are two stages. An outer filter can observe state

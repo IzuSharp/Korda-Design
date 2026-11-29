@@ -17,6 +17,9 @@ requires the exact public facade, typed dependency closure and all declared test
 | Culture search | `StringSearch.Search`/`SearchBackwards`, processed CE iteration, `CollationElementIterator.Next`/`Previous`/`SetOffset` and Unicode grapheme boundaries | E04 data/iteration closure, pattern CE tables, forward/reverse CE buffers and exact source-text offsets; Unicode 16 GCB/Extended_Pictographic/Indic_Conjunct_Break properties | BCL-R3-E05 |
 | BigInteger | Byte-array and byte-span constructors; signed/unsigned endian export; exact arithmetic, comparison, shifts, GCD/Pow/ModPow, DivRem and selected bit properties | Runtime `BigInteger.cs`, `BigIntegerCalculator.GcdInv.cs`/`PowMod.cs` semantics; immutable BigInt primitives, generated C# GCD/exponent loops, exact byte/span and out-location dependencies | BCL-R3-E06 |
 | Public grouping/lookup/joins | Eight GroupBy, four ToLookup, two Join, two GroupJoin, Empty and one-argument Count signatures | Runtime Lookup/Grouping/Iterator/PartialArrayEnumerator, Join/GroupJoin, Count and GroupBy GetCount bodies; HashHelpers and exact comparer/array/list/argument-exception dependencies | BCL-R3-E07 |
+| Public CompareInfo | Six String Compare, twelve String/Char IndexOf, twelve String/Char LastIndexOf signatures; GetCompareInfo(String) and Name | Runtime CompareInfo validation/slicing bodies, E04/E05 portable ICU algorithms, native-facade empty/backward policy, custom Runtime search-break profile, exact ordinal and ASCII policy | BCL-R3-E08 |
+| Public UTF-8 Decoder | Encoding.GetDecoder; Decoder Reset, two GetCharCount, two GetChars and array Convert signatures; Fallback getter/setter and FallbackBuffer getter | Runtime DecoderNLS, Encoding.Internal, DecoderFallback and replacement/exception buffer bodies; scalar Rune decoding, typed spans, exact validation and custom virtual fallback callbacks | BCL-R3-E09 |
+| Public Regex match/capture/split | Two constructors, selected instance metadata/IsMatch/Match/Matches/Split entries and Match/Group/Capture/collection objects | Runtime public validation, metadata, collection and Split bodies; the existing portable parser/writer/interpreter; exact public object/virtual-slot and argument-error adapters | BCL-R3-E10 |
 
 Conversions include their return type in the canonical research method key. Four
 `Decimal.op_Explicit(Decimal)` overloads cannot share a key that omits the result
@@ -154,7 +157,133 @@ collator storage and break-iterator adapters replace package facade infrastructu
 The Unicode property lookup uses 1,481 compressed ranges; the complete official
 grapheme test file validates the boundary algorithm independently. List interface
 slot dependencies use the existing managed collection implementation through an
-exact type policy. Public culture/search facade admission remains additional work.
+exact type policy. E08 supplies the separately bounded public facade below.
+
+## CompareInfo facade and Runtime search profile
+
+E08 retains the selected public validation and span-slicing bodies from Runtime
+[`CompareInfo.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Globalization/CompareInfo.cs).
+Exact original public keys redirect to renamed compiled bodies. String.TryGetSpan
+becomes the same unsigned bounds test followed by an actual typed span. ThrowHelper
+calls become exact argument exceptions with ParamName. Culture comparison/search
+uses the E04/E05 source algorithms and admitted ICU76 data. Ordinal comparison
+uses the fixed Unicode16 ordinal-casing primitive; ordinal search retains UTF-16
+indices and uses that same comparison policy for non-ASCII candidate windows.
+
+The native wrapper in
+[`pal_collation.c`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/native/libs/System.Globalization.Native/pal_collation.c)
+adds observable policy around usearch: empty source comparison, backward zero-length
+end adjustment, and an external customized break iterator. The latter is a distinct
+portable rule profile. Standard E05 UAX #29 boundaries remain available separately.
+Runtime's six-script Consonant/Virama and nonzero-CCC Extend/ZWJ sets are generated
+from fixed Unicode16 data and independently verified over every code point against
+ICU76 UnicodeSet. The state machine retains control exclusions, Hangul, Prepend,
+extended pictographic chaining, RI parity and the selected Indic sequence rule.
+Supplying the external iterator also changes StringSearch's conditional allowance
+for matches ending within a grapheme cluster; replacing only the CRLF decision
+would leave that dependency unresolved.
+
+The ASCII shortcut uses actual Runtime
+[`CompareInfo.Icu.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Globalization/CompareInfo.Icu.cs)
+locale/options eligibility and its original ReadOnlySpan<Boolean> HighCharTable.
+A conservative whole-input guard takes the ordinal route only when every source
+and target unit qualifies. All other text takes CE search. This handles the long
+official near-match without claiming that every source optimization or SIMD
+implementation has been ported. The private binding module contains 42 exact keys;
+the new public-facade admission join intentionally selects its 32 CompareInfo keys.
+The remaining ordinal, data and exception dependencies retain their own identities.
+
+Factory/name behavior is implemented for ten registered culture names and 57
+option packs, including the two selected sort aliases. The small profile cache is
+a declared research data scope, not the complete CultureInfo cache/data/fallback
+policy. Full CompareInfo, SortKey, CultureInfo and provider admission still requires
+the remaining exact public entries and their own assertions. E08's 5,606 requests
+and 32 selected rows are different quantities.
+
+## UTF-8 Decoder state and fallback
+
+Runtime
+[`DecoderNLS.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/DecoderNLS.cs),
+[`Encoding.Internal.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/Encoding.Internal.cs),
+[`Decoder.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/Decoder.cs),
+[`DecoderFallback.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/DecoderFallback.cs),
+[`DecoderReplacementFallback.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/DecoderReplacementFallback.cs)
+and `DecoderExceptionFallback.cs` supply the selected MIT source bodies. Nine
+renamed source classes retain the carry/drain, fallback buffer, count/conversion,
+flush/completion and reset state machines. Public exact bindings redirect the
+selected UTF-8 Decoder calls to these compiled bodies.
+
+The original four-byte carry word becomes an owned four-byte array. Pointer entry
+wrappers become typed spans after the original null/index/count validation; array
+entry signatures and first-failure order remain observable. The Encoding source's
+commented scalar reference loops replace its accelerated primitive calls. Their
+Rune decoder is the already tested UTF-8 maximal-invalid-subpart primitive, and
+UTF-16 emission preserves surrogate-pair destination requirements. These are
+explicit representation/primitive substitutions, not a claim that the original
+SIMD or unsafe buffer implementation was compiled unchanged.
+
+Replacement and exception fallbacks use their original buffer algorithms. A
+small adapter preserves the original public custom-fallback object and invokes its
+virtual CreateFallbackBuffer/Fallback/GetNextChar/MovePrevious/Remaining/Reset
+members through the shared compiler. Stable wrapper identity is maintained for
+the default fallback and buffer, and the original custom objects are returned by
+the corresponding getters. Setting Fallback while a buffer has remaining data
+throws before replacing either object. Count/drain failure, partial conversion,
+reset and custom callback failures are tested separately from final decoded text.
+
+E09's 34 additional exact keys are all statically referenced and invoked. Twenty
+keys join 19 selected rows: 14 B21 rows, four Char/Rune dependency rows in B06 and
+one ArgumentException row in B01. Thirteen public dependency keys concern
+unselected fallback-buffer/replacement/exception or argument-exception types;
+the private DecodeFirstRune key is not promoted to a public Rune API. The full
+signature, source and invocation join remains separate from the 605 stateful
+requests and 331 upstream assertions. Localized messages are simplified while
+exception category, ParamName and fallback byte/index information are retained.
+
+## Regex public matching, captures and split
+
+E10 reuses the round-two Runtime parser/writer/interpreter source port and adds
+original public bodies from
+[`Regex.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/src/System/Text/RegularExpressions/Regex.cs),
+[`Regex.Match.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/src/System/Text/RegularExpressions/Regex.Match.cs),
+[`Regex.Split.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/src/System/Text/RegularExpressions/Regex.Split.cs),
+Capture, Group, Match and their three collection classes. The original lazy
+MatchCollection, capture histories, sparse group maps, next-match and split
+callback bodies execute as generated C#. Parsing remains dynamic; no expected
+match table or JavaScript RegExp supplies results.
+
+The integration keeps the source RunSingleMatch validation/slice/zero-length
+advance and Tidy policy, with the existing portable interpreter supplying capture
+arrays. Group zero retains the original alias between Group's capture buffer and
+Match's first buffer. Search position and the previous match's anchor position
+remain distinct: advancing an empty match must not move the `\G` anchor. Each
+execution owns its runner/capture state. This adaptation does not reproduce the
+original runner cache or its allocation behavior. The original Split callback
+loop preserves direction, count, captured-group insertion and final ordering.
+
+Exact public carriers preserve Regex/Match/Group/Capture identity while invoking
+renamed compiled bodies. An enumerator adapter forwards Current, MoveNext, Reset
+and IDisposable.Dispose to the original collection enumerator. Exact type policies
+map Object.ToString's virtual slot to Regex.ToString or Capture.ToString; inheritance
+cannot be replaced by a member-name fallback. Parse failures retain the public
+RegexParseException category, Error and Offset. The group-name numeric parser
+uses the selected NumberStyles.None scalar policy, including UInt32 overflow and
+trailing NUL, without claiming the public UInt32 parsing surface.
+
+The 60 registered keys all execute in both passing variants. Fifty-eight have
+direct decoded method references; 52 join selected rows: 51 B20 declarations and
+the List.Reverse(Int32,Int32) dependency in B09. Regex.ToString and Capture.ToString
+are the two additional, observed virtual-slot entries and are kept outside this
+direct-reference row count. Four public exception dependencies and two private
+representation/throw boundaries remain outside these 52 rows. Full exact
+signatures are retained in B20; registration does not admit untouched overloads.
+
+The profile uses invariant culture. The Compiled flag retains matching semantics
+through the interpreter, without a generated-code performance claim. Arbitrary
+current cultures, static cache APIs, timeout constructors/enforcement, NonBacktracking,
+GeneratedRegex/RegexRunner extensibility, replacement/Result and the complete
+generic collection interface/copy surface remain open. The research step guard
+is not a proof of RegexMatchTimeoutException or production timeout granularity.
 
 ## Selected-surface audit and remaining algorithm work
 
@@ -193,9 +322,9 @@ join after the shared compiler/helper revisions change.
 | B02/B03/B05 numeric types | E06 executes 38 exact BigInteger entries; remaining BigInteger and Int128/UInt128 signatures, remaining generic static-interface dispatch, complete conversions/parsing/formatting and arithmetic source/test closure stay open |
 | B09/B10 collections | Remaining exact List/Dictionary/HashSet/tree operations and interface slots, persistent builders/bulk operations, public frozen factories/alternate lookup, full concurrent families and worker representation policies |
 | B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
-| B17/B18 time/globalization | Exact public tick/calendar/DateOnly/TimeOnly/TimeSpan overloads, parsing/formatting, timezone transitions and data/provider policies, culture facade and search |
-| B20 Regex | Public construction/match/replace/split/result facades, source-generated routes, symbolic NonBacktracking engine, timeout policy and complete option/character-class closure |
-| B06/B21 text/Unicode/encoding | Remaining strings/builders, Rune/Char mapping and scalar validation; encoding state/fallback destinations, spans, aliasing and error ordering beyond the tested routes |
+| B17/B18 time/globalization | E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open, along with exact time/calendar overloads, parsing/formatting and timezone transitions |
+| B20 Regex | E10 executes selected invariant-culture construction/match/capture/collection/split facades; replacement/Result, static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
+| B06/B21 text/Unicode/encoding | E09 covers selected public UTF-8 Decoder array/state/fallback routes; Encoder, other encodings, remaining span/pointer/custom Encoding branches and complete alias/error-order contracts stay open, together with remaining strings/builders and Rune/Char APIs |
 | Other selected families | Their exact members retain existing owners and independent C# binding, managed BCL, JS import and JS/TS export evidence axes |
 
 Compiled renamed source kernels remain useful algorithm evidence even when no

@@ -530,3 +530,25 @@ their owner tests. [compiler-frontend.md](compiler-frontend.md),
 [language-validation-round2.md](language-validation-round2.md) and
 [bcl-validation.md](bcl-validation.md) distinguish these actual results from
 remaining implementation requirements.
+
+## 15. Round-three independent canonical consumer
+
+[R3-C01](language-validation-round3.md#15-integrated-public-c03-generation-and-independent-consumption)
+extends the C03-only consumer to actual vector element locations, allocation,
+registered array length, literal bits/UTF-16, numeric and boxing conversions,
+switch and static-initializer metadata. Sixty-five inputs and three controlled
+suspension snapshots match .NET with no residual EH frame. The printed/compact
+C03 pair is formatting evidence; only the separate typed baseline exercises its
+existing optimizer. Nine additional ref-return/local-ref/parameter-ref reassignment
+inputs pass the same route. Hash-bound canonical/catalog proofs reject stale
+inputs, while the independent verifier separately rejects type/category and
+receiver inconsistencies. The latter checks were necessary to repair three real
+false acceptances; a valid hash did not establish valid IR. The emitter also
+checks the proof's actual verifier DLL against its successful source/build
+manifest. A further 224 actual operator inputs match .NET after payload and
+operand/result/category checks were completed for the admitted profile; unsupported
+constant/lifted/operator families fail explicitly. 112 boundary negatives and separate build/publication controls
+retain this distinction.
+Unsupported shapes remain diagnosed, including source generic ownership and the
+current consumer's unimplemented general array-initializer/rank lowering. This
+does not establish all-node lowering, canonical DCE or cross-module C03 linking.

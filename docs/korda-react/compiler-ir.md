@@ -536,3 +536,25 @@ they do not rely only on Roslyn rejecting invalid C#. Every lowering family must
 also run the relevant .NET differential cases and JS/TS ABI consumer tests.
 Performance acceptance is defined by JS-C13 and the implementation packets;
 correctness cannot be traded for an unmeasured claim of zero runtime overhead.
+
+## 14. Round-three integrated canonical evidence
+
+[R3-C01](language-validation-round3.md#15-integrated-public-c03-generation-and-independent-consumption)
+executes 65 actual source inputs through public C03 materialization, an independent
+compiled verifier and a C03-only static consumer: 29 methods, 44 types and
+593 semantic expressions and 76 regions after the explicit Boolean/integer/Char
+producer repairs. Nine separate ref-return/reassignment inputs and 224 operator
+inputs also pass. The
+shared research publication includes canonical
+bytes, exact catalog, proof and producer/verifier/contract hashes; no original
+IL transport is consumed downstream. Its two C03 outputs differ only in printing.
+Independent review found three actual false acceptances for inconsistent local,
+call-result and field types. The unchanged samples now reject after declaration,
+receiver, load/store/copy, argument and return checks were added; hashes alone
+were insufficient. A second review's mismatched constant payload and missing
+Load also reject after complete admitted payload/operator/category matrices were
+added. 112 boundary negatives, three integrated admission/hash controls and six
+separate source/DLL build controls are rejected. The real
+generic-source rejection, unverified lifetime families and
+cross-module canonical work remain explicit acceptance gaps; the broad typed-CFG
+corpus cannot fill them by association.

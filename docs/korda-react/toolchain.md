@@ -3,8 +3,8 @@
 Status: proposed JS-C12 candidate version 0.2.0 for Korda-React-01.
 The backend artifact/cache definitions in [compiler-backend.md](compiler-backend.md)
 are authoritative. This document owns project orchestration, development service,
-tool integration and user workflows. Current research evidence is FS-E04 and
-KV-02/03/07/09; these do not mean a complete Korda SDK already exists.
+tool integration and user workflows. Research evidence includes FS-E04,
+KV-02/03/07/09 and TG-R3-01–08; these do not mean a complete Korda SDK already exists.
 
 ## 1. One normal project workflow
 
@@ -62,7 +62,8 @@ The actual generator-driver, AdditionalText/configuration and explicit-stage
 experiments are recorded in
 [toolchain-validation-round3.md](toolchain-validation-round3.md). They establish
 the selected generator ordering and input-equivalence behavior; the separate
-MSBuild/build-service/cache acceptance boundaries remain explicit.
+MSBuild, backend reuse, debugger and process-publication results now have
+separate recorded boundaries in TG-R3-06–08.
 
 ## 2. MSBuild input and target ownership
 
@@ -307,3 +308,110 @@ current operating-system target; other operating-system ports are outside this
 work and are not deferred product gates. First-round browser execution used one
 Chromium build on Linux. Each additional Linux browser claim needs its own
 debugging, refresh and deployment evidence.
+
+## 9. Executable input, map, cache and publication algorithms
+
+TG-R3-06–08 in [toolchain-validation-round3.md](toolchain-validation-round3.md)
+establish the following implementation order. Keep their independent identity
+axes; a byte hash is not a replacement for a logical assembly or project identity.
+
+### 9.1 Final evaluated input and implementation closure
+
+1. Run the declared MSBuild graph and explicit target. An evaluated-item query
+   alone is not evidence that Build executed. Collect Compile, ReferencePath,
+   ReferencePathWithRefAssemblies, Analyzer, AdditionalFiles and EditorConfigFiles
+   from the evaluated target instance, retaining kind, metadata, identity and hash.
+2. Freeze the final generated trees and relevant compiler/analyzer options.
+   Record actual diagnostics and reject a failed generation before publishing
+   any new success manifest, even if old bin files still exist.
+3. Use reference assemblies for normal consumer binding. Resolve the actual
+   implementation and its semantic artifact separately for JS linking. A private
+   dependency-body change may leave its reference and consumer PE unchanged while
+   changing executable JS behavior. An unchanged facade is not an implementation
+   cache hit.
+4. Retain module scope, AssemblyIdentity, MVID and exact method identity through
+   import. Repeated metadata tokens in different modules must not collide.
+   Resolve exact managed/native implementation selection before body reachability;
+   keep the chosen provider's dependency closure in the snapshot.
+
+### 9.2 Source acceptance and executable debug positions
+
+The map producer consumes a verified PE/PDB pair. Match CodeView Guid, Stamp and
+Age to the PDB identity before using sequence points. Obtain source from the
+snapshot, validated SourceLink policy or verified embedded document; never
+attach a changed current file solely because its path matches. For embedded
+source, validate compression length and declared document checksum before
+decoding. Associate each origin with scoped method identity plus IL offset.
+
+Carry origins through semantic transformations to AST nodes and let the printer
+produce maps. Label generated dispatch/control origins separately. A bundler
+load/transform hook must return the map with code so downstream maps compose.
+Keep source-exposure policy explicit when deciding whether sourcesContent is
+published. Vite output hashes, its installed identity and the original stage
+provenance belong to the resulting artifact record.
+
+For debugger breakpoint resolution, reverse-map source line and column to a
+small set of generated ranges, ask the actual engine for executable locations,
+then map those locations back to confirm the requested source position. Do not
+request a whole huge module and assume the engine returned an uncapped list.
+Use typed debug-storage descriptors to read actual argument, closure,
+state-machine and iterator cells. If storage is unavailable or ABI-incompatible,
+report that condition; do not substitute a guessed source-local value. The
+recorded five storage classes have real Node and Chromium pauses, while the
+complete C# expression evaluator remains a distinct component.
+
+### 9.3 Two cache values and deterministic insertion
+
+The implementation key covers validated semantic IR, source-semantic plans,
+selected roots, actual implementation dependencies, profile, compiler/runtime
+ABI, options and optimization mode. The origin key covers exact source texts,
+origin tables and mapping policies. The printer/map key includes the relevant
+adapter and actual parser/printer package dependency-file closure. A semantic hit can therefore coexist with an
+origin miss, as the actual two-blank-line edit demonstrates.
+
+For the pure-managed TG-R3-08 fixture, the semantic projection removes only
+origin/source tables, binary-input bookkeeping and sequence points. It retains
+every body, signature, effect and root and asserts that source-semantic plans
+are absent. This experimental whitelist is not permission to discard unknown
+fields from the product C03 cache. A new semantic field changes the schema/key
+until its independence from emitted behavior is established.
+
+Each immutable cache entry contains schema, key, payload and payload hash.
+Validate them on lookup. Write a complete temporary candidate, flush it and use
+an atomic put-if-absent operation. If another writer won, validate its entry and
+require deterministic equality. Quarantine corrupt data and recompute. Report
+actual importer/linker/emitter/map calls separately from hit counts, so a claim
+of skipped work is observable. Compare the final incremental artifacts with
+clean output and execute both; hashes alone do not establish semantics.
+
+### 9.4 Publication state machine and recovery
+
+Allocate a monotonically increasing generation under the project publication
+lock. The desired record binds generation, snapshot, profile and cancellation
+state. A worker's private staging directory carries the same immutable token. The deterministic candidate manifest repeats the snapshot,
+source-provenance, backend and profile identities; publisher and reader verify
+them against the token/pointer. Keep execution statistics outside that immutable
+manifest, so cold and warm computations of identical content remain idempotent.
+Worker completion does not authorize publication by itself.
+
+Under the publication lock, recheck that the token is still desired and not
+cancelled, then validate the exact artifact set, manifest and all content hashes.
+Rename the complete staging directory to its immutable generation destination,
+flush the parent, atomically replace the current pointer and flush again. The
+pointer contains generation, snapshot, manifest hash and directory identity.
+Readers resolve that one pointer and validate its referenced manifest before
+loading output. They never infer success by choosing the highest directory name.
+
+An old worker may contribute verified immutable cache entries but cannot replace
+a newer desired/current generation. Same-generation repeats are idempotent only
+when their complete manifests agree. A failed or cancelled build leaves the last
+valid current pointer intact. A crash after directory rename but before pointer
+commit leaves an uncommitted candidate; recovery revalidates its token, files and
+current desired state before promotion. It must not blindly publish abandoned
+directories. This ordering passed separate processes, a forced exit and actual
+post-recovery JS invocation on Linux.
+
+The coordinator owns these rules; Vite and IDE consumers use the published
+manifest and never reproduce their own weaker stale-result test. Physical file
+locks, rename durability and put-if-absent operations are platform adapters.
+Only the Linux adapter has been exercised in the current research scope.

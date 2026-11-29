@@ -27,12 +27,12 @@ ports, manual models and unverified rows keep distinct evidence states.
 
 | Area | New actual evidence and decisions |
 | --- | --- |
-| Language and runtime | [Generated raw-NaN repair, modern/official source cases and custom builders/context](language-validation-round3.md); the feature matrix still distinguishes unverified branches |
-| BCL algorithms | [Exact Decimal, ordinal parsing and portable text-to-collation results](bcl-validation-round3.md), with [body/data/admission boundaries](bcl-implementation-round3.md) |
-| TypeScript and React | [Executed complex tuple projections, safe React Compiler regions, current Hooks and foreign exception/Promise boundaries](npm-round3-validation.md) |
-| Stateful JSON | [152 original-STJ/generated-.NET/JS/browser comparisons](full-stack-validation-round3.md), including compiled lazy factories, retained state, failure/reentry publication and writer cleanup |
-| Generators and modules | [Actual drivers, official JSON incremental assertions and ten independently compiled assembly inputs](toolchain-validation-round3.md) |
-| Independent review | [Round-three checkpoint review](review-round3.md); this is incremental research, not a complete product or final research acceptance |
+| Language and runtime | [Generated raw-NaN repair, modern/official source cases and public C03 semantic admission](language-validation-round3.md); 181 generated-associated history rows and 22 supplement associations remain distinct from full-feature acceptance |
+| BCL algorithms | [Decimal/BigInteger, portable collation, public CompareInfo, stateful Decoder and Regex matching/capture/split](bcl-validation-round3.md); 196 exact called keys join 195 selected declaration rows, with [body/data/admission boundaries](bcl-implementation-round3.md) |
+| TypeScript and React | [Public C07 production/independent consumption, qualified predicates/exports, safe React Compiler regions and real streaming/hydration/lifecycle controls](npm-round3-validation.md) |
+| Stateful JSON | [152 original-STJ/generated-.NET/JS/browser comparisons and four actual linked PE inputs](full-stack-validation-round3.md), including compiled factories, effective metadata, reentry and writer ownership |
+| Local toolchain | [Real MSBuild graph stages, original C# breakpoints in Node/Chromium, Vite maps, clean-equivalent caching and atomic publication/recovery](toolchain-validation-round3.md) |
+| Independent review | [Third checkpoint review](review-round3.md) and the [sixty-row Kotlin evidence join](kotlin-parity.md); both retain unresolved research and actual comparison domains |
 
 The original round-two failures and bounds remain in their historical ledgers.
 Their repaired branches are recorded in the new ledgers with exact execution
@@ -121,9 +121,9 @@ are deliberately excluded from this repository.
 
 ## Review, Plan and authority
 
-[review-round2.md](review-round2.md) records current independent review scope,
+[review-round3.md](review-round3.md) records current independent review scope,
 concrete findings and fixes, evidence limits and delivery gates;
-[review.md](review.md) preserves the first-round review. The corresponding independent Plan
+[review-round2.md](review-round2.md) and [review.md](review.md) preserve earlier reviews. The corresponding independent Plan
 lives under [IzuSharp/Plan/docs/korda-react](https://github.com/IzuSharp/Plan/tree/task/Korda-React-01/docs/korda-react).
 Its graph and packets pin one exact reviewed Design commit and distinguish
 start dependencies from real acceptance dependencies.

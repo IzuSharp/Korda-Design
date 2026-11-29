@@ -144,12 +144,12 @@ Explicit pre-generation yields the initial consumer tree set, then its ordinary
 generators run once on that complete compilation. Preserve original diagnostics
 and distinguish a generator exception from a valid empty generation.
 
-This settles the tested generation-order and input-equivalence questions. Actual
-MSBuild evaluated-item capture, multi-project graph orchestration, all compiler
-cache invalidation categories, cancellation/concurrent publication, browser debug
-storage and Vite refresh still require their own recorded experiments. The future
-JS-BUILD and JS-INCREMENTAL acceptance lists remain obligations; this ledger does
-not relabel those lists as executed results.
+This settles the tested generation-order and input-equivalence questions.
+Sections 8–10 extend it with actual MSBuild inputs, a two-project graph, selected
+cache invalidations, concurrent publication, browser debug storage and Vite map
+composition. Unexecuted invalidation categories and complete SDK/IDE acceptance
+remain obligations; the ledger does not relabel the whole future task list as
+executed results.
 
 ## 7. TG-R3-05: independent PE compilation and scoped static linking
 
@@ -244,6 +244,261 @@ incremental compiler cache-hit implementation.
 This lane still uses the shared typed CFG. The public canonical C03 producer,
 verifier and emitter remain separately measured. Multi-load-scope duplication,
 netmodules, independent executable ESM chunks, incremental graph publication and
-fully generated cross-module serializer contracts need their own integration
-evidence. The small BoxCodec is a real compiled generic consumer, not proof that
-all Code First policies link across arbitrary libraries.
+all cross-module serializer policies need their own integration evidence.
+[FS-R3-E03](full-stack-validation-round3.md#7-fs-r3-e03-effective-metadata-and-codecs-across-actual-assemblies)
+now adds real effective metadata and generated stateful codecs across four PEs.
+The small BoxCodec here remains a bounded generic consumer, not proof that all
+Code First policies link across arbitrary libraries.
+
+## 8. TG-R3-06: actual MSBuild graph and evaluated input changes
+
+The installed SDK 11.0.100 executes MSBuild
+18.12.2-1.26529.118+297acf930 on Linux x64. Two ordinary net11.0 projects, Shared
+and App, form a real ProjectReference graph of two nodes and one edge. App uses
+the actual compiled incremental RuleGenerator as an Analyzer, a rule.rule
+AdditionalFile, CompilerVisibleProperty RuleDelta and the SDK-generated
+editorconfig. A linked file outside the project directory is a Compile item.
+Conditional items select Host.Browser.cs or Host.Node.cs; ServerOnly.cs contains
+an actual #error and is excluded from the client compilation.
+
+The projects select C# 15, nullable analysis, deterministic output, portable PDB,
+embedded source and no shared compilation server. NuGet sources are cleared and
+the local framework pack supplies references. Every .NET process runs through
+the fail-closed Linux network-denying launcher. The research generator's own
+compilation reports one CS1701 compatibility warning against the installed
+Roslyn assemblies. The successful project builds themselves have zero warnings
+and errors; the deliberately invalid AdditionalFile is a separate failure.
+
+Capture evaluated Compile, ReferencePath, ReferencePathWithRefAssemblies,
+Analyzer, AdditionalFiles, EditorConfigFiles and relevant build properties after
+an explicit Build/Rebuild target. Hash their actual content together with project
+and imported configuration, SDK/compiler identities and the emitted artifacts.
+The App snapshot contains six Compile items, nine analyzers, one editorconfig
+and 378 recorded input entries in this fixture. Preserve item kind and metadata;
+a reference assembly is not interchangeable with its implementation assembly.
+
+Two early capture errors were detected and excluded from the result set. Adding
+MSBuild -getItem without an explicit target suppresses the default build, so
+old bin outputs were not fresh evidence. The evaluated item is EditorConfigFiles;
+AnalyzerConfigFiles is the Csc task parameter, and querying it as an item falsely
+reported no configuration. The corrected 14-stage sequence was rerun in full.
+
+### 8.1 Reconstructible sequence and actual compiler work
+
+Shared exposes a public constant and Apply, which calls a private multiply body.
+App combines that result with the generated rule, a linked-file value and a
+profile-specific host value. It also exposes an async method with a hoisted seed,
+a captured incrementing lambda and a yield iterator. In every successful stage,
+run Run with -1, 0, 4; Async with 0, 1, 4; Sequence with 0, 1, 5; and Closure
+with 0, 2, 4. These are twelve requests, including a real managed exception.
+
+| Stage | Actual change | Projects whose Csc task executes | Run(4) |
+| --- | --- | --- | --- |
+| 00 | Initial Browser build; private multiplier 3, public constant 5, generated offset 1, delta 0 | Shared, App | 45 |
+| 01 | No changes | Neither | 45 |
+| 02 | Private multiplier becomes 4 | Shared only | 49 |
+| 03 | Public constant becomes 6 | Shared, App | 50 |
+| 04 | AdditionalFile comment only | App | 50 |
+| 05 | AdditionalFile offset becomes 3 | App | 52 |
+| 06 | Analyzer configuration delta becomes 5 | App | 57 |
+| 07 | Insert two leading blank lines in Consumer.cs | App | 57 |
+| 08 | Add one unused internal source type | Shared, App | 57 |
+| 09 | Delete that source type | Shared, App | 57 |
+| 10 | Invalid rule text | App fails with actual KJSG001 | No new admitted output |
+| 11 | Restore valid rule text | App | 57 |
+| 12 | Change selected host to Node | App | 63 |
+| 13 | Explicit Rebuild of the same Node inputs | Shared, App | 63 |
+
+Each of the thirteen successful PE pairs is independently decoded, joined with
+assembly-scoped identities, imported and emitted through ordinary and optimized
+JS paths. The normal fixture has eight types, 22 methods and 317 or 319 IL
+instructions; the added-source stage has nine types, 23 methods and 321
+instructions. Actual .NET and both JS variants agree for all 156 requests per
+variant, with zero retained EH frames. Stage 10 contributes one compiler
+diagnostic control and no execution success.
+
+The private-body change leaves Shared's reference assembly and App's PE unchanged,
+but changes the linked JS result. A JS implementation cache keyed only by the
+reference assembly would therefore be unsound. The comment-only generator edit
+reruns Csc while all six PE/reference/PDB artifacts remain byte-identical.
+Deleting the source restores the earlier artifacts without a ghost type.
+Stage 11 equals stage 09; stage 13 equals stage 12 for all six artifacts. These
+are observed content equalities, not timestamp-based assumptions.
+
+## 9. TG-R3-07: exact PDB sources and real Node/browser debugging
+
+Read every module's portable PDB with System.Reflection.Metadata. Match the PE
+CodeView Guid and Stamp to the portable PDB BlobContentId, require CodeView Age
+one, and keep the PE module MVID and assembly scope alongside method tokens.
+Decode EmbeddedSource custom debug information using the pinned Roslyn format:
+the first little-endian Int32 is zero for raw bytes, or the expected uncompressed
+length for Deflate content. Verify that length and the document's declared source
+hash before accepting text. A generated document legitimately begins with a
+UTF-8 BOM; preserve its exact decoded text consistently. Do not reread today's
+disk source and attach it to yesterday's PDB.
+
+The source algorithm is pinned to Roslyn
+[PortableCustomDebugInfoKinds.cs](https://github.com/dotnet/roslyn/blob/1324e1d34a0490454837a22370e75bbaeecffb87/src/Dependencies/CodeAnalysis.Debugging/PortableCustomDebugInfoKinds.cs),
+[EmbeddedText.cs](https://github.com/dotnet/roslyn/blob/1324e1d34a0490454837a22370e75bbaeecffb87/src/Compilers/Core/Portable/EmbeddedText.cs)
+and [SourceHashAlgorithms.cs](https://github.com/dotnet/roslyn/blob/1324e1d34a0490454837a22370e75bbaeecffb87/src/Compilers/Core/Portable/Text/SourceHashAlgorithms.cs).
+The actual reader supports the declared SHA-1/256/384/512 document algorithms and
+rejects an unrecognized identifier. Thirteen positive PE/PDB generations pass.
+Three actual bad pairs fail before map publication: another generation's App PDB,
+Shared's PDB paired with App, and a truncated PDB. The first two produce the
+research PDBDOC007 mismatch diagnostic; the truncated metadata reader fails with
+BadImageFormatException.
+
+Join source origins by scoped method identity and IL offset, then attach them to
+the emitted JS AST before the Babel printer. Explicit generated-control origins
+identify dispatcher/invoke frames without falsely assigning them to user source.
+The Vite adapter's load hook supplies both generated code and the map. Vite 8.4.0
+performs a real build and composes that map; its installed package version and
+package.json hash are read and recorded. All four C# source texts are preserved
+exactly in the resulting map, and the excluded server file is absent.
+
+### 9.1 Actual pause and storage observations
+
+Use stages 06, 07 and 13, each ordinary and optimized. Node Inspector and real
+Linux Chromium each execute six configurations. For each configuration, reverse
+map the following C# positions, request actual possible JS breakpoints in narrow
+candidate ranges, set a breakpoint, invoke the generated method, and inspect the
+paused frame's actual typed storage:
+
+| C# breakpoint | Observation in each configuration |
+| --- | --- |
+| Cross-module private Core body | Argument is 4; one pause |
+| GeneratedRule.Apply in actual generated source | Argument is 4; one pause |
+| Async resume after await | Hoisted seed is 17; one pause |
+| Captured lambda body | The same captured field is 2 then 3; two pauses |
+| Iterator resume at yield | Hoisted loop variable is 0, 1, 2, 3, 4; five pauses |
+
+This is 30 breakpoint checks and 60 actual pauses per host. Chromium also repeats
+the twelve runtime requests in every configuration: 72 inputs, no differences,
+no page errors and no retained EH frames. The exception frame maps to Consumer
+line 9 before the edit and line 11 after it. Async, lambda and iterator origins
+move from lines 17/31/21 to 19/33/23. Generated and Shared origins stay fixed.
+Both hosts distinguish the explicit generated-control frame.
+
+Requesting every possible breakpoint in the module initially returned a capped
+list which missed later methods. The corrected algorithm queries only the ranges
+found by reverse mapping. Lambda and iterator selection also requires the source
+column, because a source line can contain multiple executable positions. An
+unused surrounding JS binding may be optimized away; the test reads the actual
+typed argument/state-machine storage, not an invented source-local variable.
+This proves the listed storage mappings, not a complete C# expression evaluator.
+
+Every fresh debugger run checks the full stage provenance before importing the
+module. Vite build admission checks the same compiler/runtime/input closure and
+records output/map hashes. The final stage-06/07/13 provenance hashes are
+d2f31ddcb4b5a3ed598a882e8917fc2b59175b72552c5bfe9fbc94bc6adb97f3,
+d6e4cdcab8e467cc4a1eaef8b4d130c78934eeecfbd199ea13318b3bfecde6de and
+68e9069dabcc6397193408a97acf6be1e049675447240c1830a8f2562be17e82.
+These identify the bounded experiment; raw debugger traffic and artifacts remain
+outside both repositories.
+
+## 10. TG-R3-08: measured backend reuse and process-safe publication
+
+### 10.1 Semantic and origin cache separation
+
+Reimport all thirteen successful decoded PE pairs through the actual typed
+importer and compare the result with the clean build. This lane measures a
+backend cache; it does not claim a cached Roslyn frontend, PE decoder or public
+C03 module cache. Its pure managed fixture has no source-semantic plans; the
+cache explicitly asserts that fact rather than dropping unknown plans.
+
+The semantic projection retains all types, method bodies, signatures, effects
+and roots. It removes only source/origin tables, binary-input bookkeeping and
+method sequence points. Hash that projection with compiler/runtime dependency
+hashes, profile, IR identity, roots and optimization mode. The independent origin
+key includes exact origins and verified PDB source text. The map key additionally
+includes the actual installed parser/printer dependency-file closure and the
+source-map adapter identity; a version label alone is insufficient. Product source-semantic plans
+must participate in the semantic key whenever they exist.
+
+Store immutable code and map entries with payload hashes. Write a temporary file,
+flush it, then install by an atomic put-if-absent operation; an existing entry
+must validate and contain the same deterministic value. A malformed or corrupted
+entry is quarantined and recomputed. It is never converted into a C# diagnostic
+or accepted merely because the filename matches the desired key.
+
+| Measured primary work over thirteen stages and two variants | Count |
+| --- | --- |
+| Validated typed imports | 13 |
+| Semantic cache hits / misses | 12 / 14 |
+| Actual emit calls | 14 |
+| Actual optimized link calls | 7 |
+| Map cache hits / misses | 10 / 16 |
+| Actual source-map transformations | 16 |
+
+All 26 emitted JS files and 26 maps are byte-identical to their corresponding
+clean outputs. Executing the cached results repeats 156 inputs per variant with
+zero differences and frames. In the origin-only stage, both semantic entries hit,
+no emit or link occurs, and exactly two maps are rebuilt. No-change, comment-only,
+source-deletion return, diagnostic recovery and explicit clean-equivalent stages
+reuse the expected existing entries. Two separate controls alter a stored code
+payload and stored map bytes while retaining the old hash: each corruption is
+detected, recomputed and again equals clean output. Their recovery traversals are
+not added to the primary hit counts or language coverage totals.
+
+### 10.2 Actual concurrent workers, cancellation and crash recovery
+
+A Linux coordinator stores desired and current generation records under flock.
+Each token binds a monotonically increasing generation, stage and immutable
+snapshot hash. Workers really run the backend and execute its 24 ordinary/optimized
+requests before attempting publication. A complete candidate contains exactly
+both JS files, both maps and their content-verified manifest. Use an immutable
+generation directory and atomically replace the current pointer only after
+checking the still-desired generation and cancellation state under the lock.
+Flush temporary files and their containing directories around rename boundaries.
+Readers verify the pointer, manifest and artifact hashes before importing output.
+
+| Actual control | Observed result |
+| --- | --- |
+| Initial generation | Publishes successfully |
+| Older worker held while newer worker completes | Newer generation publishes; late older worker is rejected |
+| Read current after that race | Both generated variants execute Run(4)=63 |
+| Cancel a completed worker before publication | Cancelled generation is rejected; current remains valid |
+| Submit the real KJSG001 stage | Upstream failure is rejected; old bin files cannot establish success |
+| Remove one required map from a complete candidate | PUBLISH003; no current-pointer change |
+| Change map bytes after its manifest is sealed | PUBLISH005; no current-pointer change |
+| Four separate candidate identity mismatches | Wrong snapshot, source provenance, backend identity or profile produces PUBLISH004 before pointer change |
+| Duplicate artifact row or unregistered extra file | PUBLISH003 before pointer change |
+| Two physical processes publish the same generation | One publishes and the other observes an identical idempotent publication |
+| Cold-cache then warm-cache candidates for one generation | Actual work statistics differ, deterministic manifests agree, second publication is idempotent |
+| Force process exit 88 after generation-directory rename, before pointer commit | Complete candidate remains unpublished; the preceding current generation survives |
+| Restart and recover that candidate | Revalidation publishes it; both generated variants execute Run(4)=57 |
+
+Independent review found an additional real counterexample: two candidates with
+the same semantic/origin identity and four identical artifact hashes were rejected
+as conflicting because their cold/warm cache statistics were inside the published
+manifest. Move operational statistics to the execution report; the immutable
+manifest contains only deterministic identity/artifact fields. A fresh isolated
+cache reproduces two semantic misses for the first candidate and two hits for the
+second, while both manifest bytes agree and the second publication is idempotent.
+
+The initial coordinator also compared desired/token snapshot hashes without
+directly binding the candidate to that snapshot. The repaired manifest carries
+snapshot hash, source-provenance hash, backend identity and explicit host profile,
+and both publisher and reader verify them. Each altered candidate field has its
+own actual rejection control. Artifact rows must be unique and exactly match
+the allowed regular files. The upstream gate reads the archived build result's
+exit status for the requested generation; it does not special-case a fixture
+name. The parser/printer package dependency closure is hashed and checked before
+and after the actual build.
+
+An older completion can populate immutable caches, but cannot overwrite desired
+or current state. Recovery must recheck snapshot identity and cancellation, not
+promote every directory left behind by a crash. Same-generation idempotence
+requires identical manifest content; different content is a deterministic-output
+conflict. Cancellation here is publication cancellation, not a claim that every
+arbitrary generator responds promptly to process cancellation.
+
+### 10.3 Exact remaining boundary
+
+This settles the tested two-project change sequence, backend cache key split,
+artifact corruption and local-process publication rules. Separate work still
+owns package restore/installation, all source-plan and public-C03 cache categories,
+independent ESM chunk invalidation, watcher event coalescing and complete IDE
+expression/debug behavior. The future task status remains planned_candidate with
+implementation_authorized false. No experimental source, binary, raw result or
+cache is included in the formal repositories.

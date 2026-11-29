@@ -121,6 +121,19 @@ Four of those shapes were automatically projected to C# and compiled. That probe
 does not implement the full schema, canonical graph hashing or every projection
 described here; its named-reference and symbolic-conditional boundaries are explicit.
 
+R3-N09 in [npm-round3-validation.md](npm-round3-validation.md) subsequently runs a
+closed real-Checker producer through the actual public C07 record assembly and an
+independent .NET consumer, then generates and executes C# facades. Its sixteen
+roots produce thirty canonical types, two signatures, nineteen symbols and 245
+inputs; 36 protocol negatives and actual source perturbation/relocation controls
+remain separate from its 44 runtime scenarios. This closes that concrete wire
+path. Independent review also repaired duplicate-property, BigInt, tuple/rest,
+predicate-retention and cross-module export defects. The closed TypeId/SignatureId
+algorithm is independently recomputed from C07 records; eleven identity controls
+and a separate real Checker predicate/two-module fixture test its boundary.
+Complete symbolic/generic/service and package-distribution coverage remains
+planned; the earlier compact graph is still only a private research stage.
+
 ## C# projection rules and difficult TypeScript forms
 
 | TS form | Strong C# projection and implementation route | Evidence / acceptance boundary |

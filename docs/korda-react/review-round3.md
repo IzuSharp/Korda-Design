@@ -124,3 +124,128 @@ and trimming in unsigned right shift. Nineteen exact interface slots were
 verified against their actual provider keys. The member join has 92 unique
 selected rows with observed calls, while two extra exception constructors remain
 outside that inventory count. Historical 179/362/336 figures are not added.
+
+## Third checkpoint: semantic admission, public algorithms and local tooling
+
+### Public C03 records
+
+Independent mutation review found five real false acceptances in the public C03
+consumer. Three changed only the declared type of a local, call result or field;
+two supplied a String payload for an Int32 constant or a Location directly to Add
+without a Load. The original files were retained unchanged. A separate reviewer
+ran the rebuilt consumer against those same bytes and catalog and confirmed the
+specific type/category diagnostics and absence of newly published verified output.
+
+The repaired rules cover declaration/result relationships, receivers, ref
+arguments and returns, load/store/copy, payload family/width/bits and distinct
+operation matrices. The stronger verifier also exposed producer defects:
+Boolean-to-integer spills and IL Boolean/Char comparison conventions needed
+explicit public conversions/conditional values. The repairs preserve type rules
+instead of relaxing the verifier for existing positives. The 65-input main,
+nine-input ref and 224-input operation corpora now pass both typed variants and
+both C03 formatting variants. The 112 mutation controls, three publication
+controls and six source-to-tool-build controls remain separate measurements.
+Tested unimplemented public node combinations reject; those rejections remain capability
+gaps rather than being called full C03 support.
+
+### Stateful wire metadata and real PE identity
+
+Independent source and output review checked E03's same 152 outcomes against
+original STJ and generated .NET/JS, the ten selected bridge bodies, all 69
+unchanged managed method records and six negative joins/selection controls.
+A separately compiled metadata inspector verified both roots and all five
+property assembly/MVID/token identities directly in Services, including the
+GenericBase<Int32> declaring context. It also checked the oracle and codec PE
+references. The review corrected one wording issue: App is compiled with all
+three reference inputs, while its emitted AssemblyRef table legitimately omits
+the unused direct Bridge reference. Later shared-memory changes triggered fresh
+emission and Node/Chromium runs before the recorded current E03 publication.
+
+### MSBuild, debugging, caches and publication
+
+An independent reviewer reconstructed all fourteen MSBuild stages from actual
+Csc execution, compared 378 captured input entries per successful stage and
+verified the six PE/reference/PDB artifact hashes. It confirmed the generated
+source BOM, source deletion without ghost types and clean/incremental byte
+equality. Both hosts' 30 breakpoint checks and 60 pauses were independently
+recounted, including exact hoisted/captured/iterator values, two-line source
+movement and four C# sources in the composed Vite maps. Review required fresh
+debug provenance admission and an actual installed Vite package identity; both
+were added and the Node/browser sessions were rerun.
+
+The cache review confirmed thirteen actual imports, fourteen emits, seven links
+and sixteen map transformations; origin-only changes skipped emit/link and
+rebuilt two maps. It also confirmed real corrupted-entry recovery and clean
+artifact equivalence. A separate process experiment then found a genuine
+publication flaw: cold/warm execution statistics made identical outputs appear
+to conflict. Statistics now live outside the immutable publication manifest.
+The reviewer independently replayed the same-content/different-statistics case
+and observed published then idempotent.
+
+Candidate snapshot/provenance/backend/profile fields are now compared directly
+with the desired token and reader pointer, not only between coordinator records.
+Independent mutations of all four candidate identities reject before a pointer
+change. Duplicate artifact rows and extra files also reject. Parser/printer
+identity now covers actual installed dependency files, and upstream rejection
+reads the recorded build exit status. The actual physical-worker, cancellation,
+crash and recovery controls pass. Cancellation is explicitly publication
+cancellation; the evidence does not claim arbitrary generator cooperation.
+
+### Public BCL source closure and exact-member accounting
+
+A separate review recomputed all E08/E09/E10 oracle and generated comparisons,
+68 source-file hashes and 27 publication artifact hashes. It independently
+checked 4,117 CompareInfo literal/native/assertion-return expectations, all
+eighteen Decoder official-method returns (331 executed assertions and two
+completion-only invocations), and 1,198 Regex literal/capture/assertion-return
+expectations in all three lanes. The assertion adapters were inspected: their
+counts increase only after actual equality, identity, Boolean or exact exception
+checks; a matching unexpected exception cannot stand in for a successful return.
+
+The review also found a reporting boundary that required correction. E08 has
+486 uncaught message-text differences per variant and E10 has one. Their selected
+result/exception-type comparisons pass, while localized messages are excluded.
+ParamName and parse Error/Offset are checked only where the source fixture
+explicitly returns/asserts them. E09's 605 records match in full. The formal E08
+and E10 summaries now state that comparison domain before reporting zero selected
+differences; they do not claim every raw record field is equal.
+
+An independent traversal of seven batches' actual decoded references and both
+invocation traces reproduces 196 exact keys mapping to 195 selected declaration
+rows: B01=1, B02=2, B04=30, B05=38, B06=5, B07=2, B09=2, B11=18, B18=32,
+B20=51 and B21=14. Regex.ToString and Capture.ToString have 109 and 2,731 real
+calls per variant through exact virtual-slot policies; they remain outside that
+direct-reference row count. These are joins to the recorded completed
+publications, not fresh re-admission against a compiler still being extended.
+
+The second BCL audit also rechecked the retained upstream UTF-16 source spans,
+the native boundary corpus and the exact E08/E09 joins. Decoder's 331 checks are
+original-test assertions; a 254-element expected array is constructed by its
+original test loop, so they are not all literal assertions. The 1,911 native
+boundary observations contain 1,782 distinct method/argument pairs and are not
+reported as 1,911 distinct cases.
+
+### Binding projection review
+
+The first independent N09 semantic review retained six actual input graphs with
+recomputed transport hashes. The consumer had accepted conflicting duplicate
+properties, malformed BigInt text, an optional-before-required tuple and a scalar
+rest parameter; it also erased a valid type predicate and collapsed 32 exports
+from two modules to sixteen unqualified roots. The original six inputs were run
+unchanged against the repaired intermediate consumer: the four illegal shapes
+receive their specific diagnostics, the predicate is retained and all 32 roots
+preserve module/export identity. The subsequent normalized-ID algorithm and
+actual Checker predicate/module corpus have their own recorded protocol tests.
+A separate reviewer ran the final consumer against all eleven identity controls
+and 36 wire negatives in isolated output directories, checked exact diagnostics
+and retained input hashes, and observed no failures. This includes independent
+type/signature/scope content recomputation, exact IEEE-bit changes, table-order
+independence and equivalent recursive-cycle sharing. Changing IDs must not
+conceal the earlier semantic defects.
+
+The complete sixty-row Kotlin baseline now has an additional round-three evidence
+join, checked for exact one-to-one ID coverage. That inventory reconciliation
+does not accept every capability. Remaining generic/dynamic C03 integration,
+broader public BCL algorithms, serializer policies and packaging/development
+seams continue as research. No production task status or implementation
+authorization changes at this checkpoint.
