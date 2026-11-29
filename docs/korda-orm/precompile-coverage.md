@@ -1421,6 +1421,68 @@ work subject to the explicit source/profile dispositions.
 | N04 SQL type families, composites and generated schema | SQLDataType, DataType, UDT/UDTField/UDTConstructor, Sequence, EnumType; existing descriptors plus UDT/sequence nodes | Numeric/string/binary/Boolean/date-time/interval/JSON/XML/array/enum/domain/composite identity, facets and carrier are metadata; conversions are closed typed operations | Composite constructor/member access preserves member types; enum/domain binding keeps SQL identity; next sequence value occurs on execution; missing closed codec fails before dispatch |
 | N05 PostgreSQL extension types | `jOOQ-postgres-extensions` ranges, network types, Hstore, Ltree, Citext and bindings | Fixed provider type identity, bounds/empty/infinity/null semantics and immutable conversion metadata; no Java binding at runtime | Empty range differs from NULL; inclusive/exclusive bounds round-trip; CIDR/INET and case-insensitive text retain their declared type; unsupported profile/codec is explicit |
 
+#### E13 MariaDB 11.8 SQL/JSON aggregate integrity
+
+MariaDB 11.8.10 can truncate an input string in `JSON_ARRAYAGG` and still return
+valid JSON with the correct number of elements. Two strings of 18 ASCII characters
+require 41 payload bytes between the brackets. A session limit of 41 preserved
+both strings. A limit of 40 returned a 17-character final string. A limit of 32
+returned nine characters and warning 1260. The server source closes the cut string.
+`JSON_VALID`, element count and ordinary JSON decoding all succeed on that result.
+A direct JSON_OBJECTAGG result with two 4,000-character values returned all 8,018
+bytes at a limit of 4. The same result selected from a materialized CTE returned
+four bytes and failed JSON_VALID. The accumulator appends complete entries, but
+its declared result width can truncate a subsequent physical row.
+[MariaDB 11.8.10 aggregate implementations](https://github.com/MariaDB/server/blob/mariadb-11.8.10/sql/item_jsonfunc.cc#L4512-L4690)
+
+For ordinary E13 arrays the renderer may use the single-command guard below
+only when it can prove these conditions.
+
+1. Both the guard and the aggregate observe exactly the same effective input.
+   For each input value `v`, construct the same SQL/JSON scalar, Boolean or nested
+   JSON representation for both expressions. Let `s(v)` be
+   `OCTET_LENGTH(JSON_ARRAY(v)) - 2` in the same connection encoding. For
+   `n > 0` effective input rows the required payload is `SUM(s(v)) + n - 1`.
+   Compare this value to `@@session.group_concat_max_len` in the same statement.
+   Equality is admissible. Quoted strings, escapes, multibyte text, embedded
+   documents and SQL NULL encoded as JSON null participate in this calculation.
+2. A zero-row ordinary aggregate yields SQL NULL. A zero-row query constructor
+   yields an empty JSON array. Explicit omission of SQL NULL, filtering and
+   DISTINCT require the same effective rows in both calculations. DISTINCT uses
+   the database input equality, including SQL type, collation, NULL treatment and
+   choice of representative. Under utf8mb4_general_ci, A and a form one DISTINCT
+   input and the pinned aggregate returned ["A"]. Binary encoding yields two.
+   Preserve the exact representative and its position under the full declared
+   ordering, direction and NULL placement, or reject the variant. Distinct byte
+   lengths or distinct serialized JSON values cannot establish this proof.
+3. Repeated evaluation is permitted only for expressions proved repeatable by
+   the shared effect analysis. A volatile or exception-sensitive value needs
+   one materialized evaluation per source row, then both consumers reference
+   that stored cell. Ordered query constructors retain source ordering and limits.
+   A query proved to yield at most one row can use a scalar SELECT of JSON_ARRAY(v)
+   with an outer empty-result fallback. Without an omission clause, prove zero
+   rows yields [] and one SQL NULL row yields [null]. With ABSENT ON NULL it yields
+   [] for both. These cases require a row-presence distinction.
+4. If the payload exceeds the session limit, fail the statement before returning
+   user data. One verified MariaDB implementation places a scalar two-row
+   subquery in the overflow arm of CASE. MariaDB raises error 1242, SQLSTATE
+   21000. Preserve this as the ordinary database error. An unrelated 21000
+   must keep its original meaning. The generated command never changes session
+   settings and never returns a reserved object within a user's JSON value.
+
+A variant without an exact size, effective-input and evaluation proof fails
+before rendering with `KORM-DIALECT-001` and a specific capability reason.
+MariaDB JSON_OBJECTAGG requires its own exact result-width proof throughout
+direct selection, derived table and CTE materialization, projection, and use by
+an outer aggregate. A direct success gives no admission for the other placements.
+Preserve duplicate key entries, skip SQL NULL keys, retain SQL NULL values as JSON
+null, and preserve first-key JSON_VALUE lookup for duplicate names. Test output
+larger than the session limit in every placement, including trailing cell content.
+Until the whole path proves integrity, reject the unproved shape before rendering.
+The positional ORM-NESTED
+budget and its private decoder contract continue to apply to nested collection
+results.
+
 ### 6.3 Query and modification grammar
 
 | ID / family | Upstream symbols and shared implementation | Required static/semantic rules | Required positive and negative result |
