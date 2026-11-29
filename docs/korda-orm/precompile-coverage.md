@@ -619,6 +619,159 @@ overload names one transition above and one payload variant; unsupported edition
 placeholders remain source-unavailable rows. No builder executes DDL during
 metadata acquisition or compilation. [DDL source families][j-ddl]
 
+#### R01 static routine metadata
+
+Keep the existing typed `Sql.In<T>`, `Out<T>` and `InOut<T>` factories for
+`string` and `SqlName`, and the `RoutineParameter<T>.Name`, `Type` and `Mode`
+properties. In `Korda.Orm` expose these immutable metadata forms:
+
+```csharp
+public sealed class RoutineParameterMetadata
+{
+    public RoutineParameterMetadata(SqlName? name, SqlTypeDescriptor type,
+        RoutineParameterMode mode, bool isDefaulted, bool isUnnamed);
+    public SqlName? Name { get; }
+    public SqlTypeDescriptor Type { get; }
+    public RoutineParameterMode Mode { get; }
+    public bool IsDefaulted { get; }
+    public bool IsUnnamed { get; }
+}
+
+public sealed class RoutineMetadata
+{
+    public RoutineMetadata(ImmutableArray<RoutineParameterMetadata> parameters,
+        ImmutableArray<int> inputOrdinals, ImmutableArray<int> outputOrdinals,
+        int? returnOrdinal);
+    public ImmutableArray<RoutineParameterMetadata> Parameters { get; }
+    public ImmutableArray<RoutineParameterMetadata> InParameters { get; }
+    public ImmutableArray<RoutineParameterMetadata> OutParameters { get; }
+    public RoutineParameterMetadata? ReturnParameter { get; }
+}
+```
+
+`RoutineParameter<T>.Metadata` returns its `RoutineParameterMetadata`.
+`IsDefaulted` and `IsUnnamed` on the typed handle forward those two facts.
+The six named DSL factories set both to false. A generated declaration carries
+both facts explicitly. A missing name requires `IsUnnamed`; a generated
+placeholder name may coexist with `IsUnnamed=true`. A defaulted argument retains
+its declared SQL type and nullability. The model stores no default SQL, CLR
+value or executable supplier. Reject an invalid mode, missing type, invalid
+ordinal null metadata entry or uninitialized collection with KORM-TYPE-001.
+
+Copy the parameter list in registration order. Input/output lists contain
+strictly increasing, in-range zero-based ordinals. Every ordinal belongs to
+at least one input/output list or is the unique return ordinal. A return ordinal
+cannot occur in either list. An INOUT registration belongs to both lists.
+Accessors reference the same immutable metadata instances as `Parameters`, even
+when two declarations have equal names and descriptors. Preserve declared mode
+separately from membership. Pinned `Internal.createParameter` constructs an IN
+parameter even in older generated code which registers it with
+`AbstractRoutine.addOutParameter` or `setReturnParameter`. The latter adds
+the return parameter only to the all-parameters list.
+
+The generated metadata fixture declares four ordinals with modes Input,
+InputOutput, Input, Input. The first argument is defaulted; the third has no
+name; the fourth is the return. Input ordinals [0,1], output ordinals [1,2] and
+return ordinal 3 must reproduce those exact lists and identity, with no provider
+or callback. Also verify a routine without a return and a named synthetic
+placeholder whose unnamed flag is true. Existing v1 schema documents stay
+readable; these pure constructors accept emitted closed metadata without any
+new database introspection or schema-v1 fields.
+[Pinned ParameterImpl](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/ParameterImpl.java#L222-L234)
+and [AbstractRoutine parameter registration](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/AbstractRoutine.java#L2177-L2205).
+
+#### R02–R03 statement terminals and transaction ownership
+
+`Korda.Orm.SqlStatement` is the closed nonquery handle for session controls and
+static blocks. `RollbackStatement` remains usable as a `SqlStatement` and
+`ToSavepoint` creates a new handle. The two `Sql.Begin` overloads (params array and enumerable) return
+`public sealed class SqlBlock : SqlStatement` with the get-only
+`ImmutableArray<SqlStatement> Statements` property corresponding to
+`Block.$statements()`. Copy the input once in source order; keep each original
+child's immutable handle and capture ownership. Enumeration or array mutation
+after the call cannot change the block. The execution/compiled plan retains its
+frozen SQL and admission fact, not these construction handles.
+
+Use existing terminal behavior with these
+additional overloads in the same classes that own the DDL and nonquery seams:
+
+```csharp
+// SqlRenderer
+public static RenderedMutationTemplate Render(SqlStatement statement,
+    SqlProfile profile, RenderShape? shape = null);
+public static BoundMutation RenderAndBind(SqlStatement statement,
+    SqlProfile profile, ParameterValues? explicitValues = null);
+
+// Korda.Orm.Execution.SqlStatementExecutionExtensions
+public static int Execute(this SqlStatement statement, OrmSession session);
+public static Task<int> ExecuteAsync(this SqlStatement statement, OrmSession session,
+    CancellationToken cancellationToken = default);
+```
+
+Apply the same structural/shape and typed-capture paths as DDL. Compile a static
+statement-terminal call with the existing `CompiledCommand<TArgs>` and argument
+schedule. The execution boundary preserves the provider's actual nonquery
+integer. A plain `Render` permits exporting the SQL independently of session
+admission. An unsupported dialect variant fails at Render under its existing
+capability rule.
+
+Contracts adds the closed `StatementSessionRequirement : byte` with ordinary
+commands `None=0`, `CallerTransaction=1`, `CallerSavepoints=2` and
+`DriverOnly=3`. `RenderedMutationTemplate.SessionRequirement` exposes the
+immutable value. Existing DDL, mutation and handwritten declared-SQL construction
+use their existing admission rules and default to None. Rendering sets this
+fact from the typed operation, containing block and selected profile. Bind
+retains it on the template. The additional `SqlTemplates.FromCompiledCommand`
+overload has exactly the existing parameters followed by
+`StatementSessionRequirement sessionRequirement`. The original overload
+supplies None. Generated plans pass the recorded enum directly, reject unknown
+encoded values with KORM-BIND-002, and use the existing no-AST restoration
+and argument-factory path. For a typed statement append the ASCII domain
+`statement-session-v1` as UTF-8 preceded by its UInt32 little-endian byte length and the one-byte
+requirement to its canonical structural description before hashing. Existing
+non-statement v2 fingerprints retain their original byte encoding. A generated
+ID and metadata follow the existing compiler trust model in compile-time-design
+§5.3. This field does not authenticate manually constructed SQL or parse it.
+
+| Typed operation | Managed session admission |
+| --- | --- |
+| START TRANSACTION, COMMIT, full ROLLBACK | DriverOnly. The owner begins or finishes its ADO.NET transaction explicitly. Rendering/export remains available. |
+| SAVEPOINT, RELEASE SAVEPOINT, ROLLBACK TO SAVEPOINT | CallerSavepoints. Require the attached, active caller transaction validated by ProviderServices, and `ProviderServices.Capabilities.Savepoints`. Execute the native SQL using `DbCommand.Transaction` set to that exact transaction. Leave its commit/rollback/disposal to its owner. |
+| PostgreSQL SET LOCAL application_name | CallerTransaction. Require the attached active transaction. The existing PostgreSQL literal-only SET grammar applies. |
+| PostgreSQL SET application_name, and profile-supported SET SCHEMA / SET CATALOG | None. Preserve the explicit session setting change. PostgreSQL catalog selection delegates to SET search_path using the catalog's last name segment as in pinned SetCatalog; supported MySQL/MariaDB variants use USE. |
+| Other SET/SET LOCAL | DriverOnly until a per-profile rule proves the fixed setting name cannot change transaction ownership or invalidate a required profile setting. This includes MySQL SET autocommit and sql_mode. |
+| Static block | Use the most restrictive requirement of its ordered children and the block's selected lowering. An opaque body, unproved transaction effects or transaction-changing lowering is DriverOnly. Unsupported block grammar fails at Render. |
+
+Typed statement execution preflight validates the requested profile and the
+existing connection/transaction association. A DriverOnly plan, missing required
+caller transaction, or missing savepoint capability yields KORM-EXEC-001 before
+lease acquisition, invocation consumption or DbCommand creation. A completed
+or wrong-connection transaction retains the same existing diagnostic. A
+pre-cancelled async call keeps the existing cancellation precedence. Carry the
+same fact on the execution entry of `AsCommand`; its conversion has no session.
+Collection/pipeline preflight checks every entry before consuming any or starting
+a batch-owned transaction. A batch-created transaction cannot satisfy a caller
+transaction requirement. This also covers direct bound and generated terminals.
+Session concurrency, driver errors after dispatch and disposal follow ORM-C04.
+The provider's void Save/Release/Rollback(savepoint) methods remain available to
+its owner. The SQL terminal uses the driver's nonquery result.
+
+The SQL probe creates a temporary table with 1 in a fresh connection, starts a
+transaction, inserts 2, saves `sp`, inserts 3, rolls back to `sp`, releases it
+and commits. A second transaction inserting 4 is rolled back. All four native
+profiles return [1,2]. In the ADO.NET fixture the caller owns Begin/Commit/full
+Rollback. Bind and execute the three savepoint statements through a session
+borrowing that transaction, verify `DbCommand.Transaction` identity and the
+driver's returned count. Run the same flow using generated commands. With no
+attached transaction, or after caller completion, each savepoint operation fails
+before dispatch. A block containing a full COMMIT and a prebuilt batch containing
+a DriverOnly statement must fail under the same preflight when their SQL grammar
+is supported. A clock-independent PostgreSQL SET LOCAL application_name fixture
+reads the changed value inside the transaction and restores the prior value on
+rollback. The ORM never opens or closes a new owned transaction for these
+statements.
+[Pinned session syntax](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/SetCatalog.java#L114-L135).
+
 ### 4.2 Exact degree-N and window additions
 
 Extend the existing `Row<T1,...,TN>` and `RowExpression<T1,...,TN>` patterns
