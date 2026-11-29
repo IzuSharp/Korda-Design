@@ -1441,6 +1441,60 @@ containing an INTO clause. Accept SELECT returning the quoted text
 `'INTO;'` and an ordinary comment containing INTO. Keep driver/strict-compiler evidence on
 their owning packets until the corresponding paths pass.
 
+#### Declared commands, storage clauses and SQL parts
+
+At the pin, `DSL.query(SQL)` constructs a `RowCountQuery` from opaque SQL. Its
+source domain includes session statements such as `SET SCHEMA`. The initial
+pure nonreturning command supports a single bare INSERT, UPDATE or DELETE.
+`SqlFragment.AsCommand()` produces a separate declared command. It has zero
+declared rowsets and retains the exact profile and the fragment’s typed inputs.
+An UPDATE or DELETE needs an outer WHERE or the caller's explicit
+`AsCommand(allowAllRows: true)`. An inner WHERE gives no such permission.
+Never synthesize a typed mutation or a typed guard from the opaque text.
+Require a static role, profile, text and typed holes for strict compilation.
+Reject multi-command text, top-level RETURNING, executable comments and a
+different command head before rendering. Reject result-producing command
+variants for the selected profile, including MariaDB INSERT RETURNING. The
+baseline slice excludes WITH-prefixed commands, DDL, transaction control and
+procedure/session commands. Retain each generic source declaration and its
+remaining role coverage in the ledger. The role asserts no database effects
+or precise row count. ORM-EXECUTION owns driver count semantics and observes
+the actual result protocol. Session raw SQL and terminal `SqlTemplates.Declare`
+retain their independent binding and execution paths. The latter takes completed
+SQL and physical occurrences. [DSL.query](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/DSL.java#L15986)
+
+The CreateTableStorageStep overloads pass one SQL part after a table
+definition. Keep the suffix on that CREATE TABLE node with a separate
+profile and clause role. The initial native fixtures use PostgreSQL
+`WITH (fillfactor = 70)`, SQLite `WITHOUT ROWID`, and MySQL/MariaDB
+`ENGINE = InnoDB`. Admit a verified storage grammar for each profile,
+including an explicitly typed structural integer for PostgreSQL's
+fillfactor. Reject a second command, a mismatched profile, a relation
+reference from a typed hole and a persisted physical parameter before
+emission. Additional options remain candidates until verified for their
+profile. [CreateTableImpl](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/CreateTableImpl.java#L339)
+
+`SqlTemplatePart.List` snapshots an ordered collection or parameter array of
+typed parts. The writer visits rendering children in order once per list
+occurrence and separates them with commas. An immediate empty list reports
+no content and consumes neither a separator nor a slot. A collection
+containing only immediate empty lists emits no tokens. Preserve the pin's
+immediate-list content check when lists nest. Test `List(a,List(),b)` as
+`a, b` and `List(List(),List())` as an empty rendering. Declarations provide the grammatical context where a
+list is meaningful. `Sql.Raw(profile, text)` preserves trusted fixed text
+literally, including ordinary braces and operator punctuation. It adds zero
+holes. The literal-only mode uses the same profile-aware quoting, comments
+and role checks. Reject ambiguous or unaccounted native bind markers before
+strict use. PostgreSQL's JSON existence operator `?` remains SQL punctuation
+in this mode. `Sql.Fragment` retains its templated hole semantics. A
+descriptor-free field can recover its physical descriptor from exactly one
+typed scalar field hole surrounded only by whitespace. Preserve the original
+closed carrier, nullability, conversion and capture. Opaque text needs an
+explicit `SqlType<T>`. A CLR type name alone cannot establish SQL facets or a
+provider mapping. No runtime type discovery supplies a missing descriptor.
+[DSL.list](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/DSL.java#L14174)
+and [SQLImpl](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/SQLImpl.java#L103).
+
 ## 7. Required shared lowerings and exact safety conditions
 
 These rules belong to Rendering/Language semantics and are reused unchanged by
