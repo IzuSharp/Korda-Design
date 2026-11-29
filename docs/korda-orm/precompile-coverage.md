@@ -540,9 +540,35 @@ metadata acquisition or compilation. [DDL source families][j-ddl]
 
 ### 4.2 Exact degree-N and window additions
 
-Generate Row, RowExpression, projection and value-row overloads 9..22 by extending
-the existing 1..8 templates, preserving the parameter order, nullability and
-capture-merge recipe. The explicit N-degree expression surface is:
+Extend the existing `Row<T1,...,TN>` and `RowExpression<T1,...,TN>` patterns
+through degree 22. The typed projection is `Sql.Select(Field<T>)` returning
+`Query<T>` at degree 1. At degrees 2..22, `Sql.Select<T1,...,TN>` takes one
+`Field<Ti>` per position and returns `Query<Row<T1,...,TN>>`. The explicit DTO
+projection remains `Sql.Project<T>(params IField[] fields)`. Row comparisons
+continue to accept the matching `Row<T1,...,TN>` value as their right operand.
+
+For INSERT, generate one `DmlOperations.Values` overload per degree 1..22.
+Each returns `InsertBuilder` and takes `this InsertBuilder command` followed by
+`Field<Ti> valuei` for each position i in order. The type parameters T1 through
+TN are unconstrained. The first two declarations fix the spelling for all degrees.
+
+```csharp
+public static InsertBuilder Values<T1>(this InsertBuilder command, Field<T1> value1);
+public static InsertBuilder Values<T1, T2>(this InsertBuilder command,
+    Field<T1> value1, Field<T2> value2);
+```
+
+Each overload appends one row through the existing INSERT value-row operation.
+Preserve C# argument evaluation order, then pass the field handles in parameter
+order with their descriptors and existing captures. Reuse the same target-column
+degree, SQL type and nullability checks as `Values(this InsertBuilder command,
+params IField[] row)`. That overload continues to accept explicit field arrays
+and runtime-selected degrees. CLR values and parameter handles enter through
+`Sql.Value(value, type)` and `Sql.Value(parameter)`; their snapshots and slots
+are reused. MERGE value clauses retain their own per-signature coverage entries
+under section 5.2.
+
+The explicit N-degree expression surface follows.
 
 ```csharp
 public sealed class RowExpressionN
