@@ -395,6 +395,75 @@ bind/read evidence. Do not synthesize the original offset from the host, a
 connection display format, or a hidden column. The date-less timetz policy
 and the UTC-instant type each retain their existing meaning.
 
+#### Q03 PostgreSQL tuple identifiers
+
+PostgreSQL 18 exposes a heap tuple's current location through the system column
+`ctid`. Its base type is `pg_catalog.tid`, with a six-byte binary payload.
+The pin's `Table.rowid()` and `QOM.QualifiedRowid.$table()` select `ctid`
+through the relation's lexical alias on PostgreSQL. An UPDATE or physical
+rewrite can move the tuple. Its location carries neither the relation identity
+nor a stable application key. Preserve the actual relation in the Q03 field
+node and in model read/replacement. [jOOQ QualifiedRowid](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/QualifiedRowid.java)
+
+Contracts owns the immutable public value `SqlTupleId(uint BlockNumber,
+ushort OffsetNumber)` with component-wise equality. All 48-bit patterns can
+travel in a value, including offset zero, zero block, and the pair of unsigned
+maxima. Constructing a value does not certify a visible tuple at that location.
+Types owns the closed descriptors `SqlTypes.TupleId` and
+`SqlTypes.NullableTupleId` for SQL identity `postgresql.tid` with
+`SqlTupleId` and `SqlTupleId?`. Reject length, precision, scale and a
+different underlying carrier for the built-in ID. Use the immutable identity
+snapshot for scalar/list capture. Preserve a typed SQL NULL independently of
+the present value `(0,0)`.
+
+A structural `TypedLiteral.TupleIdValue(SqlTupleId Value)` uses canonical tag
+17 followed by UInt32 little-endian block and UInt16 little-endian offset.
+For `(65537,258)` the complete structural literal is `11010001000201`.
+The explicit strict structural recipe accepts the exact two-argument
+constructor with checked compile-time constant components, and typed nullable
+NULL uses the established NULL tag. A calculated tuple ID can use an ordinary
+frozen value slot. The compiler emits descriptor/constructor identity without
+calling user code. Native and strict parity must distinguish descriptor,
+parameter occurrence and structural literal.
+
+The Q03 PostgreSQL source form returns a typed field with the tuple identifier
+descriptor and contributes a relation reference. Validate the field's physical
+table and lexical scope before resolving the alias. The result in an
+outer-join projection can be SQL NULL and requires a nullable read declaration.
+SQLite's ordinary rowid tables instead expose a signed SQLite INTEGER, with
+explicit physical table-kind and spelling-specific shadowing evidence.
+SQLiteDSL.rowid() spells the unqualified `_rowid_`; the qualified Table
+form spells `rowid`. MySQL and MariaDB have no corresponding implicit field.
+The separate PostgreSQL `oid(table)` source refers to the table's declared
+four-byte `oid` column and returns an unsigned value widened to Int64.
+Require evidence for that column on the actual table, including system
+catalogs. Each of these source forms has its own profile and result metadata.
+
+A PostgreSQL driver claiming `postgresql.tid.exact.v1` binds and reads the
+actual binary `pg_catalog.tid` field with unsigned network-order UInt32 block
+followed by UInt16 offset. Validate backend type, six-byte payload length and
+wire format before decoding. Handle protocol NULL outside the decoder and
+reject mismatched result types or malformed non-null lengths. Built-in
+execution uses the closed codec only after static registration. An explicitly
+registered custom closed PostgreSQL mapping can consume the same physical
+type using its distinct conversion identity and exact wire contract. Preserve
+the mapping identity through binding, shape validation and generated readers.
+A SQL spelling or a `SqlTypes.Define<T>` descriptor alone cannot advertise
+the codec. Keep driver packages out of Contracts, Types and Language.
+[Npgsql 11 binary converter](https://github.com/npgsql/npgsql/blob/4d174200ed48e3e3ab16419dbf84dd655da59de6/src/Npgsql/Internal/Converters/Internal/TidConverter.cs)
+
+PostgreSQL 18.7 `pg_type` reports `tid / b / 6 / tidsend` and
+`oid / b / 4 / oidsend`. In a fresh temporary heap, the first inserted tuple
+returned `(0,1)`, type `tid`, and `000000000001` from `tidsend(ctid)`.
+Independent `encode(tidsend(value),'hex')` probes returned these wire bytes.
+
+| Value | PostgreSQL network payload |
+| --- | --- |
+| (0,0) | `000000000000` |
+| (1,1) | `000000010001` |
+| (65537,258) | `000100010102` |
+| (4294967295,65535) | `ffffffffffff` |
+
 ### 2.2 Canonical source and package files
 
 The maintained input root is `src/Orm/Language/Catalog/`. Its exact file layout is:
