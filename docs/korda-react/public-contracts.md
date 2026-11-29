@@ -69,10 +69,19 @@ fixture reconstruction. JS-INTEGRATION owns solution and dependency registration
    presence remain distinct in BindingProperty. Explicit TS any/unknown/object
    nodes retain their native meaning; they are not fallback types for a failed
    projection. Binding IDs are semantic identities, not local C03 indexes.
+   NativeUtf16Text transports arbitrary native keys, literals, template segments,
+   module specifiers and import/export names as immutable UInt16 units. The same
+   payload reaches the JS/declaration AST. Local identifier-only names remain
+   separately validated strings; UTF-8 or CLR attribute SerString cannot serve as
+   a lossless transport for arbitrary JavaScript text.
 6. ConstructionPlan records exact creator/accessor/callback identities, effective
    defaults, creation-initializer order, duplicate/required checks, replay versus
    converted-value caching and serializer EH. Wire values never substitute for
    internal managed representation or JS native ABI values.
+   SerializationPlan independently records getter/field reads, predicates, order,
+   nullability/reference policies and buffered versus continuation mode. Serializer
+   exception conditions/actions distinguish missing paths, framework markers and
+   NotSupportedException wrapping; a generic wrap-as-JSON action is insufficient.
 7. ImmutableArray artifact bytes and their declared length/hash are verified again
    before publication. ReadOnlyMemory input/service buffers have explicit borrowed
    lifetimes and cannot be retained after their producer reuses a lease. A protocol
@@ -84,6 +93,11 @@ fixture reconstruction. JS-INTEGRATION owns solution and dependency registration
    logical symbols. Inline-body changes propagate through recorded body edges.
 9. The exact imported metadata includes full type/method/field accessibility, immutable RVA bytes, method code/implementation flags, ordered custom modifiers at their complete signature positions, vararg sentinel position, MethodImpl declaration/body associations, InlineArray length, fault and finally bodies, and property/event/accessor/attribute metadata. A later backend does not recover missing semantics by reaching back into Roslyn.
 10. Cross-module origins are qualified by ModuleIdentity. Plans cached outside a body carry PlanOwner (module, method, body hash and schema); embedded plans inherit the containing body scope. A detached suspension activation retains its logical exception phase independently of its attachment state.
+    Pre-Emit source plans use stable source type/method references and explicit
+    source module/origin ownership. Import records exact carrier consumption and
+    a source-type-to-local-ID remap; neither PDB proximity nor accidental numeric
+    ID equality identifies a call across the Emit boundary. Omitted source
+    arguments have no source evaluation ordinal.
 11. Reader checkpoints carry reader identity and input revision. Restore rejects a different reader or any intervening Supply; incomplete Skip rolls back. Buffered replay holds the relevant input lease, while converted streaming values do not retain stale cursors.
 12. FilterPlan has a typed BooleanResult belonging to its own body; its normal exits yield that result and cannot return from the containing method. CLI endfilter converts its Int32 truth value explicitly.
 13. ArtifactManifest includes resolved profile content as well as its logical ID. Compatibility must reject a same-ID/different-policy artifact. Package ranges preserve ecosystem, complete expression, parser identity and prerelease policy; an npm disjunction is not one numeric interval.
@@ -104,7 +118,7 @@ The three-project build completed with **zero warnings and zero errors**. The
 contract assembly references only System.Runtime, System.Collections.Immutable
 and System.Collections; the React authoring class is absent from it.
 
-The consumer executed 18 explicit structural/protocol checks:
+The consumer executed 20 explicit structural/protocol checks:
 
 | Check group | Actual observation |
 | --- | --- |
@@ -114,6 +128,7 @@ The consumer executed 18 explicit structural/protocol checks:
 | Exact payloads | Double negative zero, a NaN payload, unsigned 64-bit maximum, signed/scaled decimal words and raw UTF-16 units survive transport |
 | Native evaluation | Valid source-order evaluation/native-position mapping is accepted; an out-of-range evaluation reference is rejected; omission has no evaluation index and an omitted slot claiming an evaluated expression is rejected |
 | Scope and cache | Two emission units safely reuse local origin ID 1; a diagnostic for B resolves B.cs instead of A.cs; changing origin or root fingerprints changes cache identity; same profile ID with different resolved content remains distinct |
+| Native UTF-16 protocol | Native property keys and string literals preserve isolated surrogate units, line separators and a valid supplementary pair through typed JSON transport; a unit outside UInt16 range is rejected |
 
 The fixture validator checks those named structural cases only. It is not the
 complete future IR verifier. The producer is explicitly a contract fixture, not

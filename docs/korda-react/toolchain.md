@@ -1,6 +1,6 @@
 # Build, development, debugging and deployment contract
 
-Status: proposed JS-C12 version 0.1.0 for Korda-React-01.
+Status: proposed JS-C12 candidate version 0.2.0 for Korda-React-01.
 The backend artifact/cache definitions in [compiler-backend.md](compiler-backend.md)
 are authoritative. This document owns project orchestration, development service,
 tool integration and user workflows. Current research evidence is FS-E04 and
@@ -118,13 +118,8 @@ These are future product outputs, not files to add to Design or Plan.
 The CLI is the reproducible reference path. A long-lived local build service is
 an optimization for watch/IDE use, not a different semantic implementation.
 
-```csharp
-public interface IJavaScriptBuildService
-{
-    ValueTask<BuildResult> BuildAsync(BuildRequest request, CancellationToken cancellation);
-    IAsyncEnumerable<BuildEvent> WatchAsync(WatchRequest request, CancellationToken cancellation);
-}
-```
+The complete build, development and typed debug-storage declarations are in
+[public-contracts-backend.md](public-contracts-backend.md#buildbuildcontractscs).
 
 BuildRequest carries a unique request ID, frozen input snapshot, target profile,
 configuration, roots, source-exposure policy and destination generation ID.
@@ -215,9 +210,17 @@ adapter; neither isolated result alone proves that complete SDK integration.
 
 ## 6. Debugging and editor contracts
 
+The round-two [actual source/debugger experiment](toolchain-validation-round2.md)
+connects original portable-PDB C# origins through both emitted variants to a real
+Node Inspector breakpoint and mapped throw. Generated control has separate
+provenance; a missing Babel location must not inherit an unrelated user location.
+Breakable locations are resolved and checked against the original source map,
+and typed variable storage/liveness comes from the canonical DebugManifest.
+
 Every meaningful semantic node carries an origin or explicit synthesized marker
-through lowering. JS-C04 owns v3 map creation; JS-DEBUG owns composition and editor
-tests. Generated temporaries can point to the nearest contributing expression,
+through lowering. JS-C04 owns the map contract; JS-SOURCE-MAPS owns projection and
+composition, and JS-DEBUG owns actual debugger/editor tests. Generated temporaries
+can point to the nearest contributing expression,
 but synthetic bookkeeping cannot be given a fictitious C# source statement.
 
 Default debug output favors stable, readable names and statement boundaries.

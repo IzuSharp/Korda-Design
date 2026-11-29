@@ -38,13 +38,13 @@ public sealed record JsBoolean(bool Value, OriginId? Origin) : JsExpression(Orig
 public sealed record JsString(ImmutableArray<ushort> Utf16, OriginId? Origin) : JsExpression(Origin);
 public sealed record JsNumber(string Ieee754HexBits, OriginId? Origin) : JsExpression(Origin);
 public sealed record JsBigInt(string SignedDecimalDigits, OriginId? Origin) : JsExpression(Origin);
-public sealed record JsRegex(string Pattern, string Flags, OriginId? Origin) : JsExpression(Origin);
+public sealed record JsRegex(NativeUtf16Text Pattern, string Flags, OriginId? Origin) : JsExpression(Origin);
 public abstract record JsArrayElement;
 public sealed record JsArrayValue(JsExpression Expression, bool Spread) : JsArrayElement;
 public sealed record JsArrayHole : JsArrayElement;
 public sealed record JsArray(ImmutableArray<JsArrayElement> Elements, OriginId? Origin) : JsExpression(Origin);
 public abstract record JsPropertyKey;
-public sealed record JsStringKey(string Value) : JsPropertyKey;
+public sealed record JsStringKey(NativeUtf16Text Value) : JsPropertyKey;
 public sealed record JsComputedKey(JsExpression Value) : JsPropertyKey;
 public sealed record JsPrivateKey(JsNameId Name) : JsPropertyKey;
 public abstract record JsObjectEntry;
@@ -88,7 +88,7 @@ public sealed record JsFunction(JsNameId? Name, ImmutableArray<JsParameter> Para
 public sealed record JsDynamicImport(JsExpression Specifier, JsExpression? Options,
     OriginId? Origin) : JsExpression(Origin);
 public sealed record JsImportMeta(OriginId? Origin) : JsExpression(Origin);
-public sealed record JsTemplate(ImmutableArray<string> RawSegments,
+public sealed record JsTemplate(ImmutableArray<NativeUtf16Text> RawSegments,
     ImmutableArray<JsExpression> Values, JsExpression? Tag, OriginId? Origin) : JsExpression(Origin);
 
 public sealed record JsBlock(ImmutableArray<JsStatement> Statements, OriginId? Origin) : JsStatement(Origin);
@@ -126,15 +126,17 @@ public sealed record JsClassMember(JsClassMemberKind Kind, JsPropertyKey? Key,
 public sealed record JsClass(JsNameId Name, JsExpression? Extends,
     ImmutableArray<JsClassMember> Members, OriginId? Origin) : JsStatement(Origin);
 public enum JsImportBindingKind { Named, Default, Namespace }
-public sealed record JsImportBinding(JsImportBindingKind Kind, string? Imported, JsNameId Local);
-public sealed record JsImport(string Specifier, ImmutableArray<JsImportBinding> Bindings,
-    ImmutableSortedDictionary<string,string> Attributes, OriginId? Origin) : JsStatement(Origin);
-public sealed record JsExportBinding(JsNameId Local, string Exported);
+public sealed record JsImportBinding(JsImportBindingKind Kind, NativeUtf16Text? Imported, JsNameId Local);
+public sealed record JsImportAttribute(NativeUtf16Text Key, NativeUtf16Text Value);
+public sealed record JsImport(NativeUtf16Text Specifier, ImmutableArray<JsImportBinding> Bindings,
+    ImmutableArray<JsImportAttribute> Attributes, OriginId? Origin) : JsStatement(Origin);
+public sealed record JsExportBinding(JsNameId Local, NativeUtf16Text Exported);
 public sealed record JsExport(ImmutableArray<JsExportBinding> Bindings,
     OriginId? Origin) : JsStatement(Origin);
-public sealed record JsReExportBinding(string Imported, string Exported);
-public sealed record JsReExport(string From, ImmutableArray<JsReExportBinding> Bindings,
-    bool ExportAll, string? NamespaceExport, OriginId? Origin) : JsStatement(Origin);
+public sealed record JsReExportBinding(NativeUtf16Text Imported, NativeUtf16Text Exported);
+public sealed record JsReExport(NativeUtf16Text From, ImmutableArray<JsReExportBinding> Bindings,
+    bool ExportAll, NativeUtf16Text? NamespaceExport, ImmutableArray<JsImportAttribute> Attributes,
+    OriginId? Origin) : JsStatement(Origin);
 public sealed record JsExportDefault(JsExpression Value, OriginId? Origin) : JsStatement(Origin);
 
 public abstract record DeclarationNode(string Name, OriginId? Origin);
@@ -151,10 +153,11 @@ public sealed record ValueDeclaration(string Name, BindingTypeId Type, bool Read
     OriginId? Origin) : DeclarationNode(Name, Origin);
 public sealed record NamespaceDeclaration(string Name, ImmutableArray<DeclarationNode> Members,
     OriginId? Origin) : DeclarationNode(Name, Origin);
-public sealed record DeclarationImport(string Module, string ExportedName, string LocalName, bool TypeOnly);
+public sealed record DeclarationImport(NativeUtf16Text Module, NativeUtf16Text ExportedName,
+    string LocalName, bool TypeOnly);
 public sealed record DeclarationProgram(string ModulePath, BindingGraph Types,
     ImmutableArray<DeclarationImport> Imports, ImmutableArray<DeclarationNode> Declarations,
-    ImmutableArray<string> ExportedNames, ContentHash PublicAbiHash);
+    ImmutableArray<NativeUtf16Text> ExportedNames, ContentHash PublicAbiHash);
 ```
 
 ## `Backend/BackendContracts.cs`

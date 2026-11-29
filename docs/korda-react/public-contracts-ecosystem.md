@@ -27,6 +27,9 @@ public readonly record struct BindingModuleId(string Value);
 public readonly record struct BindingScopeId(string Value);
 public readonly record struct BindingSignatureId(string Value);
 public readonly record struct BindingContentHash(string Sha256);
+// Protocol text that is observable by JavaScript is a sequence of UTF-16 units.
+// Do not serialize it through a JSON string decoder that rejects lone surrogates.
+public sealed record NativeUtf16Text(ImmutableArray<ushort> CodeUnits);
 public sealed record BindingOrigin(string InputKey, int Utf16Start, int Utf16Length);
 public sealed record BindingInput(string Key, string PackageName, string PackageVersion,
     string Integrity, string RelativePath, BindingContentHash Content);
@@ -62,10 +65,10 @@ public sealed record BindingResolutionConfig(BindingModuleKind Module,
     ImmutableArray<BindingAdditionalOption> AdditionalOptions,
     BindingContentHash CompleteOptionsHash);
 public enum ResolutionMode { Import, Require, Global }
-public sealed record BindingModule(BindingModuleId Id, string Specifier, string ResolvedInput,
+public sealed record BindingModule(BindingModuleId Id, NativeUtf16Text Specifier, string ResolvedInput,
     ResolutionMode Mode, ImmutableArray<string> Conditions, ImmutableArray<BindingExport> Exports,
     bool? HasSideEffects, BindingContentHash Content);
-public sealed record BindingExport(string Name, BindingSymbolId Symbol, bool IsDefault, bool IsTypeOnly);
+public sealed record BindingExport(NativeUtf16Text Name, BindingSymbolId Symbol, bool IsDefault, bool IsTypeOnly);
 public enum BindingSymbolKind { Alias, Namespace, Interface, Class, Function, Variable, Enum, Property, Parameter }
 public sealed record BindingSymbol(BindingSymbolId Id, string CanonicalKey, BindingSymbolKind Kind,
     BindingTypeId Type, ImmutableArray<BindingOrigin> Origins, ImmutableArray<BindingSymbolId> MergedDeclarations);
@@ -75,7 +78,7 @@ public enum NativePrimitive { String, Number, Boolean, BigInt, Null, Undefined, 
 public sealed record PrimitiveType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
     NativePrimitive Primitive) : BindingType(Id, Origins);
 public abstract record NativeLiteral;
-public sealed record StringLiteral(string Value) : NativeLiteral;
+public sealed record StringLiteral(NativeUtf16Text Value) : NativeLiteral;
 public sealed record NumberLiteral(long Ieee754Bits) : NativeLiteral;
 public sealed record BooleanLiteral(bool Value) : NativeLiteral;
 public sealed record BigIntLiteral(string SignedDecimalDigits) : NativeLiteral;
@@ -117,7 +120,7 @@ public sealed record TypeQueryType(BindingTypeId Id, ImmutableArray<BindingOrigi
     BindingSymbolId ValueSymbol, ImmutableArray<BindingTypeId> Arguments,
     BindingTypeId ResolvedType) : BindingType(Id, Origins);
 public sealed record TemplateLiteralType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
-    ImmutableArray<string> TextSegments, ImmutableArray<BindingTypeId> Interpolations) : BindingType(Id, Origins);
+    ImmutableArray<NativeUtf16Text> TextSegments, ImmutableArray<BindingTypeId> Interpolations) : BindingType(Id, Origins);
 public enum IntrinsicStringMapping { Uppercase, Lowercase, Capitalize, Uncapitalize }
 public sealed record StringMappingType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
     IntrinsicStringMapping Operation, BindingTypeId Operand) : BindingType(Id, Origins);
@@ -125,7 +128,7 @@ public sealed record SubstitutionType(BindingTypeId Id, ImmutableArray<BindingOr
     BindingTypeId Base, BindingTypeId Constraint) : BindingType(Id, Origins);
 
 public abstract record NativePropertyKey;
-public sealed record StringPropertyKey(string Value) : NativePropertyKey;
+public sealed record StringPropertyKey(NativeUtf16Text Value) : NativePropertyKey;
 public sealed record UniqueSymbolPropertyKey(BindingSymbolId Symbol) : NativePropertyKey;
 public sealed record BindingProperty(NativePropertyKey Key, bool CanOmit,
     BindingTypeId ReadType, BindingTypeId? WriteType, bool Readonly,
@@ -154,9 +157,9 @@ public sealed record BindingGraph(string SchemaVersion, BindingToolIdentity Extr
     ImmutableArray<BindingSymbol> Symbols, ImmutableArray<BindingType> Types,
     ImmutableArray<BindingSignature> Signatures, ImmutableArray<BindingDiagnostic> Diagnostics,
     BindingContentHash Content, BindingContentHash PublicShape);
-public sealed record BindingRootRequest(string ModuleSpecifier, string ExportName, ResolutionMode Mode);
+public sealed record BindingRootRequest(NativeUtf16Text ModuleSpecifier, NativeUtf16Text ExportName, ResolutionMode Mode);
 public sealed record ClosedProjectionRequest(BindingSymbolId Definition,
-    ImmutableArray<BindingTypeId> TypeArguments, ImmutableArray<string> SelectedMembers,
+    ImmutableArray<BindingTypeId> TypeArguments, ImmutableArray<NativeUtf16Text> SelectedMembers,
     BindingContentHash InputGraph);
 public sealed record ExtractionBudget(int MaxNodes, int MaxDepth, TimeSpan Deadline);
 public sealed record BindingExtractionRequest(string RequestId, ImmutableArray<BindingRootRequest> Roots,
@@ -257,7 +260,7 @@ public sealed record NativeCallbackContract(NativeCallbackContractId Id,
 
 public enum AbiExportKind { Function, Class, Value, Namespace, TypeOnly }
 public enum AbiRepresentation { Transparent, ManagedClassFacade, ValueFacade, TypedBox, TypeToken }
-public sealed record PublicAbiExport(string Name, AbiExportKind Kind, SymbolReference ManagedSymbol,
+public sealed record PublicAbiExport(NativeUtf16Text Name, AbiExportKind Kind, SymbolReference ManagedSymbol,
     BindingTypeId NativeType, AbiRepresentation Representation,
     ImmutableArray<NativeConversionId> Adapters, bool ForeignEntry,
     ImmutableArray<SymbolReference> RequiredRoots, OriginId Origin);
@@ -393,9 +396,14 @@ public enum DeferredValueMode { ReplayRawSlice, ConvertedValue }
 public sealed record AssignmentSchedule(RequiredCheckPhase Required,
     DuplicateCheckPhase Duplicate, DeferredValueMode Deferred,
     bool PreserveEncounterOrder, bool ValidateTrailingInputAfterCallbacks);
-public enum SerializerExceptionAction { RethrowSame, AttachPathAndRethrow, WrapAsJsonException }
+public enum SerializerExceptionAction {
+    RethrowSame, AttachPathAndRethrow, WrapAsJsonException, WrapAsNotSupportedException
+}
+public enum SerializerExceptionCondition {
+    Always, FrameworkMarked, MissingJsonPath, MessageMissingPathMarker
+}
 public sealed record SerializerExceptionRule(ManagedTypeKey Match,
-    SerializerExceptionAction Action, bool OnlyFrameworkMarkedException);
+    SerializerExceptionAction Action, SerializerExceptionCondition Condition);
 public sealed record SerializerExceptionPolicy(ImmutableArray<SerializerExceptionRule> Rules,
     bool ManagedReadCoreScope, bool ManagedWriteCoreScope, bool PreserveForeignBarrier);
 public sealed record ConstructionPlan(WireTypeId TargetType, ManagedTypeKey ManagedType,
@@ -413,8 +421,10 @@ public sealed record PropertySerializationPlan(int Ordinal, string JsonName,
     SymbolReference? ShouldSerialize, string? CodecId, bool Required, WireNullPolicy NullPolicy,
     ContractOrigin Origin);
 public enum ReferenceWritePolicy { RejectCycles, IgnoreCycles, RegisteredPreservationCodec }
+public enum SerializationMode { BufferedSynchronous, StreamingContinuation }
 public sealed record SerializationPlan(WireTypeId TargetType, ManagedTypeKey ManagedType,
-    SerializerBehaviorVersion Behavior, ImmutableArray<PropertySerializationPlan> Properties,
+    SerializerBehaviorVersion Behavior, SerializationMode Mode,
+    ImmutableArray<PropertySerializationPlan> Properties,
     SerializerCallbacks Callbacks, SerializerExceptionPolicy Exceptions,
     ReferenceWritePolicy References, string? ReferenceCodec, int MaximumDepth);
 

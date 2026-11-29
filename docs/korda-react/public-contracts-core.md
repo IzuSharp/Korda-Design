@@ -570,10 +570,11 @@ Final proposed assembly: `Korda.JavaScript.Contracts`. Declaration owner: JS-FRO
 ```csharp
 using System.Collections.Immutable;
 using Korda.JavaScript.IR;
+using Korda.JavaScript.Interop;
 using Diagnostic = Korda.JavaScript.IR.Diagnostic;
 namespace Korda.JavaScript.Frontend;
 
-public enum FrontendRoute { SourceOperations, StaticPortableIl }
+public enum FrontendRoute { HybridEmitStaticIl, SourceOperations, StaticPortableIl }
 public enum SourceEncoding { Utf8, Utf16LittleEndian, Utf16BigEndian }
 public sealed record SourceInput(SourceFileId Id, string ProjectRelativePath,
     ContentHash Content, SourceEncoding Encoding, ReadOnlyMemory<byte> Bytes);
@@ -590,6 +591,67 @@ public sealed record FrontendRequest(ModuleIdentity Identity, TargetProfileId Pr
     CompilationSettings Settings, ImmutableArray<SourceInput> Sources,
     ImmutableArray<ReferenceInput> References, ImmutableArray<GeneratorInput> Generators,
     FrontendRoute Route);
+
+// Pre-Emit signatures use stable symbolic shapes; they never borrow importer-local IDs.
+public abstract record SourceTypeReference;
+public sealed record SourceDefinedType(SymbolReference Definition,
+    ImmutableArray<SourceTypeReference> Arguments) : SourceTypeReference;
+public sealed record SourceParameterType(SymbolReference Owner, int Ordinal,
+    bool MethodParameter) : SourceTypeReference;
+public sealed record SourceArrayType(SourceTypeReference Element, int Rank,
+    bool IsVector) : SourceTypeReference;
+public sealed record SourceReferenceType(SourceTypeReference Referent,
+    RefKind RefKind) : SourceTypeReference;
+public sealed record SourcePointerType(SourceTypeReference Element) : SourceTypeReference;
+public sealed record SourceCustomModifier(bool Required, SourceTypeReference Modifier);
+public sealed record SourceModifiedType(SourceTypeReference Type,
+    ImmutableArray<SourceCustomModifier> Modifiers) : SourceTypeReference;
+public sealed record SourceFunctionParameter(SourceTypeReference Type, RefKind RefKind);
+public sealed record SourceFunctionPointerType(SourceTypeReference ReturnType,
+    RefKind ReturnRefKind, ImmutableArray<SourceFunctionParameter> Parameters,
+    ImmutableArray<string> CallingConventions) : SourceTypeReference;
+public sealed record SourceMethodReference(SymbolReference Definition,
+    ImmutableArray<SourceTypeReference> TypeArguments,
+    ImmutableArray<SourceTypeReference> MethodArguments, DispatchKind Dispatch,
+    SourceTypeReference? ConstrainedReceiverType);
+// A source call occurrence identity is not a managed type/member identity.
+public readonly record struct SourceCallSiteId(ContentHash Value);
+public enum SourceArgumentPresence { Explicit, DefaultValue, ExpandedParams }
+public abstract record SourceConstantValue;
+public sealed record SourceIntegerConstant(IntegerConstant Value) : SourceConstantValue;
+public sealed record SourceFloatingConstant(FloatingConstant Value) : SourceConstantValue;
+public sealed record SourceDecimalConstant(DecimalConstant Value) : SourceConstantValue;
+public sealed record SourceBooleanConstant(bool Value) : SourceConstantValue;
+public sealed record SourceCharacterConstant(ushort Utf16Unit) : SourceConstantValue;
+public sealed record SourceStringConstant(ImmutableArray<ushort> Utf16,
+    StringCreationKind Creation) : SourceConstantValue;
+public sealed record SourceNullConstant : SourceConstantValue;
+public sealed record SourceEnumConstant(SourceTypeReference Type,
+    IntegerConstant Underlying) : SourceConstantValue;
+public sealed record SourceTypeConstant(SourceTypeReference Type) : SourceConstantValue;
+public sealed record SourceArrayConstant(SourceTypeReference ElementType,
+    ImmutableArray<SourceConstantValue> Values) : SourceConstantValue;
+public sealed record NativeSourceArgument(int ParameterOrdinal, int? SourceOrdinal,
+    SourceArgumentPresence Presence, SourceTypeReference BoundType, RefKind RefKind,
+    SourceConstantValue? BoundDefault, OriginId Origin);
+public sealed record NativeSourceCallSite(SourceCallSiteId Id,
+    SymbolReference EnclosingSourceMethod, SourceMethodReference SelectedTarget,
+    NativeBindingId Binding, ImmutableArray<NativeSourceArgument> Arguments,
+    OriginId Origin, ContentHash SourceSnapshot, ContentHash SemanticContent);
+public sealed record EmittedSourceCarrier(SourceCallSiteId Site,
+    SymbolReference MarkerMethod, ContentHash MarkerMetadata,
+    ImmutableArray<BinaryOrigin> ActualUses);
+public sealed record SourceSemanticPlans(ModuleIdentity Module,
+    ImmutableArray<SourceFile> Sources, OriginTable Origins,
+    ImmutableArray<NativeSourceCallSite> NativeCalls,
+    ImmutableArray<EmittedSourceCarrier> Carriers, ContentHash Content);
+public sealed record SourceTypeImport(SourceTypeReference Source, TypeId Imported);
+// Owner/anchor/imported origin are created only after entering the real canonical module.
+public sealed record SourcePlanConsumption(SourceCallSiteId Site, PlanOwner Owner,
+    NodeId Anchor, OriginId SourceOrigin, OriginId ImportedOrigin,
+    ImmutableArray<SourceTypeImport> TypeImports, ContentHash SourcePlan,
+    ContentHash VerifiedCarrier);
+
 public enum SemanticFactKind { BoundSymbol, SelectedOverload, Constant, Conversion,
     TypeInference, DefiniteAssignment, NullableFlow, RefEscape, GeneratorOutput }
 public sealed record SemanticFact(SemanticFactKind Kind, OriginId Origin,
@@ -598,7 +660,7 @@ public sealed record SemanticFact(SemanticFactKind Kind, OriginId Origin,
 public sealed record FrontendEvidence(FrontendRoute Route, string RoslynVersion,
     ContentHash RoslynAssembly, ImmutableArray<ContentHash> SourceHashes,
     ContentHash? EmittedAssembly, ContentHash? PortablePdb,
-    ImmutableArray<SemanticFact> Facts);
+    ImmutableArray<SemanticFact> Facts, ImmutableArray<SourcePlanConsumption> ConsumedSourcePlans);
 public sealed record MemberRequirement(SymbolReference Member, OriginId Origin,
     MethodSignature? Signature, EffectSet Effects, string Reason);
 public sealed record FrontendResult(BoundModule? Module,
@@ -611,7 +673,7 @@ public sealed record StaticIlRequest(ModuleIdentity Identity, TargetProfileId Pr
     IrSchemaVersion Schema, RuntimeAbiVersion RuntimeAbi, ContentHash PeHash,
     ReadOnlyMemory<byte> PortableExecutable, ContentHash? PdbHash,
     ReadOnlyMemory<byte> PortablePdb, ImmutableArray<ReferenceInput> References,
-    ImmutableArray<SymbolReference> Roots);
+    ImmutableArray<SymbolReference> Roots, SourceSemanticPlans? SourcePlans);
 public interface IStaticIlFrontend {
     ValueTask<FrontendResult> ImportAsync(StaticIlRequest request, CancellationToken cancellation);
 }

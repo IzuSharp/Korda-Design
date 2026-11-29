@@ -1,10 +1,10 @@
 # Code First contracts and shared C# logic
 
-Status: proposed implementation contract, version 0.1.0. Direction Korda-React-01.
+Status: proposed implementation contract, candidate version 0.2.0. Direction Korda-React-01.
 This document owns **JS-C10 (Code First)** and **JS-C11 (shared logic)**.
 The implementation has not been authorized. Source-backed mechanisms and executed
 probes are in [full-stack-sources.md](full-stack-sources.md) and
-[full-stack-validation.md](full-stack-validation.md).
+[full-stack-validation.md](full-stack-validation.md). The actual round-two generated DTO/codec, incremental reader and asynchronous HTTP mechanisms are in [full-stack-implementation.md](full-stack-implementation.md) and [full-stack-validation-round2.md](full-stack-validation-round2.md).
 
 ## 1. Boundaries and the selected route
 
@@ -90,40 +90,9 @@ Binary bodies and streaming are explicit operation modes below.
 
 ## 3. Canonical wire model
 
-The following record shapes define the serialization boundary. They contain owned,
-immutable IDs and values, never Roslyn, JsonTypeInfo or OpenAPI object instances.
+The complete wire/extraction/materialization/serialization/reader/transport declarations are in [public-contracts-ecosystem.md](public-contracts-ecosystem.md#wirewirecontractscs). They contain owned immutable IDs and values, never Roslyn, JsonTypeInfo or OpenAPI objects. WireProperty holds an exact module-qualified member symbol; SerializationPlan separately fixes getter/field targets, order, ignore predicates, callbacks and WriteCore behavior.
 
-```csharp
-public sealed record WireContractBundle(
-    string SchemaVersion, string ContractId, string ContentHash,
-    ImmutableArray<WireType> Types,
-    ImmutableArray<WireOperation> Operations,
-    ImmutableArray<CodecRequirement> Codecs,
-    ImmutableArray<ConstructionPlan> Construction,
-    ImmutableArray<ContractOrigin> Origins);
-
-public sealed record WireProperty(
-    string ClrMemberId, string JsonName, WireTypeId Type,
-    bool RequiredOnRead, bool RequiredOnWrite,
-    WireNullPolicy NullPolicy, WireDefault ReadDefault,
-    WireIgnoreCondition WriteIgnore, string? CodecId);
-
-public sealed record ConstructionPlan(
-    WireTypeId TargetType, ManagedTypeKey ManagedType,
-    SerializerBehaviorVersion Behavior, MaterializationMode Mode,
-    ConstructionStrategy Strategy, SymbolReference? Creator,
-    ImmutableArray<ConstructorSlot> Arguments,
-    ImmutableArray<CreationInitializer> CreationInitializers,
-    ImmutableArray<MemberReadPlan> Members,
-    SerializerCallbacks Callbacks, AssignmentSchedule Schedule,
-    SerializerExceptionPolicy Exceptions);
-
-public sealed record WireOperation(
-    string OperationId, string HttpMethod, RouteTemplate Route,
-    ImmutableArray<WireParameter> Parameters,
-    WireBody? RequestBody, ImmutableArray<WireResponseDescriptor> Responses,
-    StreamingMode Streaming, ImmutableArray<ContractOrigin> Origins);
-```
+Use that single complete declaration unit; this page owns the semantic rules below.
 
 `WireType` is a closed union: scalar, enum, object, tagged union, list, map,
 nullable and named reference. A constructed generic DTO receives a canonical
