@@ -1411,9 +1411,13 @@ result shape.
 
 For this role the profile-aware lexer accepts a single SELECT, including a
 WITH clause whose top-level command is SELECT. Reject statement delimiters
-outside quotes/comments, a nonquery command, and data-modifying WITH bodies
-with KORM-QUERY-002 before rendering. Quoted text, comments and typed holes
-retain their ordinary lexical rules. The caller remains responsible for the
+outside quotes/comments, a nonquery command, data-modifying WITH bodies, and
+SELECT INTO at query-command depth, including the SELECT following WITH,
+with KORM-QUERY-002 before rendering. This rejects PostgreSQL table creation
+and MySQL/MariaDB variable, OUTFILE and DUMPFILE destinations. Reject
+MySQL/MariaDB executable comments in this role, including `/*!` and
+MariaDB's `/*M!` form. Quoted INTO text and ordinary comments retain their
+ordinary lexical meaning. Typed holes preserve the existing fragment rules. The caller remains responsible for the
 meaning and trustworthiness of opaque SQL, identifiers embedded in it and
 database functions it invokes. The declaration does not certify database
 effects or the physical result layout. The driver and mapper verify available
@@ -1431,7 +1435,10 @@ scope. For each baseline engine create a view over
 `SELECT {0} AS n UNION ALL SELECT {0} AS n` with a structural 7, read rows
 7 and 7, and drop the view. Exercise a WITH SELECT, a correctly quoted
 semicolon, an attempted second command, a data-modifying WITH body and a
-declared/actual output mismatch. Keep driver/strict-compiler evidence on
+declared/actual output mismatch. Reject `WITH a AS (SELECT 1) SELECT * INTO
+new_table FROM a`, a MySQL/MariaDB INTO destination and executable comments
+containing an INTO clause. Accept SELECT returning the quoted text
+`'INTO;'` and an ordinary comment containing INTO. Keep driver/strict-compiler evidence on
 their owning packets until the corresponding paths pass.
 
 ## 7. Required shared lowerings and exact safety conditions
