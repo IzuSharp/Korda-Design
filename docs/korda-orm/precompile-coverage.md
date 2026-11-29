@@ -245,8 +245,9 @@ class fails KORM-MAP-002. Preserve the logical SQL duration identity through
 the MySQL, MariaDB and SQLite physical microsecond transport, including nested
 expressions. Check the duration over midnight in both directions, one
 microsecond, a negative mixed day/time result, NULL versus zero, neutral
-precision 7, long endpoints and checked reader overflow. Preserve original
-bind order even when SQL spelling reverses the endpoints.
+precision 7, long endpoints and checked reader overflow. Preserve original source evaluation
+order. Record ordered physical parameter occurrences in the order in which the
+SQL renderer emits them, including dialects that reverse the endpoints.
 [PostgreSQL interval representation](https://www.postgresql.org/docs/18/datatype-datetime.html)
 and [Npgsql interval mapping](https://www.npgsql.org/doc/types/datetime.html#detailed-behavior-reading-values-from-the-database).
 
