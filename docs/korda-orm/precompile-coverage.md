@@ -598,6 +598,7 @@ the catalogue and no arbitrary callback member.
 | `PredicateNode` additions | XOR, document/JSON predicates, binary and quantified pattern predicates, row OVERLAPS and row distinctness. An operation tag selects source-derived semantics; flags never stand for raw SQL. |
 | `SqlFragmentNode` (X01) | Exact profile; ordered literal segments; ordered hole indices; typed SQL children; optional scalar result descriptor (a condition has SQL three-valued truth). There is exactly one more literal segment than holes. |
 | `SqlFragmentTableNode` (X01) | Frozen fragment; fresh lexical relation ID; declared alias; nonempty ordered result shape with unique column names. Typed columns preserve conversion IDs and validate against this shape. |
+| `SqlFragmentQueryNode` (X01/D05) | Frozen SQL fragment and its declared ordered scalar result shape. The shape defines projection metadata. Only typed fragment holes are SQL expression children. |
 | `GroupingNode` | Empty, ROLLUP, CUBE or ordered GROUPING SETS; ordered lists of expression nodes. GROUPING result width/type is fixed by the selected operation. |
 | `SeekNode` | Ordered sort descriptors; before/after; typed key values; inclusive/exclusive rule; explicit NULL order. Bind to the same order list as the enclosing SELECT. |
 | Relation extensions | Lateral/correlation permission; JOIN type and ON/USING/key mapping; sample method/size/unit/repeatable seed; ordinality; table-function metadata; source/result shape; immutable alias and hints. Preserve lexical relation identity. |
@@ -1383,6 +1384,55 @@ The pinned `Tools.renderAndBind` and `SQLField`/`SQLCondition`/`SQLTable` adapte
 In pure Language, `Sql.Fragment(SqlProfile profile, string text, params SqlTemplatePart[] children)` returns a frozen `SqlFragment`. `SqlTemplatePart.From(IField)` and `From(Condition)` retain the child's node and captured values. `AsField<T>(SqlType<T> type)` declares a scalar result, `AsCondition()` declares a predicate, and `AsTable(string alias, ResultShape shape)` declares a relation with typed columns. A bare relation name is emitted verbatim. Subqueries used as relation text include their required parentheses. The writer quotes the separate alias through the active dialect. Ordinary FROM/USING admits no sibling relation references. A lateral join admits only preceding relations visible at that join, together with its legal outer scope.
 
 Both frontends call the same profile-aware lexical factory. The caller supplies trusted SQL for its declared role and asserts the result descriptors. The lexer validates delimiters and typed holes. SQL grammar, identifiers embedded in literal text and physical result types require separate evidence. Scope validation traverses the typed children. Preserve quoted text and comments. An indexed {n} visits child n. Each ? or :name consumes the next sequential child, including repeated spellings. Visit every physical occurrence in lexical order. Honor the registered PostgreSQL string mode and MySQL/MariaDB quote and backslash modes. Reject unknown holes, unused children, incomplete quoting and mismatched profiles before emission. Strict admission requires static text, profile, role and typed result metadata. Reject unknown dynamic identifiers and unknown result shapes. Scalar/condition fragments represent one expression. Session raw SQL and explicit terminal declaration retain their respective execution contracts.
+
+#### Declared result queries and view bodies
+
+The pinned `CreateViewAsStep.as(SQL)`, `as(String)`, `as(String,Object...)` and
+`as(String,QueryPart...)` all supply one result query as the view body.
+Use `SqlFragment.AsQuery<TRow>(Projection<TRow> projection)` to declare that
+query. Existing `As(Query<TRow>)` accepts the resulting handle. The view
+overloads `As(SqlFragment,Projection<TRow>)` and
+`As(SqlProfile,string,Projection<TRow>,params SqlTemplatePart[])` use the
+same constructor. Typed scalar fields and conditions supply the holes under
+the expression fragment rules above.
+[CreateViewAsStep](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/CreateViewAsStep.java)
+and [CreateViewImpl](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/CreateViewImpl.java).
+
+The caller declares a single result query and its nonempty, ordered, uniquely
+named scalar output columns. Preserve each alias, SQL descriptor, read
+conversion and nullability. The projection fields serve as type witnesses.
+The resulting query has only the fragment's captured values. Its semantic
+tree and fingerprint exclude witness expressions, relations, slot identities
+and values. Use fresh slot-free typed result witnesses for downstream scalar
+subqueries, derived columns and view output naming. Both frontends invoke
+the same factory. Omitted or ambiguous output metadata fails KORM-QUERY-002.
+Strict compilation requires a static profile, text, role, hole types and
+result shape.
+
+For this role the profile-aware lexer accepts a single SELECT, including a
+WITH clause whose top-level command is SELECT. Reject statement delimiters
+outside quotes/comments, a nonquery command, and data-modifying WITH bodies
+with KORM-QUERY-002 before rendering. Quoted text, comments and typed holes
+retain their ordinary lexical rules. The caller remains responsible for the
+meaning and trustworthiness of opaque SQL, identifiers embedded in it and
+database functions it invokes. The declaration does not certify database
+effects or the physical result layout. The driver and mapper verify available
+column metadata and conversions under KORM-MAP-002 and required NULL under
+KORM-MAP-003. A profile mismatch follows X01's KORM-DIALECT-001 before
+emission. A stored view body with physical parameter occurrences follows the
+existing DDL preflight KORM-DIALECT-004. Static structural literal holes are
+permitted.
+
+Render the complete query in its original clause order. Its embedding query
+or DDL owns any surrounding parentheses. Test a repeated hole, an unused
+projection witness with a captured value and an unbound relation, differing
+declared aliases/types, an unclosed lexical delimiter and a mismatched source
+scope. For each baseline engine create a view over
+`SELECT {0} AS n UNION ALL SELECT {0} AS n` with a structural 7, read rows
+7 and 7, and drop the view. Exercise a WITH SELECT, a correctly quoted
+semicolon, an attempted second command, a data-modifying WITH body and a
+declared/actual output mismatch. Keep driver/strict-compiler evidence on
+their owning packets until the corresponding paths pass.
 
 ## 7. Required shared lowerings and exact safety conditions
 
