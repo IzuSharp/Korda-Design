@@ -145,6 +145,13 @@ rules are deliberate protocol decisions. Same-driver source-generator visibility
 is not assumed. Official .NET source-generated JSON and optional ASP.NET/Native
 AOT supply server integration.
 
+Managed DTO codecs preserve constructor/init/accessor/callback ordering and
+string identity. A lazy UTF-8 token cursor and ConstructionPlan feed ordinary
+managed IR, including the serializer's own catch/rethrow scope; no foreign-call
+boundary or whole parsed object substitutes for that behavior. Default ordinary
+bodies buffer bytes and use synchronous full-input materialization on both
+targets, while NDJSON does so per bounded frame.
+
 JS-C11 separately compiles business rules for .NET and JS and traverses client
 dependency/capability closure, including generators, callbacks and type
 initialization. It also filters maps/assets/source content; DCE of an unused

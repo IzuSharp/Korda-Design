@@ -20,6 +20,8 @@ Korda and ORM release/acceptance records.
 | Korda.React.Server | Node/streaming server renderer bindings and SSR entrypoints | React + Node/common web-stream types; no Browser capability imported merely for server rendering |
 | Korda.Bindings.<Publisher>.<Library> | Independently shipped third-party typed bindings | Versioned binding manifest + actual npm peer; no compiler-core edits |
 | Korda.Contracts / Korda.Client | Code First attributes, generated-client contract and transport interfaces | No mandatory server implementation or React dependency |
+| Korda.Contracts.Compiler / Korda.Contracts.Codecs | Build-time wire extraction, construction plans, managed codec IR and .NET context generation | Owned compiler contracts and serializer policy; neither module is a browser runtime dependency |
+| @korda/wire-codecs | Granular UTF-8 pull-reader, token-writer and scalar boundary helpers | Generated managed materializers link only needed helpers; ordinary runtime semantics remain in their existing owners |
 | Korda.AspNetCore | Optional server mapping/serializer integration | Official ASP.NET/System.Text.Json on .NET only |
 | @korda/vite | Build-service/module-map integration and development diagnostics | Vite plus optional official React development plugin |
 
@@ -62,6 +64,14 @@ cannot import a private package path that the export map forbids.
 
 Korda semantic artifacts carry JS-C03/04 schema/runtime ABI, assembly identity,
 profile, canonical symbols, dependency summaries, public ABI and source hashes.
+
+Generated Code First codec facades also carry an exact managed implementation
+mapping: assembly/member signature, serializer/profile hash, generated semantic
+module identity and content hash. Signature binding selects one compatible
+managed body before reachability/host closure and lowering; an unused .NET
+serializer fallback does not enter the JS dependency graph. Missing, stale or
+competing bodies fail the build. Preserve declaration/body origins and hashes.
+This uses ordinary managed calls, never a native import or foreign-entry wrapper.
 A matching facade assembly supplies C# binding, while the semantic artifact
 supplies implementation. Both share a contract identity. The linker rejects a
 metadata/implementation mismatch before running the app.
@@ -152,6 +162,7 @@ The detailed inspected-source inventories are authoritative:
 | Kotlin Wrappers/Karakum | Selected API/generation patterns and tests | One C# Props API and lossless mapping policies; do not copy Any fallbacks |
 | React, Radix, TanStack and other npm runtimes | Direct unmodified application dependencies | Typed bindings/ABI adapters; no scheduler or renderer reimplementation |
 | System.Text.Json and optional ASP.NET | Direct official .NET components | Wire model, exact JS codecs, client source, portability/exposure analysis |
+| System.Text.Json reader, construction and ReadCore schedules | Focused MIT algorithm/test ports and semantic-plan adaptation | UTF-8 pull cursor, ordered managed codec IR and serializer-owned EH through the common compiler; the research jsonc-parser adapter is not a product dependency |
 | Kiota/NSwag | Stage/transport/model reference; optional adapters | Requiredness/numeric compatibility and Korda Code First contract ownership |
 | EF Core/Razor | Mature typed-stage, visitor and source-map reference | General-purpose compiler; no SQL/Blazor target dependency |
 | Native AOT/ILLink | Reachability/metadata-analysis algorithms and tests | JS helper/dispatch/metadata graph and deterministic cache integration |

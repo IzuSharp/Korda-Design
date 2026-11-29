@@ -64,6 +64,10 @@ an opt-in feature and is a separate claim.
 | KV-06 | Broader language/stdlib program | Compile/link exit 0; `OK:37` | 37 focused assertions, no exhaustive BCL/platform equivalence claim |
 | KV-07 | Babel AST printer, C# origins, map decoding, Node stack, upstream fixtures | Six expression checks, 23 map mappings, six exact upstream output matches | Manually constructed lowered AST; not a Roslyn-to-JS compilation |
 | KV-08 | Same common Kotlin rule compiled for JVM and JS, expect/actual seam | Both output exactly `12:4,6:6` | CLI-level code sharing, not a full Gradle/IDE test |
+| KV-09 | Babel-built declaration AST consumed by TS 6 and TS 7 | Both strict checks passed, including five expected negative cases | Boundary-model/printer experiment, not complete export coverage |
+| KV-10 | Babel CJS, AMD and UMD transforms plus map composition | Twelve module assertions passed; CJS stack retained `Model.cs:4:40` | Small module graph; dynamic imports/cycles require additional product tests |
+| KV-11 | Current stdlib time/Uuid/encoding and single-agent atomic operations | Compile/link exit 0; `OK:9` | Atomic API opt-in; no multithreaded atomicity claim |
+| KV-12 | Native JS function/class/shape/callback/Promise and Node module imports | Compile/link exit 0; seven internal import assertions plus Promise round-trip passed | Real import path, not complete npm binding coverage |
 
 ## KV-01: internal language and external ABI are separate
 
@@ -293,6 +297,86 @@ target-specific implementations. Korda's corresponding acceptance requires
 building one C# business-rule source for both .NET and the JS target, running the
 same input corpus, and rejecting transitively server-only APIs. Shared DTO
 generation alone does not satisfy that requirement.
+
+## KV-09: declaration AST and two TypeScript consumers
+
+The printer adapter built declaration nodes directly with Babel's public type
+builders: a generic identity function, a BigInt boundary, a Promise result and
+an interface with required/readonly/optional fields and a callback. The generated
+`.d.mts` was reparsed and consumed using both TypeScript **6.0.3** and **7.0.2**:
+
+```bash
+node node_modules/typescript/bin/tsc --noEmit --strict \
+  --exactOptionalPropertyTypes --target ES2020 \
+  --module NodeNext --moduleResolution NodeNext consumer.mts
+```
+
+Both CLI checks returned 0. Five `@ts-expect-error` cases were all used: missing
+required property, assignment to a readonly property, passing Number to BigInt,
+a callback with the wrong parameter type, and explicit undefined in an optional
+property that allowed absence but not undefined. Thus the negative checks would
+also fail if the emitter accidentally weakened the declarations. JS-C06 owns
+the semantic export model; Babel prints its syntax without performing C# or
+TypeScript semantic inference.
+
+## KV-10: module-format adaptation
+
+A module imported a named `seed`, exported a mutable `count`, an incrementing
+function and a default object. `@babel/core@8.1.4` with the CommonJS/AMD plugins
+at 8.1.4 and UMD at 8.1.2 transformed it. The generated modules executed in
+independent Node VM host contexts implementing the respective require/define/
+global delivery mechanisms. Each format passed four assertions: initial count
+40, increment result 41, live exported count 41 and default/named function
+identity. UMD used explicit global mappings; no npm package name was guessed
+into a global identifier.
+
+The initial attempt placed `moduleId` at the Babel core options level, which
+Babel 8 rejected. Reading `get-module-name.ts` established its plugin-level
+location; the corrected configuration passed. No loose or constant-reexport
+assumption was enabled.
+
+The C#-origin ESM fixture from KV-07 was also transformed to CJS with its input
+source map. `node --enable-source-maps` still reported `Model.cs:4:40` from the
+thrown error. The experiment verifies this bounded import/export/mapping path,
+not all module-cycle, dynamic-import or mixed ESM/CJS singleton behavior; those
+have explicit acceptance fixtures in JS-C04.
+
+## KV-11: current standard-library additions and host limits
+
+A DCE ESM module passed nine assertions covering Base64 encode/decode, hexadecimal
+bytes, stable Uuid parsing/16-byte conversion, random UUID version/variant shape,
+Instant parsing/epoch milliseconds, Duration arithmetic, Clock.System access and
+AtomicInt compare/exchange/update behavior. It printed `OK:9` with no compiler
+diagnostics. Only the atomic API required the explicit ExperimentalAtomicApi
+opt-in in addition to the probe's export opt-in.
+
+The inspected source is KS-27/28. Clock is stable in 2.3 and Uuid in 2.4; a
+SinceKotlin annotation alone was not treated as evidence of stability where an
+experimental annotation remains. The JS clock implementation uses Date's
+millisecond wall time, UUID randomness uses the host Crypto API, and JS AtomicInt
+is ordinary single-agent storage without atomic synchronization. This test does
+not prove shared-memory atomics or JVM serialization support. Those distinctions
+matter when defining the corresponding .NET and host capabilities.
+
+## KV-12: actual JavaScript imports and a Node host API
+
+The Kotlin module imported a hand-authored native `.mjs` containing named
+functions and a named class. Calls exercised two numeric arguments, construction,
+a mutable property, a native default parameter, a callback, an external interface
+view over a plain object with an absent nullable property, and dynamic access to
+a property with a non-identifier name. An external `node:path` object called
+`basename`. Seven internal checks passed. A native Promise-returning function
+was returned through an exported Kotlin function and awaited from JS; it yielded
+42, making eight positive boundary assertions in total.
+
+The first attempt attached `@JsModule("./native.mjs")` to each function/class.
+Inspection of generated code showed **default imports**, and Node correctly
+rejected the module because the native fixture had only named exports. The
+correct declaration file used `@file:JsModule("./native.mjs")` with its external
+members. Compilation and execution then succeeded without altering the native
+exports. The Node external object used a namespace import. This is practical
+evidence that a strong type declaration is insufficient unless its import-kind
+metadata also matches the actual host module.
 
 ## Consequences for implementation acceptance
 

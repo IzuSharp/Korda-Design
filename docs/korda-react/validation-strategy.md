@@ -122,6 +122,7 @@ JS-INTEGRATION owns combined fixtures with real modules:
 | --- | --- |
 | React-free library | .NET/Node results, genuine exports, strict declarations, no React/decimal helper when unused |
 | Shared pricing/invoice app | Same C# rules on both targets, generated HTTP client, exact numeric/date/binary codec, managed and Native AOT server |
+| Managed DTO materialization | Actual compiled constructors/init/setters/callbacks, duplicate and required phases, managed string identity, nested pull-token errors and ReadCore-versus-direct EH traces; separate full-input and continuation modes |
 | Stateful React form and list | Required/init/optional Props, generic items, stable keys, events, refs/effects cleanup, memo/lazy/context/portal, direct React comparison |
 | Real Radix and TanStack | Generated bindings, controlled popup/focus, typed query states/cache/select/abort, no object/any fallback |
 | Node tool | Actual filesystem/events/Buffer/stream behavior, package conditions and wrong-host rejection |

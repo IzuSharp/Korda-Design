@@ -5,7 +5,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: research/design baseline under independent review; contracts are proposed
+Status: independently reviewed research/design baseline; contracts are proposed
 0.1.0. The product is not implemented or accepted by these documents, and product
 execution is not authorized. This direction does not change historical database
 or ORM contract identities, plans or accepted results.

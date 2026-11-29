@@ -90,7 +90,7 @@ Target responsibilities are fixed:
 | KordaResolveJavaScriptDependencies | NuGet binding metadata + npm lockfile -> pinned package resolution manifest | No hidden network install during a compiler semantic pass |
 | KordaGenerateBindings | Resolved declarations + binding configuration/closed projection requests -> facade sources and binding manifests | Run actual checker adapter before final C# binding; add generated Compile inputs and freeze their hashes |
 | KordaGenerateContracts | Built referenced Contracts unit + JS-C10 policy -> typed client/server/context declarations and codec plan | Explicit pre-generation stage; do not run a server or rely on sibling source-generator visibility |
-| KordaCompileJavaScript | Frozen source/reference/generator snapshot -> JS-C03 semantic artifacts | C# errors or coverage holes prevent publish of any new accepted module |
+| KordaCompileJavaScript | Frozen source/reference/generator snapshot + selected generated managed codec plans -> JS-C03 semantic artifacts | Bind signatures, resolve exact profile/body mappings before closure/lowering; C# errors or coverage holes prevent publish |
 | KordaLinkJavaScript | Semantic modules + explicit roots/profile -> linked implementation and public ABI | Resolve missing modules/capabilities before emit |
 | KordaEmitJavaScript | Linked JS AST/export model -> ESM, declarations, maps, manifest | Mature printer protocol; atomic output publication |
 | KordaBuildJavaScript | Aggregate selected compile/link/emit targets | Hook into normal Build when enabled; explicit target is also supported |

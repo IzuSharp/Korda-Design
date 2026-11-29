@@ -1,6 +1,6 @@
 # Full Stack and tooling source investigation
 
-Direction: Korda-React-01. Status: research conclusion, pending independent review.
+Direction: Korda-React-01. Status: source-backed research conclusion, independently reviewed.
 Research date: 2026-11-29. Source inspection does not claim that upstream suites or
 the future Korda product have passed. Local execution is recorded separately.
 
@@ -19,6 +19,9 @@ the future Korda product have passed. Local execution is recorded separately.
 | FS-S09 | [NSwag v14.8.0, 9fa77c87ad2653e8f29903b1c0bdecc96d3df165](https://github.com/RicoSuter/NSwag/tree/9fa77c87ad2653e8f29903b1c0bdecc96d3df165) | `src/NSwag.CodeGeneration.TypeScript/TypeScriptClientGenerator.cs`: resolver, operation/DTO generation and templates; C# `CSharpClientGenerator.cs`; `Templates/Fetch.Client.liquid`; `TypeScript.Tests/FetchTests.cs` | Reference explicit request models, per-language writers, binary/form handling and AbortSignal. Do not adopt legacy TypeScript settings or permissive types as Korda's target contract |
 | FS-S10 | [Vite v8.4.0, 841132ea38d02036bf436375357779af51a68ce5](https://github.com/vitejs/vite/tree/841132ea38d02036bf436375357779af51a68ce5) | `packages/vite/src/node/server/transformRequest.ts`: pending request timestamp/invalidation; `pluginContainer.ts`: `_getCombinedSourcemap`; `hmr.ts`: `getSortedPluginsByHotUpdateHook`, new/legacy dispatch; `deprecations.ts` | Directly use Vite for app assets, module graph, build and dev server; implement an adapter, not another bundler. Use `hotUpdate`; the old `handleHotUpdate` hook is deprecated in this pin |
 | FS-S11 | [@vitejs/plugin-react 6.3.0, 0e95069a8f90489da74371c9ad35dfc619c1b72e](https://github.com/vitejs/vite-plugin-react/tree/0e95069a8f90489da74371c9ad35dfc619c1b72e) | Published package `dist/index.js`, package export/peer metadata: refresh wrapper, compiler option, generated runtime imports; verified npm gitHead | Direct optional build-time dependency; preserve stable component identities, React Hook call shape and source maps through it |
+| FS-S12 | Runtime v11.0.0, same FS-S04 immutable pin | `JsonSourceGenerator.Parser.cs`: `TryGetDeserializationConstructor`, `ParseConstructorParameters`, `ParsePropertyInitializers`; `Serialization/Converters/Object/{ObjectDefaultConverter,ObjectWithParameterizedConstructorConverter,ObjectWithParameterizedConstructorConverter.Large}.cs`; `Metadata/JsonPropertyInfoOfT.cs`; `ReadStackFrame.cs`; `JsonConverterOfT.ReadCore.cs`; `Metadata/JsonTypeInfoOfT.ReadHelper.cs` | Adapt the effective creator/member/required/duplicate/callback schedules and ReadCore managed catch/rethrow into ConstructionPlan and JS-C03 managed functions. Directly use official .NET metadata; no plain-object materializer or codec-owned EH runtime |
+| FS-S13 | Runtime v11.0.0, same FS-S04 immutable pin | `Reader/Utf8JsonReader.cs`: `ReadSingleSegment`, `ConsumeNumber`, `ConsumeLiteral`, `ConsumePropertyName`, `ConsumeStringAndValidate`, `CurrentState`, `Skip`/`TrySkip`; `Utf8JsonReader.TryGet.cs`: `GetString`; `JsonReaderHelper.Unescaping.cs`: transcoding, UTF-8 validation, unescaping; CoreLib `String.CreateStringFromEncoding` | Focused scalar/state-machine port to ordinary JS over Uint8Array; preserve lazy token versus payload conversion, UTF-8 offsets, saved parser state and managed string identity. Replace intrinsics with equivalent scalar operations and retain MIT notices |
+| FS-S14 | [Microsoft node-jsonc-parser v3.3.1, 3c9b4203d663061d87d4d34dd0004690aef94db5](https://github.com/microsoft/node-jsonc-parser/tree/3c9b4203d663061d87d4d34dd0004690aef94db5) | `src/impl/scanner.ts`: `createScanner`, `scanNumber`, `scanString`, `scanNext`; `src/impl/parser.ts`: `parse`, `parseTree`, `visit`, literal/property/error handling | Directly reused only in the bounded research adapter. Actual delimiter/error/surrogate/offset differences reject it as a drop-in .NET reader; it is not selected as a product dependency |
 
 The .NET release baseline was checked against official release metadata and SDK
 11.0.100 was checksum-verified. ASP.NET's `releases/latest` endpoint returned the
@@ -34,6 +37,45 @@ semantic type analysis -> equatable `ContextGenerationSpec` -> generated metadat
 and serialization code. Diagnostics have their own incremental output because
 source locations can change even when the semantic generation model stays equal.
 Korda must likewise separate content equality from fresh diagnostic locations.
+
+**Managed DTO deserialization:** the source generator selects a constructor and
+effective parameter/member metadata. At this pin, optional init accessors can be
+generated UnsafeAccessor setters, preserving absent initializer defaults; required
+members can become synthetic creator arguments. ObjectDefaultConverter creates
+early and converts/writes occurrences in input order. The parameterized converter
+collects arguments and checks requiredness before creation; its full-input path
+retains reader positions for later member conversion, while continuation retains
+already converted values. ReadStackFrame owns the exact duplicate/required phases.
+Even synchronous Deserialize(Stream) uses continuation. These are observed
+serializer policies, not consequences of C# required/init syntax alone.
+
+`ReadCore` performs trailing-input validation after the root materializer returns,
+then catches Exception, enriches selected JSON/reader errors and rethrows. That
+managed catch changes outer filter/finally ordering and preserves unrelated user
+exception identity. The full body was inspected and independently tested against
+direct-C# controls. JS-C10 uses the ordinary JS-C03/05 EH path for the same scope.
+
+`JsonConverterOfT.WriteCore.cs` was also read: metadata-mode writing catches
+Exception, disposes pending synchronous resources when appropriate, enriches
+selected path errors and rethrows. The source-generated SerializeHandler fast
+path is a distinct possible entry. JS-C10 freezes Metadata mode initially and
+records entrypoint/mode in SerializerBehaviorVersion. Read-side EH execution is
+not reported as a writer-callback test; generated writer/cleanup tests remain
+required before accepting that path.
+
+**Reader and string identity:** Read token validation is separate from GetString
+and numeric conversion. The inspected reader preserves byte offsets and parser
+state, including the colon consumed after a property name. Invalid surrogate or
+UTF-8 payloads may fail at GetString rather than Read. StringConverter delegates
+through the reader/unescape/encoding path to String.CreateStringFromEncoding:
+empty returns String.Empty and nonempty decoding allocates a fresh identity.
+Native string equality and whole-buffer eager decoding cannot replace that policy.
+
+FS-E09 compares the actual .NET reader and Microsoft scanner, including number
+EOF/delimiters, literal timing, surrogate conversion and UTF-8/UTF-16 offsets.
+The focused Runtime port is selected because repairing the other scanner would
+still require substantial .NET-specific token/state/error adaptation. Neither
+full upstream parser suite was run; exact source tests remain product acceptance.
 
 **ASP.NET:** a bound endpoint invocation becomes an `Endpoint` model; diagnostics
 are emitted before valid models produce interceptors and shared helpers. OpenAPI
@@ -60,7 +102,7 @@ module cache must have different ownership and explicit invalidation messages.
 
 ## Licenses and maintenance
 
-The inspected ASP.NET, .NET Runtime, Kiota, NSwag and Vite files carry MIT licensing;
+The inspected ASP.NET, .NET Runtime, Kiota, NSwag, Vite and node-jsonc-parser files carry MIT licensing;
 retain their notices if a specific implementation is copied or ported. Prefer
 public packages and APIs for framework integration. A source-inspired algorithm is
 recorded as an adaptation; it is not claimed as direct reuse. Any actual port must

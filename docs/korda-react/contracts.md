@@ -18,7 +18,7 @@ does not add JS contracts to the old database/ORM registries.
 | JS-C07 | Checker extraction, binding IR and C# projection | [interop-bindings.md](interop-bindings.md#binding-graph-and-extraction-algorithm) | Real TS checker -> normalized graph -> facade/manifest |
 | JS-C08 | One declarative React Props API and lowering | [react-props.md](react-props.md) | C# authoring + external component metadata -> actual React runtime calls |
 | JS-C09 | Browser, worker and Node capabilities | [interop-bindings.md](interop-bindings.md#browser-worker-and-node-profiles-js-c09) | Host-specific facade/runtime manifests -> profile checks and imports |
-| JS-C10 | Code First wire model, codecs and typed clients/server adapters | [full-stack.md](full-stack.md) | Bound C# contracts -> wire model -> typed generators |
+| JS-C10 | Code First wire model, codecs and typed clients/server adapters | [full-stack.md](full-stack.md) | Bound C# contracts -> wire/construction plans -> managed codec IR and typed generators |
 | JS-C11 | Shared C# logic and transitive platform/source-exposure policy | [full-stack.md](full-stack.md#8-shared-source-policy-and-closure-analysis) | Client roots + dependency graph -> admitted symbols/resources/source set |
 | JS-C12 | Local build, watch, Vite, maps, debugging and deployment | [toolchain.md](toolchain.md) | Project snapshot -> build service/artifacts -> standard development tools |
 | JS-C13 | Differential, integration and performance acceptance | [validation-strategy.md](validation-strategy.md) | Named source/fixture/oracle -> attributable report and explicit gate |

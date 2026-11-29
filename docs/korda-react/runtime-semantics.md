@@ -1,0 +1,564 @@
+# Managed semantics on a JavaScript host
+
+Status: proposed design, version 0.1.0; contract JS-C05. This is the runtime and
+semantic-lowering contract consumed by JS-C03. It is not a claim of completed
+production implementation. Source evidence DS-01 through DS-34 is defined in
+[dotnet-sources.md](dotnet-sources.md); actual bounded results are in
+[semantic-validation.md](semantic-validation.md).
+
+## Representation principles
+
+The compiler retains C# types and value categories until semantic lowering proves
+an optimization legal. Number, BigInt, object, function, Promise and Array are
+host mechanisms; none automatically supplies the complete semantics of the
+corresponding .NET abstraction. Helpers are emitted as independently reachable
+modules, with no mandatory monolithic managed runtime. Native interop types use
+their explicit ABI and remain distinguishable from ordinary managed types.
+
+Runtime contracts describe helper IDs and typed signatures in
+`src/JavaScript/Korda.JavaScript.Runtime.Contracts/`; JavaScript implementations
+live under `packages/javascript/runtime/`. Semantic passes use helper IDs rather
+than hardcoded import paths or source strings. The linker can remove unused
+families and specialize common operations without changing the public C# API.
+
+## Managed string identity and native string boundaries
+
+Ordinary C# string is a reference type with value equality. Its correct baseline
+representation is `ManagedString(text, identity)` with a managed String descriptor;
+the object's own reference can supply identity. Literal strings use the runtime
+realm's intern pool. A nonempty `new string(char[])` creates a fresh identity;
+String.Empty and empty construction use the profile's shared empty value.
+String.Intern returns the canonical interned reference, and IsInterned returns
+that reference or null. If the pool has no entry for the text, Intern inserts and
+returns the input managed string itself; it must not allocate a replacement
+identity. A later equal but separately allocated value returns that first entry.
+The intern pool deliberately retains interned values for
+the runtime realm's lifetime; it is not a weak cache whose eviction changes
+identity. Separate assembly/module implementations in one runtime realm consume
+the same declared pool.
+
+String equality and ordinal operations use text; ReferenceEquals, object casts,
+GetType and weak-reference observations use managed identity. A string stored in
+object is already a reference and is not re-boxed into a new identity. API ports
+preserve documented/profile-tested identity optimizations, including Concat with
+an empty string returning the nonempty operand. StringBuilder snapshots and
+substring/concat cases follow their selected .NET source behavior rather than
+arbitrary interning of every result.
+
+JS-TEXT owns this representation. JS-C06 converts to native JS string by unwrapping
+text and imports a native string as a fresh managed value, except the canonical
+empty string or an explicitly documented identity/interning adapter. Native
+JavaScript primitive strings do not expose managed allocation identity. A compiler
+may use raw primitives for a flow only after proving that identity/metadata cannot
+be observed and that any escape reconstructs the required managed value. React
+text/Props paths can benefit from this proof; it is not a global change to C#
+string semantics. SV-09 validates ten identity/intern/empty-concat observations
+against .NET with a manual ManagedString model.
+
+## Numeric values and conversions
+
+| C# kind | Canonical representation | Required lowering |
+| --- | --- | --- |
+| bool | JS boolean | Logical/conditional operators preserve short circuit; no JS truthiness conversion for managed bool |
+| byte/sbyte/short/ushort/char | Number, exact integral domain | Apply C# numeric promotions before operation; narrow at the actual conversion/store boundary with checked range or unchecked wrapping |
+| int/uint | Number in signed/unsigned 32-bit domain | Add/subtract with normalization, `Math.imul` for low 32-bit multiplication, checked helpers where bounds matter, masked shifts and integral division |
+| long/ulong/nint/nuint | BigInt in fixed 64-bit domain | `BigInt.asIntN/asUintN(64, ...)` after unchecked arithmetic; checked range validation before narrowing; mask shift counts to 63 |
+| Int128/UInt128 | BigInt in fixed 128-bit domain | Same width-aware rules; API and formatting are separate library members |
+| BigInteger | Unbounded BigInt plus .NET API facade | Preserve signed division/remainder/conversion and byte-layout API behavior |
+| float | Number rounded to binary32 when raw bits are unobservable; otherwise a width/bit carrier or typed storage | `Math.fround`; preserve exact bits required by BitConverter/MemoryMarshal rather than assuming one generic NaN pattern |
+| double | Number for ordinary arithmetic; width/bit carrier where raw representation is observable | IEEE arithmetic, signed zero, infinities and NaN; .NET equality/comparer/format/bit APIs remain separate |
+| Half | Number with explicit binary16 conversion | Correct round-to-even, subnormals and overflow behavior; no assumption that fround is sufficient |
+| decimal | 96-bit nonnegative coefficient + sign + scale 0..28 | BigInt arithmetic with .NET Decimal algorithms and observable representation where GetBits requires it |
+
+The fixed-width functions accept already typed operands. Checked mode is part of
+each operation, not a global emitter switch. Integral division truncates toward
+zero, checks zero divisors, and uses the profile's documented signed-minimum
+overflow choice. The local .NET 11 x64 oracle throws OverflowException for both
+`MinValue / -1` and `MinValue % -1`; the naive JS remainder result of zero failed
+two differential cases before the helper was corrected. The C# standard permits
+implementation-defined behavior for overflowing signed division in unchecked
+contexts and ties remainder to that division behavior; the profile freezes the
+observed .NET choice. See DN-S `standard/expressions.md`, arithmetic operators.
+
+NaN needs an explicit representation decision. SV-09 observes .NET's constant
+double.NaN bits `fff8000000000000` and Single NaN bits `ffc00000`, whereas a plain
+native JS NaN in the tested Node host has the positive-sign patterns. Printing
+every exact IR NaN as the identifier `NaN` therefore loses observable bits.
+Bit-sensitive flows use `RawFloat(width, bits)`/typed-buffer values, preserving
+the source bits and applying the profile's tested arithmetic/conversion policy.
+Ordinary arithmetic can erase this carrier only when bit observation is absent.
+Current DataView payload round trips are useful host evidence but are not a
+portable proof that every ECMAScript engine preserves every NaN payload through
+arbitrary operations. JS numeric import/export is value-level unless the boundary
+explicitly carries raw bits. The initial 6,225-case probe normalized all NaNs and
+does not establish this bit-level capability.
+
+For `int >>> count`, JavaScript's unsigned result must be normalized back to
+signed Int32; shifting a negative int by zero is a revealing case. Overloaded
+operators invoke the selected bound method and conversion sequence; emitting a
+native symbol merely because the source spells `+` is invalid. C# 14 instance
+compound operators have distinct receiver mutation behavior (DS-06).
+
+Conversions are their own matrix: integral-to-integral checked/unchecked;
+integral/float; float-to-integral including NaN/infinity/out-of-range; decimal;
+native integers; enum; nullable lifting; user-defined checked conversions. Some
+floating-to-integer edge behavior is runtime/profile dependent, so tests record
+the chosen .NET oracle instead of guessing from a JavaScript cast. JS BigInt to
+Number is only implicit inside a proven lossless conversion; public boundaries
+must declare possible precision loss or reject it.
+
+### Decimal implementation
+
+Port the arithmetic policy from `Decimal.DecCalc.cs` (DS-15), with BigInt replacing
+multiword integer primitives. A value contains coefficient, scale and sign; zero
+can retain scale and sign when observable through GetBits. Addition aligns scales,
+multiplication combines coefficients/scales, and division computes quotient and
+remainder with controlled precision. Scale reduction performs a single final
+round-to-even using all discarded digits and sticky remainder, then checks the
+96-bit coefficient and scale limits. Repeated rounding at each scale decrement
+can give the wrong answer and is prohibited.
+
+The 768-case local model verifies normalized numeric values and exception classes
+for addition/multiplication/division. It deliberately does not verify GetBits,
+negative-zero representation, parsing, formatting, conversions or remainder.
+Production acceptance ports those upstream DecimalTests groups and validates
+raw bits where required. A generic npm decimal package is not accepted merely
+because it prints `0.3` for `0.1 + 0.2`; its rounding, range and scale contract must
+match the profile.
+
+## Types, generics, equality and initialization
+
+Each managed type has a lazily linked descriptor with canonical identity, kind,
+base/interfaces, generic definition/arguments, default/copy/box functions,
+equality/hash behavior, method slots, constructors, static fields and retained
+metadata. Descriptors are interned by semantic type identity, including assembly
+identity and type arguments. JS constructor identity alone cannot represent
+every closed generic type.
+
+Embedded interop/NoPIA type equivalence is a separate descriptor relation, not
+canonical identity merging and not arbitrary structural JS typing. DS-34 supplies
+the mature algorithm: explicit TypeIdentifier scope/name or the eligible GUID
+route; category, visibility, non-generic definition and nesting eligibility;
+delegate signature and struct/enum layout/field equivalence. Recursion uses visited
+type pairs. Constructed generic interface equivalence requires the same generic
+definition and equivalent arguments; ordinary constructed classes/structs do not
+gain that rule. Preserve the selected loadability checks independently of a
+signature-equivalence comparison. JS-DECLARATIONS owns this relation and
+JS-DYNAMIC exposes IsEquivalentTo; native COM invocation still needs an explicit
+host adapter. This source-backed design has no local NoPIA runtime probe yet.
+
+Generic code uses a shared body plus explicit type dictionaries where its
+operations require runtime facts. A dictionary can provide `default(T)`, copy,
+boxing/unboxing, equality, ordering, new-T construction, interface/static-abstract
+dispatch and type tests. The linker specializes or erases unused dictionary
+components after analyzing the body and its instantiations. This supports
+`typeof(T)`, generic static storage, constraints, variance and generic math without
+reimplementing Roslyn's inference or allocating metadata for every trivial call.
+
+Class virtual dispatch uses stable semantic slots; interface dispatch includes
+constructed-interface identity, default interface implementations and explicit
+implementations. Static abstract/virtual interface members resolve through the
+bound constrained type/dictionary. Overloads have stable internal identities;
+JS/TS export overload policy is independent and cannot collapse distinct methods
+internally. Covariant returns and interface variance require assignability tests
+against managed type descriptors.
+
+Equality has separate operators: primitive C# `==`, user-defined operators,
+reference identity, Object.Equals, typed IEquatable equality, generic comparer
+equality, and structural record/tuple equality. For example, NaN is unequal under
+double `==` but equal under EqualityComparer<double>.Default in the local oracle.
+Dictionary/HashSet use the chosen comparer and matching hash, not JS SameValueZero
+by default. Hash stability is required within the execution where used; .NET's
+process-randomized hash values are not a cross-process serialization contract.
+
+Class and generic static initialization has `uninitialized`, `initializing`,
+`initialized` and `failed` states per constructed type. Explicit static
+constructors trigger at the required semantic accesses; the chosen policy for
+beforefieldinit types is deterministic and within the permitted timing range.
+Initialization recursion observes the allowed partially initialized state;
+failure caches a TypeInitializationException with the original cause for later
+accesses. Module initializers run once in declared module startup dependency order.
+Static constructors and module import evaluation must not be conflated.
+
+## Structs, boxing, nullable values and locations
+
+`CopyValue(TypeId, value)` recursively copies value fields and preserves object
+references in reference fields. The compiler inserts copies at semantic value
+boundaries: assignment, by-value arguments/returns, array/field loads where a
+value is consumed, boxing and defensive copies for readonly receivers. An
+identity-safe optimization may eliminate copies after escape/alias analysis.
+Blanket deep cloning changes reference semantics; blanket shallow object reuse
+changes mutable struct semantics. The local struct probe verifies the distinction
+but not all combinations of nested/generic/ref-like fields.
+
+Boxing creates a managed object with type identity and a copied value. Distinct
+boxing operations have distinct reference identity even for equal primitive
+values. Unboxing checks the requested boxed value type under exact managed type
+or explicitly admitted NoPIA-equivalence rules and returns the appropriate
+value/location form required by the operation. Nullable with no value boxes to
+null; nullable with a value boxes the underlying T. Nullable nested in a generic
+representation cannot be reduced to a null sentinel if T itself permits that
+sentinel; use an explicit presence bit or a proven non-colliding representation.
+
+The semantic IR distinguishes `Value`, `Location` and `ManagedRef`. Locations
+describe local/capture cells, fields, array elements, span elements and explicit
+arena slots. A location has owner, index/offset, type, mutability, lifetime and
+optional volatile/atomic policy. Receiver and index expressions are evaluated
+once and in source order; the resulting location is reused for read/write or
+ref passing. Two refs to the same source storage must alias. `out` initialization,
+`in`/readonly permissions, ref returns/reassignment, conditional refs, scoped refs
+and ref fields are all handled by this model after Roslyn validates escape rules.
+
+Property/indexer accesses are not automatically locations: use their selected
+accessor protocol unless a ref return supplies a location. A compound assignment
+can need receiver/index temporaries, getter, conversion, operator, final
+conversion and setter; an instance compound operator can have a different path.
+Each effect appears once in the IR. `a[i++] += F()` is a mandatory order fixture.
+
+Closures capture locations, not snapshots of arbitrary local values. A `for`
+variable shared by closures stays shared; modern `foreach` gets a fresh iteration
+variable. Captured `this`, struct receivers, recursive local functions, delegate
+identity and static lambdas require separate cases. The local output
+`[3,3,3]` versus `[0,1,2]` is a minimal example, not full closure acceptance.
+
+### Spans, unsafe storage and function pointers
+
+Represent Span/ReadOnlySpan as nonescaping typed slices over a backing store:
+owner, element type, offset and length, with appropriate readonly policy. A
+managed array-backed span preserves element aliasing; byte arenas use explicit
+layout and endian-aware accessors. Inline arrays use the same storage model with
+compile-time length. Roslyn's ref-safety rules remain enforced; a backend cannot
+make a forbidden escape valid merely because JS garbage collection would keep an
+object alive.
+
+For stable unsafe code, provide an explicit unmanaged arena with allocation
+identity, byte offset, declared layout/alignment and lifetime. Pointer arithmetic,
+casts, fixed buffers, stackalloc and pinned slices operate on this storage. A
+lexical stackalloc arena is released on method completion, with debug lifetime
+checks and optimized proven-safe paths. Managed object physical addresses and
+arbitrary process memory are not exposed by ordinary JS; applications needing
+those specific contracts select a host/native adapter. Function pointers within
+managed translated code use typed function-table entries and signature checks;
+unmanaged calling conventions require a declared host ABI. These are distinct
+cases, not a blanket rejection of pointer syntax.
+
+SkipLocalsInit is a request to omit initialization where the source/runtime
+contract permits uninitialized contents, not a requirement to disclose arbitrary
+host memory. The profile must document layout-dependent behavior, range checks
+and the defined subset of MemoryMarshal/Unsafe members in its symbol manifest.
+
+## Exception search, filters and unwind
+
+C# handler search and unwind are two stages. An outer filter can observe state
+before an inner finally runs. Native JS catch/finally nesting alone executes the
+inner finally before the outer catch can test a filter. The actual local trace
+is `body, filter, finally, catch`; naive direct lowering is wrong. The base
+standard's search/unwind rule and modern filter behavior are the semantic source,
+supplemented by Roslyn async-EH rewriting/tests (DS-10).
+
+Use a synchronous execution-context stack of `EHActivation` records, each with a
+unique activation ID, region ID, phase (`try`, `handler`, `unwind-finally`), parent,
+ordered typed handlers, filter callbacks and continuation information. These are
+dynamic activations, not just lexical region numbers; recursion must not confuse
+two invocations of the same region. JS-C03 owns the structural RegionTree and
+explicit Leave/cleanup edges.
+
+`SearchExceptionHandler(exception, activeContext)` examines eligible handlers
+from inner to outer without performing finally cleanup. Type tests use managed
+exception identity. Each filter runs once under a `FilterBarrier`. The result is
+an internal dispatch token containing the original exception, selected activation
+and handler, and trace information. The token is not observable as a managed
+exception or exported native Error.
+
+The lowering algorithm is:
+
+1. Activate each protected C# region before executing its body. Every potentially
+   throwing protected body has an inner catch that normalizes a raw host/managed
+   exception and performs first-pass search before its own finally can execute.
+   A managed throw helper may search directly; an existing dispatch token is
+   propagated without repeating filters.
+2. Throw/propagate the dispatch token through native JS unwinding. Generated
+   finally blocks execute in the original order. A catch accepts a token only
+   when its dynamic activation and handler ID match the selected destination.
+3. Before entering a handler or finally, update/deactivate the relevant activation
+   so a new exception cannot select an ineligible handler in the same region.
+   A finally that throws starts a new search with the exiting region removed.
+   The new exception replaces the pending transfer as C# requires.
+4. A filter's new exception searches only activations created inside that filter,
+   stopping at its FilterBarrier. Inner cleanup still runs. If no internal
+   handler completes the filter normally, the barrier converts its failure to
+   `false`, resumes search for the original exception, and never exposes that
+   temporary exception to handlers outside the filter.
+5. A selected handler executes with the original managed exception. `throw;`
+   rethrows that exception with the required dispatch history; `throw e;` is a
+   distinct throw operation. ExceptionDispatchInfo captures/restores logical
+   dispatch information without exposing an internal token.
+6. Detach only the suspending continuation/MoveNext's owned activation segment;
+   an initial call must leave its still-running caller's regions active. Restore
+   the continuation's own regions only while its next turn runs, under that
+   turn's current entry context, never an expired synchronous caller's handlers.
+   The snapshot preserves logical activation IDs, phases, selected dispatch token
+   and pending Leave/cleanup state. Resume reconnects the parent chain without
+   changing an already selected target or rerunning its filter. A genuinely new
+   protected-region invocation receives a new ID.
+   A global stack left active while an unrelated Promise runs would incorrectly
+   let one task's filter catch another task's exception.
+
+Filter evaluation may itself invoke generated methods, so a plain `try { filter()
+} catch { false }` is insufficient if those methods perform their own search.
+The barrier is a runtime search boundary, not merely a lexical JS catch. Finally
+replacement, recursive activations, filters that call throwing functions, nested
+filters and async suspension are mandatory integration cases beyond the current
+simple manual model.
+
+Native JavaScript code may execute its own finally before returning an error to
+Korda; Korda does not reorder that external code. The interop boundary defines
+host errors as entering managed search when they cross into generated execution.
+Calls into generated code from JS unwrap exported errors at the outer boundary.
+Uncaught host errors retain native cause/source-map information through the
+managed facade. The profile never claims a CLR stack trace exists inside a JS
+library.
+
+Synchronous reentrant callbacks additionally require a `ForeignCallBarrier`.
+When managed code calls native JS, the barrier prevents a callback's first-pass
+search from jumping across the foreign frame into the managed caller's handlers.
+The callback searches its own managed activations; if unhandled, its boundary
+unwraps the dispatch token to a native Error/thrown value while retaining a weak
+association to the original managed exception. Native code may catch it without
+ever running the outer managed filter. Only if native code propagates it back
+through the call boundary is the barrier removed and a new search started in the
+outer managed context. Thus foreign finally precedes an outer managed filter,
+while pure generated-to-generated calls retain filters before managed finally.
+No control token leaks to native code, and a rethrow is not searched twice.
+Promise rejection and later callbacks enter their current logical context rather
+than restoring an expired synchronous caller stack. JS-C06 owns the exact wrapper
+and native identity mapping; NPM-E18 in [npm-validation.md](npm-validation.md)
+contains the independently executed foreign-boundary model cases.
+
+## Async methods, tasks, cancellation and cleanup
+
+An async method starts running immediately through its first incomplete await.
+For an already completed awaiter it calls GetResult and continues synchronously.
+Only an incomplete awaiter registers a continuation and suspends. The local
+oracle has `before, enter, after, caller:true`; naive JS `await Promise.resolve()`
+has `before, enter, caller, after`. Therefore C# Task cannot simply be a native
+async function's Promise when these observations are available.
+
+Lower each async body to a state machine with state, live locals/locations,
+pending exception/cleanup transfer, builder and logical execution context. Use
+the bound await protocol: GetAwaiter, IsCompleted, OnCompleted or
+UnsafeOnCompleted, GetResult and the selected method builder. Awaiter and builder
+members are ordinary exact MethodRefs; custom task-like types are not excluded.
+Spill only values live across suspension, preserving evaluation order and
+defensive copies. Do not persist a stack-only ref across a point Roslyn rejects.
+
+Every async MoveNext turn, including the initial synchronous invocation, installs
+an `AsyncCompletion` handler: a synthetic catch-all activation outside the async
+body's own regions and inside its caller's context. Unhandled body exceptions
+select that activation, execute inner cleanup, and invoke the selected builder's
+SetException/cancellation behavior. They do not run a caller's filter before
+faulting the Task. Only a later await/GetResult throw enters the caller's handler
+search. The activation is detached on suspension, reattached with the same logical
+ID on resume and finally removed on completion. This is an ordinary selected EH
+handler, not a terminating FilterBarrier
+or ForeignCallBarrier and not a new exception-token type. A failure thrown by
+the builder itself is a distinct failure after the completion activation has
+been removed and must follow the selected builder's actual protocol. Synchronous
+iterator MoveNext does not receive a Task completion handler.
+SV-08 includes a real .NET-versus-model trace with no premature caller filter.
+
+The Task facade records pending/succeeded/faulted/canceled state, result,
+exception(s), cancellation token, continuation registrations and scheduling
+policy. Completed fast paths do not allocate a Promise unnecessarily. A throw
+inside an async method faults its result rather than escaping directly from the
+call. Async-void failure is delivered to the configured synchronization/host
+exception path, and has its own tests. Task.WhenAll, WhenAny, continuations,
+AggregateException observation, cancellation and await unwrapping are library
+semantics with individual fixtures.
+
+ValueTask supports inline success and task/source-backed representations,
+including source version tokens and the contract of a potentially single-use
+IValueTaskSource. It is not automatically made safely reusable by converting every
+instance to Promise. A Promise adapter caches/creates the appropriate task at a
+declared boundary and maps cancellation only under an explicit contract.
+
+ExecutionContext/AsyncLocal and SynchronizationContext require an owned logical
+context carried by continuations. Browser and Node schedulers use host queues,
+with the selected context determining where a continuation runs. Cross-thread
+identity and blocking APIs are capability-specific as described in the target
+profile. Task status, synchronous completed awaits and context flow are supported
+independently of whether a host allows blocking waits.
+
+CancellationTokenSource owns registrations and token identity. Cancellation sets
+state once, invokes registrations with the intended ordering/exception policy,
+supports immediate registration after cancellation, and handles removal/disposal
+and linked sources. Current .NET implementation invokes ordinary registrations in
+LIFO order; the local model verifies that observation. Token equality is source
+identity, not merely a canceled boolean. OperationCanceledException carries the
+token. AbortSignal adapters establish ownership and do not pretend an abort
+reason is automatically a managed cancellation token.
+
+`using` disposes resources in reverse order, after the body, including return,
+break and exception transfers. Null resources are skipped; dynamic conversion
+occurs at the specified acquisition point; pattern Dispose uses the bound member.
+`await using` can suspend during cleanup and preserve/replace a pending exception
+under the same rules. Cleanup code uses the exception-search design above.
+
+## Iteration and collections
+
+An iterator method creates an enumerable without executing the body. Each
+enumeration has the correct independent state, Current validity and disposal.
+Yield suspension preserves live locals and cleanup regions; early termination
+runs pending finally blocks exactly once. Async iterators add MoveNextAsync and
+DisposeAsync state, cancellation-token combination and the ValueTask source
+protocol. JS generators may implement a proven subset, but `.return()` behavior,
+reuse, exception filters, managed Current and async-disposal contracts must be
+validated before using them as the general representation.
+
+List and array operations preserve element type/copy rules, bounds, versioned
+enumerator invalidation and covariance checks where applicable. Dictionary and
+HashSet use comparer-selected hash/equality and the target's observable ordering
+contract. LINQ implementations are lazy where .NET is lazy, dispose upstream
+enumerators, preserve stable ordering for ordered queries, and report exceptions
+at the correct construction/enumeration point. `Select` is not unconditionally
+JS `Array.map`, and `Sum(int)` needs its specified overflow behavior.
+
+Port selected portable Runtime algorithms and tests through the per-member
+manifest. JS native collections can be specialized for a concrete type/comparer
+only when the difference is unobservable. The same policy applies to arrays,
+spans, text, dates and regular expressions: no blanket native replacement.
+
+## Reflection, dynamic binding and expression trees
+
+Metadata is emitted on demand from linker roots plus preservation annotations.
+Type.GetType, member enumeration, attributes, Activator and generic construction
+resolve against generated descriptors. Static string names and analyzable
+reflection produce precise dependency edges; unknown names either retain the
+declared metadata scope or produce a build diagnostic requiring an explicit
+root. DS-19/20 provide the mature dependency and annotation patterns. Silent
+trimming followed by runtime member absence is not an acceptable success path.
+
+C# dynamic uses a descriptor-based binder port guided by Microsoft.CSharp
+RuntimeBinder (DS-21): accessibility/context, compile-time argument facts,
+overloads, conversions, operators, named/ref arguments and checked mode. Cache
+rules include argument runtime type/shape and invalidation policy. Native JS
+dynamic access is a separately declared interop operation with JS semantics.
+The two APIs can coexist but must not be conflated.
+
+Expression trees preserve the allowed C# node graph and bound members. DS-33
+shows the mature LambdaExpression/LightCompiler/Interpreter route, including
+explicit byref updates and filter state. An
+interpreter supports execution without eval; a compiler can translate validated
+trees to semantic IR when the host permits an appropriate precompiled/runtime
+module route. IQueryable providers consume the tree through a typed provider
+contract. The EF Core visitor/type-mapping/NotTranslated pattern is a useful
+reference; EF Core's restricted expression projection is not the frontend for
+arbitrary C# bodies. Unsupported provider translation is an explicit error, not
+automatic client evaluation.
+
+### Reflection.Emit and portable dynamic code
+
+DynamicMethod, ILGenerator, AssemblyBuilder and TypeBuilder use a selected portable
+IL route, owned by JS-PORTABLE-IL; this is no longer an unspecified research
+alternative. The builder APIs record opcode/operand streams, labels, locals,
+typed metadata tokens, member/type definitions and EH regions. CreateDelegate or
+CreateType freezes the body/type, resolves signatures, validates instruction
+boundaries/branches/stack merges/accessibility/region exits, and imports it into
+the same typed BoundModule contract. Unsupported native dependencies are reported
+at that exact token/member, not as a blanket prohibition of dynamic code.
+
+At build time, a constant emitted body can use the normal IR -> JS pipeline.
+For genuinely runtime-created bodies, an independently linked interpreter executes
+the verified portable instructions using the same numeric, value/location, call,
+exception and type helpers. CreateDelegate returns a typed managed delegate over
+that program; dynamic type constructors/slots/fields use the existing descriptor
+and dispatch model. This route needs no eval, Function constructor, Roslyn process
+or CLR in the browser. Ordinary statically compiled application code has no
+interpreter dependency unless its reachability graph includes dynamic-code APIs.
+RuntimeFeature.IsDynamicCodeSupported/IsDynamicCodeCompiled report this selected
+interpreted capability honestly; they do not claim a native JIT exists.
+
+The portable opcode target includes control flow, locals/arguments, numeric and
+conversion operations, object/array/field/call/dispatch, boxing/type/typed-reference,
+managed refs, admitted arena operations and EH/filter/leave protocols. Tail/jmp/
+calli and prefixes retain their actual lifetime/calling-convention rules; native
+calling conventions still require a host adapter. IL verification is a target
+semantic check, not a claim that all legal unsafe CIL is categorically forbidden.
+Unknown tokens, invalid stack merges, inaccessible members, invalid EH transfers,
+ABI mismatch and absent host adapters have deterministic loader diagnostics.
+
+Assembly.Load for byte arrays/portable assemblies uses PE/ECMA-335 metadata and
+method-body parsing, then the same member-closure/IL import process under an
+explicit load scope. It does not load native mixed-mode images or arbitrary
+machine-code addresses into JS. Content hashes validate revisions; they do not
+redefine stable managed assembly/type identity. Loader capability, module origins
+and policy are explicit, with no automatic network fetch or arbitrary eval.
+Assembly.Load(byte[]), CreateType and CreateDelegate remain synchronous. Their
+dependencies must already be available in the load scope's synchronous module/
+helper registry; these methods cannot hide an ESM dynamic import or return a
+Promise. A separate explicit asynchronous prepare operation may fetch and verify
+an allowed module closure before the managed synchronous operation begins.
+
+Dynamic loads/builders declare retention scopes and extensible dispatch roots to
+JS-C04. A type open to runtime-derived classes cannot be devirtualized solely
+from the build's currently constructed types. Method/field/metadata tokens resolve
+either against an explicitly retained existing scope or a compatible newly loaded
+module carrying its complete dependency closure. A required member trimmed from
+an existing scope is a deterministic missing-retention diagnostic, not silent
+member absence or an implicit change to managed type identity. Module revisions
+invalidate affected binding/dispatch caches while preserving the declared stable
+assembly/type identities and load-context distinctions.
+
+Source compilation remains the primary frontend; a reusable static portable-IL
+input lane shares this importer for binary-only packages whose dependency closure
+can be implemented on the target.
+
+DS-31/32 identify mature Runtime ILImporter, ILReader, MethodBodyBlock,
+ILGenerator and DynamicMethod source. SV-10 executes five actual .NET DynamicMethod
+Emit streams, imports their recorded instructions to a bounded typed IL model,
+and matches 612 cases through generated static JS and another 612 through a
+no-eval interpreter, with four negative verifier cases. This proves a small
+mechanism, not a complete PE loader, TypeBuilder or full IL instruction set.
+
+## Optimization and resource gates
+
+Safe cases should emit the same native operation as a hand-written JS control:
+unchecked Int32 addition/multiplication, scalar property reads, ordinary direct
+calls and approved Props literals. Copies, metadata, dictionaries, task wrappers
+and EH activations are removed only under semantic proofs. A managed feature
+whose contract requires an object or helper is not measured against an
+incompatible plain-JS operation and labeled free.
+
+The local optimized arithmetic benchmark was approximately 1.001x and 1.005x of
+identically warmed native controls for Add and Mul. This is bounded evidence for
+those generated operations on Node 24.22.3. Earlier unbalanced tiering produced
+misleading ratios and is documented in SV-06. It does not establish a product
+bundle, allocation, startup or UI performance claim.
+
+Production gates record helper reachability, emitted bytes/gzip, allocation count
+where measurable, warmed execution distributions and host versions. Plain
+arithmetic cannot pull in Decimal, Task, reflection or collections. Exception
+instrumentation cost is measured on both throwing and nonthrowing paths; methods
+that cannot participate in filtered search can use a proven simpler lowering.
+Every optimization reruns differential behavior, including checked overflow,
+exception order and observable identity.
+
+## Implementation and acceptance ownership
+
+JS-NUMERICS and JS-DECIMAL implement numeric domains. JS-DECLARATIONS owns managed
+type descriptors/synthesis/dispatch. JS-LOCATIONS owns copy/box/ref/span/arena
+semantics. JS-PATTERNS owns bound decision tests. JS-EXCEPTIONS owns two-stage
+search/unwind and barriers. JS-ASYNC and JS-ITERATORS own suspension and cleanup.
+JS-COLLECTIONS owns collection/LINQ algorithms. JS-TEXT, JS-MATH, JS-REGEX,
+JS-TIME-GLOBALIZATION and JS-IO-HOST own the remaining named library shards;
+JS-BCL owns symbol inventory, compatibility manifests, resolution and the complete
+library-closure gate. JS-PORTABLE-IL owns emitted/loaded portable code and its
+verifier/interpreter. JS-DYNAMIC owns metadata/binder/expression trees and consumes
+that dynamic-code contract. JS-LANGUAGE-COVERAGE verifies the
+stable feature inventory across all of them.
+
+Completion requires generated-program differential tests for these domains,
+separate library/import/export tests, negative diagnostics and resource gates.
+The current hand-lowered runtime models are architecture experiments. Their
+success is a reason to implement the selected design, not permission to claim
+that the production compiler already supports these features.

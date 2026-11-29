@@ -21,6 +21,7 @@ on 2026-11-29. Release numbers do not imply that every API in a package is stabl
 | React declarations | `@types/react@19.3.3`, `@types/react-dom@19.3.0` | MIT; declaration input, independently versioned from runtime |
 | TanStack Query core | `@tanstack/query-core@5.108.4` | MIT; actual conditional generics, typed query functions/results, cancellation and cache runtime |
 | Radix Dialog | `@radix-ui/react-dialog@1.3.1` | MIT; actual component Props, inherited DOM attributes, callbacks, ref composition and portals |
+| Node runtime selected for validation | `v24.22.3`, commit `e63cab040c09d43ceef8cb35508c40044614e906` | MIT and bundled third-party notices; actual installed runtime and matching official versioned API documentation |
 
 The [TypeScript 7 announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
 distinguishes the stable native tool from its pending stable embedding API.
@@ -94,6 +95,7 @@ unresolved diagnostics instead.
 | Same | `kotlin-react/src/jsTest/kotlin/react/{PropsTest,ChildrenTest}.kt` | Composition and zero/one/many child scenarios. Korda defines explicit scalar versus collection semantics instead of silently collapsing a supplied collection |
 | Same | `build-logic/generatorlegacybuild/src/main/kotlin/karakum/react/{Generator,Converter,TypeConverter}.kt` | Maintained DOM/event corrections and provenance; do not copy text substitutions as the semantic frontend |
 | Same | `kotlin-node/karakum/src/jsMain/kotlin/wrappersgenerator/node/main.kt` and `plugins/{convertConflictingEntityNames,convertOmittedTypeAlias}.kt` | Ordered extension points, original symbol identity, naming conflicts and constrained library corrections |
+| Same | `kotlin-browser/src/webMain/generated/web/dom/Document.kt`; `kotlin-web/src/webMain/kotlin/web/events/EventTarget.kt`; `kotlin-web/src/webMain/generated/web/abort/AbortSignal.kt` | Typed native DOM declarations, event types and explicit AbortController subscription cleanup. Browser/web shared declarations use webMain at this pin; React's corresponding sources still use jsMain. Experimental Web API markers are retained |
 | [Karakum](https://github.com/karakum-team/karakum/tree/64c35307615e4a8b45af736cbb1a2c6afbf8861c) | `karakum/src/jsMain/kotlin/io/github/sgrishchenko/karakum/generate.kt` | Program construction, import/namespace analysis, plugin setup, traversal, rendering, generated-file conflict handling |
 | Same | `extension/plugins/{TypeScriptPlugin,DeclarationMergingPlugin,MappedTypePlugin,convertUnionType,convertConditionalType}.kt` | Checker service and declaration merging are useful patterns; lossy general fallbacks are explicitly rejected |
 | Same | `karakum/src/jsTest/resources/` and `src/jsTest/generated/` | Input/output fixtures and independently testable generation extensions; fixtures were inspected, not reported as an executed full upstream suite |
@@ -117,6 +119,26 @@ preserving the source evaluation order, and emits fresh object literals for
 initializer expressions. General Props composition is shallow and ordered;
 callback and object identity are preserved unless a semantic adapter is required.
 No React element, Fiber, scheduler or renderer is reimplemented.
+
+The moving React `createElement` reference page still contained older separate-ref
+wording when inspected. The pinned 19.3.1 implementation and actual runtime tests
+are the authority for current ref behavior. Development React also creates a
+non-enumerable key warning getter; the production and development assertions are
+therefore intentionally different.
+
+Node's [versioned filesystem API](https://nodejs.org/docs/v24.22.3/api/fs.html)
+and [fixed source revision](https://github.com/nodejs/node/tree/e63cab040c09d43ceef8cb35508c40044614e906)
+anchor the selected host baseline. The local test exercised Promise filesystem
+calls and AbortSignal, EventEmitter receiver/removal identity, Buffer shared
+subarray storage and async stream consumption. `@types/node@24.19.4` is a
+separately pinned declaration input; matching the major version does not prove
+that every runtime API is covered by that declaration release.
+
+At that Node revision, inspected `lib/internal/fs/promises.js` uses `checkAborted`
+and `handleFdClose` around `readFile`; `lib/events.js` dispatches listeners with the
+emitter receiver; `lib/buffer.js` constructs a FastBuffer view over the original
+ArrayBuffer in `Buffer.prototype.subarray`. These implementations explain the
+corresponding native observations; they are not replaced by Korda implementations.
 
 The current API denominator also includes Activity, useEffectEvent, ViewTransition,
 transition types and Fragment refs, not just older Counter-era APIs. The

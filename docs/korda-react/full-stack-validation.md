@@ -239,6 +239,117 @@ sees referenced DTO metadata. The final product MSBuild target graph still needs
 its own incremental/cycle/clean-build tests; the experiment does not claim the
 future SDK target implementation already exists.
 
+## FS-E08: managed DTO construction, ordered properties and serializer EH
+
+Independent review identified that the earlier ten-field codec did not establish
+ordinary C# DTO construction, identity or error-timing semantics. A new .NET 11
+project disabled reflection fallback and used explicit source-generated metadata
+for parameterless/parameterized DTOs, optional and required init/set members,
+records, strings and throwing constructor/setter fixtures. It retained the actual
+generated metadata for inspection. Source generation of metadata still delegates
+deserialization to official runtime converters; it is not described as generated
+deserialization code for every member.
+
+The oracle produced **46 observations**: 42 construction/string/read-mode cases
+and four exception cases including direct-C# controls. Five of the 42 used actual
+DeserializeAsync over a stream restricted to three bytes per read. The options
+varied AllowDuplicateProperties and RespectRequiredConstructorParameters; C#
+required, JsonRequired, nullable annotations and init-only were separate inputs.
+
+| Fixture | Actual result / ordered effects |
+| --- | --- |
+| Parameterless DTO; input B then A | Constructor, OnDeserializing, setter B, setter A, OnDeserialized |
+| Missing optional members initialized to 11 and 22 | No decoder assignments; original defaults and instance methods remain |
+| A=1, B=2, A=3 | All three setter calls occur in input order; final A is 3 |
+| Same duplicate with duplicates forbidden | Ordinary-object duplicate setter runs before JsonException at $.A; parameterized path rejects before construction |
+| Invalid B after valid A | Earlier constructor/callback/A effects remain observable; no B setter |
+| Missing JsonRequired A in an ordinary object | OnDeserialized occurs before the missing-property exception |
+| Parameterized constructor with optional argument default 41 | Default preserved; missing required constructor argument rejects before creation when that option is enabled |
+| Invalid deferred setter value in full-input mode | Constructor and earlier setters run before conversion fails |
+| Same invalid value under actual async continuation | Conversion fails before construction, with no DTO effects |
+| Optional init members, including repeated fields | Invoked after construction in input order; absence preserves initializer defaults |
+| Required init/set members represented as synthetic creator slots | Final argument values assigned once in generated initializer order, before OnDeserializing; input B-before-A does not change that order |
+| Positional record with optional Name init | Actual constructor/initializer and repeated Name accessors; absence retains the seed value |
+| Equal decoded nonempty strings, including escaped spelling | Equal text, distinct references, no implicit literal interning |
+| Empty/null/missing strings | Canonical String.Empty, managed null, or the existing constructed reference respectively |
+
+Eight concrete JS decoders were then generated from explicit ConstructionPlans.
+The output was 7,667 bytes excluding reader/helpers/hand-modeled DTO bodies; that
+size is a fixture observation, not a product budget. **All 42 cases matched** the
+.NET oracle on status, result, exception type, JSON path and ordered effects.
+Four executed shortcut controls failed as expected: deduplicating JSON.parse,
+eager whole-document validation, primitive string reference equality, and a plain
+object without constructor/default/instance behavior.
+
+The constructor/accessor bodies were explicitly hand-modeled JS. Plans were
+manually derived from actual generated metadata. Therefore this is genuine
+plan-to-JS generation and bounded semantic comparison, **not** an implemented
+general C# extractor or source-compiled DTO module. The JS continuation lane
+models value-caching order over buffered input; only the .NET side performed
+actual chunked asynchronous I/O. The research reader was a bounded Microsoft
+scanner adapter with known limitations described in FS-E09.
+
+Two serializer exception cases and two direct-C# controls establish another
+essential distinction. A constructor/setter throws the same ApplicationException
+inside a try/finally while an outer catch has a filter:
+
+| Call path | Observed order |
+| --- | --- |
+| Direct C# call | User body, outer filter, user finally, outer catch |
+| Source-generated STJ metadata / ReadCore | User body, user finally, outer filter, outer catch |
+
+Actual ReadCore contains a catch(Exception), path classification and rethrow.
+That inner catch is the first selected managed handler. Reusing the same
+SV-08/NPM-E18 hand-lowered EH model with this ordinary managed scope passed all
+four traces, preserved exception identity and left zero active frames. Removing
+the ReadCore scope fails the serializer comparison. The coordinator independently
+reran the 46-observation .NET oracle, decoder generation, 42 comparisons/four
+controls and four EH cases successfully.
+
+The production contract now generates managed JS-C03 codec functions, preserving
+real constructor/accessor/callback calls and the serializer-owned EH scope through
+the normal compiler. Ordinary bodies buffer bytes then use synchronous full-span
+materialization on both targets; NDJSON does so per frame. Native imports are
+not a substitute for that managed call chain. Complete nested/populated/reference/
+polymorphic and streaming modes still require their named product cases.
+
+## FS-E09: mature ordered-reader alternatives and exact token timing
+
+The independent backend reviewer inspected the full selected Runtime reader/
+unescape/ReadCore bodies and actual Microsoft node-jsonc-parser scanner/parser.
+The latter was stable npm 3.3.1/tag v3.3.1, source
+`3c9b4203d663061d87d4d34dd0004690aef94db5`, MIT; its next prerelease was not used.
+Runtime remains the exact FS-S04 pin.
+
+An actual .NET 11 reader program built with zero warnings/errors and recorded
+**16 inputs**, including successful token type/start/consumed/depth/raw spans and
+separate Read/GetString failures. Fifteen corresponding text inputs ran through
+the actual npm scanner; the sixteenth was deliberately invalid UTF-8 bytes,
+which cannot be represented as the same input to a UTF-16 JS-string scanner.
+
+| Input family | Actual difference affecting the implementation |
+| --- | --- |
+| Leading-zero number, or number at final EOF inside an object | .NET fails before returning Number; the scanner returns numeric tokens before structural validation |
+| truex | .NET returns True then fails on the next Read; the scanner classifies the whole text as Unknown |
+| Escaped unpaired surrogate | .NET can read the String token but GetString fails; the scanner returns a string with no scan error |
+| Invalid UTF-8 byte inside a value | .NET Read can succeed before GetString rejects that payload; eager whole-buffer decoding would fail too early |
+| Non-ASCII property/value plus duplicate properties | UTF-8 token byte offsets differ from UTF-16 string indices; raw duplicate occurrences are retained |
+
+A bounded strict structural adapter over the scanner passed four ordered-property
+checks, three exact raw spans, 14 malformed/nonobject/comment/trailing inputs,
+a lazy constructor/setter-before-error trace and separate trailing-content
+completion. It supplied FS-E08's small corpus. It did not use a whole parsed
+object, but whole-value raw slices still cannot reproduce arbitrary nested DTO
+effect timing. It is not a production Utf8JsonReader port or a claim of parser parity.
+
+The selected route is a focused scalar/state-machine port of Utf8JsonReader to
+ordinary JS over Uint8Array, with typed pull tokens, exact Save/Restore/SkipValue,
+separate typed conversion and strict source-established errors. No intrinsic,
+Wasm or complete .NET runtime is required for that algorithm. Actual algorithm
+implementation, upstream reader cases, complete offsets/path errors and generated
+nested DTO integration belong to JS-WIRE-CODECS. This source/experiment comparison
+resolves the architecture choice without claiming that the product reader exists.
+
 ## Reproduction definition
 
 Recreate temporary projects outside both repositories. Pin the versions and source
@@ -256,6 +367,17 @@ four-method source above with the pinned public Roslyn package, retain bound
 condition/call/checked/widening semantics, and run the stated boundary/random
 corpus on both emitted CLR and JS outputs. Independently run the seven closure
 fixtures, including an actual generator, and inspect the full rejection paths.
+
+For FS-E08, use explicit source-generated metadata with reflection disabled;
+implement the table's constructor/accessor/callback traces, optional parameter 41,
+initializer defaults and duplicate inputs. Compare synchronous string/span reads
+with actual three-byte-chunk async reads. Generate direct decoder code from the
+two stated schedules and clearly label independently hand-modeled method bodies.
+Compare all result/error/path/effect fields, then run the four rejected shortcuts
+and serializer-versus-direct outer-filter controls. For FS-E09 record Read tokens
+and GetString errors separately on the listed malformed and non-ASCII inputs,
+then compare actual pinned scanner calls without treating lexical scanning as
+complete parsing. Keep byte and UTF-16 offset units explicit.
 
 The test fixtures and rules are retained as design inputs; raw prototype projects
 are intentionally not deliverables. Future tasks must turn these into maintained,
