@@ -170,15 +170,22 @@ UI library or database provider is a compiler-core dependency.
 
 The following require future product implementation and acceptance: exhaustive
 stable C# conformance, complete symbol-level BCL compatibility, arbitrary npm
-catalogue coverage, all native/OS adapters, full browser/OS test matrix, final
+catalogue coverage, required Linux host adapters and the declared Linux browser
+matrix, final
 IDE experience and product performance budgets. Their algorithms, owners and
 tests are specified in the Plan; they are not silently deleted from scope.
 
 Current evidence distinguishes actual source compilation, manually constructed
 semantic models, source inspection and design inference. Exact results are in
-the four validation records. Independent review has already found and driven
+the domain validation records. First-round independent review found and drove
 fixes to generator staging, optional Props, identity, EH host boundaries and
-numeric wire behavior; the final [review record](review.md) records closure.
+numeric wire behavior; [review.md](review.md) preserves that bounded review.
+The expanded second round requires fresh generated-code evidence and complete
+implementation contracts before it can claim closure.
+
+Linux is the only current operating-system target. Other operating-system ports
+are not current work or acceptance prerequisites. Linux-hosted browser and Node
+profiles still have distinct host capabilities and must be tested separately.
 
 The research/design stage can be accepted only after the concrete contracts,
 coverage/source maps, necessary bounded experiments, independent task DAG,

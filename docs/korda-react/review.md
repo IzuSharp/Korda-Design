@@ -1,8 +1,15 @@
 # Independent design review and research acceptance
 
 Direction: Korda-React-01. Contract baseline: proposed 0.1.0. Date: 2026-11-29.
-This record concerns research, bounded mechanisms and implementation readiness.
-It does not accept the future product or authorize its implementation.
+This record preserves the first-round review of bounded mechanisms. Round-two
+implementation-level research is now in progress; the earlier closure statements
+below apply only to that earlier review scope. They do not establish completion of
+the expanded generated-code, exact-member and compiled-contract mandate. Neither
+round authorizes product implementation or accepts the future product.
+
+Current operating-system scope: Linux only. Other operating-system ports are
+outside this work, not outstanding acceptance prerequisites. Browser/Node
+capabilities and evidence on Linux remain distinct.
 
 ## Review organization and evidence
 
@@ -71,12 +78,14 @@ what ran. Important distinctions are maintained throughout the design:
   are not the complete proposed frontend/backend.
 - Actual React, Radix, TanStack and HTTP/AOT/browser probes establish their named
   mechanisms, not the full package catalogue or product acceptance.
-- Linux/Node/one Chromium execution does not establish Windows/macOS/mobile or
-  the full browser matrix. Product performance gates remain candidate budgets.
+- Linux/Node/one Chromium execution does not establish every Linux browser or
+  architecture. Product performance gates remain candidate budgets.
 - Inspected upstream tests are not described as executed complete upstream suites.
 
 The coverage join contains 193 official historical C# entries, 24 base/current
-supplements, 33 BCL families and 60 Kotlin parity rows. These define required
+supplements, 34 BCL families and 60 Kotlin parity rows. The published first-round
+profile already contained B01–B34; the earlier review summary's count of 33 was a
+counting omission, not a newly added or newly verified family. These define required
 scope and acceptance obligations. All product task states remain planned
 candidates; no count is presented as the number of implemented features.
 

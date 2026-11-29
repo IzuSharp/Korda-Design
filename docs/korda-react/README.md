@@ -5,10 +5,22 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: independently reviewed research/design baseline; contracts are proposed
-0.1.0. The product is not implemented or accepted by these documents, and product
-execution is not authorized. This direction does not change historical database
-or ORM contract identities, plans or accepted results.
+Status: round-two implementation-level research and local validation in progress;
+contracts remain proposed 0.1.0 until the revised boundary review. The first-round
+review is retained as historical evidence, not completion of the expanded mandate.
+The product is not implemented or accepted by these documents, and product execution
+is not authorized. Historical database/ORM contracts and acceptance remain intact.
+
+The current operating-system scope is **Linux only**. Local .NET/Native AOT,
+Node and browser validation runs on Linux, with Linux x64 as the available test
+baseline. Other operating-system ports are outside this work and are not deferred
+acceptance gates. Browser/Node capability differences remain explicit.
+
+Round two expands actual generated C# coverage, exact BCL members and overloads,
+real npm/Props consumers, compiled shared contracts and implementation packets.
+An inventory entry, a proposed acceptance case and an input-permutation assertion
+are never counted as separate implemented features. Source compilation, algorithm
+ports, manual models and unverified rows keep distinct evidence states.
 
 ## Start with the target and architecture
 

@@ -293,5 +293,8 @@ fixtures and do not wait for every C# semantic pass to be complete.
 Acceptance requires clean/offline-restored builds, no-op builds, each invalidation
 case, concurrent/cancelled builds, real browser refresh, original-source breakpoints,
 Node/package consumers, production assets, SSR/hydration, actionable failures and
-cross-platform path behavior. This research executed Linux/one Chromium build;
-Windows/macOS and Firefox/WebKit remain product test gates, not claimed passes.
+Linux path case, symlink and output-publication behavior. Linux is the only
+current operating-system target; other operating-system ports are outside this
+work and are not deferred product gates. First-round browser execution used one
+Chromium build on Linux. Each additional Linux browser claim needs its own
+debugging, refresh and deployment evidence.

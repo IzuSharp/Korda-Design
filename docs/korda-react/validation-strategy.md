@@ -136,9 +136,11 @@ wire member, cancellation before/after response, malformed partial stream,
 server-only generated call, source/map exposure, stale worker response, bad cache,
 duplicate output ownership and protocol version mismatch.
 
-Browsers and operating systems are separately reported. The research executed
-Linux and one Chromium build; it did not execute Firefox, WebKit, Windows or
-macOS. Product acceptance runs its declared matrix before claiming those targets.
+The operating-system scope is Linux only. Record the actual Linux architecture,
+runtime and browser build for each run; Node and browser lanes are distinct.
+First-round execution used Linux and one Chromium build. Additional Linux browser
+claims require their own evidence. Other operating-system ports are outside the
+current work and are not remaining acceptance prerequisites.
 
 ## 6. Performance comparison policy
 
