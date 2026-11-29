@@ -70,6 +70,23 @@ the analyzer is the specific netstandard2.0 exception in the generation design.
 | `src/Orm/AdvancedTypes/`, `src/Orm/Nested/` | neutral descriptors/operations/decoders from their packets | pure language/types; provider encodings belong to providers |
 | `src/Orm/SchemaTool/` | `Program.cs`, `AcquireCommand.cs`, `ValidateCommand.cs`, `GenerateCommand.cs` | Schema plus explicitly selected metadata adapters |
 
+The public SQL array and document carriers used by Language belong to
+`Korda.Orm.Contracts`. Their metadata names are ``Korda.Orm.SqlArray`1``,
+`Korda.Orm.JsonText` and `Korda.Orm.JsonbText`. This placement lets
+`ARRAY_AGG`, SQL array constructors and JSON/JSONB functions expose their actual
+result types while AdvancedTypes itself consumes Language. Runtime and compiler
+derive the portable CLR identity from this defining assembly, including the
+closed element type for an array.
+
+Contracts owns the three readonly values, their existing public construction and
+access methods, strict JSON validation and array element snapshot boundaries.
+Each array element uses the supplied `SqlType<T>` capture policy. JSONB wraps
+the validated JSON bytes and retains its distinct SQL identity. AdvancedTypes
+owns descriptor factories, `JsonCodec<T>`, conversions and advanced SQL adapters.
+Providers own transport and reader codecs. The AdvancedTypes packet fixes the
+value semantics, size limits and negative cases. SQL XML uses its explicitly
+declared result descriptor and codec.
+
 Foundation owns all shared immutable node/handle declarations in Contracts. Query,
 expressions, DML and relational task owners have disjoint subdirectories under
 Language and implement their operations/validation against those declarations;
