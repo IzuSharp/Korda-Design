@@ -890,8 +890,11 @@ signatures supply no RETURNING shape.
   UPDATE statement. Its SET list includes the key columns and refers to the
   original input expressions in order. A trigger can change an EXCLUDED row,
   so substituting EXCLUDED expressions would alter observable results.
-  An empty key list cannot identify the arbiter for this branch and fails
-  `KORM-QUERY-002`.
+  If keys are omitted, the pinned INSERT writer chooses the declared primary
+  key, regardless of its position in the target list. It may be a
+  default-populated column outside that list. Missing primary-key metadata
+  fails `KORM-QUERY-002` before publication.
+  [Conflict-target selection](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/InsertQueryImpl.java#L498-L535)
 * For PostgreSQL 18 SELECT, use the pin's standard MERGE with a derived query
   source. Each explicit key compares the target column with its corresponding
   projected source position. Omitted keys require a declared primary key in
