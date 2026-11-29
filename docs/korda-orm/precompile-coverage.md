@@ -871,6 +871,50 @@ with delete predicate on the original target `Price>12` retains 11 at 15, matchi
 the pinned delete-before-update normalization. Do not describe that adapter as
 Oracle's general update-then-delete semantics.
 
+#### Deprecated keyed MERGE input
+
+The M04 source inventory includes a second command, the deprecated
+`MergeUpsert` returned by the column-list overloads of `mergeInto`. Its
+PostgreSQL value-input and query-input branches produce different SQL and have
+different concurrency and trigger behavior. Keep an internal
+`KeyedMergeNode(Target, Columns, Keys, Source)` with a distinct visitor and
+capability entry. Target and column fields use the existing typed physical
+nodes. Source is one nonempty `ValuesSource` row or a `QuerySource`. Validate
+unique column names, target ownership, source degree and exact ordered
+descriptors. The handle has the nonquery result of a mutation. These legacy
+signatures supply no RETURNING shape.
+[MergeUpsert at the reviewed pin](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/MergeUpsert.java#L632-L814)
+
+* For PostgreSQL 18 VALUES with explicit keys, validate that every key belongs
+  to the target list and emit the pin's single INSERT ON CONFLICT (keys) DO
+  UPDATE statement. Its SET list includes the key columns and refers to the
+  original input expressions in order. A trigger can change an EXCLUDED row,
+  so substituting EXCLUDED expressions would alter observable results.
+  If keys are omitted, the pinned INSERT writer chooses the declared primary
+  key, regardless of its position in the target list. It may be a
+  default-populated column outside that list. Missing primary-key metadata
+  fails `KORM-QUERY-002` before publication.
+  [Conflict-target selection](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/InsertQueryImpl.java#L498-L535)
+* For PostgreSQL 18 SELECT, use the pin's standard MERGE with a derived query
+  source. Each explicit key compares the target column with its corresponding
+  projected source position. Omitted keys require a declared primary key in
+  the leading positions in its declared order, the positional mapping used by
+  the pinned implementation. The matched UPDATE uses non-key columns and the
+  absent-target INSERT uses every declared column. Reject an empty update
+  payload before emission. Validate the derived aliases and scope as for an
+  ordinary MERGE. Preserve the native duplicate-source cardinality error.
+* The SQLite rule is unsupported. Under the fixed MySQL and MariaDB contracts,
+  an explicit key must be honored. Their source VALUES branch discards those
+  keys and their SELECT branch has no executable lowering. Both return
+  `KORM-DIALECT-004` for this keyed intent. Applications can independently
+  select the existing DML any-unique-key operation. Standard MERGE remains
+  governed by the preceding action matrix.
+
+Exercise the two PostgreSQL paths with a secondary key, reordered explicit key
+columns, trigger-modified input and duplicate source rows. Compile each typed
+column/value degree and the checked runtime-degree entry. All unsupported
+profiles fail before a SQL template is published.
+
 ### 5.3 Fixed JSON_TABLE boundary
 
 The reviewed JSONTable source exposes ordered typed columns, explicit column
