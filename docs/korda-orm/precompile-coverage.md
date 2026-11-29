@@ -86,7 +86,7 @@ operation, and the following fields:
 | `renderer` | Shared renderer symbol, native syntax or named lowering rule, settings and profile/version preconditions |
 | `valuePolicy` | Runtime bind values versus structural constants, list cardinality policy, SQL volatility and whether a lowering duplicates an operand |
 | `acceptance` | Positive and negative fixture IDs, expected SQL/layout/shape or diagnostic, applicable database/native consumers |
-| `disposition` | `required-planned`, `accepted`, `alias`, `non-language`, `source-unavailable`, or `absent-in-pin`; explanation and owning task |
+| `disposition` | `required-planned`, `accepted`, `alias`, `non-language`, `source-unavailable`, `absent-in-pin`, or the specifically reviewed `unsupported-mode`; explanation and owning task |
 
 The compiler never treats `required-planned` as executable support. It accepts an
 operation only after its node, renderer, profile capability, codec and binding are
@@ -115,6 +115,53 @@ method resolves to a ledger row, and every binding resolves to the intended
 method. It also checks every reachable shared node kind and renderer rule. A
 renamed method, new overload or new upstream signature therefore cannot disappear
 from the denominator without a reviewed disposition.
+
+#### A02 parameter value inspection and forced rendering
+
+At the jOOQ 3.21.10 pin, `AbstractParam.getValue()` and `$value()` return
+the Java field `value`. Neither method produces a SQL node. Record these two
+host inspections as `non-language` with their exact source signatures. Korda
+keeps frozen payloads private and exposes the typed replay token from
+`ParameterValues.GetCaptured<T>(Param<T>)`. Raw values may be mutable; a public
+read of the frozen object would also allow an external mutation after capture.
+
+Five further source signatures change actual rendered SQL for existing bound
+inputs. They have a distinct, reviewed `unsupported-mode` disposition for the
+current runtime and precompiler. This disposition requires an available upstream
+declaration, an identified mode conflict and negative acceptance evidence. For
+this pin, the allowed set is exactly the five declarations in this table. It
+counts toward complete source coverage and separately reports unavailable-mode
+rows. It confers zero accepted/emulated public bindings.
+
+| Pinned declaration | Source behavior | Availability reason |
+| --- | --- | --- |
+| `org.jooq.Param.$inline(boolean)` | `Val.$inline` creates a new Val retaining its value/name/type and sets the requested inline flag. | `a02.parameter-render-mode` |
+| `org.jooq.Param.setInline(boolean)` | `AbstractParamX.setInline` changes that flag on the existing object. | `a02.parameter-render-mode` |
+| `DSL.inlined(Field<T>)`, `DSL.inlined(Condition)`, `DSL.inlined(QueryPart)` | All three wrap a query part and visit its subtree with the INLINED rendering context, including pre-existing bindings. | `a02.subtree-render-mode` |
+
+Korda chooses structural Literal versus a frozen value slot at construction. The
+accepted command/replay modes preserve SQL text and slot identity while values
+change. They cannot reread arbitrary frozen arguments and replace markers with
+value-dependent SQL. A static compiler may validate an explicitly supplied
+structural literal according to its type's recipe; it cannot turn a bound input
+into one. These two rendering policies are unavailable on PostgreSQL 18,
+SQLite 3.45, MySQL 8.4 and MariaDB 11.8 independent of server grammar. Keep each
+source signature and reason in the per-signature ledger, with no CLR method or
+executable operation ID. The four-profile negative corpus covers named,
+anonymous, repeated, mutable binary and unknown/custom carriers, a mixed
+literal/bind predicate and a nested query. Require the original logical slot,
+frozen contents and physical occurrences to survive composition or replay.
+Check that no public wrapper or compiler binding silently admits either render
+mode. Do not assign a structural-only identity operation or a caller-supplied
+replacement value as the implementation of an upstream forcing operation.
+
+This decision leaves `Sql.Literal(value, type)` available as an explicit
+structural construction and `Sql.Value(value, type)` as an independently frozen
+binding. Reopening the five declarations would require an approved explicit
+runtime mode, closed per-type/provider SQL literal grammars, a solution for
+missing or opaque captures and a distinct command/cache/precompile contract for
+value-dependent text. The existing strict and frozen replay contracts continue
+to require their fixed shapes.
 
 #### A02 integer value carriers
 
