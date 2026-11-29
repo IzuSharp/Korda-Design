@@ -311,6 +311,13 @@ invocation; an edited source with an old DLL fails CANON0008. The actual verifie
 hash is retained in its proof. Sixty-five source inputs and nine separate
 ref-return/reassignment inputs pass alongside
 the ordinary/optimized typed baseline. A real unrepresented generic source causes
-CANON0002 and a failed publication with no published JS, rather than returning the
-earlier typed intermediate as successful canonical output. This remains a bounded
-research route; all-operation frontend acceptance above is unchanged.
+CANON0002 and a failed publication with no published JS in that historical
+checkpoint. R3-C02 subsequently retains actual method/type generic parameter
+owners and constraints from emitted metadata, materializes their public identities
+and executes a bounded 36-input generic extension plus thirteen constraint and
+five independent probe inputs. Actual PE type attributes and public default-
+constructor facts are required for the independent verifier's constraint proof;
+missing evidence rejects rather than inventing a concrete type. The original
+rejection and five independent invalid MethodSpec controls remain preserved.
+This remains a bounded research route; all-operation frontend acceptance above
+is unchanged.

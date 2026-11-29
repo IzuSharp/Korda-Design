@@ -4,7 +4,7 @@ Status: proposed JS-C12 candidate version 0.2.0 for Korda-React-01.
 The backend artifact/cache definitions in [compiler-backend.md](compiler-backend.md)
 are authoritative. This document owns project orchestration, development service,
 tool integration and user workflows. Research evidence includes FS-E04,
-KV-02/03/07/09 and TG-R3-01–08; these do not mean a complete Korda SDK already exists.
+KV-02/03/07/09 and TG-R3-01–09; these do not mean a complete Korda SDK already exists.
 
 ## 1. One normal project workflow
 
@@ -64,6 +64,8 @@ experiments are recorded in
 the selected generator ordering and input-equivalence behavior; the separate
 MSBuild, backend reuse, debugger and process-publication results now have
 separate recorded boundaries in TG-R3-06–08.
+TG-R3-09 adds actual local NuGet/npm archives, installed consumers, package map
+admission and original-source browser debugging through an installed package.
 
 ## 2. MSBuild input and target ownership
 
@@ -256,6 +258,17 @@ debug-symbol sidecar mapping locals/type descriptors/state-machine fields; the
 adapter reports unavailable values honestly. This is a tooling feature, not a
 requirement to retain all debug metadata in production.
 
+Maintain debugger session generation separately from build generation. On script
+replacement, invalidate script-ID-specific executable locations and resolve the
+accepted source ranges against the new script. Prefer attaching before navigation
+for the tested Chromium baseline. TG-R3-09 retains a real warm late-attach failure:
+valid positions can remain unhit although the source function executes. Preserve
+breakpoints by URL/source identity and offer an explicit reload, then verify new
+script identity and actual mapped hits. The tested reload succeeds under ordinary
+browser flags; it resets application state and is not a transparent attach. Never
+label a bound location as a successful hit or silently switch off JIT to pass a
+normal debugging claim.
+
 ## 7. Tests, SSR and deployment
 
 The SDK templates expose normal CLI tests. Unit/differential tests run under Node;
@@ -415,3 +428,44 @@ The coordinator owns these rules; Vite and IDE consumers use the published
 manifest and never reproduce their own weaker stale-result test. Physical file
 locks, rename durability and put-if-absent operations are platform adapters.
 Only the Linux adapter has been exercised in the current research scope.
+
+### 9.5 Installed package identity and input maps
+
+TG-R3-09's algorithm extends committed-generation admission to installed package
+artifacts. Use JS-C14 PackageIdentity and BindingPackageManifest for distribution,
+ABI and native-package relationships, and JS-C04 ArtifactManifest/OutputArtifact
+for code/declarations/maps. Do not introduce a second public package-map protocol.
+
+1. Finish ordinary NuGet/npm restore outside semantic compilation. Retain the
+   effective lock identity, resolved archive integrity, export conditions and
+   actual installed package/version. Locate the resolved package root through the
+   package manager, canonicalize it, and admit only manifest-listed regular files.
+2. Validate archive/manifest identity and exact declaration, code and map hashes.
+   Reject path components `.`/`..`/empty, absolute paths, backslashes and symlinks;
+   reject repeated profile/variant or physical artifact identities. Lexically
+   different paths must not overwrite one canonical artifact entry in a map.
+3. Let Vite resolve ordinary npm exports and conditions. Intercept only a resolved
+   entry belonging to the admitted package artifact table. Return verified code
+   with its verified input map. Recheck immutable artifact identity at build start,
+   load and publication; a changed package requires a new accepted generation.
+4. Validate source-map version/shape, source/content bounds and source provenance.
+   A published source identity includes ecosystem, package name, version, content
+   identity, module identity and source-document hash. The one-package experiment
+   uses shorter version-qualified URIs; those alone do not prove collision freedom
+   for multiple packages, load scopes or identical document basenames.
+5. If the bundler treats custom source URIs as relative paths, translate only
+   accepted source identities into an absolute reserved virtual namespace during
+   input-map loading. Store a bijection to original identities. Translate only
+   known virtual paths back in the output path transform, composing with any
+   prior transform. Do not read arbitrary paths or infer original text from names.
+6. Validate the final map against admitted source text. Multiple map source indexes
+   can identify the same source document; reverse-map queries enumerate all of
+   them, select generated ranges, and intersect those ranges with actual debugger
+   executable locations. Preserve explicit generated-control origins.
+
+The nine actual corruption/structure controls and the unchanged `/./` reviewer
+counterexample are specified in toolchain-validation-round3 section 11.3. Reusing
+an old archive filename and receiving a successful install is insufficient:
+TG-R3-09 exposed stale npm payload reuse and fixed its experiment with a distinct
+version plus installed-byte checks. Immutable package publication remains the
+product rule. Local packing and inspection do not authorize public publication.

@@ -63,6 +63,23 @@ those differences; hiding them with a numerical tolerance would change the test.
 The mathematical corpus still compares NaNs by classification. The language
 ledger owns its separate exact raw-payload tests.
 
+## BCL-R3-E02b: exact Double infinity predicates
+
+**Observed:** 18 raw-bit inputs in each generated variant, zero differences and
+zero residual EH frames; all 18 independent expected masks match all three lanes.
+Provenance: `edd853a892ff080c55fc2aec68d2cae07e92bbd585000e9a088240d246d80d6c`.
+The exact entries Double.IsNegativeInfinity(Double) and IsPositiveInfinity(Double)
+retain Runtime
+[`Double.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Double.cs)
+comparisons with the corresponding infinity. Raw-NaN carriers cross the shared
+floatToNumber value boundary. Each entry executes 18 times per variant; the
+UInt64BitsToDouble dependency constructs values from exact high/low integer words.
+Cases include both signs of zero, subnormal, normal, largest finite, infinity,
+quiet NaN and signaling NaN. These are two B03 rows; the BitConverter dependency
+is outside the selected type set. The original independent native-store consumer
+retained its NumberInfinity source and subsequently passed through these exact
+bindings. No Single/Half signature is inferred from the Double result.
+
 ## BCL-R3-E03: exact Decimal arithmetic and conversion helpers
 
 **Observed:** 5,974 generated inputs per variant, zero differences, provenance
@@ -521,3 +538,159 @@ public identity adapters. This evidence does not close replacement/Result,
 arbitrary current-culture behavior, static caches, all interfaces/overloads,
 NonBacktracking, GeneratedRegex, RegexRunner extensibility or timeout/resource
 acceptance. The interpreter's diagnostic step guard is not a public timeout.
+
+## BCL-R3-E11: public Regex replacement, Result and callback dependencies
+
+**Observed:** 10,548 requests in each generated variant, zero differences and zero
+remaining EH frames. All returned records are also equal field by field; there
+are no uncaught exception records or excluded message differences in this batch.
+Provenance:
+`61a12e21a37ee3e178c83b88166bc0188f6cbbc69695b835a80bec21a6765616`.
+The publication contains 44 source files, 84 types, 611 bound methods and 22,011
+typed nodes. The original 63 integration controls first passed under this same
+publication and are retained separately from the expanded request results.
+
+| Dataset | Requests | Observations |
+|---|---:|---|
+| Original string Replace data | 191 | Sixty-eight original rows expanded into applicable instance overloads, with literal output expectations |
+| Original MatchEvaluator data | 40 | Sixteen original rows, original helper bodies and applicable instance overloads |
+| Original corner/substitution/casing data | 20 | Fourteen corner, four substitution and two uppercase-callback rows |
+| Original Match.Result calls | 5 | Five original InlineData rows and five successful original Equal assertions |
+| Original instance argument assertions | 1 | Twenty selected Throws statements produce 40 counted type/ParamName checks |
+| Replacement grammar/state | 726 | Special/named/sparse/numeric references, unknown tokens, overflow, empty replacement, cache-key changes and both directions/ECMAScript |
+| Evaluator state and cleanup | 1,386 | Three evaluator overloads, null/empty results, reentry, retained Match identity, NextMatch/Result calls and callback exceptions |
+| Match.Result state | 1,518 | Slice-relative matches with original text, named/balanced groups, repeated results, Match.Empty and null/invalid replacements |
+| Replacement invalid-argument order | 384 | Null/invalid pattern, null input/replacement, parse overflow, count and start intersections |
+| Evaluator invalid-argument order | 192 | Input/evaluator null, count zero/negative and invalid start intersections |
+| Simple-case data through public String entries | 5,866 | The 2,933 codepoints present in either simple-case map, in both invariant directions |
+| Casing UTF-16/identity boundaries | 64 | ASCII unchanged identity, non-ASCII allocation, Turkish-I exceptions, nonexpanding simple mappings, supplementary/lone surrogates and null |
+| Format grammar dependencies | 155 | String/null arguments, escaped braces, alignment, ignored String format specifiers, index/width grammar, malformed input and exact exception category/ParamName |
+
+The independent expected-value audit checks 257 results against the .NET oracle
+and both generated outputs: 251 literal string results, five original Result
+assertion returns and one return recording the 40 argument checks. It does not
+credit equal exceptions as passing assertions. The source test data and evaluator
+helpers are from Runtime's
+[`Regex.Replace.Tests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/Regex.Replace.Tests.cs):
+Replace_String_TestData, Replace_MatchEvaluator_TestData,
+TestReplaceCornerCases_TestData, TestReplaceWithSubstitution_TestData and
+TestReplaceWithToUpperMatchEvaluator_TestData. Replacement data retains the
+999-character/group stress rows and Devanagari nonspacing-mark callback example.
+The five Result rows and original Equal body come from
+[`Regex.Match.Tests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/tests/FunctionalTests/Regex.Match.Tests.cs).
+The 20 original instance Throws statements are selected from Replace_Invalid;
+static/cache/timeout assertions are excluded explicitly. Their source-statement
+count and the adapter's two checks per statement are separate quantities.
+
+The twelve newly joined public keys are Replace(String,String),
+Replace(String,String,Int32), Replace(String,String,Int32,Int32), their three
+MatchEvaluator counterparts, Match.Result(String), String.ToUpper(), ToLower(),
+ToUpperInvariant(), ToLowerInvariant() and Format(String,Object). All have direct
+method references and positive ordinary/optimized invocation counts. The three
+private weak-storage entries also execute; no public WeakReference row is inferred.
+These add seven B20 and five B06 rows. Existing E10 registrations retain their
+own evidence and are not re-counted as newly exercised public surface.
+
+Native ICU 76 u_toupper/u_tolower independently agree with the fixed Unicode 16
+simple mapping data for all 1,114,112 codepoints in both directions. This is a
+separate data audit, not an addition to generated request or member counts. The
+generated casing fixtures also preserve Runtime's invariant Turkish-I exceptions,
+UTF-16 output and the ASCII/non-ASCII identity distinction. Parameterless current-
+culture casing is tested under the declared invariant profile; arbitrary culture
+mutation or provider behavior is not covered. Format's actual original grammar
+executes, but its public binding admits only String/null arguments and null provider.
+
+The new evaluator fixture exposed a compiler integration defect before these
+results passed. A leave inside a foreach cleanup exits an inner try while remaining
+inside an outer finally; the structural gate initially rejected that valid edge.
+After admission was corrected, an independent generated control showed that the
+inner leave could overwrite the pending outer completion. The compiler owner fixed
+nested pending state and helper exception scopes, preserving invalid-exit controls,
+then passed 12 nested-cleanup inputs plus the existing EH/async/context regressions.
+The unchanged evaluator method and original 63 requests then passed, followed by
+this expanded batch. A disk-capacity failure during an intermediate build was an
+environment failure and contributes no semantic pass evidence.
+
+The [implementation companion](bcl-implementation-round3.md#regex-replacement-evaluator-callbacks-and-text-dependencies)
+records original parser/rule/output/callback bodies, weak and buffer adaptations,
+and the text dependencies. Static Regex caches, timeout enforcement, other culture
+providers, symbolic/generated engines, complete collection interfaces, general
+formatters and numeric/date formatting remain open. Forced GC, concurrent weak-
+cache publication, pooling/SIMD and allocation-performance equivalence are not
+established by these semantic requests.
+
+## BCL-R3-E12: public UTF-8 Encoder, fallback and Rune boundaries
+
+**Observed:** 1,126 requests in each generated variant, zero differences and zero
+remaining EH frames. All three lanes' records agree field by field; there are no
+uncaught exception records or excluded message differences. Provenance:
+`4fbec9039dea4f149e37f3bb217489e832de58c5eb1782945de7245e16d818a1`.
+The publication contains 15 source files, 31 types, 168 bound methods and 4,581
+typed nodes. This comparison does not claim localized error-message compatibility;
+fixtures return explicit exception categories, ParamName and fallback character/index
+fields, plus the resulting destination buffers and next-call state.
+
+| Dataset | Requests | Observations |
+|---|---:|---|
+| Incremental Encoder state | 379 | Every selected prefix/suffix split, pending high surrogate, count without committing carry, flush, retry/reset, replacement payloads, no-progress and partial output |
+| Fallback property/identity | 2 | Default and custom object identity, buffer retention/reset, null setter, replacement while pending, strict single/pair exception fields |
+| Encoding-to-Encoder identity | 2 | Same Encoding shares its default fallback across fresh Encoders; buffers remain distinct; strict fallback singleton, per-Encoder setter/reset and Encoding.UTF8 identity |
+| Compiled custom fallback traces | 48 | Single-unit callbacks, callback order, index -1, empty/supplementary/invalid payloads, MovePrevious, Remaining, Reset and callback failures |
+| Invalid-argument intersections | 119 | Array null/index/count/destination ordering, invalid ranges and Int32 boundary combinations |
+| Public Rune decode/encode boundaries | 550 | Ten literal UTF-16 decode forms, eleven scalar boundaries and capacities 0..4, including untouched destination canaries |
+| String.ToCharArray dependency | 8 | Empty sharing, nonempty freshness, null receiver, embedded NUL, supplementary/lone surrogate units and independent array mutation |
+| Original Runtime test invocations | 18 | Fifteen original test methods; 131 executed original assertion calls yield 146 counted semantic checks |
+
+The expected-value audit independently checks 578 returned results in all three
+lanes: the 550 Rune cases, eight String-copy cases, two cross-Encoder identity cases and 18 original-test count returns.
+UTF-16 status/value/consumed expectations are literal boundary values; the expected
+UTF-8 bytes also agree with Python's independent UTF-8 codec. The upstream test
+assertions are preserved in their original bodies. Fifteen distinct Throws sites
+execute 17 times: 15 AssertExtensions.Throws calls check both exact type and original
+ParamName, and two Assert.Throws calls check exact type. The 131 source assertion
+calls, 146 instrumented checks and 18 request returns are separate quantities.
+
+Test anchors under Runtime
+[System.Text.Encoding.Tests](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests)
+are EncoderConvert2's three UTF-8 partial-conversion methods, EncoderGetByteCount2
+PosTest3, EncoderGetBytes2's ASCII/Unicode input methods, EncoderReplacementFallbackTests,
+EncoderExceptionFallbackTests and UTF8EncodingGetEncoder. The two original UTF-8
+MemberData rows are retained with their source spans; ASCII/UTF-16 encoders, random
+rows, pointer tests and unported equality/hash assertions are excluded explicitly.
+No passing assertion is credited merely because both implementations throw.
+
+The 43 private-manifest keys all have direct method references and positive counts
+in both variants. The separately shared String.ToCharArray entry also executes.
+Together, 29 exact keys join 28 selected declaration rows; the two Encoder.Fallback
+accessors share one property. Fourteen public dependency keys outside the selected
+types and one private exception bridge remain separate. E12 contributes 22 new rows
+after overlap with earlier records: 15 B21 Encoder/fallback/Encoding rows and seven
+B06 Char/Rune/String rows. These counts do not include every transitive builtin or
+infer unexecuted public overloads from a private source method.
+
+The initial expanded batch retained 530 failures per variant. Four hundred Rune
+cases exposed a value-constructor adapter returning a value without writing its
+managed receiver. Forty-eight custom-fallback cases and 76 state cases reached a
+missing shared ReadOnlySpan<T>.Empty entry, and six upstream tests reached an
+unregistered String.ToCharArray dependency. The BCL constructor/copy dependencies
+and shared Span empty getter were corrected; the original semantic requests then
+passed, followed by the eight explicit String-copy controls. Two additional
+cross-Encoder identity controls then exposed a private-adapter defect: each
+GetEncoder call recreated Encoding state and its replacement fallback. A cache
+keyed by the public Encoding object now preserves that strategy identity while
+creating separate Encoder/buffer state. Both original failures and the full
+1,126-request rerun pass. A first transport
+attempt could not deserialize isolated-surrogate JSON strings in the .NET harness;
+UTF-16 integer units now construct those same strings inside C#, retaining the
+invalid-input cases. That transport failure is not a semantic pass.
+
+The [implementation companion](bcl-implementation-round3.md#utf-8-encoder-state-fallback-and-public-rune-dependencies)
+records the exact source bodies, pointer-to-span and primitive substitutions,
+UTF-8 receiver policy, custom callback route and exception representation boundary.
+This does not close other encodings, public Encoder span/pointer overloads,
+custom Encoding subclasses, custom pair-fallback calls from an encoding that
+cannot represent a valid supplementary scalar, all fallback APIs, arbitrary
+resource growth or native
+SIMD/allocation behavior. The source remains O(input + output) with a pending high
+surrogate and the declared fallback buffer; byte-count overflow beyond practical
+allocated fixtures remains a source obligation rather than an exercised huge input.

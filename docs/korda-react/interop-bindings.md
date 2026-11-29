@@ -134,6 +134,24 @@ and a separate real Checker predicate/two-module fixture test its boundary.
 Complete symbolic/generic/service and package-distribution coverage remains
 planned; the earlier compact graph is still only a private research stage.
 
+R3-N10 extends that closed wire route to the original Zustand createStore through
+two actual imported generic instantiation expressions. Its callable intersection
+must carry the Checker's effective call shape, including when first encountered
+as a non-root parameter. Callable handles cannot expose an implicit public empty
+object constructor. The admitted single closed call instead has a typed delegate
+factory, while optional function properties retain their declared write domains.
+Optional object reads and writes likewise require separate surfaces when their
+types differ; CanOmit does not authorize an Undefined write. Thirty C# surface
+checks and thirty normal observations per Node/Chromium variant exercise those
+repairs. Two additional actual native number-domain violations are explicitly
+rejected rather than silently coerced to NaN. This is still a finite closed
+factory profile. R3-N11 separately packages that exact generated facade and
+admitted graph, restores them into a fresh NuGet cache and builds a new
+PackageReference consumer. Actual installed facade/consumer PEs then execute the
+same thirty observations plus two rejections against an independently installed
+original Zustand tarball in Node and Chromium. This closes that finite binding
+distribution route; it does not expand the supported generic or middleware profile.
+
 ## C# projection rules and difficult TypeScript forms
 
 | TS form | Strong C# projection and implementation route | Evidence / acceptance boundary |
@@ -330,6 +348,18 @@ identity, npm name and integrity/range, peer dependencies, export/condition map,
 graph hash, generator/extensions, required capabilities, emitted adapters and
 license provenance. Binding generation can run locally and in a normal CI build.
 No proprietary registry, network service or browser CLR is required by the design.
+
+R3-N11 exercises a bounded independent package of the generated Zustand facade.
+Its buildTransitive item selects the actually installed manifest; full assembly
+identity, MVID, method tokens and payload hashes connect that manifest to the
+installed DLL and canonical graph. A new consumer compiles by PackageReference,
+without adding the generated facade source to its Compile items. Native npm
+installation is a separate explicit step with the original tarball integrity.
+The actual PE importer binds only the package-owned native/helper members and
+keeps consumer methods in managed lowering. The finite manifest/item controls,
+physical restore/installation checks and Node/Chromium observations are detailed
+in [npm-round3-validation.md](npm-round3-validation.md). This research manifest
+does not establish the complete production package-schema or multi-package gate.
 
 Cache keys include every declaration input, lockfile resolution, TS adapter version,
 compiler options/libs, environment conditions, projection requests, naming policy

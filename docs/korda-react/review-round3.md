@@ -249,3 +249,200 @@ does not accept every capability. Remaining generic/dynamic C03 integration,
 broader public BCL algorithms, serializer policies and packaging/development
 seams continue as research. No production task status or implementation
 authorization changes at this checkpoint.
+
+## Fourth checkpoint: nested cleanup, replacement algorithms and installed packages
+
+### Nested pending transfers and controlled async ordering
+
+The independent reviewer read the actual IL admission and runtime pending-transfer
+changes, checked source/artifact/module hashes and recomputed the 12 nested-cleanup
+and ten controlled-context records in both generated variants. The 65-input
+canonical baseline has five localized OverflowException-message differences per
+variant; its selected comparisons pass, so full raw equality is not claimed for
+that baseline. The controlled async fixture is a new source with a
+TaskCompletionSource gate. The original Task.Yield race remains unchanged: fifty
+.NET runs split between two legal traces. Replacing that original expectation
+with one preferred scheduling order would be invalid.
+
+An additional independently authored C# source contributes eight inputs covering
+pending return, three cleanup levels, Dispose failure, nested catch/filter,
+filter-false/filter-throw and outer exception identity/rethrow. All eight pass
+both actual generated variants with zero retained frames. Its completed provenance
+is `3f4f9c34ce7814a7378ee8a5d67cbd08940a739043ae6dab1931a0ae87aab342`.
+The review confirms that an inner leave retains an enclosing pending cleanup
+continuation when its target stays inside that cleanup, while leaving the cleanup
+scope replaces/unwinds the appropriate transfer. Active exceptions are selected
+by the current catch-handler scope; an inner catch cannot overwrite the outer
+exception later used by rethrow. These finite observations support the documented
+state-machine algorithm, not every async/EH program.
+
+### Public Regex replacement source and Unicode dependency
+
+The E11 review independently recomputed all 10,548 records in official .NET and
+both generated variants. Unlike E08/E10's selected message domain, these records
+match in full, with no uncaught exceptions. It verified all 44 source hashes and
+nine published artifact hashes, 257 independent expected outcomes, 28 exact
+upstream UTF-16 source spans, and the unchanged bodies of twenty original Throws
+statements. Re-executing the original-data producer gives 68 replacement-string,
+16 evaluator, fourteen corner, four substitution, two uppercase and five
+Match.Result rows. The twenty negative statements yield forty type/ParamName
+checks; they are not forty different upstream tests.
+
+The reviewer separately parses pinned UnicodeData, verifies the generated casing
+arrays, and compares both simple-case functions over all 1,114,112 code points
+against ICU 76. The 1,477 upper and 1,460 lower pairs match. Original replacement
+parser/rule/callback bodies are actual compiled sources with documented private
+adaptations. A new exact reference/call join at this E11 boundary gives 208 keys
+mapping to 207 selected declaration rows: twelve new selected rows rather than
+all 75 keys in the cumulative Regex manifest. Original direct calls, slot-only
+calls, private compatibility helpers and excluded selected rows remain distinct.
+E11 completed provenance is
+`61a12e21a37ee3e178c83b88166bc0188f6cbbc69695b835a80bec21a6765616`.
+
+### NuGet/npm payload, source maps and browser session behavior
+
+An independent reviewer checks TG-R3-09's actual archive/cache/installed bytes,
+NuGet SHA-512 lock values, analyzer/buildTransitive origins and symbols-to-used-PDB
+identity. The npm eleven-file archive matches every installed payload. The review
+runs the actual native TypeScript 7.0.2 executable, emits and executes the positive
+consumer, and verifies eight negative diagnostics across five source lines. Babel
+AST inspection finds no static/dynamic import nodes in the four standalone bundles.
+Four unique C# texts/eight source indexes, four cold browser checks and 77 mapped
+pauses are independently checked.
+
+Review found a real structural false acceptance: a manifest's `/./` aliases let
+four declared artifacts collapse into three lookup entries. Its frozen manifest
+hash `75814708647e52ca3316831a8aee41e50a2897f3e14f94535306323c38d01a2a`
+is unchanged after the repair and now receives PACKMAP005. The original pinned
+manifest still admits four entries, all nine controls pass, and rebuilding yields
+the exact browser-tested bundle/map. The corrected plugin hash is
+`c2f76c91be229b3daed613fcce43db510a3eca374354816d6c6062235d07be4f`.
+
+The reviewer also reproduces the warm late-attach zero-pause result, confirms real
+function execution and unchanged script bytes, and independently verifies ordinary-
+flags reload recovery with retained URL breakpoints: Run(4)=57 before and after,
+then thirteen mapped pauses after reload. Tier-flag probes are diagnostic evidence,
+not an established browser root cause or a product JIT workaround. The source map
+and normal startup debugging are verified; unrestricted late attachment remains
+unresolved. Review summary SHA-256 is
+`7d1eced2460d728098a499b03b0b85cc31e8cdfad856e7d85b2588cc9108f10a`.
+
+### Closed native factories and optional write domains
+
+The N10 reviewer validates the 243-file publication gate before and after an
+independent Node replay of both generated variants: thirty native-equivalent
+observations plus two explicit declaration-violation rejections, with zero retained
+frames. It separately reruns all thirty Roslyn surface controls. Another small
+Roslyn process compiles the two original Counterexample.cs files unchanged against
+both original and repaired facades: the empty initializer and explicit Undefined
+object write had zero original errors, then produce CS1729 and CS0200 respectively.
+The checked input hashes remain identical across that comparison.
+
+The actual callable factory/private-constructor projection, optional read/write
+split, root-name deduplication, number-domain guard and callback identity rules
+were inspected. Original TypeScript accepts the two number-store inputs that
+return object/undefined at runtime; generated InvalidCastException/KJSI1316 is an
+explicit boundary refusal, not an equality claim. The reviewer also checks both
+32-observation browser records, rehashes three upstream source files and five
+original UTF-16 test spans, and independently executes the five original selected
+call bodies with five assertions. A minimal owned assertion harness is retained;
+no full Vitest-suite run is claimed. Review summary is
+`792cb1841415bc5f41ef60a35e1193587c620757627b2df82029314c0aa324ee`.
+Open generic/middleware requests, full structural assignability and independent
+binding-package installation retain their separate evidence requirements.
+
+### Stateful UTF-8 Encoder and exact member reconciliation
+
+E12 independent review recomputes all 1,126 records in three lanes with full-field
+equality, verifies fifteen source hashes/nine artifact hashes, and checks all
+578 explicit expected results. It re-executes all original public .NET requests
+from the recorded assembly, including the two previously failing cross-Encoder
+fallback-identity cases. It verifies 91 main, twenty support and twenty official
+UTF-16 source spans. Re-running the Roslyn source selector reproduces the original
+selection; all eighteen included test/helper bodies differ only by test attributes
+and formatting. Two selected MemberData methods supply one UTF-8 row each, not
+their full original encoding tables.
+
+The runtime adapter's public Encoding-to-private-strategy cache is reviewed
+separately from per-Encoder/buffer allocation. Same Encoding shares its default
+fallback while fresh Encoders and buffers stay distinct. A per-Encoder setter
+must not mutate the encoding's strategy or another encoder. Two original failures
+exposed and then verified that repair. Custom fallback callbacks enter actual
+compiled C# bodies; their UTF-8 corpus does not exercise custom pair fallback for
+an otherwise valid supplementary scalar. The private pointer-to-span substitutions
+and exact exception field bridge remain explicit source adaptations.
+
+Including E02b's eighteen independently checked floating-bit cases, another
+independent traversal of actual decoded references and invocation traces now
+reproduces **233 exact keys mapping to 231 selected rows**. Family totals are
+B01=1, B02=2, B03=2, B04=30, B05=38, B06=17, B07=2, B09=2, B11=18, B18=32,
+B20=58 and B21=29. The two Regex slot-only members retain their separately recorded
+109/2,731 calls per variant. These counts are a join to completed publications,
+not full-member semantic acceptance of any family or fresh admission of every
+historical compiler artifact.
+
+
+### Generic C03 constraints and authoritative type facts
+
+A separate reviewer reruns the final consumer against all 37 original generic
+record mutations and thirty additional constraint/profile controls. All 67 return
+the recorded specific diagnostic without an accepted artifact; input/catalog
+bytes remain unchanged. The thirty include the reviewer's five original false
+acceptances and three further unused-parameter primitive-kind false acceptances
+found during repair. The original pointer record with an incorrectly spelled
+shape field was a JSON decoding rejection and is excluded from this count.
+
+The independent source fixture makes its generic argument unused, so return or
+parameter type checks cannot accidentally reject an invalid instantiation. Old
+C03 accepted void, managed reference, correctly shaped pointer, Nullable<int>
+under struct, and an abstract class with a public parameterless constructor under
+new(). The actual emitted .NET assembly rejects all five MakeGenericMethod calls
+with ArgumentException, while three valid controls execute. Final admission uses
+an explicit argument-kind gate for every MethodSpec/constructed type, including
+unused catalog entries; nonnullable struct rules; and authoritative emitted
+abstract/byref-like/public-constructor facts. The final producer carries those
+facts into public attributes and private metadata version two. The unchanged old
+abstract record now fails CANONV073 for missing authoritative facts, while a new
+complete-metadata abstract instantiation separately fails CANONV069. This avoids
+mistaking a version rejection for proof of the constructor constraint itself.
+
+TypedReference and ManagedVarArgPack generic arguments are outside this admitted
+C03 profile; enum value 999 is invalid. All three original false acceptances now
+fail CANONV071 unchanged. This is explicit profile admission, not implementation
+or platform rejection of ordinary typed-reference/vararg language semantics.
+Unmanaged, NotNull and DefaultConstraint proof branches remain separately open.
+
+The reviewer re-executes official .NET and all four outputs for the final
+36/65/9/224/5/13-input corpora, re-admits each actual public canonical document,
+and verifies publication hashes before and after. The 36/9/5/13 groups match
+complete records. Main/operator groups retain respectively five/eight localized
+message-only differences per output; result/exception-type observations match.
+All runs end with zero frames. The two canonical outputs remain formatting
+variants, not evidence of an independent optimizing pass. Final consumer SHA-256
+is `4e5b0292a1db10942ab608a4407b363002e0b1e1138749bc478e7d364df0950b`;
+producer is `ffea1465416554edc3eab7cad9c3660025cd28a34df444cc028f4ee786717f46`.
+These are executable generic-context/constraint increments, not whole-C03 closure.
+
+### Independently installed native binding package
+
+N11 review independently checks the six NuGet payload entries against installed
+cache bytes and the archive's SHA-512 lock. The consumer's actual Compile items
+exclude generated facade source; ReferencePath selects the installed facade DLL.
+Re-executing the metadata reader against that DLL reproduces full assembly/MVID/
+export-token facts. The unchanged generated facade source remains separately
+attributable to N10. Both actual PEs feed the static importer; 56 replacement keys
+belong only to the binding package, plus two exact floating predicates. No consumer
+body is replaced as a native stub.
+
+The reviewer independently checks all 52 installed Zustand files against the
+original registry tarball and both npm integrity locks, then replays both Node and
+Chromium variants: thirty native-equivalent cases plus two explicit declaration-
+violation rejections per variant/host, zero retained frames and page errors.
+All 22 parsed-manifest/evaluated-item perturbations reject with their recorded
+codes; these are not physical cache-tampering experiments. The final publication
+`df5d28c61797e3d09ed6ef1061dcfa82bade35cc56ebc2676d0d20d0c7a83903`
+tracks 359 distinct input files. The independently captured MSBuild item list also
+has 359 rows but only 182 distinct paths; the two counts are not interchangeable.
+This closes one real installed native-binding package seam. Arbitrary package
+ABI upgrades, other target frameworks and open middleware/generic projection
+retain their own unexecuted gates.

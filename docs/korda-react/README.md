@@ -27,12 +27,12 @@ ports, manual models and unverified rows keep distinct evidence states.
 
 | Area | New actual evidence and decisions |
 | --- | --- |
-| Language and runtime | [Generated raw-NaN repair, modern/official source cases and public C03 semantic admission](language-validation-round3.md); 181 generated-associated history rows and 22 supplement associations remain distinct from full-feature acceptance |
-| BCL algorithms | [Decimal/BigInteger, portable collation, public CompareInfo, stateful Decoder and Regex matching/capture/split](bcl-validation-round3.md); 196 exact called keys join 195 selected declaration rows, with [body/data/admission boundaries](bcl-implementation-round3.md) |
-| TypeScript and React | [Public C07 production/independent consumption, qualified predicates/exports, safe React Compiler regions and real streaming/hydration/lifecycle controls](npm-round3-validation.md) |
+| Language and runtime | [Generated raw-NaN repair, nested cleanup, modern/official source cases and public C03 generic/constraint admission](language-validation-round3.md); 181 generated-associated history rows and 22 supplement associations remain distinct from full-feature acceptance |
+| BCL algorithms | [Decimal/BigInteger, portable collation, public CompareInfo, stateful Encoder/Decoder and Regex matching/capture/split/replacement](bcl-validation-round3.md); 233 exact called keys join 231 selected declaration rows, with [body/data/admission boundaries](bcl-implementation-round3.md) |
+| TypeScript and React | [Public C07 production/independent consumption, independently installed native binding packages, closed native factories, callable intersections, exact optional writes, safe React Compiler regions and real streaming/hydration/lifecycle controls](npm-round3-validation.md) |
 | Stateful JSON | [152 original-STJ/generated-.NET/JS/browser comparisons and four actual linked PE inputs](full-stack-validation-round3.md), including compiled factories, effective metadata, reentry and writer ownership |
-| Local toolchain | [Real MSBuild graph stages, original C# breakpoints in Node/Chromium, Vite maps, clean-equivalent caching and atomic publication/recovery](toolchain-validation-round3.md) |
-| Independent review | [Third checkpoint review](review-round3.md) and the [sixty-row Kotlin evidence join](kotlin-parity.md); both retain unresolved research and actual comparison domains |
+| Local toolchain | [Real MSBuild stages, local NuGet/npm installed consumers, original C# breakpoints, package-qualified Vite maps, caching and atomic publication/recovery](toolchain-validation-round3.md), with an explicit warm late-attach failure and tested reload recovery |
+| Independent review | [Maintained checkpoint reviews](review-round3.md) and the [sixty-row Kotlin evidence join](kotlin-parity.md); both retain unresolved research and actual comparison domains |
 
 The original round-two failures and bounds remain in their historical ledgers.
 Their repaired branches are recorded in the new ledgers with exact execution

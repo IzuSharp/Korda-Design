@@ -57,6 +57,9 @@ and oracle do not require metadata-service or package-network access.
 | R3-L08 | 2 / 2 | 6 / 92 | Verbatim keyword identifiers and the source async Main body execute; 2/2 per variant. The synthesized host entry wrapper is inspected separately, not claimed as an executed synchronous JS startup |
 | R3-L09 | 7 operation shapes / 22 inputs | 3 linked assemblies, 13 types, 31 methods / 190 nodes | Actual PIA /link embedding into two consumers; selected Linux identity, Type.IsEquivalentTo, names, same/cross-assembly casts and tests match .NET; 22/22 per variant. Enabled portable equivalence positive cases remain open |
 | R3-C01 | 18 scenarios / 65 inputs, including the unchanged R2-L16 18; three additional ref scenarios / nine inputs; eight operator entry methods / 224 inputs | Main suite: 29 source methods / 453 imported nodes; 44 canonical types / 593 expressions / 76 regions. Ref supplement: five methods / 59 imported nodes. Operator supplement: eight methods / 340 imported nodes / 459 canonical expressions | Public C03 producer, actual declaration materialization, independent compiled verifier and C03-only static consumer: 65/65, 9/9 and 224/224 in each formatting variant and both typed baselines. 112 boundary negatives, three publication/admission controls and six separate build-input controls are rejected; the five original review false acceptances and producer repairs are retained in §§15.1–15.2 |
+| R3-L10 | Twelve nested-cleanup inputs, ten separately controlled builder inputs, eight independent review inputs | 14 / 241; 53 / 1,414; 8 / 190 | Both typed variants pass; original scheduler-race observations and exception-message exclusions remain explicit in §18 |
+| R3-L11 | Six Span/ReadOnlySpan Empty inputs | 2 / 130 | Declared closed generic empty descriptors, null reference, zero slice, ToArray and failing index match .NET; §17.1 separates these controls from the real Encoder dependency failures |
+| R3-C02 | Nine generic entry shapes / 36 inputs; 13 constraint/owner inputs; five independent unused-argument controls | Generic source: 25 metadata definitions / 381 nodes; 24 canonical bodies / 60 types / 498 expressions / 41 regions. Constraint source: 18 / 94; independent probe: 10 / 30 | All 54 inputs pass both typed variants and both C03 formatting variants. Original 65 + nine + 224 inputs are recompiled and rerun under the same producer/verifier. Thirty-seven generic controls and 22 constraint/profile controls reject; five independent and three additional frozen false acceptances reject separately (§19) |
 
 Every passing entry above reports zero remaining active EH frames. These counts
 do not count language features, source branches or BCL families. R3-L01b upgrades
@@ -594,12 +597,13 @@ review files remain unchanged and are rerun separately, without counting their
 rechecks as additional mutation classes. The three publication controls and six
 build-lineage controls remain separately counted.
 
-This establishes a broader integrated seam, not complete C03 acceptance. Source
-owned generic-parameter identities/contexts, complete lifetime and alias proofs,
-pointer/typed-reference families, broader unsigned/unordered comparisons, all
-canonical node families, cross-module canonical linking and optimizer legality
-remain open. The earlier scoped multi-assembly result is still typed-CFG evidence;
-it is not relabeled as cross-module C03 execution.
+This checkpoint established a broader integrated seam, not complete C03 acceptance.
+Source-owned generic identities/contexts remained unimplemented here; §19 records
+the later bounded extension and its independent failures. Complete lifetime and
+alias proofs, pointer/typed-reference families, broader unsigned/unordered
+comparisons, all canonical node families, cross-module canonical linking and
+optimizer legality remain open. The earlier scoped multi-assembly result is still
+typed-CFG evidence; it is not relabeled as cross-module C03 execution.
 
 ## 16. Base-language lexical/name boundaries and old target references
 
@@ -654,3 +658,189 @@ combinations, large combined ranges and the covariant-array case. All match .NET
 including the observed parameter names, with zero EH frames. These are additional
 shared-boundary inputs; the Regex lane retains and reruns its own original failure
 inputs. This does not establish every MemoryExtensions overload or storage rule.
+
+
+### 17.1. Empty Span descriptors from an actual Encoder dependency
+
+R3-L11 repairs the exact static Span<T>.Empty and ReadOnlySpan<T>.Empty accessors.
+The real Encoder source had reached 48 failures at the latter member. Both
+accessors now return the default descriptor of their declared closed generic
+span type. A separate two-method/130-instruction source executes six inputs for
+Int32, String and a source value type, for both span families. Length/IsEmpty,
+MemoryMarshal.GetReference null identity, the zero slice, ToArray and the index
+failure match .NET in both typed variants, with zero EH frames. The BCL owner
+retains the original failures and separately reports its 1,124-input Encoder
+rerun; other repaired Rune/string bindings in that lane are not attributed to
+this accessor change. Empty descriptors do not establish arbitrary span escape,
+layout or lifetime safety.
+
+
+## 18. Nested cleanup transfers and a controlled builder regression
+
+R3-L10 retains the legal Roslyn output that first failed structural admission in
+the real Regex replacement source. An outer finally contains a foreach loop,
+whose generated disposal try/finally uses leave to remain inside the outer
+finally. Admission must compare the source and target arm paths: leaving the
+nested protected body is permitted, while entering another arm or leaving the
+containing cleanup remains invalid. Three decoded-arm mutations still reject;
+these are not additional malformed-PE-byte experiments.
+
+After admission was corrected, three of the first six independent generated
+inputs failed because an inner leave replaced the outer pending transfer. The
+runtime now retains a parent pending transfer only while the destination remains
+inside its active cleanup. Finishing the nested cleanup restores that parent;
+an exception escaping the cleanup abandons it and follows the replacement search.
+Active catches retain their own handler intervals, so leaving a nested catch
+restores the enclosing exception used by rethrow. Managed helper catches use the
+same representation. Two additional real controls caught and repaired the helper
+entry's stale assignment: failed static initialization must preserve its wrapper,
+inner exception and cached identity, and a throwing cancellation callback must
+reach AggregateException.
+
+The final separate source has five types, fourteen methods and 241 imported
+instruction nodes. All twelve inputs pass ordinary and optimized JS against .NET,
+with zero residual frames. They include normal/original-exception/early-break
+cleanup, body/MoveNext/Dispose failures, a locally caught cleanup exception,
+nested-catch rethrow identity and the two helper boundaries. The unchanged
+65-input EH/async source also passes both typed variants under the existing
+exception-message exclusion: five OverflowException observations per variant have
+different message text, while all other compared fields agree. This rerun is not
+counted as a new C03 consumer result. The BCL owner independently recompiled the unchanged
+replacement Evaluate method in the full 44-file source closure (84 types,
+611 methods and 22,011 typed nodes): its original 63 controls pass both variants
+with zero residual frames. The expanded replacement corpus is separately owned
+and is not included in those 63 controls.
+
+The earlier R3-L04 Task.Yield trace is a historical observation, not a deterministic
+ordering oracle. Keeping its source and PE unchanged, fifty .NET invocations of
+BuilderPending yielded 27 traces of 13724 and 23 of 13742; every result was 9.
+The shared static trace has no synchronization ordering the Task getter against
+another thread's continuation. The original failing differential run is retained.
+An additional fixture explicitly waits on a TaskCompletionSource and completes it
+after obtaining the custom task. It retains the real custom-builder protocol,
+pending success/failure and caller filter/awaited cleanup. Its ten existing
+scenario requests pass .NET and both generated variants (53 methods, 1,414 nodes),
+with zero frames. This new controlled fixture does not change the old input or
+replace its expected value. Scheduler concurrency, arbitrary filter-local cleanup
+and all possible EH graphs remain separate boundaries.
+
+
+An independent reviewer verified the three publications' input, output and module
+hashes and compared their raw observations. All fields agree for the twelve-case
+and ten-case controlled groups; the five message differences above are retained
+for the 65-input group. The reviewer then supplied a separate real eight-method,
+190-instruction source covering pending return, three nested finally bodies,
+Dispose-exception replacement, rejected/throwing filters and outer-exception
+identity. All eight requests pass both variants, with zero residual frames.
+These eight independent inputs extend this checkpoint; they do not establish
+exhaustive cleanup or scheduler semantics.
+
+
+## 19. Owned generic identities and exact constraint admission through C03
+
+R3-C02 extends the actual public C03 route beyond the earlier source-generic
+rejection. It retains that original failure as historical evidence. The host
+now records each generic parameter's actual type or method owner, owner type,
+ordinal, variance, flags and nominal constraints. The typed importer and C03
+producer preserve those identities; unrelated !0/!!0 parameters do not collapse
+into one TypeId. Open declarations and constructed owners retain separate
+contexts. Each method's GenericContextShape contains ordered TypeDescriptor
+slots for its declaring-type and method parameters.
+
+The independent consumer checks lexical owner scope throughout signatures,
+locals, expressions, fields, calls and generic catch types. It substitutes field,
+receiver, parameter and return types from the exact declaring-type and MethodSpec
+arguments. A closed source signature is checked against its open source
+declaration, so altering the matching closed catalog entry alone cannot change
+the method's declaration. Constrained dispatch keeps the actual managed-reference
+receiver type. MethodImpl pairs retain exact module-qualified declaration, body
+and interface-owner joins; the consumer and emitter do not infer their owners by
+parsing member-name text. The static C03 emitter reads these verified public
+records and descriptor contexts, without returning to decoded IL.
+
+| Actual source group | Input count per output | Exercised boundary |
+| --- | --- | --- |
+| Generic source | 36 | Generic identity and forwarding, two unrelated generic type owners, mutable value copies, ref swapping, generic array aliasing, closed-type static state, generic method/type substitution, constrained interface mutation, generic catch and generic async suspension |
+| Constraint supplement | 13 | class/struct/new() type owners, method constraints and constructor-constraint forwarding; allows-ref-struct descriptor admission and forwarding. These anti-constraint cases do not prove ref-like value lifetime/escape rules |
+| Independent unused-argument probe | 5 | A MethodSpec whose type parameter is unused in its return/body, struct/new() positives, and retained nullable/abstract type metadata. The source and requests originate from the independent reviewer |
+
+The generic source has 25 metadata method definitions and 381 imported
+instruction nodes; the abstract interface declaration has no executable body.
+The resulting public C03 module contains 24 method bodies, 60 types, 13 fields,
+498 expressions and 41 regions. The constraint supplement has 18 methods,
+94 imported nodes, 33 canonical types, 102 expressions and 28 regions. The
+independent probe has ten methods and 30 imported nodes. All 54 inputs pass the
+ordinary and optimized typed outputs and the printed and compact C03 outputs.
+The C03 pair remains formatting evidence, not canonical optimizer acceptance.
+
+### 19.1. Independent counterexamples changed the verifier
+
+The first generic extension passed 37 owner/context/substitution negatives, but
+independent review still found five accepted invalid MethodSpecs. Void, a managed
+byref and a correctly shaped pointer were accepted when the generic parameter
+was unused. Nullable<Int32> passed a struct constraint, and an abstract class
+passed new(). The public type record had also lost the actual Abstract flag.
+The independent .NET 11 MakeGenericMethod oracle rejects all five with
+ArgumentException and accepts its three valid controls. The relevant upstream
+rules are in pinned [RuntimeType generic argument sanity checks](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/RuntimeType.cs)
+and [TypeVarTypeDesc constraint satisfaction](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/typedesc.cpp).
+
+Every DefinedShape instantiation and catalog MethodSpec is now checked, including
+entries not used by an executed expression. Void, byref and pointer kinds reject
+before signature substitution; function-pointer-shaped arguments use the same
+kind gate. Struct excludes Nullable<T>. New() requires a value type, a sufficient
+parameter constraint, or an actual nonabstract type with a public parameterless
+constructor. The producer obtains Abstract/Sealed/ByRefLike/Readonly and the
+other admitted type flags from the emitted assembly, together with the public
+parameterless-constructor fact. Private catalog version 2 retains these facts;
+the consumer checks public type attributes against them and rejects missing
+constructor evidence. This is a research catalog revision, not a change to public
+C03 schema 0.2.
+
+All five original invalid input/catalog pairs are preserved byte for byte.
+Void/byref/pointer now reject with CANONV066 and nullable/struct with CANONV069.
+The old abstract input rejects with CANONV073 because its catalog lacks the
+needed authoritative attributes; it is not relabeled as a new input containing
+the repaired flag. A separate newly emitted catalog retains the actual Abstract
+flag and rejects the abstract-new substitution specifically with CANONV069.
+Private/no-zero-argument constructors, interfaces, reference/value constraint
+mismatches and unallowed byref-like arguments have their own controls.
+
+A further actual probe found three accepted unused-argument records: the currently
+unimplemented TypedReference and ManagedVarArgPack primitive families, and an
+invalid numeric PrimitiveKind enum. Those accepted proofs are retained. The same
+three inputs now reject with CANONV071 under the explicit admitted profile; this
+is not a claim that the TypedReference/vararg execution work is complete.
+
+### 19.2. Final bounded regression and remaining obligations
+
+The final producer/verifier pair recompiles all six groups: 36 + 13 + five new
+inputs and the unchanged 65 + nine + 224 earlier inputs. All 352 inputs pass each
+of the four outputs with zero residual EH frames. Full raw observations agree
+for the generic, constraint, independent-probe and ref groups. The ordinary
+runner excludes exception message text: five OverflowException observations in
+the 65-input group and eight observations in the operator group differ only in
+that text, in each output. Other observed fields agree. The main module now has
+53 canonical types because actual generic owner/parameter metadata is retained;
+its 593 expressions and 76 regions are unchanged. This metadata growth is not
+nine new source features or nine new runtime inputs.
+
+The 37 generic negative classes are repeated against the final metadata-complete
+baseline, all with their expected diagnostics. Twenty-two additional
+constraint/type-metadata controls reject. Five unchanged independent counterexamples
+and three unchanged additional profile counterexamples are rerun separately,
+without counting replays as new semantic classes. The prior 112 boundary controls
+(28 + 26 + 58) and six separate build-lineage controls also pass their rejection
+gates. The current cross-scope same-name control supplies the added type's actual
+catalog facts before reaching the emitter's existing unsupported-ABI diagnostic;
+it does not claim cross-module C03 execution. Successful-build manifests, exact
+source/DLL hashes and proof/catalog joins remain required throughout.
+
+These results close a concrete source-generic subset of the former admission
+gap. They do not establish all generic constraint/variance combinations, all
+canonical node families, complete lifetime/alias proofs, portable TypedReference
+or managed varargs, broader unsigned/unordered comparisons, canonical optimizer
+legality, or multi-assembly canonical linking. The separate typed-CFG
+multi-assembly results remain separately classified. Neither the 193 historical
+row strata nor the 24 supplemental row strata are promoted by these additional
+C03 input counts.

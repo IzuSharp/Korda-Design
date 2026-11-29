@@ -36,6 +36,8 @@ silently promoted to a result for the changed provider.
 | R3-N07 automatic re-export typing and direct package imports | Four roots, 28 type nodes, two facade declarations and ten C# checks; eighteen inputs per Node variant and per four browser configurations | Actual type-only re-exports, bare package imports and direct original React Router functions; no runtime application entry |
 | R3-N08 imperative/optimistic Hooks, server streams and hydration | 24 Node native/generated stream pairs, four exact server HTML pairs; twelve browser stream pairs and 44 paired lifecycle checkpoints | Production/development × ordinary/optimized; pipeable and Web readable streams; actual server snapshot/ID hydration and independently controlled task completion |
 | R3-N09 real Checker through canonical C07 and independent consumer | 16 roots, 30 canonical types, two signatures, nineteen symbols and 245 inputs; eighteen C# declarations, thirty C# checks, 36 protocol rejections, eleven identity controls, and 44 runtime scenarios per Node variant/per browser configuration | Actual shared record assembly; closed types only; separate twelve-export/two-module predicate fixture, source perturbation, relocation and upstream-diagnostic controls |
+| R3-N10 direct closed Zustand factories | Eleven roots, 41 canonical types, eighteen signatures, twelve symbols and 194 inputs; fifteen declarations and thirty C# checks; thirty normal observations plus two declaration-violation rejections per Node/Chromium variant | Actual imported generic instantiation expressions, callable intersections, exact optional writes and original Zustand runtime; N11 separately tests independent binding-package installation |
+| R3-N11 independently installed generated binding package | Actual local NuGet pack/restore and new PackageReference consumer; two real PE inputs yield 67 types, 197 methods and 2,376 typed nodes; the same 32 observations pass per Node/Chromium variant | Six installed NuGet payload entries and 52 independently installed original npm files verified; 22 manifest/item perturbation controls and one actual NU1004 locked-restore negative; retained closed N10 graph |
 
 The installed baseline remains React 19.3.1, React Compiler 1.0.0, TypeScript
 6.0.3/7.0.2, .NET 11 and Roslyn 5.12.0. New extraction uses the stable TS6 public
@@ -577,7 +579,7 @@ baseline scenarios and from upstream library conformance tests.
 
 The same projector consumes the independently admitted graph and generates
 sixteen roots into eighteen declarations. Its thirty independent Roslyn cases
-check required/optional fields, typed imports, exact optional writes, explicit
+check required/optional fields, typed imports, exact optional tuple writes, explicit
 undefined, readonly/rest tuples, numeric indexing, recursive members, union tags,
 raw native keys and literal/template surfaces. The template Parse member is a
 compilation/transport observation in this increment, not an executed membership
@@ -671,3 +673,215 @@ identity, complete semantic-validation and service tests. The reviewed repair wa
 recompiled through both Node variants and all four Chromium configurations with
 the same 44 passing scenarios; the extra protocol controls do not enlarge that
 runtime count.
+
+## 12. R3-N10: direct closed Zustand factories and callable intersections
+
+This increment removes the selected application store adapter used in N06. The
+entry imports the real Zustand 5.1.0 createStore and exports two TypeScript
+instantiation expressions: one closes CounterState, the other number; both close
+the mutator list to the empty tuple. Actual TypeScript emission erases only the
+type arguments. Both resulting exported values are reference-identical to the
+original createStore. The generated native import therefore targets
+`zustand/vanilla` and `createStore` directly. No application factory body or store
+algorithm is substituted.
+
+The supported alias form is an exported const initialized by a verified imported
+identifier with type arguments. The actual Checker still determines its closed
+call signatures. This is not a general analysis of mutable aliases, arbitrary
+wrapper bodies or all Zustand middleware instantiations.
+
+### Actual C07 and generated consumer path
+
+The real Checker yields eleven exported roots and 62 compact nodes. The producer
+emits 41 canonical types, eighteen signatures, twelve symbols and 194 input
+records. The independent Contracts-only .NET consumer used by N09 admits that
+wire graph; it does not call the Checker. Projection produces fifteen C#
+declarations, 12,868 bytes of source and thirty actual Roslyn positive/negative
+consumer checks. Requested root names are assigned before recursive emission so
+that a recursively encountered state or function does not acquire an incompatible
+second C# class before its public root is visited.
+
+The actual source consumer compiles to 67 types, 197 methods and 2,170 imported
+typed nodes. The fixture registers 56 exact native/helper members and nineteen
+type policies, plus two separately selected BCL predicate members. Registration
+counts are not claims that every member was dynamically exercised. A 243-file
+publication chain joins Checker/configuration/declaration inputs, the canonical
+transport, independent consumer source/binary, projection, generated C#,
+conversion policies and the compiler publication. The observed run is
+`e6463589-c408-4bb8-ab23-9adcda2caf82`, with compiler provenance
+`4c22553aa37f1c448b7124241d43144429e39d6686ba0ef5b594fdce8da72630`
+and chain hash
+`346dc22c9897f62aaf5f65bbd8c9fd5834b4b527e47d47eaaa2a744ac87a3b99`.
+An earlier seal attempt correctly rejected a changed shared memory provider;
+the accepted run was rebuilt and executed during a stable provider interval.
+
+### Preserved counterexamples and repairs
+
+Three distinct boundaries failed during this work. Their original source,
+diagnostics, generated surfaces and observations remain separate evidence.
+
+| Boundary | Before repair | Admitted behavior after repair |
+| --- | --- | --- |
+| Non-root callable intersection | The root StateCreator retained its call, but the factory parameter's equivalent deferred intersection received an empty EffectiveShape. C# accepted an empty object with zero warnings/errors; actual TypeScript rejected it with TS2345 and original createStore threw TypeError. | Ask the real Checker for the intersection's effective shape before C07 serialization. Canonical identity then merges the equivalent shapes. Callable handles have private constructors; the supported single closed call can be created only through a typed delegate factory. |
+| Optional property read versus write | CounterPatch exposed a JsOptional<double> init accessor. C# accepted an explicit Undefined value, while TypeScript with exactOptionalPropertyTypes produced TS2375. Native execution created an own count property containing undefined. | Preserve the optional read view, but generate SetCount(double) from the declared write type. The original init expression and an Undefined setter argument are C# negatives. An empty patch still has no own properties. |
+| A native value outside its declared number domain | Two actual TypeScript programs had no diagnostics: explicitly passing false while replacing primitive state produced an object, and calling get during initialization produced undefined. The earlier native-to-Double conversion silently produced NaN in both generated variants. | The bounded number boundary checks the native value before conversion and emits research KJSI1316 through InvalidCastException. Both compiled negative controls observe that diagnostic and leave zero managed frames. These are explicit declaration-violation rejections, not value equivalence with the original JavaScript result. |
+
+The callable factory produces an actual native function from the compiled C#
+delegate. It retains the optional mutator metadata property and exposes its exact
+tuple write type. Native factory reuse creates independent stores; it does not
+replace the native function with an empty object or erase the intersection's
+properties. Overloaded native setState handles remain non-constructible from an
+arbitrary C# object. Their merge/replace overloads preserve the false/true literal
+distinction and prevent a partial state from entering the full replacement input.
+
+The optional-write repair also explains the earlier N09 boundary: its exact
+optional-write checks exercised tuple/index cases, not this optional object init
+accessor. Those historical passing results do not discharge the new object
+counterexample. The N10 local producer/projector/runtime copies preserve the
+earlier published experiment chain while recording the stronger rule.
+
+### Runtime and upstream controls
+
+Both Node variants and both ordinary/optimized Chromium configurations pass the
+same 32 observations: 28 lifecycle inputs, two property observations and the two
+explicit declaration-violation negatives. All executions leave zero managed
+frames; Chromium reports zero page errors. Zustand's vanilla runtime has no React
+development/production behavior in this fixture, so those labels are not added
+as duplicate configurations.
+
+| Executed family | Observed semantics |
+| --- | --- |
+| Merge, replacement and initial state | Partial object writes retain untouched members, updater callbacks use current state, replacement preserves the supplied object identity, and getInitialState retains the original object. |
+| Identity and subscriptions | Passing the same state directly or from an updater causes no notification; an equal new object does. Registering the same managed listener twice reaches one native Set entry; either unsubscribe removes it, and repeated unsubscribe is harmless. |
+| Reentrant notification | A listener's nested update executes before remaining outer listeners. The later outer callback receives the current state and the original outer previous state, matching original Zustand iteration. Removing a pending listener and adding another during notification follows the original native Set behavior. |
+| Exceptions | A throwing updater leaves state unchanged and sends no notification. A throwing listener leaves the already committed state visible and stops later listeners; the compiled catch receives the same managed exception object. |
+| Initialization and callable metadata | The initializer receives the actual API object; its registered listener observes an initialization-time write, while the initializer's return establishes initial state. Captured getters remain live, the callable's optional marker is preserved, and independent stores remain separate. |
+| Numeric state | Ordinary updates, Object.is behavior for NaN, positive/negative zero bit observations and infinity transitions agree with the original package. Raw managed NaN carriers cross the native boundary as JavaScript numbers. No signaling-NaN payload guarantee is inferred from JavaScript. |
+
+The initial infinity scenario exposed two missing BCL members, rather than a
+Zustand algorithm failure. The original consumer was retained. Exact
+Double.IsNegativeInfinity and IsPositiveInfinity providers implement the pinned
+runtime bodies through the shared value conversion; their separate eighteen-input
+two-variant BCL fixture includes zero, subnormal, finite, infinite and signed NaN
+carriers. Loading those two exact members makes the unchanged N10 consumer pass.
+
+Five original test call bodies are selected from Zustand v5.1.0's vanilla basic
+and subscribe tests: initial state, NaN no-notification, non-object update, and
+same/different state identity. Original file/blob hashes and exact source spans
+are retained. Official TypeScript erases their types and an owned minimal
+assertion/mock harness executes their five original assertions against the
+original package. This is separate from the generated C# differential scenarios;
+it is not a run of the complete Vitest suite and adds neither five C# cases nor
+five more libraries to the 32-observation result.
+
+The remaining gates include arbitrary generic requests, nonempty middleware
+mutator lists, broader callable construction policies and full structural
+assignability. N11 separately executes independent installation of this generated
+binding package. Neither N10's source consumer nor the general NuGet/npm library
+packaging experiment substitutes for that distribution lane.
+
+## 13. R3-N11: independently installed binding NuGet and original npm runtime
+
+This increment packages the actual generated N10 facade and its admitted graph,
+then compiles a new consumer through an ordinary PackageReference. It retains the
+N10 closed type/profile boundary; packaging does not add a new Checker inference
+or independently reprove every upstream typing decision.
+
+### Actual package build and installed inputs
+
+The local package is `Korda.Research.ZustandBindings` 0.0.1. Its compiled assembly
+contains the byte-identical N10 generated C# source. The nupkg carries six relevant
+payload entries: that DLL, the canonical C07 transport, the independently admitted
+projector graph, the projection manifest, a binding manifest and a buildTransitive
+props file. Actual pack, fresh-cache restore, locked restore and consumer Build
+all execute with the local NuGet source. Every payload entry matches the installed
+cache byte-for-byte; the nupkg's actual SHA-512 equals the NuGet lock content hash.
+Requesting 0.0.2 with that lock produces the actual NU1004 failure, after which the
+original locked restore succeeds again.
+
+The new project references the installed DLL, and its evaluated
+KordaBindingManifest item originates in the package's buildTransitive props. The
+consumer Compile items contain the source consumer and ordinary SDK-generated
+assembly files; they do not contain the generated facade source. The build
+captures 359 evaluated Compile/Reference/manifest item rows representing 182
+distinct file paths. Repeated ReferencePath/ReferencePathWithRefAssemblies entries
+are not counted as distinct compiler inputs.
+
+The bounded research manifest records actual full assembly identity, MVID, DLL
+hash, exported method tokens/attributes, graph payload hashes and the original
+N10 source/chain identity. Its two native imports both select original
+`zustand/vanilla` / `createStore` with import semantics. The manifest schema is
+explicitly `korda-research-binding-package/1`; it does not replace the production
+versioned package contract or claim its full peers/profile/extension support.
+
+| Artifact | Recorded SHA-256 |
+| --- | --- |
+| Local binding nupkg | `105e70305f1bf1fbb4561ac14c74a26f07603917a268d1d7e87f7f01e63dd15c` |
+| Installed facade DLL | `2932db77655401e5cb0419b688bfb2342516cb49df3f9d0230907768e966d02a` |
+| New PackageReference consumer DLL | `66d3113fdc528d4982205b73aa171a6581afa8458fb73ef53dbf6ffce39d76c9` |
+| Installed binding manifest | `460be53b19a579853862a88fab845855d5193c281f25efca39436f1af9c3cf10` |
+| Original Zustand 5.1.0 registry tarball | `f3ce315f91392a416e3d4f4cc2da2db00934ed6140fbc688fadd2b5030c79c4b` |
+
+Native installation is independent too. The exact original registry tarball is
+recovered from the existing npm content cache and verified against its original
+SHA-512 integrity. A new project creates its own lock and executes offline npm ci
+against those exact local tarball bytes. All 52 installed Zustand package files
+match the original archive, with no missing or additional package files. This
+does not copy or symlink the earlier installed package. Both locks retain the
+same original archive integrity. Actual Node import resolution from the new
+consumer selects that installation's `esm/vanilla.mjs`; the provider closure does
+not substitute its separate CommonJS entry.
+
+### Installed metadata through generated execution
+
+The static importer reads the actual installed facade DLL and the new consumer
+DLL. They contribute 50/17 types and 120/77 methods respectively. Exact
+assembly-qualified member/type owners survive the join; the merged input records
+both DLLs and the consumer PDB. Owned IL import produces 67 types, 197 methods and
+2,376 typed nodes before ordinary/optimized JavaScript emission.
+
+Native/helper registration is derived from the installed graph plus the actual
+facade PE metadata. The 56 binding members and nineteen type policies are scoped
+to the binding assembly; the only additional member registrations are the two
+exact Double predicates already required by N10. The registration gate rejects a
+consumer-owner replacement. Consumer method bodies, closures, subscriptions and
+exception handling therefore come from the compiled consumer PE. Registration
+counts are not dynamic coverage counts.
+
+Both emitted Node variants and both Chromium variants pass the same 32 N10
+observations: thirty native-equivalent lifecycle/property observations and two
+explicit native declaration-domain rejections. All leave zero managed frames;
+Chromium reports zero page errors. These are repeated observations through a new
+distribution/import route, not 32 additional unique library semantics. Browser
+bundling records 25 actual input files per variant, includes the new original
+Zustand installation and closes all external runtime imports. This increment
+does not claim a separate source-map/debugging result for the binding package.
+
+### Admission controls and publication boundary
+
+Twenty-two explicit perturbation controls challenge the parsed installed manifest
+or evaluated MSBuild item list: missing/duplicate manifests, wrong schema/package
+identity/version, changed DLL/graph hashes, a dot-alias path, wrong assembly/MVID/
+method token, incomplete/duplicate payload declarations, changed canonical/source
+identity and wrong native name/module/export/mode/version/integrity. Each receives
+its expected research KJSB2301–2306 diagnostic. These are in-memory verifier-input
+controls; they are not reported as 22 physical NuGet cache tampering experiments.
+The installed files remain unchanged. The actual locked-restore NU1004 control
+is recorded separately.
+
+The final run is `646a1d34-14bd-4a9f-8858-873ea2f875a0`, with publication hash
+`df5d28c61797e3d09ed6ef1061dcfa82bade35cc56ebc2676d0d20d0c7a83903`.
+It joins 359 distinct tracked input files and two emitted output hashes, including
+the actual package/consumer inputs, metadata-reader source/binary/report, SDK
+compiler and PE importer, installed props/manifest, original npm files, selected
+runtime/provider closure and printer dependencies. This distinct-file count is
+separate from the coincidentally equal 359 MSBuild item-row count above. Node and
+browser execution check the publication before and after running; browser bundles
+also retain their own input/output hashes. A subsequent provider change requires
+fresh admission and execution rather than reuse of this historical result.
+
+This is an executed independent distribution route for the finite closed N10
+facade. General package-schema compatibility, multiple independent binding
+packages, arbitrary generic instantiation and middleware composition, and full
+incremental binding-generator packaging remain separate production acceptance
+work. No package is uploaded or publicly published by this experiment.

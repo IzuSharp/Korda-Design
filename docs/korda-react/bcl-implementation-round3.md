@@ -20,6 +20,9 @@ requires the exact public facade, typed dependency closure and all declared test
 | Public CompareInfo | Six String Compare, twelve String/Char IndexOf, twelve String/Char LastIndexOf signatures; GetCompareInfo(String) and Name | Runtime CompareInfo validation/slicing bodies, E04/E05 portable ICU algorithms, native-facade empty/backward policy, custom Runtime search-break profile, exact ordinal and ASCII policy | BCL-R3-E08 |
 | Public UTF-8 Decoder | Encoding.GetDecoder; Decoder Reset, two GetCharCount, two GetChars and array Convert signatures; Fallback getter/setter and FallbackBuffer getter | Runtime DecoderNLS, Encoding.Internal, DecoderFallback and replacement/exception buffer bodies; scalar Rune decoding, typed spans, exact validation and custom virtual fallback callbacks | BCL-R3-E09 |
 | Public Regex match/capture/split | Two constructors, selected instance metadata/IsMatch/Match/Matches/Split entries and Match/Group/Capture/collection objects | Runtime public validation, metadata, collection and Split bodies; the existing portable parser/writer/interpreter; exact public object/virtual-slot and argument-error adapters | BCL-R3-E10 |
+| Public Regex replacement and callback dependencies | Six instance Replace signatures, Match.Result(String); String ToUpper/ToLower and invariant counterparts, Format(String,Object) with string/null argument | Runtime replacement parser/rule/simple-text/segment/evaluator bodies, weak-storage boundary, TextInfo/ICU scalar casing and ValueStringBuilder format grammar | BCL-R3-E11 |
+| Public UTF-8 Encoder and Rune dependencies | Encoding.GetEncoder; Encoder array Count/Bytes/Convert, Reset and fallback properties; Rune DecodeFromUtf16 and TryEncodeToUtf8; String.ToCharArray | Runtime EncoderNLS, Encoding.Internal, UTF8Encoding scalar hooks, original fallback buffer and Rune bodies; managed locations, exact exceptions and real custom callbacks | BCL-R3-E12 |
+| Exact infinity predicates | Double.IsNegativeInfinity(Double), IsPositiveInfinity(Double) | Runtime Double equality bodies with the shared raw-NaN value boundary; exact UInt64 bit construction in the compiled caller | BCL-R3-E02b |
 
 Conversions include their return type in the canonical research method key. Four
 `Decimal.op_Explicit(Decimal)` overloads cannot share a key that omits the result
@@ -240,6 +243,59 @@ signature, source and invocation join remains separate from the 605 stateful
 requests and 331 upstream assertions. Localized messages are simplified while
 exception category, ParamName and fallback byte/index information are retained.
 
+## UTF-8 Encoder state, fallback and public Rune dependencies
+
+E12 ports original bodies from Runtime
+[`EncoderNLS.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/EncoderNLS.cs),
+[`Encoder.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/Encoder.cs),
+[`EncoderFallback.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/EncoderFallback.cs),
+[`EncoderReplacementFallback.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/EncoderReplacementFallback.cs)
+and `EncoderExceptionFallback.cs`. The same pin supplies Encoding.Internal,
+Encoding overflow helpers, UTF8Encoding.GetEncoder/TryGetByteCount/EncodeRune and
+Rune.DecodeFromUtf16/TryEncodeToUtf8. These are compiled private source bodies;
+public bindings retain the original exact signatures and an explicit UTF8Encoding
+receiver profile. Other encodings do not silently enter the UTF-8 algorithm.
+
+Array entry validation remains in its original order. Pointer tails become typed
+spans, with the original mustFlush/throwOnOverflow/charsUsed/completed state updates.
+Encoding.Internal's commented scalar reference loops replace accelerated primitives.
+Rune's original UTF-16 decoder and UTF-8 writer execute as generated C#, including
+incomplete/invalid distinction, maximal invalid subsequence, whole-scalar capacity
+checks and untouched destination canaries. UTF8Encoding's scalar hooks and Encoding's
+overflow/reset decisions are selected from their original bodies, not an output table.
+
+A pending high surrogate is retained across count-only calls. The byte-producing
+drain clears it at the original point, including the source's exceptional-state
+behavior. Invalid carry reaches fallback with index -1. A destination too small
+for a fallback Rune restores one or two UTF-16 units using MovePrevious; remaining
+fallback state is separate from consumed input and completed. Replacement fallback
+preserves doubled payload for a surrogate-pair fallback, recursion rejection,
+Remaining, rewinding and Reset. Invalid custom fallback UTF-16 throws through the
+original GetNextRune path. Original custom fallback and buffer objects retain their
+identity, and their virtual callbacks execute as compiled user code. Private
+Encoding strategy storage is cached by public Encoding identity: fresh Encoders
+share that Encoding's default fallback while keeping distinct mutable buffers.
+Per-Encoder replacement does not mutate the Encoding or another Encoder.
+
+The private exception representation bridge stores CharUnknown, CharUnknownHigh,
+CharUnknownLow and Index and preserves IsUnknownSurrogate's high-unit predicate.
+Localized resource text is simplified; public exception constructors, localization
+and arbitrary exception serialization are not admitted by this bridge. The Rune
+constructor adapter now writes an existing managed receiver location as well as
+returning a new value. String.ToCharArray's exact no-argument dependency copies
+UTF-16 code units through managed array stores in place of Buffer.Memmove, preserving
+empty-array sharing and nonempty-array freshness.
+
+Forty-three private-manifest keys and the shared String.ToCharArray key have direct
+method references and positive counts in both variants. Twenty-nine keys join 28
+selected rows: 16 B21, 11 B06 and one B01. Six keys were already joined by earlier
+publications; E12 adds 15 B21 and seven B06 declaration rows to the cumulative join.
+Its other 14 public dependency keys and one private exception bridge remain outside
+the selected rows. Public span/pointer Encoder overloads, other encodings, arbitrary
+custom Encoding subclasses, full fallback equality/hash/static-singleton APIs and
+native performance remain separate closures. Public Rune coverage is limited to
+these exact signatures and their stated scalar/UTF-16/capacity boundaries.
+
 ## Regex public matching, captures and split
 
 E10 reuses the round-two Runtime parser/writer/interpreter source port and adds
@@ -281,9 +337,73 @@ signatures are retained in B20; registration does not admit untouched overloads.
 The profile uses invariant culture. The Compiled flag retains matching semantics
 through the interpreter, without a generated-code performance claim. Arbitrary
 current cultures, static cache APIs, timeout constructors/enforcement, NonBacktracking,
-GeneratedRegex/RegexRunner extensibility, replacement/Result and the complete
-generic collection interface/copy surface remain open. The research step guard
+GeneratedRegex/RegexRunner extensibility and the complete generic collection
+interface/copy surface remain open. E11 adds replacement/Result separately below.
+The research step guard
 is not a proof of RegexMatchTimeoutException or production timeout granularity.
+
+## Regex replacement, evaluator callbacks and text dependencies
+
+E11 adds Runtime
+[`RegexReplacement.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/src/System/Text/RegularExpressions/RegexReplacement.cs),
+[`Regex.Replace.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.RegularExpressions/src/System/Text/RegularExpressions/Regex.Replace.cs)
+and Match.Result to E10's compiled parser/runner/public-object path.
+RegexParser.ParseReplacement, ScanReplacement and ScanDollar retain the original
+replacement grammar: numbered/named references, special insertions, literalized
+unknown references, malformed braces, ECMAScript's longest valid numeric prefix
+and overflowing group numbers. Original rule construction maps sparse capture
+numbers to their compact slots. ReplacementImpl and ReplacementImplRTL retain
+their direction-specific rule traversal.
+
+Both original output algorithms remain: simple left-to-right text records
+offset/count pairs, while backreferences and right-to-left replacement collect
+string segments. Source loops preserve no-match/count-zero input identity,
+direction, selected count/start, group participation and final ordering.
+String.Create's unsafe span-state pointer and allocation are adapted to an owned
+char array with the same fill loops. Internal ReadOnlyMemory<char> segments become
+immutable string/offset/count values; StructListBuilder keeps its original growth,
+copy and append algorithm with owned arrays replacing pool rent/return. Its scalar
+reverse uses the source SpanHelpers.ReverseInner swap order with integer offsets.
+These storage adaptations do not admit public Memory, ArrayPool or allocation
+performance contracts.
+
+The original GetOrCreate condition and weak-cache update execute as C#. Three
+private typed bindings provide native weak storage; no public WeakReference type
+is counted. The cache is lazily created per regex under the declared single-thread
+research profile. Forced collection, Interlocked publication and concurrent cache
+lifetime are outside the evidence. A private parse-error boundary preserves the
+public RegexParseException type/Error/Offset. A typed MatchEvaluator adapter wraps
+each private Match in its stable public carrier before calling the original
+compiled delegate. The original callback loops retain unique Match objects,
+evaluation order, null/empty output, reentry and exception propagation through the
+shared EH mechanism.
+
+The original evaluator helpers also reach real text dependencies. String casing
+uses a scalar adaptation of
+[`TextInfo.ChangeCaseCommon`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Globalization/TextInfo.cs)
+and [`GlobalizationNative_ChangeCaseInvariant`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/native/libs/System.Globalization.Native/pal_casing.c).
+It preserves the ASCII unchanged-string identity path, UTF-16 surrogate handling,
+simple codepoint mapping and the invariant U+0130/U+0131 exceptions. Unicode 16
+provides 1,477 uppercase and 1,460 lowercase mapping pairs; every codepoint's two
+simple mappings was independently checked against ICU 76. The public ToUpper and
+ToLower entries use the declared invariant current-culture profile, while the
+invariant overloads retain their explicit profile. Other culture providers remain
+outside this binding. JavaScript full/contextual case conversion is not used.
+
+Format(String,Object) compiles the original String.FormatHelper and
+[`ValueStringBuilder.AppendFormatHelper`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/ValueStringBuilder.AppendFormat.cs)
+grammar, brace escaping, alignment and segment output. Its admitted argument is
+String or null and its provider is null; other object formatting is explicitly
+unavailable in this binding. A private scalar brace search and owned buffer
+replace vectorized search and pooled storage. Custom formatters, IFormattable/
+ISpanFormattable callbacks, numeric/date formatting and other Format overloads
+remain separate closures.
+
+All 15 newly added keys have direct method references and positive calls in both
+passing variants. Twelve join new selected declaration rows: seven in B20 and
+five in B06. The three weak-storage keys remain private dependencies. The manifest
+also retains E10's 60 registrations; its total of 75 is not a claim that every
+inherited entry was exercised again or that the whole Regex/String type is closed.
 
 ## Selected-surface audit and remaining algorithm work
 
@@ -323,8 +443,8 @@ join after the shared compiler/helper revisions change.
 | B09/B10 collections | Remaining exact List/Dictionary/HashSet/tree operations and interface slots, persistent builders/bulk operations, public frozen factories/alternate lookup, full concurrent families and worker representation policies |
 | B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
 | B17/B18 time/globalization | E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open, along with exact time/calendar overloads, parsing/formatting and timezone transitions |
-| B20 Regex | E10 executes selected invariant-culture construction/match/capture/collection/split facades; replacement/Result, static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
-| B06/B21 text/Unicode/encoding | E09 covers selected public UTF-8 Decoder array/state/fallback routes; Encoder, other encodings, remaining span/pointer/custom Encoding branches and complete alias/error-order contracts stay open, together with remaining strings/builders and Rune/Char APIs |
+| B20 Regex | E10/E11 execute selected invariant-culture construction/match/capture/collection/split and instance replacement/Result facades; static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
+| B06/B21 text/Unicode/encoding | E09/E12 cover selected public UTF-8 Decoder/Encoder array/state/fallback routes, E12 adds exact public Rune UTF-16 decode/UTF-8 emission and String copy dependencies, and E11 adds invariant simple casing plus string/null-argument format grammar; other encodings, remaining span/pointer/custom Encoding branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
 | Other selected families | Their exact members retain existing owners and independent C# binding, managed BCL, JS import and JS/TS export evidence axes |
 
 Compiled renamed source kernels remain useful algorithm evidence even when no

@@ -690,3 +690,15 @@ canonical loop, ref, filter/finally and actual synthesized async bodies. Full
 lifetime verification, arbitrary EH graphs and cross-module runtime identity still
 have their own gates. The proof binds the exact-member resolver catalog as well as
 the canonical module; changing either invalidates consumer admission.
+
+
+R3-L10 refines nested cleanup activation state. A leave from a nested protected
+body can remain within an enclosing finally; the active outer transfer is then
+preserved while the nested cleanup runs. Completion restores that transfer, while
+an exception escaping the cleanup abandons it. Catch exception values are selected
+by active handler scope, including restoration after an inner catch; managed
+helper catches participate in the same representation. Twelve actual generated
+controls and the unchanged 65-input typed EH/async regression pass both variants.
+The independently compiled replacement source also passes its original 63
+controls. These observations are bounded by
+[the recorded nested-cleanup and scheduler cases](language-validation-round3.md#18-nested-cleanup-transfers-and-a-controlled-builder-regression).

@@ -549,6 +549,12 @@ manifest. A further 224 actual operator inputs match .NET after payload and
 operand/result/category checks were completed for the admitted profile; unsupported
 constant/lifted/operator families fail explicitly. 112 boundary negatives and separate build/publication controls
 retain this distinction.
-Unsupported shapes remain diagnosed, including source generic ownership and the
-current consumer's unimplemented general array-initializer/rank lowering. This
-does not establish all-node lowering, canonical DCE or cross-module C03 linking.
+R3-C02 then executes 36 owner-aware generic, thirteen constraint and five
+independent probe inputs using actual parameter descriptors and exact MethodImpl
+joins; unrelated !0/!!0 owners remain distinct. Method/field types are substituted
+from verified contexts and source definitions, including ref, constrained calls,
+generic catches and async state-machine calls. These records still feed a static
+consumer without IL transport. Unsupported families, including general
+array-initializer/rank lowering, complete ref-like lifetimes and other constraint
+combinations, remain diagnosed or explicit acceptance work. This does not
+establish all-node lowering, canonical DCE or cross-module C03 linking.

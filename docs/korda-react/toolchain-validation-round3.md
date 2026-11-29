@@ -497,8 +497,191 @@ arbitrary generator responds promptly to process cancellation.
 
 This settles the tested two-project change sequence, backend cache key split,
 artifact corruption and local-process publication rules. Separate work still
-owns package restore/installation, all source-plan and public-C03 cache categories,
+owns all source-plan and public-C03 cache categories,
 independent ESM chunk invalidation, watcher event coalescing and complete IDE
 expression/debug behavior. The future task status remains planned_candidate with
 implementation_authorized false. No experimental source, binary, raw result or
 cache is included in the formal repositories.
+
+## 11. TG-R3-09: local NuGet and npm archives in installed consumers
+
+This experiment continues TG06's ordinary MSBuild fixture through two real
+distribution boundaries. A normal .NET consumer restores a separately packed
+managed library and generator/build assets; a separate npm consumer installs the
+compiled JavaScript package. Both use local archives and lockfiles. No registry
+upload, release or deployment occurred. The aggregate evidence SHA-256 is
+`ec3a14e2addb1d4e13c79f7abde0e54fb78690ec7d333ea8f833859b07069ffb`;
+the independent package review is
+`7d1eced2460d728098a499b03b0b85cc31e8cdfad856e7d85b2588cc9108f10a`.
+
+### 11.1 Reconstructible managed package and compiler inputs
+
+Build `Korda.Research.Shared` 1.0.0 with `Package.Shared.dll` and a symbols archive.
+Its public Apply(n) returns private Core(n)+1; Core(n) is n*4 and ApiValue is 6.
+Pack the actual RuleGenerator assembly separately as
+`Korda.Research.BuildAssets` 1.0.0 under analyzers/dotnet/cs. Its buildTransitive
+props expose RuleDelta to the compiler and its target writes an evaluated-input
+marker before CoreCompile. The consumer uses only these PackageReferences, no
+ProjectReference to either package project. Include the linked source whose Offset
+is 7, exclude ServerOnly.cs, and select ActiveHost.Value=11 or 17 for Browser or
+Node. AdditionalText factor=2/offset=3 and RuleDelta=5 generate Apply(n)=2*n+8.
+
+The consumer Run(n) rejects negative n with InvalidOperationException and otherwise
+returns Shared.Apply(n)+Generated.Apply(n)+Offset+ActiveHost.Value+ApiValue.
+Async(n) awaits Task.Yield between computing Shared.Apply(n) and applying the
+generated rule. Sequence(n) sums Shared.Apply(i) for 0<=i<n through an iterator.
+Closure(n) invokes twice the same captured `()=>Shared.Apply(++n)` delegate.
+Use Run(-1,0,4), Async(0,1,4), Sequence(0,1,5) and Closure(0,2,4): twelve requests
+per host profile. Browser Run(4)=57; Node Run(4)=63; Async(4)=42,
+Sequence(5)=45 and Closure(2)=30 independently establish useful literal controls.
+
+Use a cleared NuGet source configuration with only the temporary feed, an isolated
+package cache and RestorePackagesWithLockFile. Run actual `dotnet pack`, initial
+restore, `dotnet restore --locked-mode` and `dotnet build --no-restore` for both
+profiles. The .NET processes retain the Linux fail-closed network restriction.
+Each evaluated snapshot has 371 entries, six Compile items and nine analyzers:
+**one package generator and eight SDK analyzers**. The resolved package reference,
+analyzer bytes, imported props/targets and generated source are checked against
+the archives. The symbols archive's PDB equals the PDB actually imported.
+
+Import the actual installed Shared PE and each actual consumer PE, preserving
+module/PDB identity; do not recompile a copied source stand-in for the library.
+Each profile has eight types, 22 methods and 319 IL instructions. Both generated
+variants pass all twelve requests with zero retained EH frames. Browser and Node
+completed compiler provenance hashes are respectively
+`7e077d9f0063f84cec31432b2ada9b6e7c2a8c18c278d691d06d003393b913ba` and
+`2348a1eedea944000b142488a2ed906829d814aac47dd287958ee4d26433ad87`.
+
+Two original negative controls retain locked restore semantics: changing the
+requested Shared version to 1.0.1 yields NU1004; compiling a different Core(n)=n*5
+implementation under the same 1.0.0 package identity and restoring through a new
+cache yields NU1403. Restore the original archive and verify the locked restore
+again. The actual package hashes are
+`92f6b1c365619f2493ec15401de17cbd3c49dddcef491b76f799ef8dcb5a8d7d`
+(Shared) and
+`587d502ca260853d85d0a61177bc2f068af5e330b69c78f42ad2baba40c2ddc8`
+(BuildAssets). The pack command's missing-README advisory is not an application
+compiler warning and is not concealed as a warning-free packaging claim.
+
+### 11.2 Real installed ESM and declaration consumers
+
+Bundle the four generated profile/variant entries, retaining their exact C# maps.
+Export Run, Async, Sequence and Closure with metadata-derived number signatures;
+Async returns Promise<number>. Export the profile identity as the Browser|Node
+literal union. The package root selects optimized output and `./ordinary` selects
+ordinary output. Each export has types/browser/node/default conditions, with
+Browser as the default. Four output bundles contain zero static or dynamic import
+nodes after an independent Babel AST inspection; their runtime code is contained
+in those bundles and does not load files from the scratch compiler directory.
+This is a four-entry research package, not a whole-library size/DCE acceptance.
+
+Set the final version to **1.0.1 before the final pack**. The experiment initially
+sealed 1.0.0, then updated package version, every package-qualified C# map URI,
+manifest version and affected map hashes together. Reconstruct that explicit
+sealing step; invoking the initial 1.0.0 build script alone does not recreate the
+final archive. A same-name 1.0.0 archive experiment reused cached old contents and
+is retained as a failed installation-identity control. The final distinct 1.0.1
+archive is accepted only after installed-version, lock-integrity and payload-byte
+checks. Do not infer fresh installation from npm's exit status alone.
+
+Run `npm pack`, resolve the file dependency into a lock, then use a clean consumer
+and `npm ci --ignore-scripts --offline` against the populated isolated cache.
+The final archive has eleven files and SHA-256
+`849fe3dd28189ae4ceb472506c5e06c4ec7eebbfdce59f28b88856efca27c5b8`;
+its installed manifest hash is
+`1a43c7a6d423ec903f622e0007ad201fc310987e3bae15d9c6b9e55cbaa8d460`.
+All eleven installed files equal archive payloads. The lock contains the actual
+pack receipt's SHA-512 integrity. A changed but structurally valid tar archive
+fails EINTEGRITY with a fresh cache; the original archive restores successfully.
+An unexported deep import fails ERR_PACKAGE_PATH_NOT_EXPORTED.
+
+Node's normal conditions and its explicit browser condition each execute twelve
+requests per variant against the corresponding .NET oracle. The latter is a
+resolution check; actual Chromium execution is recorded below. TypeScript 6.0.3
+and the actual native TypeScript 7.0.2 executable independently emit and execute a
+strict consumer. A second source rejects a string/missing argument, treating a
+Promise as a number, wrong result/profile types, a missing export and a forbidden
+deep import. Each compiler produces **eight diagnostics across five source
+lines**. These are diagnostic counts, not eight distinct rejected lines.
+
+### 11.3 Package map admission and actual Vite composition
+
+The default Vite package build retained only three JavaScript source entries and
+zero C# entries. Fix the package seam by returning the verified installed code and
+its verified input map from an owned load hook. Leave ordinary bare-package and
+export-condition resolution to Vite. The actual `npm run build --offline` uses
+the pinned preinstalled Vite 8.4.0 CLI; that CLI was not itself installed by the
+small consumer's npm ci. The loader observes Browser ordinary and optimized
+entries selected by Vite, not a forced Node/browser replacement in resolveId.
+
+Before loading, validate package/version/profile/variant, exact installed manifest
+identity, declaration hash, source provenance and four unique code/map artifact
+pairs. Paths must be relative nonempty slash-separated components: reject `.`,
+`..`, empty components, backslashes, absolute paths, symlinks and nonregular files.
+Recheck the immutable manifest/files at build start, load and bundle generation.
+The private research manifest exercises existing JS-C04 ArtifactManifest and
+OutputArtifact plus JS-C14 PackageIdentity responsibilities; it is not another
+proposed public wire protocol.
+
+Two actual failures refined this algorithm. Rolldown treated the custom source
+URI as relative to each input module, creating different pseudo-paths for the
+same C# document. The load hook now maps accepted URIs to an absolute reserved
+virtual namespace and records a bijective origin table; the output path transform
+maps only those known virtual identities back to their exact original URIs and
+preserves any preceding transform for other sources. The independent reviewer
+also supplied a `/./` alias manifest: four declared artifacts silently collapsed
+to three physical paths. Its unchanged input now fails PACKMAP005 after the
+component check. The final pinned normal package still admits all four artifacts.
+
+Nine corruption/structure controls reject missing map, changed map/code/declarations,
+stale manifest, duplicate artifact, dot-segment alias, escaping path and missing
+C# source identity. Hash-pinned rejection and unpinned structural rejection are
+tested separately. Rebuilding after the alias fix produces byte-identical bundle
+and map. The actual composed map has 29 source entries, including eight C# entries
+representing **four unique exact source texts**; both variants retain their own
+source indexes. Reverse queries must visit every matching index rather than only
+the first identical source URI. All four C# texts equal accepted PE/PDB documents.
+Bundle hash is
+`9ec561342229e7b16d92903aade79c5ef4eceb16b1513d8196888b8865565a4d`;
+map hash is
+`10e97934deed8111dee520b2a19e7750a0199262c2ac85b365beb3a72f5b1097`.
+
+### 11.4 Actual browser debugging and the retained late-attach failure
+
+Linux Chromium 158.0.8127.0 executes all twelve requests for both installed
+variants with zero runtime differences and zero page errors. Before warming the
+runtime, set original-source breakpoints in the cross-module private Core method
+and generated Apply method using actual executable CDP locations. Four checks
+(two methods by two variants) produce 77 pauses; each recorded pause maps to the
+correct C# document/statement and reads the real argument value 4. The package API
+does not expose runtime frame counts, so no package-browser zero-frame assertion
+is inferred from the earlier unbundled execution.
+
+A separate original failure remains: run the 24 runtime observations first, then
+attach the debugger and set verified positions. Run(4) returns 57 but yields zero
+location-breakpoint pauses. Independent probes confirm the same script bytes and
+executed Core function. Cold attachment produces fourteen pauses in the smaller
+independent probe. Warm jitless and no-sparkplug controls also produce fourteen;
+no-lazy, no-opt and no-maglev controls still produce zero. This associates the
+failure with the tested baseline-tier configuration; it does not establish a
+Chromium engine defect or a general JIT diagnosis.
+
+The independently tested recovery uses ordinary browser flags: retain all 26
+BreakpointByUrl registrations, reload the page, validate the same bundle's new
+script identity, and repeat Run(4). Its result remains 57 and thirteen actual
+pauses map to the original Core C# line. The developer workflow therefore offers
+debugger-before-navigation and an explicit retained-breakpoint reload when late
+attachment has no confirmed hits. Reload resets application state and must be
+shown as a user-visible action. Disabling JIT is a diagnostic experiment, not the
+selected product workaround. Late attachment without reload remains a recorded
+host/debug limitation until separately repaired and retested.
+
+The reviewer checked actual NuGet/cache bytes, symbols, installed npm payload,
+native TS7 execution, zero bundle imports, composed source texts and both debug
+routes. Initial restore/install reports retain their earlier executedJS=false or
+actualBrowserPending=true fields; the aggregate joins the later execution and
+exact-bundle browser evidence without rewriting historical observations.
+Independent generated binding-package consumption is separately executed in
+[N11](npm-round3-validation.md#13-r3-n11-independently-installed-binding-nuget-and-original-npm-runtime).
+Complete SDK/watch behavior,
+peer upgrades, arbitrary package graphs and all IDE policies keep separate gates.

@@ -555,6 +555,14 @@ were insufficient. A second review's mismatched constant payload and missing
 Load also reject after complete admitted payload/operator/category matrices were
 added. 112 boundary negatives, three integrated admission/hash controls and six
 separate source/DLL build controls are rejected. The real
-generic-source rejection, unverified lifetime families and
-cross-module canonical work remain explicit acceptance gaps; the broad typed-CFG
-corpus cannot fill them by association.
+generic-source rejection is retained as a historical control. [R3-C02](language-validation-round3.md#19-owned-generic-identities-and-exact-constraint-admission-through-c03)
+subsequently executes 36 owner-aware generic inputs, thirteen constraint inputs
+and five independent unused-argument inputs through the same public records.
+The verifier checks parameter ownership, ordered descriptor slots, closed/open
+signature substitution, MethodImpl joins and all constructed argument kinds and
+constraints. Actual PE type flags and constructor facts repair five independent
+false acceptances; their original bytes reject separately from newly generated
+metadata. Thirty-seven generic and 22 constraint/type-metadata controls supplement
+the earlier boundary corpus. Full lifetime/alias proofs, other node/constraint
+families and cross-module canonical work remain explicit acceptance gaps; broad
+typed-CFG execution cannot fill them by association.

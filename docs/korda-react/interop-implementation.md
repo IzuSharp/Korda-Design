@@ -397,6 +397,43 @@ review counterexamples, profile limits and invalid-input diagnostics are in
 [npm-round3-validation.md](npm-round3-validation.md). Full C07 generic/symbolic
 variants, scope validation and service orchestration are still acceptance work.
 
+R3-N10 makes three further rules concrete. Populate every admitted closed
+intersection EffectiveShape from actual Checker expansion; an absent research
+expansion cannot become an empty object shape. Assign requested root names before
+recursive C# emission, and generate a non-constructible callable handle with a
+typed native-function factory for the proved single-call profile. Preserve its
+optional properties instead of erasing them to a plain delegate. If an optional
+property's read and write domains differ, emit an optional read and a separately
+typed setter; do not exempt CanOmit from the asymmetric-accessor rule.
+
+Native execution can violate even an error-free upstream declaration. The N10
+primitive-state replacement and initialization-time getter controls produce an
+object and undefined where the real declaration says number. Check that boundary
+before managed Double conversion and issue the explicit research domain error.
+Do not coerce those values into NaN and report equality with native behavior.
+These are rejection controls, distinct from the thirty normal lifecycle/property
+observations in each generated variant and host. The preserved before/after
+evidence and exact publication chain are recorded in the round-three validation.
+
+R3-N11 carries those generated declarations and the admitted canonical/projector
+payloads through an actual independent local NuGet package. Resolve the installed
+manifest through the package's evaluated buildTransitive item, match its actual
+assembly/MVID/method metadata and payload hashes, and import the installed facade
+PE together with the new PackageReference consumer PE. Assembly-qualified keys
+must survive the join. Derive native registrations from the binding assembly's
+metadata; a consumer-owned method cannot enter that replacement set. Keep npm
+installation explicit and verify the selected import condition against the new
+consumer's installed package. The same thirty normal observations and two domain
+rejections execute through this route in both Node and Chromium variants.
+
+The N11 package admission retains a previously independently admitted closed C07
+graph. It verifies that exact packaged payload and original source identity; it
+does not call this a new generic Checker proof or complete production package
+validation. Its 22 parsed-manifest/item perturbations, actual locked-restore
+failure, six installed NuGet payload comparisons and 52 original npm file
+comparisons remain distinct evidence lanes. The common publication pins the
+metadata reader/importer and actual installed inputs as well as generated output.
+
 The actual extraction identity now includes the pinned provider version, all
 parsed option values, root/extended configuration content, Program source inputs,
 package manifests, resolved import/require declarations and the correction

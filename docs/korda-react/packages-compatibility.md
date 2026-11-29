@@ -227,3 +227,50 @@ profile, incompatible peer, missing semantic artifact and source exposure.
 Publication credentials, public registry upload, version release and production
 deployment require later explicit authority; creating and inspecting local
 package archives is part of implementation acceptance.
+
+## 8. Executed local package boundary and implementation algorithm
+
+[TG-R3-09](toolchain-validation-round3.md#11-tg-r3-09-local-nuget-and-npm-archives-in-installed-consumers)
+executes ordinary local pack/restore/install consumers. The managed consumer
+restores a separately packed Shared PE plus analyzer/buildTransitive assets,
+executes the generator and compiles the actual installed PE into both JS variants.
+A distinct npm consumer installs the four self-contained compiled entries and
+metadata-derived declarations, executes Node and real Chromium, and preserves C#
+source maps through Vite. These two lanes establish real distribution seams;
+separately packaged native-library binding metadata remains its own consumer gate.
+
+Treat distribution identity and executable identity as connected immutable facts.
+For NuGet, verify package ID/version/content against packages.lock.json and resolve
+actual ReferencePath/analyzer/build assets from that cache. Reference-only or
+facade assemblies require their matching implementation/semantic artifact; do not
+substitute source from a developer checkout. Preserve portable-PDB provenance and
+symbols archive pairing. For npm, verify installed version, integrity from the
+actual archive receipt, exact allowed payload and effective exports/conditions.
+The actual locked-version/content controls yield NU1004/NU1403; npm's fresh-cache
+tamper control yields EINTEGRITY. Retain these independent mechanisms.
+
+Use the map-loading algorithm in toolchain section 9.5 for package consumers.
+Return code and map together for an admitted resolved package entry. Validate
+unique artifact paths and profile/variant ownership before constructing lookup
+maps; `/./` aliases must not collapse distinct manifest rows. Compose stable
+package/module/source identities through bundling, then inspect the resulting
+source text and actual original-source debugger pauses. Default external map
+comments alone lost all C# entries in the tested Vite package route.
+
+TG-R3-09's version 1.0.1 contains eleven verified files. Four entries have no
+remaining static/dynamic imports; this does not claim arbitrary runtime dependency
+elimination. Strict TS6 and native TS7 positive consumers execute; each negative
+consumer produces eight diagnostics across five source lines. Public registry
+upload, peer/version upgrade coverage, product size budgets and the complete
+package matrix remain separate authorized implementation/acceptance activities.
+
+
+The independent native-binding case is now separately executed in
+[N11](npm-round3-validation.md#13-r3-n11-independently-installed-binding-nuget-and-original-npm-runtime):
+installed generated facade PE, installed buildTransitive binding manifest, new
+PackageReference consumer PE and original independently installed npm package.
+Full assembly/MVID/export-token identity, source graph hashes, selected npm export
+condition and archive/lock integrity join before emission. Only exact binding-owned
+members may become native replacements; consumer implementation bodies remain
+compiled. Package upgrades must repeat this join and surface/runtime compatibility
+checks; this one closed binding does not admit arbitrary package versions.

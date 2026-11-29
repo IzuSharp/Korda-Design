@@ -345,3 +345,25 @@ identities and compile to distinct facades. Eleven closed-identity controls test
 recomputed C07 type/signature IDs, exact IEEE bits, table order and equivalent
 recursive sharing. These controls and the saved six review counterexamples are
 research fixtures, not additional official TypeScript test rows or npm libraries.
+
+R3-N10 uses the installed Zustand 5.1.0 ESM declaration/runtime selected by its
+actual import condition. Two real TypeScript instantiation expressions close
+createStore to an object state and number, with an empty mutator tuple. Official
+TS emission and native reference comparison establish that both aliases are the
+original imported function. C07 preserves the Checker's effective callable
+intersection and distinct optional property read/write domains.
+
+The selected original tests come from
+[vanilla/basic.test.ts](https://github.com/pmndrs/zustand/blob/v5.1.0/tests/vanilla/basic.test.ts)
+(Git blob `a3428e97aded0bc357576d5304e709d95f60b014`) and
+[vanilla/subscribe.test.tsx](https://github.com/pmndrs/zustand/blob/v5.1.0/tests/vanilla/subscribe.test.tsx)
+(Git blob `1f0be154cd2bb196f8968808722fd16cef01e281`). Five exact test call bodies
+execute five original assertions against the installed library through official
+TS erasure and a bounded owned harness. The separate generated C# lifecycle
+controls adapt those semantics and additional reentry/exception questions; they
+are not counted as execution of original C# tests or the full Vitest harness.
+The installed vanilla implementation and
+[src/vanilla.ts](https://github.com/pmndrs/zustand/blob/v5.1.0/src/vanilla.ts)
+also explain the two actual number-domain declaration violations. Those values
+are explicitly rejected at the typed native boundary, not silently coerced or
+reported as semantic equivalence.
