@@ -116,6 +116,64 @@ method. It also checks every reachable shared node kind and renderer rule. A
 renamed method, new overload or new upstream signature therefore cannot disappear
 from the denominator without a reviewed disposition.
 
+#### E05 time with an explicit UTC offset
+
+The four pinned DSL declarations for `currentOffsetTime()` and `offsetTime`
+require a date-less wall time, its fractional seconds and its original offset.
+The portable SQL ID is `timetz`. Contracts owns the immutable public
+`Korda.Orm.SqlOffsetTime(long nanosecondsOfDay, int offsetSeconds)` value with
+read-only `NanosecondsOfDay` and `OffsetSeconds`. The first component ranges
+from 0 through 86,400,000,000,000 inclusive. The endpoint represents exactly
+24:00:00, including its distinction from midnight. The second ranges from
+−64,800 through +64,800 inclusive and measures whole seconds east of UTC.
+Equality and hashing use both components. The default value is midnight UTC.
+SQL NULL uses `SqlOffsetTime?`. Java's OffsetTime supports nanoseconds and
+offsets up to 18 hours. PostgreSQL's end-of-day endpoint also has a lossless
+representation. [Java OffsetTime](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/OffsetTime.html)
+and [PostgreSQL 18 temporal types](https://www.postgresql.org/docs/18/datatype-datetime.html).
+
+Types supplies `SqlTypes.OffsetTime` and `NullableOffsetTime` with default
+precision 6. A `timetz` descriptor permits precision 0–9. Capture and structural
+literals require the value to fit the selected precision exactly. Excess
+fractional digits carrying a nonzero value fail KORM-BIND-005. Portable literal
+identity stores the two signed integers in that order using the existing
+little-endian scalar encoding. The constructor rejects out-of-range components
+with KORM-TYPE-001. The identity snapshot copies the value.
+
+Language exposes `Sql.CurrentOffsetTime()` returning `Field<SqlOffsetTime>`
+and `Sql.OffsetTime` overloads for `SqlOffsetTime`, `string` and
+`Field<SqlOffsetTime>` returning that same field type. The current time is a
+server expression, stable at PostgreSQL's transaction time. The value overload
+captures one typed parameter. The string overload parses an invariant local
+clock with a mandatory numeric offset or Z and then captures the value at the
+original source call. Accept HH:mm, optional :ss and optional 1–9 fractional
+second digits after seconds. Numeric offsets use ±HH:mm with optional :ss.
+Reject invalid ranges and a nonzero component after 24 hours. The field overload
+preserves its existing captures and exact descriptor. Existing nullable-field
+conventions apply to the corresponding SQL NULL path. These operations never
+consult the host clock, culture, calendar date or zone database.
+
+The PostgreSQL 18 capability requires a closed, lossless provider codec. Admit
+precisions 0–6 and absolute offsets below 57,600 seconds. The unit check and
+server offset limits precede dispatch for bound values. Projection and RETURNING
+must read both components, including 24:00:00 and offsets with nonzero seconds.
+A text transport may bind an invariant string through an explicit `timetz(p)`
+SQL cast and use a structural text conversion at the final reader boundary with
+a dedicated conversion ID. Keep native `timetz` within operations and retain
+SQL NULL independently of midnight. Npgsql's documented default DateTimeOffset
+mapping cannot represent the entire domain. A provider must prove its chosen
+wire representation and actual AOT reader before advertising support.
+[PostgreSQL offset limits](https://github.com/postgres/postgres/blob/REL_18_0/src/include/datatype/timestamp.h)
+and [Npgsql time mappings](https://www.npgsql.org/doc/types/datetime.html).
+
+SQLite 3.45, MySQL 8.4 and MariaDB 11.8 have no reviewed offset-preserving
+codec or current-offset-time rule. Their first version rejects this SQL identity
+with KORM-DIALECT-001 before execution. Required cases distinguish two offsets
+at the same wall time, preserve nanoseconds in a precision-9 neutral descriptor,
+reject precision loss, round-trip PostgreSQL microseconds and second offsets,
+and distinguish SQL NULL, midnight and 24:00:00. Database and compiler acceptance
+use the corresponding provider and frontend gates.
+
 ### 2.2 Canonical source and package files
 
 The maintained input root is `src/Orm/Language/Catalog/`. Its exact file layout is:
