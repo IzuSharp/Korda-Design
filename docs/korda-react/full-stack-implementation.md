@@ -51,10 +51,12 @@ ports. The root below is
 | `Serialization/Converters/Object/ObjectDefaultConverter.cs::OnTryWrite`, `Serialization/Metadata/JsonPropertyInfoOfT.cs::GetMemberAndWriteJson`, `Serialization/JsonConverterOfT.WriteCore.cs` | Getter-before-ignore/predicate ordering, callback phases, exact member order, nullability and exception-path/identity branches | Generated typed writers, precise predicate/field/getter identities, owned pending-disposable protocol |
 | `Writer/JsonWriterHelper.Escaping.cs`; Text.Encodings.Web `DefaultJavaScriptEncoder.cs::EscaperImplementation`, `OptimizedInboxTextEncoder.cs::Encode` | Default BasicLatin ASCII allowlist, short escapes, uppercase scalar/surrogate escaping and invalid UTF-16 replacement | Portable scalar implementation over exact managed UTF-16; incremental destination buffer and selected custom encoder variants |
 
-The temporary read-plan extractor currently accepts Int32 and nullable-string property
-shapes in ten DTO roots and rejects other property kinds explicitly. This is a
-bounded experiment with a closed target model, not a fallback to object/any and
-not an admission rule limiting the full wire profile.
+The first read-plan extractor accepted Int32 and nullable-string property shapes
+in ten DTO roots. The separate graph extractor and generator now extend actual
+execution to nested objects, List/Dictionary, references, polymorphism and
+explicit custom converters (sections 10–11). Each experiment rejects shapes
+outside its declared closure; neither is a fallback to object/any or a permanent
+restriction on the target profile.
 
 ## 3. Extract effective metadata without invoking DTO bodies
 
@@ -150,11 +152,19 @@ Numeric scanning checks JSON grammar before Int32/range or Double conversion;
 
 A checkpoint contains reader identity, input revision, cursor, container stack,
 root/current token and final status. Restore requires the same reader and revision.
-Supply invalidates prior checkpoints. TrySkip saves a checkpoint, advances from a
+Supply invalidates prior checkpoints of that reader. CopyValue creates an
+independent reader identity and cursor/stack while retaining an immutable input
+lease. Each reader releases only its own lease ownership; a pooled producer may
+reuse the bytes only after the last retained lease is released. Refill of the
+original reader does not mutate a live copy. Copies used for unsuccessful
+read-ahead are disposed before awaiting a new block. TrySkipValue saves a checkpoint, advances from a
 property name to its value when required, and consumes nested tokens until the
 matching depth closes. NeedMoreData restores the checkpoint. A final grammar
 error retains the same consumed/current-token state as the selected Runtime.
-The official incomplete-container fixtures exposed a case where the final number
+SkipValue is a separate final-only operation: it rejects a non-final reader
+before moving, even if the complete current object is already buffered. Preserve
+the framework-marked InvalidOperationException so ReadCore can apply its ordinary
+wrap policy. The official incomplete-container fixtures exposed a case where the final number
 is committed before the enclosing-container error; that transition is retained.
 
 These operations are declared in IJsonTokenReader/JsonReaderCheckpoint in JS-C10.
@@ -213,10 +223,14 @@ abort reason during cleanup. A distinct cleanup failure remains observable and
 follows ordinary managed finally exception replacement. Do not catch and discard
 all disposal errors. Registration and lock release still occur in finally.
 
-The local async lane uses actual Node HTTP and Fetch response streams. Browser
-Fetch lifetime behavior and a production transport abstraction need their own
-adapters/tests. Linux-only product scope does not merge browser and Node host
-capabilities.
+The async lane runs actual HTTP/Fetch response streams on both Node and Linux
+Chromium. FS-R2-E10 repeats the generated read/write/HTTP and cancellation/cleanup
+observations in the real browser with no Node Buffer shim. The reader's diagnostic
+base64 payload uses explicit byte-to-text transport; its token grammar, incremental
+state and managed string conversion remain the same byte-reader algorithms.
+Host-specific HTTP capabilities, response modes and a complete production
+transport still require their declared adapters. Linux-only scope does not merge
+browser and Node host capabilities.
 
 ## 8. Generated Metadata writers
 
@@ -268,7 +282,193 @@ The C# generator also needs a separate source-literal encoder: preserve raw UTF-
 wire names and emit legal C# escapes, including U+0085/U+2028/U+2029 and isolated
 surrogates. JSON's lexical rules are not the C# source lexical rules.
 
-## 9. Costs, validation and remaining research
+## 9. Preservation resolver identity
+
+The pinned PreserveReferenceResolver has different per-operation stores. Writing
+uses an object-to-string dictionary with ReferenceEqualityComparer; reading uses a
+string-to-object dictionary. Create a fresh resolver for each root operation unless
+an explicit registered resolver adapter declares another lifetime. Do not share
+read and write dictionaries or cache a root resolver in a generated module.
+
+For GetReference, first look up the managed object by reference identity. Return
+the existing ID with alreadyExists=true when present. Otherwise increment the
+source's unsigned counter, format its decimal ID, add that mapping and return
+alreadyExists=false. Value equality is irrelevant, including for boxed values and
+managed string instances. The identity hash intrinsic must bypass user overrides;
+hash equality alone is never the identity comparison. Managed null/key behavior
+continues through the selected dictionary operation.
+
+For AddReference, use TryAdd and throw the source-defined JsonException if the ID
+already exists. Do not overwrite the first mapping on this failure. ResolveReference
+uses string value equality, returning the original stored object or throwing
+JsonException when absent. The later typed materializer checks assignability of
+that object; a successful string-key lookup alone does not justify a cast to its
+expected wire type. Preserve metadata scanning, registration before callbacks,
+collection wrappers and derived-type selection are separate algorithms.
+
+FS-R2-E11 compiles the actual source resolver/comparer bodies and verifies 24 inputs
+against the internal Runtime resolver and both emitted variants. Only the empty
+ReferenceResolver base constructor, RuntimeHelpers identity hash and the existing
+Dictionary.TryAdd insertion algorithm require additional exact leaf bindings.
+Exception helpers preserve type while localized messages remain outside the
+experiment. This settles the resolver representation and identity algorithm;
+the distinct graph traversal and construction mechanisms are exercised in E12.
+
+## 10. Graph traversal, metadata and polymorphic construction
+
+### Effective contracts and executable identities
+
+The graph experiment extracts 322 actual profile/type records under fourteen
+configured .NET serializer profiles and a separate runtime type hierarchy. The
+generator selects the reachable read/write closure from those records, producing
+95 typed plans. It uses exact declaring owners for inherited members and callbacks;
+a property name alone is not an executable identity. The original DTO/classifier
+source bytes are recompiled under an explicit research assembly relocation, with
+that relocation recorded separately from the original metadata owner.
+
+C10 now separates stable source provenance from invocation. WireMethodReference
+and WireFieldReference retain their declaring closed type arguments; methods also
+retain closed method arguments, dispatch and constrained-receiver type. A target
+DTO's type arguments cannot be substituted for an inherited Base<List<T>> member's
+arguments. Construction distinguishes allocation plus instance constructor from
+an admitted factory delegate. Accessor, field and populate-existing targets are
+closed variants. Populate reads the existing member without inventing a setter.
+
+WireDelegatePlan preserves invocation-list order, stop-on-exception, last result
+and shared ref arguments. A callable explicitly binds its receiver to the current
+DTO or an identified retained service; null receiver means static dispatch.
+Arguments bind exact parameter ordinals to the DTO, member value, reader/writer,
+serializer options, constructor slot or retained service. A closed static delegate
+binds its retained target as an argument, including a null target; it does not
+acquire a fabricated instance receiver. Service lifetime, configuration and
+implementation hashes are artifact data. Unknown effectful host delegates require
+an explicitly admitted runtime provider; build extraction never invokes a DTO
+getter or guesses closure contents.
+
+All JSON member, enum and discriminator names use exact UTF-16 code units.
+A string discriminator and an equal-looking Int32 discriminator remain different
+variants. Ordinary tagged unions and System.Text.Json polymorphism are separate
+contracts; their metadata and unknown-case semantics are not interchangeable.
+
+### Reference and metadata schedule
+
+GraphTraversalPlan selects no reference handling, ignore-cycles, standard preserve
+or an explicit registered resolver. Standard preserve creates fresh read/write
+resolver state per root. A registered resolver factory is invoked per root, but
+its provider may deliberately return the same resolver; the contract does not
+promise fresh identity unless that provider declares it. Ignore-cycles uses the
+current ancestor path, not a global visited set that would suppress a later
+noncyclic alias. The no-reference path retains the declared maximum-depth failure.
+
+Metadata scanning is active only for a relevant reference or polymorphic policy.
+A plain ordinary object does not reserve every dollar-prefixed property merely
+because a dormant scan policy has that flag. For an active scan, preserve the
+source's separate `$id`, `$ref`, `$values` and discriminator branches. `$ref` must
+be the only property and must resolve to an assignable object. Lists use the
+metadata object plus `$values` array wrapper; dictionaries keep their typed key
+and element rules. Converter metadata capability and value-type status are
+explicit checks, not consequences of the collection's name.
+
+An early object is constructed and registered before OnDeserializing, allowing
+self/ancestor references. Duplicate-ID failure happens after the second object
+has been constructed but before its before-read callback. A parameterized creator
+cannot register an object before it exists: collect arguments and required checks,
+construct, register, then invoke callbacks and assignments. The pinned Runtime
+keeps a pending parent reference ID during argument buffering and rejects nested
+`$id`/`$ref` in that state. Preserve this observed limitation and its exception
+phase; it is a serializer-policy boundary, not a JavaScript language exclusion.
+
+Leading-only active metadata rejects any unexpected dollar-prefixed ordinary
+property, including unknown names and dictionary keys, at its source-defined
+point. An inactive plain-object scan accepts those names. The out-of-order path
+distinguishes recognized metadata from unknown reserved names, checkpoints the
+first ordinary property, scans the
+complete metadata-bearing object, then replays ordinary properties. Metadata
+errors can therefore prevent constructor effects which the leading-only path
+would already have produced. Seen metadata, pending IDs, reference registration
+and reader checkpoints are independent state, not one generic object flag.
+
+### Polymorphism and custom conversion
+
+Read-side unknown discriminators and write-side unknown runtime types have
+independent policies. A declared derived type may intentionally have no tag.
+Writing first checks exact runtime type; selected fallback can use the base
+contract or calculate the nearest declared ancestor from actual base/interface
+identities. Search the registered class ancestry first, then interfaces; a second
+candidate fails even when the first is a class and the second an interface.
+Ambiguous interface diamonds also fail. A nearest-ancestor policy cannot be
+implemented by selecting the first registered type or by comparing names.
+
+A TypeClassifier runs before ordinary metadata scanning, on an independent reader
+value copy. When preserving references, a leading `$ref` bypasses classification
+and uses the existing identity. Null classifier results fail with JsonException;
+unrecognized returned types follow the declared read-unknown policy, with the
+source's NotSupportedException failure. User exceptions use the shared serializer
+EH scope. Non-final read-ahead and final-input timing are specified in section 11.
+
+A custom converter owns its value shape and callbacks unless its explicit plan
+says otherwise. Its effective read-null and write-null policies are independent;
+they follow the converter constructor/HandleNull rules, including value types.
+Use the exact retained converter receiver for Read/Write and retain configured
+options. Do not wrap an arbitrary converter in the default object's metadata or
+callback sequence. E12 compiles the real stateless custom converter bodies and
+HandleNull overrides. Its temporary factory creates a converter per selected call
+and supplies a bounded options facade; it does **not** validate stateful converter
+reuse, arbitrary options access or modifier-closure reconstruction. The production
+service/call contracts above determine those lifetimes without pretending this
+fixture tested them.
+
+## 11. Classifier read-ahead and actual asynchronous input blocks
+
+`JsonSerializer.TryReadMetadata` requires a complete current object before invoking
+a classifier only when IsFinalBlock is false. It probes a value copy and yields
+for more input without advancing the application reader. At final EOF it skips
+that completeness probe and invokes the classifier; malformed or truncated input
+then fails at the classifier's real reader operation. Prevalidating that final
+object would remove observable classifier effects. Out-of-order metadata has the
+same non-final completeness guard.
+
+The source StreamReadBufferState fills its capacity or reaches EOF before invoking
+the ordinary deserializer. It shifts consumed bytes, grows when retained bytes
+exceed half capacity, and supplies the actual final flag. A network read of three
+bytes is not necessarily a three-byte reader block. C10 JsonStreamInputPolicy
+records requested capacity, fill/adaptive mode, unsuccessful-read threshold,
+capacity-provider identity, configuration and implementation hashes. The ordinary
+stream and adaptive async-enumerable strategies are separate modes.
+
+The actual E13 adapter follows the ordinary fill/shift/grow policy with explicit
+16/16,384-byte requests and a pinned minimum-16 power-of-two capacity rule. A
+transport chunk larger than the requested read is retained as a bounded pending
+slice. It does not infer EOF from a content-length or a completed JSON object.
+Once the current object is complete, the generated async C# method can enter the
+classifier/materializer before the HTTP body ends. Its independent reader copy
+keeps the complete supplied block and current cursor/container state, including
+bytes already buffered after EndObject. It does not clip the input to the object
+boundary or replace the final flag. BytesConsumed and TokenStartIndex use the
+source-defined current-block coordinates. Trailing-input validation still occurs
+afterward. Consumed object chunk references are released, and
+trailing whitespace is consumed before refill. Final-input replay retains the
+necessary input through materialization. Current-object read-ahead can require
+memory proportional to that object; it is not a constant-memory claim.
+
+The reader passed to user code retains the actual IsFinalBlock value. In
+particular, public Skip throws on non-final input even when the object fits.
+TrySkip can succeed on that same buffered input. Framework-owned metadata/property
+skipping uses its continuation-aware operation; it must not accidentally call the
+public final-only Skip. The experiment includes both real user classifier styles
+and an independent window/offset observer which reads beyond EndObject.
+The selected JsonConverterOfT.ReadCore catch converts only framework-marked
+FormatException/InvalidOperationException; an ordinary user InvalidOperationException
+is preserved. Generated C# performs that catch/wrap and awaits disposal in finally.
+
+E13 compares nine payloads across two capacities and three classifier bodies,
+54 requests per emitted variant, with actual .NET HttpClient/DeserializeAsync.
+The same generated artifacts also run in Linux Chromium. These observations
+settle the buffering/final-flag/callback ordering for the declared lane. They do
+not establish every PipeReader, BOM, async-enumerable, custom-stream or cancellation
+combination; E07 separately owns cancellation and distinct cleanup-error evidence.
+
+## 12. Costs, validation and implementation closure
 
 For p recognized properties, early-object state is O(p) seen flags plus the reader
 buffer. Buffered construction additionally stores constructor slots and deferred
@@ -278,14 +478,14 @@ lease. Managed object/struct/string identity and callback costs remain semantic
 requirements. Specialization may remove proven redundant copies/checks only when
 observable constructor, callback and failure order is preserved.
 
-This checkpoint settles the selected scalar object construction, reader and async
-transport mechanisms. It does not close nested/list/dictionary/polymorphic/custom
-converter materialization, reference handling, all number/date codecs, complete
-writer encoder/number/continuation modes, or all HTTP body modes. The selected
-synchronous Metadata writer/getter/callback/default-escaping route now has actual
-generated evidence, including nested objects and arrays. The remaining branches are
-active foundational research, not platform exclusions. JS-JSON-READER,
-JS-JSON-WRITER and JS-WIRE-MATERIALIZATION separate their algorithms;
-JS-WIRE-CODECS integrates generated codecs and closure. The original Code First,
-shared-business, ASP.NET and Native AOT evidence remains separate and is not
-recounted as a new round-two pass.
+This checkpoint selects and exercises scalar construction, byte reading,
+async transport, nested/list/dictionary traversal, standard reference preservation,
+polymorphic metadata/classifier scheduling and explicit stateless custom-converter
+routes. The complete target still requires exact per-overload/body closure,
+stateful registered services, additional scalar/date/key codecs, broader writer
+encoder/number/continuation modes and HTTP body/provider variants. Each uses the
+separate selected model/algorithm/provider contracts; no successful graph case
+admits untested branches automatically. JS-JSON-READER, JS-JSON-WRITER and
+JS-WIRE-MATERIALIZATION own the algorithms; JS-WIRE-CODECS owns generated-code
+integration and closure. The original Code First, shared-business, ASP.NET and
+Native AOT evidence remains separate and is not recounted as a new round-two pass.

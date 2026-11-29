@@ -326,8 +326,40 @@ using Korda.JavaScript.IR;
 namespace Korda.JavaScript.Wire;
 
 public readonly record struct WireTypeId(string Value);
+public sealed record WireUtf16Text(ImmutableArray<ushort> CodeUnits);
 public sealed record ContractOrigin(SymbolReference Symbol, string ProjectRelativePath,
     int Utf16Start, int Utf16Length);
+// Wire artifacts precede C03 interning; closed arguments use stable managed keys.
+public sealed record WireMethodReference(SymbolReference Definition,
+    ImmutableArray<ManagedTypeKey> TypeArguments, ImmutableArray<ManagedTypeKey> MethodArguments,
+    DispatchKind Dispatch, ManagedTypeKey? ConstrainedReceiverType);
+public sealed record WireFieldReference(SymbolReference Definition,
+    ImmutableArray<ManagedTypeKey> TypeArguments);
+public enum WireServiceLifetime { SerializerOptions, RootOperation }
+public sealed record WireServiceReference(string RegistrationId, ManagedTypeKey ServiceType,
+    WireServiceLifetime Lifetime, ContentHash Configuration, ContentHash Implementation);
+public abstract record WireReceiverPlan;
+public sealed record CurrentObjectWireReceiver : WireReceiverPlan;
+public sealed record ServiceWireReceiver(WireServiceReference Service) : WireReceiverPlan;
+public enum WireCallValueSource {
+    CurrentObject, MemberValue, JsonReader, JsonWriter, DeclaredValueType,
+    SerializerOptions, ConstructorArgument, ReferenceId, ReferenceValue, ReferenceExists,
+    RetainedService
+}
+public sealed record WireCallArgument(int ParameterOrdinal, WireCallValueSource Source,
+    int? ConstructorArgumentOrdinal, RefKind RefKind, WireServiceReference? Service);
+// Null receiver means a static call, never an inferred DTO/service receiver.
+// Argument roles are bound to the exact closed signature before C03 interning.
+// A closed static delegate binds its retained target as a parameter argument,
+// not as a receiver. RetainedService keeps that binding explicit even if the
+// registered value is null; Delegate.Target == null alone cannot prove openness.
+public sealed record WireCallable(WireMethodReference Method, WireReceiverPlan? Receiver,
+    ImmutableArray<WireCallArgument> Arguments);
+// Nonempty invocation list in .NET delegate order. Stop on exception; preserve
+// the last result and shared ref arguments. A single accessor is a one-item list.
+public sealed record WireDelegatePlan(ImmutableArray<WireCallable> InvocationList);
+public sealed record WireTypeHierarchy(ManagedTypeKey Type, ManagedTypeKey? BaseType,
+    ImmutableArray<ManagedTypeKey> Interfaces, bool IsInterface, bool IsAbstract);
 public enum WireScalarKind {
     Boolean, Int8, UInt8, Int16, UInt16, Int32, UInt32, Int64DecimalString,
     UInt64DecimalString, Int128DecimalString, UInt128DecimalString, BigIntegerDecimalString,
@@ -338,17 +370,41 @@ public enum WireScalarKind {
 public abstract record WireType(WireTypeId Id, ManagedTypeKey ManagedType);
 public sealed record ScalarWireType(WireTypeId Id, ManagedTypeKey ManagedType,
     WireScalarKind Scalar, string Format) : WireType(Id, ManagedType);
-public sealed record EnumWireCase(string Name, string IntegerBits);
+public sealed record EnumWireCase(WireUtf16Text Name, string IntegerBits);
 public sealed record EnumWireType(WireTypeId Id, ManagedTypeKey ManagedType,
     ImmutableArray<EnumWireCase> Cases, bool IsFlags, bool AllowUnknown,
     bool EncodeNumeric) : WireType(Id, ManagedType);
 public sealed record ObjectWireType(WireTypeId Id, ManagedTypeKey ManagedType,
-    ImmutableArray<WireProperty> Properties, bool RejectUnknownMembers,
-    string? ReferenceCodec) : WireType(Id, ManagedType);
-public sealed record TaggedWireCase(string Tag, WireTypeId Type);
+    ImmutableArray<WireProperty> Properties, bool RejectUnknownMembers) : WireType(Id, ManagedType);
+public abstract record WireDiscriminatorValue;
+public sealed record StringWireDiscriminator(WireUtf16Text Value) : WireDiscriminatorValue;
+public sealed record Int32WireDiscriminator(int Value) : WireDiscriminatorValue;
+public sealed record TaggedWireCase(WireDiscriminatorValue Tag, WireTypeId Type);
+public abstract record UnknownTaggedCasePlan;
+public sealed record RejectUnknownTaggedCase : UnknownTaggedCasePlan;
+public sealed record FallbackTaggedCase(WireTypeId Type, string? CodecId) : UnknownTaggedCasePlan;
 public sealed record TaggedUnionWireType(WireTypeId Id, ManagedTypeKey ManagedType,
-    string Discriminator, ImmutableArray<TaggedWireCase> Cases,
-    bool AllowUnknownCase) : WireType(Id, ManagedType);
+    WireUtf16Text Discriminator, ImmutableArray<TaggedWireCase> Cases,
+    UnknownTaggedCasePlan UnknownCase) : WireType(Id, ManagedType);
+public enum UnknownPolymorphicReadHandling { Fail, UseBaseContract }
+public enum UnknownDerivedWriteHandling { Fail, BaseContract, NearestDeclaredAncestor }
+public sealed record PolymorphicWireCase(ManagedTypeKey RuntimeType, WireTypeId Contract,
+    WireDiscriminatorValue? Discriminator);
+public enum ClassifierReaderPolicy { IndependentValueCopy }
+public enum ClassifierReadAheadPolicy { CompleteCurrentObjectWhenNonFinal }
+public enum ClassifierReferencePolicy { BypassWhenPreservingAndLeadingRef }
+public sealed record JsonTypeClassifierPlan(WireDelegatePlan Classifier,
+    ClassifierReaderPolicy Reader, ClassifierReadAheadPolicy ReadAhead,
+    ClassifierReferencePolicy References, ContentHash Configuration);
+// Null classifier results throw JsonException; unknown returned types use ReadUnknown
+// with NotSupportedException on Fail. User exceptions use the ordinary serializer scope.
+// On a final input block the classifier runs without a completeness pre-probe;
+// malformed/truncated final input is observed by its real reader operations.
+public sealed record PolymorphicWireType(WireTypeId Id, ManagedTypeKey ManagedType,
+    WireTypeId BaseContract, WireUtf16Text DiscriminatorProperty,
+    ImmutableArray<PolymorphicWireCase> Cases, UnknownPolymorphicReadHandling ReadUnknown,
+    UnknownDerivedWriteHandling WriteUnknown, JsonTypeClassifierPlan? Classifier)
+    : WireType(Id, ManagedType);
 public sealed record ListWireType(WireTypeId Id, ManagedTypeKey ManagedType,
     WireTypeId Element) : WireType(Id, ManagedType);
 public sealed record MapWireType(WireTypeId Id, ManagedTypeKey ManagedType,
@@ -364,11 +420,65 @@ public sealed record LeaveConstructedMemberUnchanged : WireDefault;
 public sealed record UseConstructorParameterDefault(ConstantValue Value) : WireDefault;
 public sealed record UseManagedDefault(ManagedTypeKey Type) : WireDefault;
 public sealed record RejectMissing : WireDefault;
-public sealed record WireProperty(SymbolReference ClrMember, string JsonName, WireTypeId Type,
+public sealed record WireProperty(SymbolReference ClrMember, WireUtf16Text JsonName, WireTypeId Type,
     bool RequiredOnRead, bool RequiredOnWrite, WireNullPolicy NullPolicy,
     WireDefault ReadDefault, WireIgnoreCondition WriteIgnore, string? CodecId);
-public sealed record CodecRequirement(string Id, string Version, SymbolReference Read,
-    SymbolReference Write, ImmutableArray<string> Capabilities, ContentHash Content);
+public enum CodecReadNullPolicy { ReturnManagedDefault, InvokeCodec }
+public enum CodecWriteNullPolicy { WriteJsonNull, InvokeCodec }
+public enum CodecMetadataPolicy { FrameworkEnvelope, CodecOwnsValueShape }
+public enum CodecCallbackPolicy { FrameworkCallbacks, CodecOwnsCallbacks }
+public enum CodecReadAheadPolicy { None, CompleteValueBeforeInvocation }
+public sealed record CodecRequirement(string Id, string Version, ManagedTypeKey ValueType,
+    WireCallable Read, WireCallable Write, CodecReadNullPolicy ReadNull,
+    CodecWriteNullPolicy WriteNull, CodecMetadataPolicy Metadata,
+    CodecCallbackPolicy Callbacks, CodecReadAheadPolicy ReadAhead,
+    ImmutableArray<string> Capabilities, ContentHash Configuration, ContentHash Content);
+
+public abstract record ReferencePlan;
+public sealed record NoReferencePlan : ReferencePlan;
+public sealed record IgnoreCyclesReferencePlan : ReferencePlan;
+public sealed record PreserveReferencePlan : ReferencePlan;
+public enum RegisteredResolverIdentity { FreshPerRoot, FactoryDetermined }
+public sealed record ReferenceResolverAdapterPlan(string Id, ManagedTypeKey ResolverType,
+    WireCallable CreateReadResolver, WireCallable CreateWriteResolver,
+    WireMethodReference AddReference, WireMethodReference GetReference,
+    WireMethodReference ResolveReference, RegisteredResolverIdentity Identity,
+    ContentHash Configuration, ContentHash Implementation);
+public sealed record RegisteredReferencePlan(ReferenceResolverAdapterPlan Adapter) : ReferencePlan;
+public enum ReferenceFactorySchedule { OncePerRootOperation }
+public enum JsonMetadataOrder { LeadingOnly, OutOfOrderWithFullObjectReadAhead }
+public enum JsonMetadataDuplicatePolicy { RejectRepeatedOrConflicting }
+public enum JsonReferenceObjectPolicy { RefMustBeOnlyProperty }
+public enum JsonValuesMetadataPolicy { OtherMetadataRequiredAndExclusiveArrayPayload }
+public sealed record MetadataScanPlan(JsonMetadataOrder Order,
+    JsonMetadataDuplicatePolicy Duplicates, JsonReferenceObjectPolicy ReferenceObject,
+    JsonValuesMetadataPolicy Values, bool ReserveDollarPrefixedProperties);
+// The scan is active for preservation/registered reference handling, a declared
+// discriminator, or a classifier. Plain objects with NoReferencePlan do not reserve
+// '$' property names merely because this dormant scan policy contains that flag.
+// Out-of-order completeness pre-probes apply only to non-final input. A final
+// block runs normal metadata parsing after classification, including its errors.
+public enum JsonStreamBufferingMode { FillCapacityOrEndOfStream, AdaptiveEnumerable }
+public sealed record JsonStreamInputPolicy(int RequestedInitialBufferBytes,
+    JsonStreamBufferingMode Mode, int UnsuccessfulReadThreshold,
+    string CapacityPolicyId, ContentHash Configuration, ContentHash Implementation);
+// A network read chunk is not a reader input block. The selected adapter fills,
+// shifts and grows according to this versioned policy; pooled capacity can exceed
+// the requested size. It supplies the actual EOF-derived IsFinalBlock. Direct
+// final-value entry points retain their supplied final flag and do not buffer.
+// Input policy and options are part of graph/artifact content identity because
+// classifier effects can precede malformed-final-input errors.
+public sealed record GraphTraversalPlan(ReferencePlan References,
+    ReferenceFactorySchedule ResolverFactory, int MaximumDepth,
+    MetadataScanPlan Metadata, JsonStreamInputPolicy StreamInput, ContentHash Configuration);
+public enum JsonMetadataContainer { None, Object, Enumerable, Dictionary }
+public enum ReferenceRegistrationPhase {
+    None, AfterCreatorBeforeDeserializing, AfterBufferedCreatorBeforeDeserializing
+}
+public enum BufferedReferenceMetadataPolicy { Normal, RejectNestedIdOrRefWhileParentIdPending }
+public sealed record MetadataTypePlan(JsonMetadataContainer Container,
+    bool ConverterCanHaveMetadata, bool IsValueType,
+    ReferenceRegistrationPhase RegisterReference, BufferedReferenceMetadataPolicy BufferedReferences);
 
 public enum MaterializationMode { BufferedSynchronous, StreamingContinuation }
 public enum ConstructionStrategy { EarlyObject, BufferedCreator, PopulateExisting, RegisteredAdapter }
@@ -376,20 +486,27 @@ public enum SerializerGenerationMode { Metadata, SerializeHandler }
 public sealed record SerializerBehaviorVersion(string RuntimeVersion, ContentHash RuntimeSource,
     string GeneratorVersion, ContentHash GeneratorSource, SerializerGenerationMode GenerationMode,
     bool RespectRequiredConstructorParameters, bool AllowDuplicateProperties,
-    bool PropertyNameCaseInsensitive, bool RespectNullableAnnotations);
-public sealed record ConstructorSlot(int Ordinal, string ParameterName, string JsonName,
+    bool PropertyNameCaseInsensitive, bool RespectNullableAnnotations,
+    bool AllowOutOfOrderMetadataProperties);
+public sealed record ConstructorSlot(int Ordinal, string ParameterName, WireUtf16Text JsonName,
     ManagedTypeKey ManagedType, WireTypeId WireType, WireDefault Default,
     bool RequiredWhenRespectConstructor, bool IsMemberInitializer, string? CodecId);
-public enum MemberWriteKind { Field, Setter, InitAccessor, Populate }
-public sealed record MemberWriteTarget(MemberWriteKind Kind, SymbolReference Symbol);
+public enum MemberAccessorWriteKind { Setter, InitAccessor }
+public abstract record MemberWriteTarget;
+public sealed record FieldMemberWriteTarget(WireFieldReference Field,
+    WireReceiverPlan Receiver) : MemberWriteTarget;
+public sealed record AccessorMemberWriteTarget(MemberAccessorWriteKind Kind,
+    WireDelegatePlan Write) : MemberWriteTarget;
+public sealed record PopulateMemberWriteTarget(MemberValueReadTarget ExistingValue)
+    : MemberWriteTarget;
 public sealed record CreationInitializer(int SourceOrdinal, int ArgumentOrdinal,
     MemberWriteTarget Target, ContractOrigin Origin);
-public sealed record MemberReadPlan(string JsonName, WireTypeId WireType,
+public sealed record MemberReadPlan(WireUtf16Text JsonName, WireTypeId WireType,
     string? CodecId, int? ConstructorArgument, MemberWriteTarget? Write,
     WireNullPolicy NullPolicy, bool Required, bool IgnoreOnRead, WireDefault Missing);
-public sealed record SerializerCallbacks(SymbolReference? OnDeserializing,
-    SymbolReference? OnDeserialized, SymbolReference? OnSerializing,
-    SymbolReference? OnSerialized);
+public sealed record SerializerCallbacks(WireDelegatePlan? OnDeserializing,
+    WireDelegatePlan? OnDeserialized, WireDelegatePlan? OnSerializing,
+    WireDelegatePlan? OnSerialized);
 public enum RequiredCheckPhase { BeforeCreator, AfterCallbacks }
 public enum DuplicateCheckPhase { BeforeConversion, AfterAssignment }
 public enum DeferredValueMode { ReplayRawSlice, ConvertedValue }
@@ -406,27 +523,37 @@ public sealed record SerializerExceptionRule(ManagedTypeKey Match,
     SerializerExceptionAction Action, SerializerExceptionCondition Condition);
 public sealed record SerializerExceptionPolicy(ImmutableArray<SerializerExceptionRule> Rules,
     bool ManagedReadCoreScope, bool ManagedWriteCoreScope, bool PreserveForeignBarrier);
+public abstract record WireCreationTarget;
+// Allocate the exact closed constructed type and invoke its instance constructor.
+// Arguments come from ConstructionPlan.Arguments by ordinal, not property names.
+public sealed record ConstructorWireCreationTarget(WireMethodReference Constructor)
+    : WireCreationTarget;
+public sealed record FactoryWireCreationTarget(WireDelegatePlan Factory)
+    : WireCreationTarget;
 public sealed record ConstructionPlan(WireTypeId TargetType, ManagedTypeKey ManagedType,
     SerializerBehaviorVersion Behavior, MaterializationMode Mode,
-    ConstructionStrategy Strategy, SymbolReference? Creator,
+    ConstructionStrategy Strategy, WireCreationTarget? Creator,
     ImmutableArray<ConstructorSlot> Arguments,
     ImmutableArray<CreationInitializer> CreationInitializers,
     ImmutableArray<MemberReadPlan> Members, SerializerCallbacks Callbacks,
-    AssignmentSchedule Schedule, SerializerExceptionPolicy Exceptions);
+    AssignmentSchedule Schedule, SerializerExceptionPolicy Exceptions,
+    GraphTraversalPlan Graph, MetadataTypePlan Metadata, WireTypeId? Polymorphism);
 
-public enum MemberValueReadKind { Field, Getter }
-public sealed record MemberValueReadTarget(MemberValueReadKind Kind, SymbolReference Symbol);
-public sealed record PropertySerializationPlan(int Ordinal, string JsonName,
+public abstract record MemberValueReadTarget;
+public sealed record FieldMemberValueReadTarget(WireFieldReference Field,
+    WireReceiverPlan Receiver) : MemberValueReadTarget;
+public sealed record AccessorMemberValueReadTarget(WireDelegatePlan Read)
+    : MemberValueReadTarget;
+public sealed record PropertySerializationPlan(int Ordinal, WireUtf16Text JsonName,
     WireTypeId WireType, MemberValueReadTarget Read, WireIgnoreCondition Ignore,
-    SymbolReference? ShouldSerialize, string? CodecId, bool Required, WireNullPolicy NullPolicy,
+    WireDelegatePlan? ShouldSerialize, string? CodecId, bool Required, WireNullPolicy NullPolicy,
     ContractOrigin Origin);
-public enum ReferenceWritePolicy { RejectCycles, IgnoreCycles, RegisteredPreservationCodec }
 public enum SerializationMode { BufferedSynchronous, StreamingContinuation }
 public sealed record SerializationPlan(WireTypeId TargetType, ManagedTypeKey ManagedType,
     SerializerBehaviorVersion Behavior, SerializationMode Mode,
     ImmutableArray<PropertySerializationPlan> Properties,
     SerializerCallbacks Callbacks, SerializerExceptionPolicy Exceptions,
-    ReferenceWritePolicy References, string? ReferenceCodec, int MaximumDepth);
+    GraphTraversalPlan Graph, MetadataTypePlan Metadata, WireTypeId? Polymorphism);
 
 public abstract record RoutePart;
 public sealed record RouteLiteral(string Value) : RoutePart;
@@ -450,6 +577,7 @@ public sealed record WireContractBundle(string SchemaVersion, string ContractId,
     string ContentHash, ImmutableArray<WireType> Types,
     ImmutableArray<WireOperation> Operations, ImmutableArray<CodecRequirement> Codecs,
     ImmutableArray<ConstructionPlan> Construction, ImmutableArray<SerializationPlan> Serialization,
+    ImmutableArray<WireTypeHierarchy> TypeHierarchy,
     ImmutableArray<ContractOrigin> Origins);
 public sealed record WireExtractionRequest(ModuleIdentity ContractModule,
     ImmutableArray<SymbolReference> Roots, SerializerBehaviorVersion Serializer,
@@ -481,17 +609,43 @@ public sealed record JsonContainerState(bool IsObject, bool ExpectsProperty,
 public readonly record struct JsonToken(JsonTokenKind Kind, long StartByte,
     long EndByte, int Depth, ReadOnlyMemory<byte> RawValue, bool IsEscaped);
 public readonly record struct JsonReaderIdentity(ulong Value);
+public readonly record struct JsonInputLeaseId(ulong Value);
+// Bytes stay immutable while any retained lease is alive. Retain creates another
+// owned lease; Dispose releases only that ownership. A pooled producer cannot
+// recycle or overwrite the memory until the final ownership is released.
+public interface IJsonInputLease : IDisposable {
+    JsonInputLeaseId Identity { get; }
+    ReadOnlyMemory<byte> Bytes { get; }
+    IJsonInputLease Retain();
+}
 public enum JsonSkipStatus { Complete, NeedMoreData }
 public sealed record JsonReaderCheckpoint(JsonReaderIdentity Reader, ulong InputRevision,
     JsonReaderState State, JsonToken Current, int OffsetInBlock, bool IsFinalBlock);
-public interface IJsonTokenReader {
+public interface IJsonTokenReader : IDisposable {
+    JsonReaderIdentity Identity { get; }
+    ulong InputRevision { get; }
     JsonToken Current { get; }
     JsonReaderState State { get; }
-    void Supply(ReadOnlyMemory<byte> unconsumedAndNewData, bool isFinalBlock);
+    bool IsFinalBlock { get; }
+    // New reader identity, independent cursor/token/container stack, same options.
+    // The copy retains its own ownership of the current immutable input lease.
+    IJsonTokenReader CopyValue();
+    // Retains the new lease, releases this reader's old ownership and increments
+    // its revision. Old checkpoints from this reader become invalid. Other live
+    // copies retain their old input and cursor. The supplier may release its own
+    // ownership after this call. NeedMoreData copies are disposed before awaiting
+    // refill; resumption never restores a checkpoint from a superseded revision.
+    void Supply(IJsonInputLease unconsumedAndNewData, bool isFinalBlock);
     JsonReadStatus Read();
     JsonReaderCheckpoint SavePosition();
     void RestorePosition(JsonReaderCheckpoint checkpoint);
-    JsonSkipStatus SkipValue();
+    // TrySkip semantics: non-final input is permitted and NeedMoreData restores
+    // this reader's cursor/state. Malformed input still throws JsonException.
+    JsonSkipStatus TrySkipValue();
+    // Skip semantics: reject !IsFinalBlock before any token movement, even when
+    // the current value already fits. Preserve the framework-marked exception
+    // for the ordinary managed ReadCore catch/wrap policy.
+    void SkipValue();
     string GetString();
     bool TryGetInt32(out int value);
     bool TryGetInt64(out long value);

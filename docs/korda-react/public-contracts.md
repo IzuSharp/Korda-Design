@@ -98,7 +98,7 @@ fixture reconstruction. JS-INTEGRATION owns solution and dependency registration
     a source-type-to-local-ID remap; neither PDB proximity nor accidental numeric
     ID equality identifies a call across the Emit boundary. Omitted source
     arguments have no source evaluation ordinal.
-11. Reader checkpoints carry reader identity and input revision. Restore rejects a different reader or any intervening Supply; incomplete Skip rolls back. Buffered replay holds the relevant input lease, while converted streaming values do not retain stale cursors.
+11. Reader checkpoints carry reader identity and input revision. Restore rejects a different reader or any intervening Supply; incomplete TrySkipValue rolls back. Final-only SkipValue remains a separate operation. Value copies have independent cursors/reader identities and retain immutable input leases; Supply does not overwrite a live copy. Buffered replay holds the relevant input lease, while converted streaming values do not retain stale cursors.
 12. FilterPlan has a typed BooleanResult belonging to its own body; its normal exits yield that result and cannot return from the containing method. CLI endfilter converts its Int32 truth value explicitly.
 13. ArtifactManifest includes resolved profile content as well as its logical ID. Compatibility must reject a same-ID/different-policy artifact. Package ranges preserve ecosystem, complete expression, parser identity and prerelease policy; an npm disjunction is not one numeric interval.
 14. Debug variables have explicit parameter/local identities, typed field/index storage paths, source scopes and generated live ranges. Unavailable/optimized-out storage is explicit. Compiler-generated control has its own source provenance; it never inherits an unrelated user span.
@@ -118,7 +118,10 @@ The three-project build completed with **zero warnings and zero errors**. The
 contract assembly references only System.Runtime, System.Collections.Immutable
 and System.Collections; the React authoring class is absent from it.
 
-The consumer executed 20 explicit structural/protocol checks:
+The complete sixteen-unit Contracts assembly exposes 802 public types. The
+consumer executed **72 explicit structural/protocol checks**: the twenty core
+checks below, fifty wire-contract checks and two binding-index checks. These
+counts describe bounded schema/protocol observations, not compiler feature passes.
 
 | Check group | Actual observation |
 | --- | --- |
@@ -129,6 +132,11 @@ The consumer executed 20 explicit structural/protocol checks:
 | Native evaluation | Valid source-order evaluation/native-position mapping is accepted; an out-of-range evaluation reference is rejected; omission has no evaluation index and an omitted slot claiming an evaluated expression is rejected |
 | Scope and cache | Two emission units safely reuse local origin ID 1; a diagnostic for B resolves B.cs instead of A.cs; changing origin or root fingerprints changes cache identity; same profile ID with different resolved content remains distinct |
 | Native UTF-16 protocol | Native property keys and string literals preserve isolated surrogate units, line separators and a valid supplementary pair through typed JSON transport; a unit outside UInt16 range is rejected |
+| Wire names and policies | Exact UTF-16 names, distinct numeric/string/tagless discriminators, independent read/write fallback/null rules, active metadata and four reference modes survive typed transport |
+| Executable wire plans | Closed declaring/method generic contexts, constructor versus factory, current-DTO versus retained-service receiver, exact argument roles, ordered delegates and populated-member reads retain their distinct identities |
+| Delegate controls | Actual .NET closed-static delegates, including a null bound target, establish that a retained service can occupy parameter zero without an instance receiver; contradictory receiver/argument plans are rejected |
+| Reader and stream ownership | Independent copies, input leases, TrySkip versus final-only Skip, real final-block flags and explicit buffer-capacity/provider policy remain separate protocol fields |
+| Binding indexes | Read and write domains remain independent, and a readonly index has no write domain |
 
 The fixture validator checks those named structural cases only. It is not the
 complete future IR verifier. The producer is explicitly a contract fixture, not
@@ -161,6 +169,17 @@ mutations and exact payloads listed above rather than merely building an empty
 project. Build all three projects and inspect Contracts assembly references.
 The local experiment used disabled build servers and one MSBuild node to keep
 independent temporary builds deterministic in the execution environment.
+
+Extend that initial twenty-check fixture with the fifty C10 observations above:
+use inherited generic accessors whose declaring arguments differ from the DTO,
+a configured instance service, ordered callbacks, a closed static delegate with
+both non-null and null bound parameter zero, constructor/factory/populate variants,
+reference/polymorphism policies, arbitrary wire-name code units and reader leases.
+Roundtrip their closed variants and reject the stated invalid receiver, argument,
+metadata-order and lifetime combinations. Add two C07 index cases with an optional
+read and narrower write, and a readonly index. These comprise the final 72-check
+protocol corpus; later domain verifiers extend it without recounting it as generated
+user-code execution.
 
 ## 6. Remaining integration work and acceptance
 
