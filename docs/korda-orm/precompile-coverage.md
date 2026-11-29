@@ -195,6 +195,62 @@ reject precision loss, round-trip PostgreSQL microseconds and second offsets,
 and distinguish SQL NULL, midnight and 24:00:00. Database and compiler acceptance
 use the corresponding provider and frontend gates.
 
+#### E05 elapsed day-to-second differences
+
+The four no-unit `timestampDiff` overloads and four no-unit
+`localDateTimeDiff` overloads take two local timestamps. Each endpoint is a
+raw value or a typed field. They return the signed duration **first minus
+second**. The DatePart overloads use their own start/end order and return an
+integer count. Keep both operation identities and freeze raw endpoints in
+source order. Use the proleptic Gregorian local timeline with 86,400 seconds
+per day, independent of the session time zone or daylight-saving changes.
+A nullable endpoint yields SQL NULL. Zero elapsed time is an ordinary value.
+[TimestampDiff source](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/TimestampDiff.java).
+
+Use the portable SQL identity `interval-day-second` and the existing CLR
+`TimeSpan` carrier for this local-timestamp result domain. Types exposes
+`SqlTypes.DayToSecond` and `SqlTypes.NullableDayToSecond` with default fractional
+precision 6, explicit immutable identity snapshot and nullable lift. A neutral
+descriptor permits precision 0–7, with omission interpreted as 6. Reject other
+carriers, scale, length and invalid precision with KORM-TYPE-001.
+`ParameterCapture.ValidateValue` checks before and after snapshot that signed
+ticks are divisible by `10^(7-p)`. Apply the same rule to structural literals.
+Precision loss fails KORM-BIND-005. Signed remainder avoids an absolute-value
+overflow at `TimeSpan.MinValue`. The existing literal case
+`TypedLiteral.IntervalValue(TimeSpan Value)` keeps byte tag 12 followed by the
+little-endian Int64 ticks. Zero is `0c0000000000000000`, minus one tick at
+precision 7 is `0cffffffffffffffff`, and SQL NULL retains `00`.
+[TimeSpan tick representation](https://learn.microsoft.com/en-us/dotnet/api/system.timespan.ticks).
+
+The difference of two CLR local timestamps fits this signed carrier. The
+precision of a difference is the maximum declared endpoint precision, with
+an omitted endpoint precision interpreted as 6. Keep the full declared
+descriptor and checked result type at both frontends. A general upstream
+DayToSecond value outside the CLR range or carrying fractional nanoseconds
+between ticks requires a separate carrier or an explicit capability rejection.
+Reject any nonzero calendar-month component when reading this duration
+identity. Month/year intervals remain independently represented.
+
+| Profile | Required closed codec and grammar |
+| --- | --- |
+| PostgreSQL 18 | `postgresql.interval-day-second.exact.v1` accepts precision up to 6. Subtract two SQL timestamps without time zone. Bind and read the native interval with zero months. Combine its signed days and microseconds in checked wide arithmetic before converting to Int64 ticks. Reject a nonzero month count, overflow or a value outside its declared precision. |
+| MySQL 8.4 / MariaDB 11.8 | `mysql.interval-day-second.micros.v1` / `mariadb.interval-day-second.micros.v1` accept precision up to 6. `TIMESTAMPDIFF(MICROSECOND, second, first)` uses a signed integer. The explicit result conversion checks range and multiplies by ten ticks per microsecond. Bind only exactly representable microseconds and preserve NULL. |
+| SQLite 3.45 | `sqlite.interval-day-second.micros.v1` accepts precision up to 6 with the selected invariant local-timestamp codec. Subtract integer whole seconds and exact fractional microseconds for each endpoint. Keep the integer throughout and use the same checked conversion. |
+
+Each profile advertises support only after its actual provider reader/binder and
+static Native AOT path have passed. Until then the capability stays closed.
+An unavailable codec or descriptor precision fails KORM-DIALECT-001 before
+dispatch. A returned interval with an invalid month, range, quantum or storage
+class fails KORM-MAP-002. Preserve the logical SQL duration identity through
+the MySQL, MariaDB and SQLite physical microsecond transport, including nested
+expressions. Check the duration over midnight in both directions, one
+microsecond, a negative mixed day/time result, NULL versus zero, neutral
+precision 7, long endpoints and checked reader overflow. Preserve original source evaluation
+order. Record ordered physical parameter occurrences in the order in which the
+SQL renderer emits them, including dialects that reverse the endpoints.
+[PostgreSQL interval representation](https://www.postgresql.org/docs/18/datatype-datetime.html)
+and [Npgsql interval mapping](https://www.npgsql.org/doc/types/datetime.html#detailed-behavior-reading-values-from-the-database).
+
 ### 2.2 Canonical source and package files
 
 The maintained input root is `src/Orm/Language/Catalog/`. Its exact file layout is:
