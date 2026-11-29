@@ -35,6 +35,20 @@ the highest stable major. The v11.0.0 tag, release metadata and actual SDK/runti
 were checked separately. Do not replace these pins with a moving documentation
 selector. Kotlin, Roslyn, React and TypeScript pins are owned by their source maps.
 
+Round-three additions at the same Runtime pin are
+`Serialization/JsonSerializerOptions.Caching.cs::{GetTypeInfoInternal,GetTypeInfoForRootType,CachingContext.CreateCacheEntry}`
+and `Metadata/JsonTypeInfoResolverWithAddedModifiers.cs::GetTypeInfo`. Their actual
+options-freeze versus lazy type-resolution schedule informs FS-R3-E01's retained
+service algorithm. `JsonConverterOfT.ReadCore.cs` supplies the post-converter
+trailing read and separate JsonReaderException wrapping. The new
+[stateful validation](full-stack-validation-round3.md) records actual generated
+body comparisons; it is not a complete port of the options metadata cache.
+
+FS-S06 is additionally exercised through the real installed STJ generator in
+[toolchain-validation-round3.md](toolchain-validation-round3.md): three adapted
+upstream incremental assertions across four input generations. The whole Runtime
+test suite remains unexecuted by that bounded adaptation.
+
 ## Actual call chains and conclusions
 
 **System.Text.Json:** attributed context -> `ForAttributeWithMetadataName` ->

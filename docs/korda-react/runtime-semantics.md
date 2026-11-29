@@ -5,7 +5,8 @@ semantic-lowering contract consumed by JS-C03. It is not a claim of completed
 production implementation. Source evidence DS-01 through DS-38 is defined in
 [dotnet-sources.md](dotnet-sources.md); actual bounded results are in
 [semantic-validation.md](semantic-validation.md) and the separately attributed
-[round-two language ledger](language-validation-round2.md).
+[round-two language ledger](language-validation-round2.md) and
+[round-three continuation](language-validation-round3.md).
 
 ## Representation principles
 
@@ -68,7 +69,7 @@ against .NET with a manual ManagedString model.
 | BigInteger | Unbounded BigInt plus .NET API facade | Preserve signed division/remainder/conversion and byte-layout API behavior |
 | float | Number rounded to binary32 when raw bits are unobservable; otherwise a width/bit carrier or typed storage | `Math.fround`; preserve exact bits required by BitConverter/MemoryMarshal rather than assuming one generic NaN pattern |
 | double | Number for ordinary arithmetic; width/bit carrier where raw representation is observable | IEEE arithmetic, signed zero, infinities and NaN; .NET equality/comparer/format/bit APIs remain separate |
-| Half | Number with explicit binary16 conversion | Correct round-to-even, subnormals and overflow behavior; no assumption that fround is sufficient |
+| Half | Number with explicit binary16 conversion; width/bit carrier where raw representation is observable | Correct round-to-even, subnormals and overflow behavior; no assumption that fround is sufficient |
 | decimal | 96-bit nonnegative coefficient + sign + scale 0..28 | BigInt arithmetic with .NET Decimal algorithms and observable representation where GetBits requires it |
 
 The fixed-width functions accept already typed operands. Checked mode is part of
@@ -105,15 +106,25 @@ selects the left operand. Invalid non-NaN operations use the profile's selected
 NaN result. Keep this policy attached to exact operations and profile content;
 do not extrapolate it to conversions, all widths or other runtime profiles.
 
-An isolated RawSingle model matches 550 actual .NET observations, including
-copy/box/ref/negation and 420 arithmetic cases. It is a hand semantic model, not
-generated compiler support. The shared prototype's repaired floating unary
-operation passes 46 of 48 generated regression inputs; two Single signaling-NaN
-patterns already quiet on a direct BitConverter roundtrip, which passes six of
-eight inputs. That Number-carrier limitation remains a product acceptance failure.
-Plain Number erasure requires proof that the raw representation is unobservable;
-a passing value-only NaN comparison is insufficient. Full exact arithmetic and
-conversion cases remain JS-NUMERICS obligations, not excluded capabilities.
+The round-two isolated RawSingle model matched 550 .NET observations, while its
+separate generated controls failed two signaling-NaN inputs in each of the
+48-input negation and eight-input direct-roundtrip suites. R3-L01 reproduces those
+failures, then repairs the shared compiler's representation. Its immutable NaN
+carrier preserves width and integer bits across typed copy/store/call/box/ref
+paths; arena and same-width reinterpretation use integer reads and writes. The
+unchanged controls now pass 48/48 and 8/8, and all 550 existing RawSingle inputs
+now pass through actual C# Emit, static generation and execution. This upgrades
+the former model's execution route without relabeling the historical result.
+
+R3-L01c adds 2,947 generated inputs for Double/Half storage and arithmetic, Single
+raw memory/comparisons and all six directed conversions among the three widths.
+Half negation follows the pinned library's Single conversion, negation and
+narrowing sequence, which quiets signaling NaNs; blindly applying the
+Single/Double sign-XOR rule to Half was a measured failure. Both JS variants pass
+the bounded corpus against .NET. Plain Number erasure still requires proof that
+raw representation is unobservable; native JS numeric interop is value-level
+unless its contract explicitly carries bits. Full arithmetic/API matrices remain
+JS-NUMERICS obligations, not excluded capabilities or inferred full acceptance.
 
 For `int >>> count`, JavaScript's unsigned result must be normalized back to
 signed Int32; shifting a negative int by zero is a revealing case. Overloaded

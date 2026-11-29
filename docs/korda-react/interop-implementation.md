@@ -1,6 +1,6 @@
 # Implementation rules for native types and generated bindings
 
-Round-two revision: 0.2. Research and connected execution are in progress.
+Revision 0.2, including round-three research. Connected execution is in progress.
 This article deepens JS-C06/C07/C08/C09; it does not accept product implementation.
 The current host scope is Linux. BrowserMain, DedicatedWorker, ServiceWorker and
 Node remain separate capability profiles within that host scope.
@@ -397,3 +397,63 @@ hash to equal the admitted compiler artifact and records that run/provenance in
 its declaration manifest. These checks establish which source and generated
 artifact ran; they do not turn a native control, an application TS adapter or a
 research graph fixture into compiled C# evidence.
+
+## Tuple construction, optional reads and variadic suffixes
+
+Canonical `TupleElement.Type` is the declared element/write domain. Optional
+adds undefined to its derived read domain; it does not automatically permit an
+explicit undefined write. Obtain that declared type from the Checker's actual
+tuple property symbol. Retain labels, element kind and readonly state separately.
+The compact research graph carries a derived read edge for audit, not a second
+canonical tuple schema. R3-N03 exercises the distinction with original upstream
+variadic declarations and precise exact-optional controls.
+
+Generate constructors for legal argument counts. A required element whose type
+includes undefined is still required. Mutable tuple writes use an explicit typed
+setter when read and write domains differ; readonly views expose no setter.
+For a closed rest followed by fixed suffix elements, derive the suffix index
+from the actual native length. Do not accidentally index the suffix by its
+declaration ordinal. A destructured rest accessor returns a declared copy;
+live-array views need a different explicit ownership contract. Neither a
+readonly facade nor a successful native identity test implies runtime freezing.
+
+Runtime union guards for admitted tuple alternatives check array kind, legal
+length and each relevant element domain. Preserve overlapping alternatives rather
+than inventing a unique case tag. Reject unresolved open variadic projections
+with their type path; they remain work for closed specialization or a verified
+generic facade. The 21 executed tuple scenarios are not a general structural
+assignability implementation.
+
+## Native errors, completion state and adapter identity
+
+ForeignCallBarrier and ForeignCallbackBarrier separate native catch/finally from
+the outer managed search. A generated callback's finally runs before native
+handling. If native code swallows the error, the outer filter must not run;
+rethrow starts that search only after native finally. Keep the original managed
+exception identity across reentry and preserve a replacement native value in the
+declared wrapper. R3-N04 executes these paths through actual generated C# bodies.
+
+Native errors include zero, false, null, undefined, symbols and arbitrary objects.
+Neither truthiness nor string conversion is an error policy. A broad runtime
+catch predicate accepting Error does not make a native Error an already managed
+exception: preserve identity only for the admitted managed descriptor. Wrappers
+retain the original native value and the selected managed type. React suspension
+is a separately declared protocol and must not be wrapped as an ordinary error.
+
+Promise→Task rejection explicitly selects the faulted state. Task completion
+distinguishes an omitted error argument from explicit undefined. Convert a result
+inside its conversion-error handler, then complete outside that handler; a
+continuation failure is not grounds for a second completion. Task→Promise uses
+the managed task result operation so faults cannot become successful undefined.
+Internal completed-await behavior remains synchronous where .NET requires it;
+the explicit Promise boundary has its native microtask behavior.
+
+Cache Task/Promise and callback adapters by their complete admitted conversion
+contract, including result representation and error policy. The same Promise with
+a different error policy needs a different managed view. Reverse callback identity
+is valid only for the matching contract. Use weak native/managed keys, while
+active subscriptions retain their explicitly owned strong roots until disposal.
+The finite identity controls do not prove all cancellation, realm or generic ABI
+equivalences. Raw floating values additionally unwrap through the registered
+numeric adapter; a managed exact-bit carrier must not leak into a native number
+parameter, and the host boundary makes no unsupported NaN-payload promise.

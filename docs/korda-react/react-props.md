@@ -6,6 +6,8 @@ only in [public-contracts-ecosystem.md](public-contracts-ecosystem.md); the auth
 facade below remains a separate assembly. See
 [interop-implementation.md](interop-implementation.md) for round-two algorithms and
 [npm-round2-validation.md](npm-round2-validation.md) for connected Linux evidence.
+Third-round region proofs, current Hook scenarios and actual native reentry are
+recorded in [npm-round3-validation.md](npm-round3-validation.md).
 Status: proposed product design backed by the
 bounded experiments in [npm-validation.md](npm-validation.md). The actual npm
 React runtime owns rendering, scheduling and Hooks. A source-level Props probe
@@ -390,10 +392,29 @@ final backend performance.
 
 React Compiler eligibility is a semantic lowering decision. R2-N09 demonstrates
 that forcing memoization around an opaque managed invocation can retain stale
-state without throwing. A public wrapper must preserve `use no memo` until its
-actual emitted Hook and dependency operations are visible and validated. An
-eligible direct component region can use the actual stable plugin and must pass
-state/effect/ref/suspense regressions in both modes.
+state without throwing. An unproved opaque public wrapper preserves `use no memo`.
+An eligible direct component region exposes its actual Hook/dependency operations
+to the stable plugin and passes state/effect/ref/suspense regressions in both modes.
+
+R3-N01 also executes a bounded intermediate representation: an always-invoked
+compiler-recognizable custom Hook contains `use no memo` and calls the managed
+body; the public component calls that Hook. This confines the opaque operation to
+the opt-out region while permitting normal plugin inference on the outer function.
+It retains managed invocation cost and is not direct optimization of hidden Hook
+dependencies. A real CFG and transitive helper summary must establish legal Hook
+order before this representation is admitted. Conditional/loop/EH/early-return,
+hidden-helper and unknown indirect-call negatives remain mandatory; ordinary
+Hook restrictions must still not be imposed on React's separate `use` protocol.
+The direct Context region and two guarded wrappers pass 96 DOM comparisons over
+production/development, plugin on/off and ordinary/optimized compiler output.
+
+R3-N02 adds generated external-store, transition/deferred, effect-event,
+action-state, use(Task), Activity and Fragment-ref behavior. Task→Promise identity
+is stable per result/error conversion contract, so repeated render adaptation
+does not create a new suspense resource. Native cleanup and fault adaptation use
+the shared foreign-entry rules; suspended React control values must not be
+indiscriminately converted into ordinary native exceptions. Remaining stable API,
+server-stream and hydration cases keep their independent acceptance obligations.
 
 ## Connected library Props evidence
 

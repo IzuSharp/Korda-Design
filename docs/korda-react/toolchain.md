@@ -58,6 +58,12 @@ page. Applications may use another bundler through the JS-C04 ESM/maps artifact.
 No cloud service, browser IDE, special deployment platform or running .NET server
 is required for basic client development.
 
+The actual generator-driver, AdditionalText/configuration and explicit-stage
+experiments are recorded in
+[toolchain-validation-round3.md](toolchain-validation-round3.md). They establish
+the selected generator ordering and input-equivalence behavior; the separate
+MSBuild/build-service/cache acceptance boundaries remain explicit.
+
 ## 2. MSBuild input and target ownership
 
 JS-BUILD owns `Korda.JavaScript.Sdk/buildTransitive/*.props/*.targets`,

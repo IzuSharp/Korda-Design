@@ -1,5 +1,7 @@
 # BCL local validation ledger
 
+Round-three continuation: [bcl-validation-round3.md](bcl-validation-round3.md). The earlier evidence below retains its recorded compiler/helper revision.
+
 ## Evidence rules and environment
 
 The local baseline is .NET SDK 11.0.100 / Runtime 11.0.0 on Debian Linux x64, Roslyn 5.12.0 and Node 24.22.3. Runtime source is pinned to `deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (v11.0.0, MIT). Exact API declarations and extraction counts are in [bcl-members.md](bcl-members.md); algorithms and semantics are in [bcl-implementation.md](bcl-implementation.md).

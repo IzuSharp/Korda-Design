@@ -7,7 +7,9 @@ The normative C# records/interfaces are in
 rules are in [public-contracts.md](public-contracts.md). This article defines
 semantics and algorithms, not a second abbreviated schema. Round-two mechanisms
 and evidence are in [interop-implementation.md](interop-implementation.md) and
-[npm-round2-validation.md](npm-round2-validation.md). The host scope is Linux.
+[npm-round2-validation.md](npm-round2-validation.md). Third-round generated
+tuple, React region and foreign-boundary evidence is in
+[npm-round3-validation.md](npm-round3-validation.md). The host scope is Linux.
 The compiler's internal C# support, BCL compatibility, JS imports and JS/TS exports
 are four independent acceptance dimensions. Success in one never accepts another.
 
@@ -134,7 +136,7 @@ described here; its named-reference and symbolic-conditional boundaries are expl
 | Conditional/infer/indexed/keyof | Closed specialization via Checker; open expression graph plus a verified projection/facade | Closed conditional and mapped roots exercised; arbitrary open TS dependent relationships are not claimed expressible as ordinary C# generic properties |
 | Mapped types and template names | Generate the finite closed field set; preserve optional/readonly modifiers and remapped names | Actual `onSave`/`onClose` fields and callback types generated into compiling C# |
 | Template literal string family | Finite families become named literals; open string patterns use a typed constrained-string value with constant validation and explicit checked construction | Validation of a runtime string may cost a guard; it is not widened silently |
-| Tuple, optional/rest tuple, readonly array | Position-aware tuple/array handles and overload metadata; distinguish readonly view from copying and C# array covariance | Actual readonly query-key tuple extracted; complete rest/optional generator still requires cases |
+| Tuple, optional/rest tuple, readonly array | Position-aware tuple/array handles and legal-arity constructors; declared write type stays separate from optional read undefined; suffix positions follow actual rest length | R3-N03 executes fixed/optional/rest/readonly/union tuples through generated C#; arbitrary open variadic relationships and full native-array ownership remain separate gates |
 | Index signatures / symbol keys | Typed string/number/symbol indexers, named unique-symbol handles and exact property keys | Real TanStack unique-symbol alternative retained; no stringification of symbol identity |
 | `this`, predicates, assertion functions | Explicit receiver and typed narrowing contract; bridge only proven assertions into C# flow | Node EventEmitter `this` exercised; general Roslyn flow integration remains implementation |
 | Namespace/module merging, export assignments | Symbol-based merge and module-kind metadata, then generated container names | Extractor must use symbol identity; text splitting cannot establish equivalent exports |

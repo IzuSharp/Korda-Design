@@ -4,6 +4,11 @@ Status: active Linux research; partial evidence, no product acceptance. This led
 supplements [semantic-validation.md](semantic-validation.md) and does not relabel
 first-round models as generated compiler results.
 
+The [round-three continuation](language-validation-round3.md) preserves this
+historical checkpoint and records the subsequent signaling-NaN repair, the
+550-input model's transition to actual generated execution, wider raw-float
+cases, upstream source reuse and additional language/context experiments.
+
 ## 1. Recomputed starting point
 
 The published Design `35a2f96fd5d0f567671989b9daf4d0eb426846ad` was re-read row by

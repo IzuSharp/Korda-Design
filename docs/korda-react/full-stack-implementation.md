@@ -418,6 +418,10 @@ reuse, arbitrary options access or modifier-closure reconstruction. The producti
 service/call contracts above determine those lifetimes without pretending this
 fixture tested them.
 
+Round three adds the explicitly admitted stateful service lane in section 13 and
+[full-stack-validation-round3.md](full-stack-validation-round3.md). It advances
+that bounded evidence without retrospectively changing E12's stateless result.
+
 ## 11. Classifier read-ahead and actual asynchronous input blocks
 
 `JsonSerializer.TryReadMetadata` requires a complete current object before invoking
@@ -482,10 +486,53 @@ This checkpoint selects and exercises scalar construction, byte reading,
 async transport, nested/list/dictionary traversal, standard reference preservation,
 polymorphic metadata/classifier scheduling and explicit stateless custom-converter
 routes. The complete target still requires exact per-overload/body closure,
-stateful registered services, additional scalar/date/key codecs, broader writer
+additional registered-service/provider branches, scalar/date/key codecs, broader writer
 encoder/number/continuation modes and HTTP body/provider variants. Each uses the
 separate selected model/algorithm/provider contracts; no successful graph case
 admits untested branches automatically. JS-JSON-READER, JS-JSON-WRITER and
 JS-WIRE-MATERIALIZATION own the algorithms; JS-WIRE-CODECS owns generated-code
 integration and closure. The original Code First, shared-business, ASP.NET and
 Native AOT evidence remains separate and is not recounted as a new round-two pass.
+
+## 13. Stateful service scopes and effective-contract timing
+
+FS-R3-E01 executes configured converter instances, mutable captured predicates,
+multicast callbacks and inherited closed-generic accessors through ordinary
+generated C# bodies. The 124-input independent STJ/.NET/JS/browser comparison
+settles the following admitted algorithm, not arbitrary JsonTypeInfo mutation.
+
+Configuration retains the actual selected converter objects in an options-owned
+scope. Do not reconstruct a configured converter per call or use its static type
+as its identity. Resolve a lazy per-closed-type metadata entry at the same phase
+as the selected resolver. That entry retains the selected callable/delegate
+objects. Freeze of options configuration and first type-contract resolution are
+different events: a modifier can observe external state at the latter. A later
+replacement of an external registration slot cannot replace a delegate already
+selected by cached metadata; mutation of the retained delegate's own captured
+cell remains visible.
+
+Use weak ownership from options identity to scope where the host permits it;
+the scope must not extend every transient options instance's lifetime through an
+unbounded global strong map. Keep root-operation traversal/cursor/writer state
+outside this shared options scope. Resolve registration IDs to exact admitted
+typed services, bind the required arguments once at the declared phase, and
+invoke their ordinary compiled bodies. A retained delegate can be invoked through
+its exact managed Invoke signature when its runtime invocation list is selected
+by the admitted provider; a static one-item method plan must not erase multicast
+order, stop-on-throw or last-result semantics.
+
+Configuration and implementation hashes describe immutable input/provider code,
+not snapshots of mutable counters, exceptions or captured application state.
+An unsupported effectful modifier needs an explicit compiled provider. Build-time
+metadata extraction does not inspect arbitrary closure fields or execute getters
+to invent such a provider. Failure caching, re-entrant/concurrent resolution and
+other modifier forms require their own source-defined state machine and evidence;
+the 124-input lane does not silently admit those branches.
+
+After a custom root converter reports success, retain ReadCore's trailing-input
+read when multiple roots are disabled. The converter's effects precede trailing
+input failure. Preserve the distinct raw-reader and serializer exception stages,
+including JsonReaderException wrapping and marked scalar-conversion failures;
+ordinary user exceptions retain identity. Writer lifetime encloses callbacks,
+property work, final output and failure paths in managed finally. Publishing the
+result does not transfer or suppress disposal ownership.

@@ -5,7 +5,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: round-two proposed design and bounded implementation-level validation.
+Status: round-three research active; complete research acceptance remains open.
 The complete compiled declarations are candidate 0.2.0 in
 [public-contracts.md](public-contracts.md), with implementation owners and acceptance
 gates in the matching Plan. The first-round review is retained as historical evidence.
@@ -22,6 +22,22 @@ real npm/Props consumers, compiled shared contracts and implementation packets.
 An inventory entry, a proposed acceptance case and an input-permutation assertion
 are never counted as separate implemented features. Source compilation, algorithm
 ports, manual models and unverified rows keep distinct evidence states.
+
+## Round-three active increments
+
+| Area | New actual evidence and decisions |
+| --- | --- |
+| Language and runtime | [Generated raw-NaN repair, modern/official source cases and custom builders/context](language-validation-round3.md); the feature matrix still distinguishes unverified branches |
+| BCL algorithms | [Exact Decimal, ordinal parsing and portable text-to-collation results](bcl-validation-round3.md), with [body/data/admission boundaries](bcl-implementation-round3.md) |
+| TypeScript and React | [Executed complex tuple projections, safe React Compiler regions, current Hooks and foreign exception/Promise boundaries](npm-round3-validation.md) |
+| Stateful JSON | [124 original-STJ/generated-.NET/JS/browser comparisons](full-stack-validation-round3.md), including lazy metadata selection, retained service identity and writer cleanup |
+| Generator inputs | [Actual Roslyn drivers, generated execution and official JSON incremental assertions](toolchain-validation-round3.md) |
+| Independent review | [Round-three checkpoint review](review-round3.md); this is incremental research, not a complete product or final research acceptance |
+
+The original round-two failures and bounds remain in their historical ledgers.
+Their repaired branches are recorded in the new ledgers with exact execution
+routes. Remaining language, canonical-IR, BCL, host, module and tooling work stays
+open; a new test count cannot close an entire inventory by association.
 
 ## Round-two implementation-level increments
 

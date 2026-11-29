@@ -1,0 +1,251 @@
+# Round-three binding, React and native-boundary validation
+
+Status: active Linux x64 research, continuing the fixed inputs in
+[npm-round2-validation.md](npm-round2-validation.md). These are executed research
+increments and implementation decisions. Product implementation remains planned.
+Temporary compiler extensions, consumers, generated output, browser bundles and
+observations remain outside both repositories.
+
+## 1. Execution route and evidence boundaries
+
+The same research compiler consumes real C# source, official Roslyn Emit, verified
+static IL import, owned typed control-flow nodes and static JavaScript emission.
+Native bindings register exact metadata members; they do not replace consumer
+methods with handwritten JavaScript. Ordinary and optimized artifacts have
+separate execution records. React and npm retain their actual native runtimes.
+The binding experiment additionally runs the real TypeScript 6.0.3 Checker,
+normalizes its types and generates the C# facade consumed by that compiler.
+
+The compact research graph is still not a complete implementation of canonical
+C07 serialization. Successful source/IL execution also does not discharge every
+C03 region invariant or production optimization gate. Compiler, binding, adapter
+and browser input/output hashes are checked before execution. A later provider
+change invalidates admission of the earlier output; a checkpoint result is not
+silently promoted to a result for the changed provider.
+
+| Increment | Actual completed measurement | Separate scope |
+| --- | --- | --- |
+| R3-N01 React Compiler regions | Three admitted regions, seven rejected Hook-flow inputs; eight Chromium configurations and 96 native/generated DOM comparisons | Production/development React × plugin off/on × ordinary/optimized managed output |
+| R3-N02 current React runtime APIs | Seven paired runtime families, plus per-root useId observations; four Chromium configurations and 196 paired DOM observations | Production/development × ordinary/optimized output; Hook scheduling, subscriptions, suspension, Activity and Fragment refs |
+| R3-N03 official TS declaration projections | 60 selected upstream aliases plus five targeted inputs; 65 roots, 131 type nodes, 77 C# declarations; 25 C# positive/negative consumers; 21 runtime scenarios per emitted variant | Adapted declaration dependency closures, not the full TypeScript conformance harness |
+| R3-N04 native exception and Promise boundaries | 29 checks per emitted variant: 22 generated source scenarios and seven explicit adapter/identity/scheduling controls | Actual generated callbacks and async bodies, with native-host controls and exact boundary policy |
+
+The installed baseline remains React 19.3.1, React Compiler 1.0.0, TypeScript
+6.0.3/7.0.2, .NET 11 and Roslyn 5.12.0. New extraction uses the stable TS6 public
+API. These new tuple consumer checks do not claim a new TS7 embedding adapter.
+The observed Chromium version is 158.0.8127.0. Pins, licenses and installed npm
+artifact identities remain in [typescript-sources.md](typescript-sources.md).
+
+## 2. R3-N01: a safe React Compiler output boundary
+
+R2-N09's forced opaque wrapper remains a semantic negative: a successful plugin
+transformation can leave state at zero after a click. This increment tests two
+specific output representations instead of inferring correctness from a
+CompileSuccess event.
+
+The direct region is derived from the actual bound C# Context component. Its
+admission requires one straight-line block, no EH region, native Props, validated
+auto accessors, a side-effect-free registered Props constructor, a fresh Props
+object and the exact React intrinsics. A readonly Context field is read through
+its managed initialization contract. The emitted body contains the actual
+`React.useContext` and `jsx` operations. Props and context updates are therefore
+visible to the real React Compiler. The proof records source-method identity,
+body hash, accepted nodes and origins; it is not a parallel handwritten component.
+
+State and lifecycle bodies still contain ordinary managed behavior. Their bounded
+safe representation calls an always-invoked custom Hook, named according to the
+real compiler's Hook convention. That Hook contains `use no memo` and invokes the
+generated managed body. The public component calls that Hook; React Compiler may
+compile the public function while the opaque managed body remains outside its
+memoization. This preserves the cost and limitation of the managed boundary. It
+does not expose all internal Hook dependencies or establish direct state-region
+optimization.
+
+Hook legality is checked on semantic branch kinds and derived CFG edges, not an
+IL mnemonic prefix. The first implementation missed `ble` when matching only
+`br*`; the conditional-Hook negative caught that defect. The corrected bounded
+analysis checks dominance of normal exits, cycles and EH, and propagates Hook
+effects through called managed helpers. An unconditional helper containing
+UseState passes and executes in the Counter. The seven rejected inputs are a
+direct conditional Hook, a hidden conditional helper, a conditional call to a
+Hook helper, a loop, an early return, an EH-protected Hook and an indirect render
+delegate without a Hook-effect proof. Arbitrary virtual/native helper summaries
+and React `use`'s different legal control flow remain separate product work.
+
+The plugin's normal inference reports three CompileSuccess events: the direct
+Context region and two public custom-Hook wrappers. Actual Chromium tests exercise
+state 0→1→2, title changes, context light→dark, effect replacement and unmount,
+plus callback-ref replacement and cleanup. Every one of the eight configurations
+has twelve paired DOM observations, effects/cleanup 3/3, ref mount/cleanup 4/4,
+zero page errors and zero retained managed EH frames. These counts describe this
+fixture's updates and ref identities, not universal React lifecycle counts.
+
+The source basis is the pinned React Compiler
+`Entrypoint/Program.ts` and `HIR/Environment.ts`, including
+`OPT_OUT_DIRECTIVES`, function inference and `isHookName`; the upstream
+`infer-functions-component-with-hook-call` and JSX inference fixtures provide
+the native inference control. No change to the upstream compiler is required.
+
+## 3. R3-N02: current Hook and exotic-component behavior
+
+The generated C# suite adds exact bindings for useId, useDeferredValue,
+useTransition/startTransition, useSyncExternalStore, useEffectEvent,
+useActionState, use(Task), Activity and Fragment refs. Facades and generated
+consumer bodies contain 42 types, 217 methods and 1,627 imported typed nodes at
+this checkpoint. The native comparison implements each scenario independently.
+
+| Family | Generated/native observation |
+| --- | --- |
+| External store | Native subscription receives the updated value five; both unsubscribe on unmount |
+| Transition/deferred | Source callback initiates a real transition; the deferred rendered value advances to one |
+| Effect event | An effect-installed handler observes the latest committed source state one |
+| Action state | A source async reducer crosses an actual await and updates state to one through native action dispatch |
+| use(Task) and Suspense | A pending native Promise is represented by a managed Task; resolving it to 42 resumes the suspended generated view |
+| Activity | Hidden content disposes effects; showing it restores the retained state one and reconnects effects; final effects/cleanup are 2/2 |
+| Fragment ref | The actual FragmentInstance focuses its first focusable child, reports two rectangles and invokes ref cleanup once |
+
+The four configurations each compare seven paired views at seven checkpoints.
+useId values are recorded separately for distinct roots; different root IDs are
+not a DOM-equality failure. This initial observation does not yet prove every
+SSR prefix or hydration-stability case. Subscription counts return to zero,
+Fragment mount/cleanup is 1/1, and no page error or stale EH frame remains.
+
+Suspension exposed a real identity requirement: repeatedly adapting one managed
+Task must return the same native Promise for the same conversion contract.
+Repeatedly adapting one native Promise also returns the same managed Task for
+that result/error contract. Recreating the Promise on each render is not an
+acceptable use(Task) implementation. Cached adapters remain weakly keyed and
+signature-specific. Native subscription cleanup functions enter through their
+declared callback adapter.
+
+The inspected React tests include `useEffectEvent-test.js`'s latest-committed-value
+and Activity cases and `ReactDOMFragmentRefs-test.js`'s callback-ref, cleanup and
+focus cases at the pinned React revision. The local fixtures adapt those
+behavioral questions; they do not run React's complete upstream test harness.
+Imperative/optimistic hooks, additional Fragment operations, streaming server
+rendering/abort, ViewTransition and the remaining stable API inventory still need
+their own generated scenarios. Earlier memo/lazy/Portal/hydration evidence is
+retained in R2-N07; this table does not multiply those earlier cases.
+
+## 4. R3-N03: official complex types through executed C# tuples
+
+At TypeScript revision `050880ce59e30b356b686bd3144efe24f875ebc8`, the experiment
+selects these concrete declaration aliases from `tests/cases/conformance/`:
+
+| Source file | Selected aliases | Count |
+| --- | --- | --- |
+| `types/conditional/conditionalTypes1.ts` | T00–T05, T10–T17, T20–T23 | 18 |
+| `types/mapped/mappedTypes1.ts` | T00–T02, T10–T13, T20–T21, T34–T36, T38, T43–T44 | 15 |
+| `types/tuple/variadicTuples1.ts` | TN1–TN7 | 7 |
+| `types/literal/templateLiteralTypes1.ts` | EN1, Loc, TS1, TL3, TCA1–TCA2, TJ1–TJ3, T20–T26, RR0–RR3 | 20 |
+
+The extractor retains the original type/interface AST dependency closures and
+adds exported alias names. It omits unrelated executable functions and upstream
+intentional assignment errors. A lineage record retains each original symbol,
+span and file hash. The five additional inputs distinguish exact optional versus
+explicit undefined, readonly tuples, nullable values and required undefined.
+They are not counted as upstream cases.
+
+The actual Checker reports no declaration errors or unresolved replacement types.
+The graph contains seventeen tuple and twenty-nine union nodes. The generated
+facade compiles on net11 with zero warnings and errors after suppressing only
+CS9113 for deliberately unread external-attribute constructor parameters. Twenty-five
+separate C# consumers accept correctly typed construction/reads/writes and reject
+wrong arity/types, readonly mutation, forbidden explicit undefined, omitted
+required slots and invalid conditional/template alternatives.
+
+This exposed and corrected a real projection defect: an optional tuple element's
+read type includes undefined, while its declared write type may exclude it.
+The extractor obtains the declared type from the actual tuple property symbol,
+then retains the separate checked indexed-read view. It does not delete the word
+undefined from a printed type. Canonical C07 TupleElement.Type denotes the
+declared element type; Optional adds undefined to the derived read view. This
+clarification needs no competing tuple schema.
+
+The generated C# tuple handle has legal-arity constructors and positional or
+labelled typed getters. Mutable tuples additionally have explicit setters, whose
+parameter is the write type; readonly tuples have no setter. A variadic rest
+constructor expands the declared native array, and a required suffix indexes from
+the actual tuple length. A rest-destructuring accessor returns a copied segment,
+not an undocumented live view. Readonly is a facade restriction, not a claim that
+the native array has been frozen.
+
+Actual generated C# executes 21 scenarios in each output variant: fixed and rest
+construction, empty rest, length-dependent suffix reads/writes, native identity,
+rest snapshot mutation, absent versus own undefined slots, optional writes,
+readonly reads, null, required undefined, managed invalid-value errors, and
+Boolean/symbol tuple-union alternatives with wrong-length/type rejection. The
+runtime adapter uses the graph, not package or scenario names. No EH frames remain.
+This finite guard does not establish complete recursive structural validation,
+overlap resolution or arbitrary open variadic-type projection.
+
+## 5. R3-N04: generated foreign reentry, errors and Promise faults
+
+One real C# source module supplies callback bodies, outer exception filters,
+finally blocks, reentry, typed catches and async state machines. Its six exact
+native bindings call native host functions and Promises. A declared research
+JavaScriptException facade retains the original thrown value without stringifying
+or truth-testing it. A managed exception crossing out and back retains identity.
+The module has nine types, twenty-eight methods and 542 imported typed nodes.
+
+The observed ordering is material. When native code swallows a callback error,
+the outer managed filter is never evaluated. With rethrow, the generated callback
+finally runs, native catch/finally runs, and only then does the outer managed
+filter run. Replacement wraps the replacement native error; repeated callback
+reentry has distinct managed activations. A throwing filter is ignored and the
+fallback catch receives the original exception. Native code never receives an
+internal DispatchToken.
+
+Seven values are tested independently for synchronous throw and Promise rejection:
+zero, undefined, null, false, native Error, an object and a symbol. Their wrappers
+retain the exact value or object identity. The async callback case crosses two
+native boundaries around an actual source await; callback and outer finally
+ordering and the original managed error identity remain intact.
+
+The adapter controls independently verify cached Task→Promise identity, native
+Promise→Task identity, distinct result/error conversion contracts, native callback
+reverse identity, completed internal await and external Promise microtask ordering.
+Four raw-rejection controls verify that zero/undefined/null/false remain faulted
+under an explicitly raw policy. Such controls are not a substitute for the
+declared production exception wrapper.
+
+Three defects were resolved before counting the pass. Promise fault state must be
+explicit, because truthiness loses zero/false reasons. Task completion must
+distinguish an omitted error argument from explicit undefined. Conversion failure
+handling must end before calling completion, so a continuation error is not
+mistaken for conversion failure and does not complete the same task twice.
+Adapter cache keys include exception policy; result type alone is insufficient.
+A native Error is not recognized as an already managed exception merely because
+the broad runtime catch predicate accepts it; preserved managed identity requires
+its actual managed descriptor.
+
+All twenty-nine checks pass in ordinary and optimized output with zero retained
+EH frames. Cancellation/AbortSignal policy, async-void, cross-realm error wrappers
+and the full lifetime/exception ABI remain separate gates. React's Promise-based
+suspension protocol must retain its own declared handling rather than being
+wrapped indiscriminately as an ordinary foreign error.
+
+## 6. Reconstructible inputs and continuing work
+
+The scratch suite names are `round3/react-compiler`, `round3/advanced`,
+`round3/types-conformance` and `round3/boundaries`. Each retains source inputs,
+exact-member binding manifests, generated module publications and result records.
+The TS suite also retains its adapted-source lineage and C# consumer diagnostics.
+Browser execution verifies bundle inputs and output hashes before launch. Source
+compilation uses the shared compile command with the declared binding manifests;
+the React region pass consumes its admitted bound-module publication, then the
+real Babel plugin and esbuild run before Chromium interaction.
+
+These increments close specific gaps in KP-I02–I05, KP-I09, KP-I10, KP-E03,
+KP-E05, KP-E06 and KP-E12. They do not change KP-I06–I08/KP-I11 export evidence,
+independent binding-package distribution, host capability or full-library coverage
+by association. The real router/state/form/component consumers in R2-N11/N14 and
+Node/resolution controls in R2-N15 remain independent earlier observations.
+
+BrowserMain, DedicatedWorker, ServiceWorker and Node require distinct ambient,
+import and runtime capability tests. Successful Int32 shared-memory queue probes
+do not authorize arbitrary shared managed references, identity, GC or .NET's full
+memory model. Additional worker and npm lifecycle increments must be recorded
+only after their actual generated execution, alongside remaining SSR/hydration
+and React Compiler proof boundaries. None of these finite results authorizes a
+product implementation commit or product acceptance.

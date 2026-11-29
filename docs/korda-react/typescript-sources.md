@@ -269,3 +269,32 @@ storage aliasing, cancellation and stream enumeration still have their own nativ
 and future compiler acceptance scopes. The generated binding and application
 adapter provenance distinguish these new executed operations from the larger
 Node declaration catalogue.
+
+## Round-three upstream declaration and React test lineage
+
+At the same TS6 commit, R3-N03 selects sixty concrete aliases from
+`tests/cases/conformance/types/conditional/conditionalTypes1.ts`,
+`types/mapped/mappedTypes1.ts`, `types/tuple/variadicTuples1.ts` and
+`types/literal/templateLiteralTypes1.ts`. It retains their type/interface
+dependency closures and original spans/hashes, adds exported aliases, and excludes
+unrelated executable functions and intentional assignment-error lines. The
+selection and independent generated C# checks are enumerated in
+[npm-round3-validation.md](npm-round3-validation.md). This is an adapted declaration
+corpus, not a run of TypeScript's complete test harness. Public tuple property
+queries preserve declared optional write types separately from indexed read types.
+
+The React Compiler source inspection additionally uses
+`compiler/packages/babel-plugin-react-compiler/src/HIR/Environment.ts` at
+`5c15c1cd3442f28044217703b5625f98c40042ee`, especially `isHookName` and its
+Hook-effect environment. R3-N01 tests a body-derived direct region and an
+always-invoked custom Hook with an explicit internal opt-out. The old forced opaque
+wrapper remains a negative; three CompileSuccess events alone would not accept
+the transform.
+
+At React `61aa00df822d0eb76d0362eb8b6fdd3527693efe`, inspected behavioral sources
+include `packages/react-reconciler/src/__tests__/useEffectEvent-test.js` (latest
+committed state and Activity interactions) and
+`packages/react-dom/src/__tests__/ReactDOMFragmentRefs-test.js` (callback refs,
+cleanup and focus). R3-N02 adapts those behavioral questions into actual generated
+C# and independent native controls. It invokes installed upstream React and does
+not claim to have executed the entire upstream harness or ported Fiber.
