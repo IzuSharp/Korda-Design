@@ -116,6 +116,99 @@ method. It also checks every reachable shared node kind and renderer rule. A
 renamed method, new overload or new upstream signature therefore cannot disappear
 from the denominator without a reviewed disposition.
 
+#### A02 integer value carriers
+
+In the 3.21.10 pin, the six overloads of each of `DSL.inline`, `DSL.val` and
+`DSL.value` taking `byte`, boxed `Byte`, `UByte`, `UShort`, `UInteger`
+or `BigInteger` preserve five SQL identities. `SQLDataType.TINYINT`,
+`TINYINTUNSIGNED`, `SMALLINTUNSIGNED`, `INTEGERUNSIGNED` and
+`DECIMAL_INTEGER` establish the operand and return types. Java primitive
+`byte` maps to CLR `sbyte`; boxed and unsigned/reference overloads accept a
+typed SQL NULL through the lifted carrier. Keep all eighteen inventory entries.
+
+| SQL ID | CLR value | Logical domain | SqlTypes member |
+| --- | --- | --- | --- |
+| int8 | sbyte | −128..127 | Int8 |
+| uint8 | byte | 0..255 | UInt8 |
+| uint16 | ushort | 0..65535 | UInt16 |
+| uint32 | uint | 0..4294967295 | UInt32 |
+| decimal-integer | System.Numerics.BigInteger | finite exact signed integers with scale zero | DecimalInteger |
+
+Include matching `Nullable`-prefixed members. These immutable BCL scalars support
+identity snapshots. The implicit A02 overload selects the exact SQL ID and
+declared nullability, and preserves the original closed type through capture,
+literals, field metadata, generated bind sites and readers. Ordinary values
+allocate a slot and replay its frozen contents. Explicit structural literals use
+the canonical signed Int64 or unsigned UInt64 payload for the four small
+carriers; the containing descriptor distinguishes their SQL identities. For
+`TypedLiteral.BigIntegerValue(BigInteger Value)`, use tag 16, a UInt32
+little-endian byte length and the shortest little-endian two's-complement
+representation (zero is one 00 byte). Preserve the existing tags 0–15. The A02
+decimal-integer descriptor is unfaceted; a fractional result, nonfinite numeric
+or out-of-range physical value produces a checked conversion failure.
+
+| Profile | Four fixed-width input and output representations | Decimal-integer input and output |
+| --- | --- | --- |
+| PostgreSQL 18 | use int2 for int8/uint8, int4 for uint16 and int8 for uint32, with checked narrowing on read | Unconstrained NUMERIC with integral value, up to 131072 decimal digits to the left of the decimal point. Do not issue an explicit precision modifier for that maximum. |
+| MySQL 8.4 and MariaDB 11.8 | use exact signed TINYINT and unsigned TINYINT, SMALLINT, INT respectively, preserving signedness in provider metadata | DECIMAL(65,0) with an explicit exact transport. Reject magnitudes with more than 65 decimal digits before provider conversion. |
+| SQLite 3.45 | use the INTEGER storage class with checked narrowing | Preserve only the exact signed Int64 INTEGER subset. Reject values outside that range before binding or writing a structural literal. Reject REAL and TEXT on read. |
+
+An explicit lossless text adapter for a NUMERIC wire type can parse/format
+invariant decimal digits using `BigInteger`, with scale/integrality, wire range,
+result type and SQL cast checked. Do not pass a wide value through CLR
+`decimal`, floating point, general string inference or driver coercion.
+Physical representations are implementation details of explicitly registered
+per-profile codecs. The SQL ID, checked conversion ID, profile and profile
+version remain visible to preflight and generated command/result binding.
+A SQL cast or arithmetic operation requiring a different domain needs its own
+reviewed rule. This A02 contract confers no implicit cross-width arithmetic,
+generic raw-SQL inference or DECIMAL support outside the stated range.
+
+A declared column or parameter can carry its exact narrow protocol type. An
+expression result can be wider. MySQL may report LONGLONG and MariaDB LONG for
+`SELECT CAST(255 AS UNSIGNED), -128`. The exact closed reader for small
+integers accepts signed/unsigned TINY, SHORT, INT24, LONG and LONGLONG integral
+wire values in their actual signedness on both engines, then uses a checked
+range test for the logical destination. PostgreSQL projections use an explicit
+smallint/integer/bigint cast to the lossless storage width above when literal
+or NULL inference would otherwise be ambiguous. PostgreSQL admits int2/int4/int8
+integral results with checked narrowing, and SQLite inspects INTEGER storage
+after the NULL check. For decimal-integer also admit exact integral wires
+under the same checked rules; admit the profile's native exact decimal path
+only for PostgreSQL and MySQL/MariaDB. Fractional or floating wires and unsigned
+values beyond a signed target fail before a CLR value is returned. Exercise a
+parameter, projected structural value, typed NULL, wider accepted wire, negative
+unsigned target and positive overflow for each logical carrier and profile.
+
+BigInteger is not a CLR compile-time constant. The strict compiler recognizes
+only the exact BCL `new BigInteger(int|uint|long|ulong)` constructor symbols
+with an integral constant operand, and the explicit method
+`BigInteger.Parse(string, NumberStyles, IFormatProvider)` with a constant
+string matching `[+-]?[0-9]+`, the exact constant
+`NumberStyles.AllowLeadingSign` and the static
+`CultureInfo.InvariantCulture` property. Evaluate these closed recipes with
+bounded, checked compiler data and emit canonical tag 16 for the resulting
+integer; equivalent signed/leading-zero text yields identical bytes. Use the
+existing compiler resource limit with an explicit diagnostic when exceeded.
+Accept typed nullable NULL, emitting the ordinary NULL tag and its exact
+descriptor. Reject dynamic Parse, a local/captured BigInteger, arbitrary
+constructor or conversion and invalid digit sequences as strict structural
+inputs. Do not invoke user code or inline a bound value. Runtime `Literal`
+with a supplied BigInteger still represents an explicitly requested structural
+literal; `Value` accepts a computed BigInteger as a normal frozen slot. The
+compiler/Native parity corpus includes positive and negative values above 96
+bits via the constant digit recipe, constructor endpoints, invalid digits,
+dynamic text/local strict rejection and ordinary bound capture/replay.
+
+Tests exercise typed and nullable inference, width/sign-sensitive fingerprints,
+−128/127, 255, 65535, 4294967295, negative and positive multi-byte BigInteger
+sign-extension boundaries, values larger than 96 bits, each wire range boundary
+and its immediate neighbors, checked result narrowing and rejection before
+connection acquisition. Native and generated binds/results must agree; static
+method binding alone does not establish driver coverage.
+
+Vendor specifications for the physical ranges are [PostgreSQL numeric types](https://www.postgresql.org/docs/18/datatype-numeric.html), [MySQL integers](https://dev.mysql.com/doc/refman/8.4/en/integer-types.html), [MySQL DECIMAL characteristics](https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html), [MariaDB DECIMAL](https://mariadb.com/docs/server/reference/data-types/numeric-data-types/decimal) and [SQLite storage classes](https://sqlite.org/datatype3.html).
+
 #### E05 time with an explicit UTC offset
 
 The four pinned DSL declarations for `currentOffsetTime()` and `offsetTime`
