@@ -1,6 +1,6 @@
 # C# JavaScript Target Profile
 
-Status: proposed design, version 0.1.0. This document defines contract JS-C01;
+Status: proposed design, round-two candidate version 0.2.0. This document defines contract JS-C01;
 JS-C02 and JS-C05 are specified in [compiler-frontend.md](compiler-frontend.md)
 and [runtime-semantics.md](runtime-semantics.md). It describes the required product,
 not a claim that the research prototype already implements it.
@@ -59,22 +59,23 @@ semantic model or upstream compiler test without promoting the whole row to
 
 ## Target descriptor
 
-The proposed serializable `TargetProfile` record belongs to
-`src/JavaScript/Korda.JavaScript.Contracts/Profiles/TargetProfile.cs` and contains:
+The complete serializable `TargetProfileDefinition` and `ITargetProfileResolver` declarations are maintained with [the public core contracts](public-contracts-core.md). The descriptor belongs to
+`src/JavaScript/Korda.JavaScript.Contracts/Profiles/TargetProfileContracts.cs` and contains:
 
 | Field | Required meaning |
 | --- | --- |
-| `ProfileId`, `Version` | Stable identifier `korda-js-managed-11`, initial semantic version `0.1.0`; incompatible ABI changes require a new major profile |
+| `Id`, `Version` | Stable identifier `korda-js-managed-11`, round-two candidate semantic version `0.2.0`; incompatible ABI changes require a new major profile |
 | `LanguageVersion`, `ReferencePack` | C# `15.0`, exact .NET 11 reference-pack identity and hash; preview opt-in is a different recorded profile |
 | `FrontendPackage` | Exact Roslyn package version and package hash, independently from the SDK compiler version |
-| `EcmaTarget`, `ModuleKind` | Declared emitted-language floor; canonical linked modules are ESM, with explicit alternate packaging handled by the backend |
-| `NativeIntegerWidth` | 64-bit `nint`/`nuint` for this profile; this is a managed numeric choice, not the address width of JavaScript objects |
+| `EcmaVersion`, `DefaultModuleFormat` | Declared emitted-language floor; canonical linked modules are ESM, with explicit alternate packaging handled by the backend |
+| `Numerics.NativeIntegerWidth` | 64-bit `nint`/`nuint` for this profile; this is a managed numeric choice, not the address width of JavaScript objects |
 | `HostCapabilities` | Explicit flags for DOM, Node APIs, worker messaging, shared-memory atomics, filesystem, network and optional native adapters |
-| `LibraryManifest`, `InteropAbi` | Version/hash of exact supported members and the import/export boundary schema |
-| `GlobalizationData`, `TimeZoneData` | Dataset/version or explicitly invariant mode; no silent host-dependent substitution |
-| `ReflectionPolicy` | Metadata root/preservation policy and unresolved-reflection diagnostics |
-| `DynamicCodePolicy` | Portable-code loader scopes, retained/extensible members, synchronous prepared registry and allowed explicit async preparation; ordinary code does not require an interpreter |
-| `OptimizationPolicy` | Checked arithmetic preservation, metadata retention, debug fidelity and legal representation specializations |
+| `LibraryManifest`, `RuntimeAbi`, `InteropAbiVersion`, `InteropAbi` | Exact supported-member content and runtime/import/export boundary versions and hashes |
+| `Globalization` | Unicode/culture/time-zone dataset versions and hashes, or explicitly invariant mode; no silent host-dependent substitution |
+| `Reflection` | Metadata root/preservation policy and unresolved-reflection diagnostics |
+| `DynamicCode` | Portable-code loader scopes, retained/extensible members, synchronous prepared registry and allowed explicit async preparation; ordinary code does not require an interpreter |
+| `Optimization` | Checked arithmetic preservation, metadata retention, debug fidelity and legal representation specializations |
+| `ToolHost`, `Memory`, `SemanticContent` | Linux host/runtime identity, arena/byte-order/lifetime rules and the semantic descriptor's content hash |
 
 The backend owns the precise ECMA floor in `compiler-ir.md` and its backend design;
 this profile requires native BigInt or an equally exact explicit fallback.
@@ -227,3 +228,37 @@ Changes to numeric width, value representation visible through interop, exceptio
 mapping, library semantics or metadata preservation are profile changes with
 migration tests. Optimizations that preserve all observed contracts can evolve
 without exposing new component authoring APIs.
+
+## Round-two compilation and semantic policy refinement
+
+The selected source route uses public Roslyn binding and pre-Emit semantic plans,
+then official Emit synthesis and the verified static-IL importer. Ordinary output
+remains JavaScript. Direct operation imports are targeted alternatives, not an
+obligation to duplicate Roslyn's complete closure/record/state-machine synthesis.
+[The frontend decision](compiler-frontend.md) records evidence and remaining gates.
+
+An admitted compilation resolves the profile from both a stable ID and its
+required semantic-content hash. The resolver's optional expectedContent supports
+discovery; it does not allow an already frozen compilation to omit that identity.
+Native width, conversion tables, BCL reduction shape, globalization data, runtime
+and interop ABIs, dynamic load scopes and optimization rules are explicit data.
+A bare ID is not authority to read mutable ambient defaults. Only Linux tool-host
+configurations are in this research scope. Current runtime-differential evidence
+is Linux x64; declaring a second architecture does not assert it has been tested.
+
+
+The independently executed canonical seam is R2-L16: source/PE ownership, exact
+closed references, typed locations, loops, filters/finally and synthesized async
+state survive into the actual C03 declaration assembly and an independent consumer.
+Its resolver catalog is part of the content-bound module closure. The current
+research runtime cannot represent two colliding flat textual keys from different
+modules; the adapter rejects that condition. This is a bounded implementation gap,
+not an unsupported C# feature or a replacement for the target's full module identity.
+
+Generated R2-L12–L15 add named dispatch/delegate, reflection/expression, dynamic
+binder and string-overload evidence. Full reflection metadata/constraints, dynamic
+operator and inference families, expression capture/loop/EH support, bounded dynamic
+rule caching and the remaining 193+24 language obligations remain in scope. Library
+algorithm counts, source input counts and canonical node counts do not imply a
+higher completed feature count. Imports/exports remain independently verified in
+JS-C06/07/08; none of these internal-language results automatically accepts them.

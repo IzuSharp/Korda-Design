@@ -1,6 +1,6 @@
 # Korda native JavaScript architecture
 
-Status: research-backed proposed architecture, contracts 0.1.0, Korda-React-01.
+Status: research-backed proposed architecture, candidate contracts 0.2.0, Korda-React-01.
 This study selects and tests mechanisms; it does not claim a production compiler
 or authorize product implementation. The independent [contract index](contracts.md)
 is the normative cross-module map.
@@ -19,6 +19,10 @@ The [Target Profile](csharp-target-profile.md) separates internal language,
 standard library, JS import and JS/TS export. Implementing a React component does
 not accept any of those entire axes.
 
+The shared public declarations live in one pure Korda.JavaScript.Contracts
+assembly, with distinct namespace/file ownership and no provider dependencies.
+[public-contracts.md](public-contracts.md) defines its complete compilation units.
+
 The output is ordinary JavaScript with declarations and source maps. Normal
 compiled code does not run in a CLR, managed Wasm runtime or mandatory interpreter.
 Specific dynamic-code APIs may link a separately validated portable-IL interpreter
@@ -28,8 +32,10 @@ under CSP. This is a scoped capability and does not replace static compilation.
 
 ```mermaid
 flowchart TD
-  C["C# source and generators"] --> R["Roslyn semantic adapter"]
-  R --> I["Owned typed IR"]
+  C["C# source and generators"] --> R["Public Roslyn binding and source plans"]
+  R --> P["Roslyn Emit, PE and portable PDB"]
+  P --> V["Verified static IL import"]
+  V --> I["Owned canonical region IR"]
   I --> L["C# semantic passes and linking"]
   L --> A["Owned JS AST and public ABI"]
   A --> B["Mature printer adapter"]
@@ -46,11 +52,26 @@ compilation. It is not a cyclic source-generator fixed point. JS-C12 defines
 pre-generated bindings, contract build/extraction, context/client generation and
 the final frozen input snapshot.
 
-Roslyn owns C# overload/type/accessibility/nullable/escape decisions. Its public
-operations plus semantic information are the selected adapter seam; targeted
-syntax+semantic adapters cover verified public-operation gaps. Selected internal
-lowering/synthesis algorithms are ported when needed. The core owns its types and
-passes and never exposes Roslyn internal objects.
+Roslyn owns C# overload/type/accessibility/nullable/escape decisions. The selected
+main route is hybrid: capture source/native/React semantic plans through public
+binding/operations, reuse official Roslyn.Emit synthesis, then verify and import
+static IL into the owned canonical region model. Binary-only assemblies share the
+same verified import. Direct public-operation adaptation remains a targeted entry
+for analysis and transformations; it is not a requirement to reimplement every
+Roslyn synthesized closure, record and async body a second time.
+
+Durable exact symbol/call-site identities bind pre-Emit plans to their consumers;
+PDB spans alone are not a semantic join. Complete signatures, modifiers,
+accessibility, MethodImpl associations, raw literal/RVA data and EH clauses survive
+import. Release Emit does not authorize loss of remaining managed semantics.
+The broad experimental compiler has a bounded typed-CFG importer. R2-L16 separately
+materializes the actual public canonical region records, verifies them in an
+independent compiled consumer and emits static JavaScript from that verified
+module-plus-resolver closure. Its loop/ref/filter/finally/async corpus closes that
+bounded seam; complete IL/canonical verification and general module loading remain
+implementation gates. The core owns its types and passes and exposes no Roslyn
+private/provider objects. Detailed source and experiment boundaries are in
+language-implementation and JS-C02.
 
 Kotlin contributes verified architecture, algorithms and fixtures: typed IR,
 ordered passes, semantic artifacts, graph reachability and incremental dependency
@@ -84,7 +105,9 @@ evidence for synchronously completed C# await. A native outer catch is insuffici
 evidence for exception filters before finally. The actual local experiments
 include counterexamples to these tempting simplifications.
 
-Ordinary structured code remains structured JavaScript. The compiler does not
+The production goal is to retain ordinary structured control as JavaScript. The
+current experimental backend proves selected acyclic and single-entry loop
+rewrites under a code-size gate; other valid regions retain the local fallback. The compiler does not
 force every method into a dispatcher or every value into a wrapper. A dispatcher,
 identity wrapper, metadata record or helper is used when its semantics require it,
 then optimized only under a verified proof.

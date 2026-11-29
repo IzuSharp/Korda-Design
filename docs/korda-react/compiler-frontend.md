@@ -1,6 +1,6 @@
 # Roslyn frontend and semantic adaptation
 
-Status: proposed design, version 0.1.0; contract JS-C02. The canonical IR schema,
+Status: proposed design, round-two candidate version 0.2.0; contract JS-C02. The canonical IR schema,
 pass constraints and persistence rules are owned by
 [compiler-ir.md](compiler-ir.md), contract JS-C03. This document defines how
 correctly bound C# reaches that schema. Source identifiers DS-01 through DS-14,
@@ -8,28 +8,39 @@ DS-19 through DS-25 refer to [dotnet-sources.md](dotnet-sources.md).
 
 ## Decision
 
-Use the public Roslyn 5.12.0 package API for source projects: `CSharpCompilation`,
-`SemanticModel`, symbols, `IOperation`, semantic pattern information and CFG.
-Keep the dependency entirely inside `Korda.JavaScript.Frontend.Roslyn`.
-Selectively port semantic lowering and synthesized-member algorithms where the
-public representation is intentionally higher-level than executable code. Emit
-Korda's own typed semantic IR, then apply independent semantic lowering before
-JavaScript AST emission. No raw C# syntax, Roslyn internal object or string of
-JavaScript is an accepted shortcut around that boundary.
+Use a hybrid source pipeline as the selected round-two main route. Public Roslyn
+5.12.0 APIs bind source, run diagnostics and capture source-only semantic plans.
+Official `CSharpCompilation.Emit` supplies executable synthesis for constructors,
+records, unions, closures, iterators and async bodies. JS-STATIC-IL-IMPORT decodes
+and verifies those real bodies before converting them to the canonical owned
+region IR. The ordinary backend emits JavaScript; no runtime IL interpreter or
+CLR is introduced into ordinary output.
 
-This route has actual source-to-IR-to-JS evidence: twenty methods and 6,225
-.NET-oracle cases pass for the pinned NuGet package, including both conservative
-helpers and specialized native emission. It does not establish complete operation
-coverage. Details and remaining gaps are explicit in SV-02/SV-03 of
-[semantic-validation.md](semantic-validation.md).
+Source plans must survive Emit when IL alone would erase an observable target
+contract: native argument presence, native property/React plans, attributes and
+custom modifiers, source-generator provenance and original debug origins. Public
+IOperation remains the authority for those facts and for targeted direct imports
+or analyses. It is not a second mandatory reimplementation of every C# synthesis
+algorithm. Binary-only managed packages reuse the static importer after exact
+symbol/library/host closure admission.
+
+The original twenty-method public-operation prototype and its 6,225 numerical
+cases remain separately attributed SV-02/03 evidence. The broader generated
+records, generic dispatch, closure, ref, iterator and async evidence follows the
+hybrid Emit/static-import route recorded in
+[language-implementation.md](language-implementation.md) and
+[language-validation-round2.md](language-validation-round2.md). R2-L16 now independently materializes, verifies and executes the public canonical
+region IR for its stated loop/ref/filter/finally/async corpus. Complete IL/canonical
+verification and the remaining dynamic behavior remain acceptance gates; the
+broader typed experimental CFG is not automatically canonical evidence.
 
 ## Candidate comparison
 
 | Candidate | What it contributes | Cost or fidelity risk | Decision and acceptance trigger |
 | --- | --- | --- | --- |
-| Public Roslyn semantic API + owned IR | Stable binding surface, source diagnostics, exact chosen symbols, analyzer/generator ecosystem, source origins | Implicit/synthesized bodies need recipes; pattern/collection/async lowering remains Korda work | Selected primary frontend; inventory every accepted body/operation/synthesis shape and fail with a source diagnostic when an adapter is missing |
+| Public Roslyn semantic API + owned IR | Stable binding surface, source diagnostics, exact chosen symbols, analyzer/generator ecosystem, source origins | The operation projection is not the complete executable compiler; independent full pattern/collection/async synthesis would duplicate Roslyn and needs explicit justification | Selected binding/source-plan boundary and targeted direct-import route; preserve pre-Emit facts and fail when a required plan cannot be retained |
 | Roslyn internal BoundTree + new backend inside a source fork | Rich decision DAG, existing lowering inputs and compiler internals | Private APIs, pervasive CLR assumptions, coordinated upstream merges and larger dependency surface | Source reference and narrowly isolated port source; not the default dependency. Escalate a concrete public-API gap with a minimal reproducer before expanding the source fork boundary |
-| Lower Roslyn all the way to IL, then translate IL | Normalized executable instructions and binary-only package support | Loses convenient source-level Props/interop shape, introduces CLR metadata/verification/stack analysis and reflection/exception model work; does not remove runtime fidelity work | Selected secondary portable-IL lane, owned by JS-PORTABLE-IL, rather than the primary source frontend. Same BoundModule, explicit assembly/member closure and loader scope; SV-10 proves a bounded Emit-stream mechanism, not full PE support |
+| Lower Roslyn all the way to IL, then translate IL | Normalized executable instructions and binary-only package support | Loses convenient source-level Props/interop shape, introduces CLR metadata/verification/stack analysis and reflection/exception model work; does not remove runtime fidelity work | Selected executable-body route after Roslyn source binding/Emit, owned by JS-STATIC-IL-IMPORT; also shared by binary admission and JS-PORTABLE-IL. Same canonical BoundModule, exact closure, source sidecars and loader scope; round-two PE evidence remains bounded |
 | Expression trees as the whole compiler frontend | Familiar typed expressions and mature visitor patterns | C# expression trees are an explicitly restricted language projection; arbitrary method bodies, ref/async/iterator/unsafe/statement constructs are not represented by lambda conversion | Use as a supported library representation/provider API, not as the language frontend |
 | Syntax-only transpilation | Small parser-to-output prototype | Cannot reliably redo overload resolution, implicit conversions, checked operators, extension selection or escape rules | Rejected as a product architecture. Syntax is supplementary provenance and annotation input after semantic binding |
 | EF Core / Razor / Native AOT as a ready-made JS compiler | Mature staging, diagnostics, source mapping, reachability and metadata techniques | Their targets and runtime contracts are SQL, generated C#, or native machine code | Reuse the specific algorithms in DS-19 through DS-25; no claim that one of these is already a C# JavaScript backend |
@@ -39,8 +50,10 @@ tests. The fallback sequence is: recover the necessary public symbol/semantic
 information; add a documented syntax-plus-semantic adapter; port the narrow
 algorithm into an isolated frontend component; only then consider a versioned
 internal bridge. This is a maintenance rule, not an excuse to abandon a stable
-language feature. The C# 15 union recipe already demonstrates why synthesis is a
-normal responsibility rather than a fatal public-API limitation.
+language feature. C# 15 union synthesis demonstrates why the official Emit route is valuable: the
+public projection can be incomplete while the same compiler emits the real body.
+A targeted direct-import recipe requires its own parity evidence and is optional
+when the selected Emit/static-import route preserves the required semantics.
 
 ## Build input and phases
 
@@ -54,10 +67,10 @@ second copy with different options.
 
 | Phase | Input and output | Required invariant |
 | --- | --- | --- |
-| Resolve | Project/build evaluation -> `CompilationInput` | Paths are canonical, reference identities/hashes and generator inputs are recorded; no ambient framework probing after the build snapshot |
+| Resolve | Project/build evaluation -> `FrontendRequest` | Paths are canonical, reference identities/hashes and generator inputs are recorded; no ambient framework probing after the build snapshot |
 | Bind | `CSharpCompilation` with C# 15 -> diagnostics + semantic models | Any Roslyn error stops emission; warning policy follows the project. Nullable/escape diagnostics retain original code and source span |
 | Declare | Bound namespaces/types/members -> symbol index, type/member recipes | Include implicit constructors, accessors, record/union members, delegate members and extension containers; no assumption that every symbol has syntax |
-| Adapt bodies | Method/constructor/accessor/initializer operations + semantic pattern data -> `BoundModule` | Exact calls, conversions, type arguments, evaluation order, locations, arithmetic modes, effects and origins are explicit |
+| Preserve and import | Bound source plans + emitted PE/PDB -> decoded verified IL -> canonical `BoundModule` | Native presence and original origins remain sidecars; exact calls, substitutions, locations, arithmetic and EH survive import |
 | Validate | `BoundModule` + profile/library manifest -> validated module | Every reachable member resolves; every operation and synthesized recipe is handled; open gaps produce deterministic diagnostics |
 | Lower | Validated semantic module -> normalized `BoundModule` with lowered capability set | JS-C03 owns the single IR schema and pass order; residual high-level constructs cannot reach JS AST emission |
 | Persist | Public shape + semantic body hashes + dependencies -> semantic module/cache entry | The format is versioned and independent of Roslyn object layout |
@@ -70,27 +83,15 @@ for invalidating overload-dependent clients.
 
 ## API seam and ownership
 
-The following names are the frontend-facing service contract; detailed IR node
-definitions remain solely in `compiler-ir.md`.
+The complete frontend/IL service declarations in
+[public-contracts-core.md](public-contracts-core.md) are authoritative. They use
+FrontendRequest, CompilationSettings, SourceInput, ReferenceInput, FrontendResult,
+StaticIlRequest and IStaticIlVerifier; this document does not maintain a second
+partial interface snippet. The pure assembly is Korda.JavaScript.Contracts,
+with domain namespaces and one owner for each declaration file.
 
-```csharp
-public interface ISourceFrontend
-{
-    ValueTask<FrontendResult> CompileAsync(
-        CompilationInput input,
-        TargetProfile profile,
-        CancellationToken cancellationToken);
-}
-
-public sealed record FrontendResult(
-    BoundModule? Module,
-    ImmutableArray<CompilerDiagnostic> Diagnostics,
-    DependencySummary Dependencies,
-    FrontendProvenance Provenance);
-```
-
-`CompilationInput` carries source/reference/build snapshots, not a Roslyn
-`Compilation`. `BoundModule` carries `AssemblyId`, type and method definitions,
+`FrontendRequest` carries source/reference/build snapshots, not a Roslyn
+`Compilation`. `BoundModule` carries `ModuleIdentity`, type and method definitions,
 origin table and semantic dependencies. `TypeId` and `MethodId` are interned IDs
 inside a module; a cross-module reference combines assembly identity with the
 canonical symbol key. Nullable annotations and tuple names remain available for
@@ -108,6 +109,15 @@ artifact-revision and validation facts; a private implementation edit must not
 rename all types or methods. If two conflicting binaries claim the same full
 identity in one scope, resolution must choose the declared reference or diagnose
 the conflict, not silently invent a new managed type identity from their hashes.
+
+Pre-Emit source plans cannot borrow these module-local imported IDs. C02 uses
+SourceTypeReference/SourceMethodReference with full stable symbolic ownership;
+SourceSemanticPlans owns ModuleIdentity, source files and its origin table. The
+importer records an explicit SourceTypeImport mapping and SourcePlanConsumption
+against a real PlanOwner/node. Omitted default arguments have a null source ordinal;
+expanded params items may share a parameter ordinal. Durable attributed carriers
+bind exact call occurrences to emitted uses. PDB positions supply debug origins,
+not heuristic matching for erased argument-presence semantics.
 
 Only `Frontend.Roslyn` stores `ISymbol`, `IOperation` or `SemanticModel`. Compiler
 core, runtime contracts, linker and emitter cannot reference CodeAnalysis. Public
@@ -172,14 +182,20 @@ This supplements the public frontend without importing Roslyn private BoundNode
 types into the compiler core. A new projection change invalidates the adapter
 version and its tests during package upgrades.
 
-## Synthesis recipes
+## Official synthesis and import obligations
 
-Some correctly bound members have no ordinary source body. The declaration
-adapter emits a versioned `SynthesisRecipe` which is later expanded to ordinary
-semantic IR. Each recipe records its source algorithm/version and has .NET-oracle
-tests. It is not an opaque JS string in the frontend.
+Some correctly bound members have no ordinary source body. The main source route
+uses official Roslyn Emit to obtain their actual executable bodies and metadata;
+JS-STATIC-IL-IMPORT verifies and freezes those bodies into the same canonical IR.
+The table records semantic obligations to preserve, not a requirement to reproduce
+all those synthesis algorithms in a second frontend. JS-DECLARATIONS joins emitted
+implicit members to stable source/metadata identities. JS-CLOSURES-DELEGATES,
+JS-ASYNC and JS-ITERATORS consume actual synthesized state and implement the owned
+runtime/lowering contracts. Any targeted SourceOperations recipe is versioned and
+must separately pass the same oracle corpus; it never replaces an unknown body
+with opaque JS text.
 
-| Recipe | Required behavior and source | Acceptance examples |
+| Imported synthesized family | Required behavior and source | Acceptance examples |
 | --- | --- | --- |
 | Constructors and initializers | Base/this chain, instance/static field order, primary-constructor captures; DS-07 | Named arguments with side effects; field initializer calls and base construction; static initialization failure |
 | Auto/field-backed properties and events | Correct backing field, accessors, init/required binding, multicast add/remove; language feature specs + Roslyn symbols | Setter ordering, field-target attributes, explicit event accessors, partial definitions |
@@ -262,3 +278,24 @@ synthetic members expanded; nullability/ref/checked/generic/source information
 retained; deterministic diagnostics for negative inputs; source-generator output
 included; and differential integration through the real backend. Arithmetic-only
 success is useful entry evidence and is explicitly insufficient for acceptance.
+
+## Canonical boundary evidence and acceptance ordering
+
+R2-L16's independent compiled verifier checks actual C03 nodes and consumes a
+content-bound exact-member catalog. The proof includes canonical bytes, catalog
+bytes and the contract assembly. Source/reference metadata determines every
+symbol owner. The downstream consumer compares the full ModuleIdentity/SymbolKey
+plus closed type/method arguments and rejects the experiment's flat-key runtime
+collisions. It does not reread the original IL body. Its 18 source inputs, controlled
+suspension observations and 15 boundary negatives are recorded in
+[the round-two ledger](language-validation-round2.md#12-r2-l16-executable-canonical-region-boundary).
+This accepts the bounded seam without accepting arbitrary binary packages.
+
+Task acceptance follows IR → DECLARATIONS → STATIC-IL-IMPORT → FRONTEND.
+Declarations directly consumes real pinned Roslyn compilation/PE fixtures and
+normalizes their source/emitted metadata independently of frontend orchestration.
+The static importer consumes that actual symbol service. Frontend acceptance then
+requires the real importer to consume its source carriers and emitted synthesis;
+this avoids both a dependency cycle and postponing marker consumption to an
+unrelated integration gate. Runtime/type, closure, memory, task, reflection,
+expression and dynamic-binder tasks own separate algorithms and write scopes.

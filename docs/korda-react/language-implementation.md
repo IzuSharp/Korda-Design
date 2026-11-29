@@ -58,11 +58,13 @@ maps its handles as follows:
 | Catch/filter/finally/fault clauses | Owned exception regions and ordered handlers, with dynamic invocation identity |
 | Synthesized closure/state-machine field and body | Ordinary type, field and method definitions with compiler-generated provenance |
 
-The current experimental importer has typed stack inputs and per-node before/after
-types; it does not yet serialize every canonical record above. The declaration
-assembly in [public-contracts.md](public-contracts.md) is the product boundary.
-A conversion test must validate the transport-to-canonical freeze mapping before
-this experiment can be called a full implementation of that contract.
+The broad experimental compiler retains typed stack inputs and per-node before/after
+types. R2-L16 separately executes a real transport-to-canonical adapter, the actual
+compiled C03 declaration assembly, an independent verifier and a C03-only consumer
+for the named loop/ref/filter/finally/async corpus. Section 13 fixes that algorithm
+and its limits. It is not full coverage of every record in this table. The
+declaration assembly in [public-contracts.md](public-contracts.md) is the product
+boundary; broad typed-CFG success is never substituted for canonical verification.
 
 ### Decoder and verifier contract
 
@@ -125,7 +127,9 @@ RuntimeMemberImplementation Resolve(
     ImmutableArray<TypeId> methodArguments);
 ```
 
-The invocation receives receiver, already ordered arguments, generic context and
+This is algorithm notation, not another public declaration; RuntimeContracts.cs
+in the complete core contract is authoritative. The invocation receives receiver,
+already ordered arguments, generic context and
 call-site origin. A managed helper participates in managed exception search.
 A foreign call/entry uses JS-C06's barrier and value conversions. Explicit bindings
 can replace a generated facade's .NET reference body; provenance names every
@@ -304,7 +308,10 @@ operation trees, stack states and origins remain sidecars. Each compilation writ
 to its own staging directory; publication is marked complete only after all
 artifacts and provenance are present. A failed attempt marks the output invalid
 and retains its stage for diagnosis; an older generated file cannot establish
-success. Provenance hashes source, compiler implementation, binding manifests and
+success. The runner now verifies the publication/provenance/run ID and every
+claimed artifact plus transitive runtime/provider hash before starting either
+oracle or JS execution. Incomplete, altered or stale runs fail with the explicit
+KJSVALIDATION0001–0004 boundary errors. Provenance hashes source, compiler implementation, binding manifests and
 the statically discoverable local module import/require closure. Provider AST
 BigInt payloads are tagged and source maps are separate from syntax dumps.
 
@@ -333,13 +340,142 @@ implemented adapters and deterministic diagnostics until tested. The interop led
 owns the actual positive and negative results; merely implementing the rewriter
 is not an accepted C06 semantic result.
 
-## 12. Current implementation work still open
+The complete C02 carrier contract uses SourceTypeReference and
+SourceMethodReference with stable SymbolReference ownership, not pre-Emit local
+TypeIds. SourceSemanticPlans owns its ModuleIdentity, source files and origin table;
+SourcePlanConsumption records the imported PlanOwner/node plus explicit source-type
+to imported-TypeId mappings. A defaulted argument has SourceOrdinal=null, because
+it has no source evaluation. Expanded items can share a ParameterOrdinal. Carrier
+identity, payload/source hashes and every consumed use are checked without PDB
+position matching. R2-N10 in the interop ledger has 11 generated presence scenarios
+and 13 original-versus-rewritten .NET oracle requests; these are separate from
+this language ledger's scenario total.
 
-The next increments must expand remaining compile-time and runtime language rows,
-full layouts and suspension safety, custom builders/context, dynamic/expressions/
-reflection, cross-module identity and canonical IR freezing.
-The present Babel map still needs verification against actual C# spans; a printer
-map for internal generated text is not C# debugging evidence. The new body-root and structuring probes cover only the stated algorithms;
+## 12. Exact dispatch and managed dynamic libraries
+
+Closed interface matching compares the interface definition plus all constructed
+arguments before selecting its MethodImplementation. Selecting a generic override
+also supplies that declaring type's substituted context; method arguments remain
+separate. `ldvirtftn` resolves the target when the delegate is created. Delegate
+identity contains nominal delegate type, target identity, actual method and both
+closed contexts. Combine requires matching nominal types; Remove searches for the
+last equal invocation subsequence and returns the original object if none matches.
+The mature source is [Delegate.CoreCLR.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/Delegate.CoreCLR.cs),
+Equals/CombineImpl/RemoveImpl, DS-36. Actual generated field-event accessors retain
+their CompareExchange<T> loop; the tested helper supplies single-agent reference
+comparison, not a claim about shared worker objects.
+
+Reflection lookup uses retained managed metadata and BindingFlags/signature rules.
+An invocation allocates typed argument storage, converts/unboxes arguments,
+provides managed locations for ref/out and calls the exact generated target. Its
+own managed exception scope catches target failures and produces
+TargetInvocationException; the wrapper's caller filter must not run prematurely.
+Copy-back occurs on the successful invocation path, following
+[MethodBaseInvoker.CheckArguments/CopyBack](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Reflection/MethodBaseInvoker.cs),
+DS-35. That algorithm is a C05 library adapter; it does not require CLR handles.
+
+Expression factories produce typed nodes with parameter identity, variable cells,
+operator/conversion kinds and exact MethodReferences. The tested interpreter uses
+these typed nodes, managed arithmetic/locations and the same call/exception ABI,
+without eval or Function. The source model is Runtime
+[LightCompiler](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Interpreter/LightCompiler.cs),
+DS-33. General capture/loop/try/ref families remain task work; the bounded library
+interpreter is not the ordinary language backend.
+
+Actual Roslyn dynamic call sites retain Binder operation/context/name, argument
+flags, named positions and expected return type. The rule builder chooses among
+managed metadata candidates using compile-time argument type when its flag requires
+it, otherwise the runtime managed type. Guards distinguish closed managed types;
+checked arithmetic and explicit conversion use the semantic helpers. Named operand
+effects occur in the generated caller before formal reordering. DS-21's
+[RuntimeBinder](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/RuntimeBinder.cs)
+and CSharpArgumentInfo supply the rules. The current research Map has no eviction
+bound and implements only the recorded shapes. JS-DYNAMIC-BINDER must finish
+bounded rule caches, inference/ref-out/custom operators and the complete binder
+surface; unknown shapes never become unchecked JS member access.
+
+## 13. Executed canonical freeze algorithm and resolver closure
+
+R2-L16 uses the existing compiled C03 types, without adding an alternate IR model.
+The provider materializes actual BoundModule records. A separately compiled .NET
+verifier reads them; an independent static JS emitter consumes their verified
+region tree. The original IL opcodes and typed CFG bodies are absent from that
+consumer's input. This establishes the tested canonical seam and requires no C03
+declaration change.
+
+The reproducible import algorithm is:
+
+1. Read actual PE/reference ownership for types and members. Intern semantic types
+   with primitive widths, defined symbol/module ownership, generic arguments and
+   reference shapes. Preserve exact closed method references. Source and binary
+   origins stay associated with each emitted operation. An unresolved type-parameter
+   owner is rejected rather than invented from a bare !0 spelling.
+2. Give every CFG leader a canonical BlockId. Allocate a typed merge local for each
+   incoming stack position and place ordered Store operations on each predecessor
+   edge. Handler/filter entry exception locals are explicit. Argument and local
+   addresses become locations; indirect accesses become Load/Store. No stack opcode
+   reaches the consumer.
+3. Build nested EH intervals. Group ordered clauses sharing one protected range;
+   determine nesting inside protected, filter, catch and cleanup arms. Materialize
+   TryStatement/ExceptionRegion and separate catch/filter/finally/fault bodies.
+   A filter's endfilter integer truth is normalized to a Boolean expression and
+   named by FilterPlan.BooleanResult. It never becomes method Return.
+4. Recover the tested natural pre-tested loop only when the backedge/entry/exit and
+   empty merge stacks are proven and no EH boundary is crossed. Create LoopStatement
+   with separate condition/body/increment regions. Other legal control remains
+   labels/gotos in the affected region. The full dominator/SCC algorithm is owned by
+   JS-JS-AST and consumes the same canonical structure.
+5. Compute each outward Goto's inner-to-outer ExitRegions. The verifier additionally
+   records the active arm identity—protected, filter, each catch, finally or fault.
+   A branch into another arm is illegal even if its ExceptionRegionId is identical.
+   Source and target paths must satisfy both checks before emission.
+6. Calculate conservative effects from semantic operations: Load includes Read and
+   Throw; Store includes Write and Throw; calls include Unknown/Throw and their
+   binding-specific effects. Actual builder scheduling calls carry Suspend.
+   Normalization turns CLI Int32 Boolean returns into typed Boolean operations.
+   Unsigned/unordered comparisons require an explicit correct semantic operation;
+   unrepresented cases are rejected instead of losing the unsigned rule.
+7. Validate exact node/type/member ownership, call ref kinds and argument order,
+   location categories, typed control/filter results, source spans, EH transfer
+   paths and minimum effects. The tested verifier is bounded; full IL/lifetime/
+   all-node validation remains JS-STATIC-IL-IMPORT and JS-IR work.
+8. Bind the acceptance proof to canonical bytes, the exact-member catalog bytes
+   and Contracts.dll. The consumer verifies all hashes before loading. Replacing a
+   signature catalog after verification is a refusal, not a permitted resolver
+   update. Call lookup compares full ModuleIdentity/SymbolKey and closed arguments.
+
+The catalog is concrete semantic-query resolver material: source definitions and
+referenced signatures originate in actual emitted metadata, and type ownership
+comes from real source/runtime module identities. The accepted unit is therefore
+BoundModule **plus** its verified resolver/reference closure. An external call's
+signature is not invented from a JS function. The current research runtime adapter
+uses flat textual member keys; it explicitly refuses two different consumed
+module identities that would collide. General cross-module execution belongs to
+the planned identity/linker ABI and is not accepted by this bounded consumer.
+
+The consumer lowers these canonical statements directly to static JS operations.
+It derives handler/filter/cleanup activation ranges from the region tree, emits
+location helpers and exact managed calls, and uses the shared two-pass EH ABI.
+It imports actual synthesized MoveNext fields/calls and completion catches; it
+neither resynthesizes async nor treats each Task as a JS await. Its local dispatcher
+is generated control flow, not a bytecode interpreter. Two Babel formatting modes
+exercise printing; they are not two optimization algorithms.
+
+The tested result is 9 methods, 337 expressions, 40 RegionBody records, five try
+records, one natural loop, one filter and two scheduling effects. Eighteen input
+observations and three controlled suspension snapshots match .NET, and fifteen
+adversarial boundary inputs are rejected. The full fixtures, exact observations
+and remaining boundaries are in R2-L16 of the validation ledger.
+
+## 14. Current implementation work still open
+
+The next increments must expand remaining compile-time/runtime rows, full layouts
+and suspension safety, custom builders/context, the remaining dynamic-library
+families, cross-module identity and canonical/IL verifier coverage. The bounded
+canonical seam has now executed; it does not accept every opcode or region shape.
+Actual C# breakpoint/value/throw mapping and explicit generated-control attribution
+have separately passed the root-owned toolchain experiment; its ledger owns those
+results. A map of internal generated text alone is still not C# debugging evidence. The new body-root and structuring probes cover only the stated algorithms;
 broader optimization and its invalidation rules require their own correctness tests.
 The [round-two evidence ledger](language-validation-round2.md) is the authority for
 what has actually executed, including boundaries and failures.

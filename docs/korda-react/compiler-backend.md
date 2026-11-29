@@ -1,14 +1,14 @@
 # JavaScript backend, modules, reachability and incremental artifacts
 
-**JS-C04, version 0.1.0, proposed.** JS-C03 defines the semantic input in
+**JS-C04, version 0.2.0 candidate.** JS-C03 defines the semantic input in
 [compiler-ir.md](compiler-ir.md). This contract owns lowering of that input into
 JavaScript syntax, declaration syntax, linkable artifacts and reachability
 summaries. JS-C12 owns MSBuild/Vite/editor orchestration; JS-C06 owns import and
-export semantics. None of these contracts makes React a compiler-core dependency.
+export semantics. None of these contracts makes React a compiler-core dependency. Complete declaration shapes are authoritative in [public-contracts-backend.md](public-contracts-backend.md); [public-contracts.md](public-contracts.md) records the shared `Korda.JavaScript.Contracts` assembly and compile-checked producer/consumer boundary. This document owns algorithms and invariants, not a second declaration schema.
 
 ## 1. Selected route and alternatives
 
-The selected route emits **JavaScript directly from a typed C# semantic IR**,
+The selected route emits **JavaScript directly from the canonical typed region IR**,
 with `.d.mts` generated from the same frozen public ABI model. A build-time
 adapter uses Babel's mature AST generator for syntax and source maps. Optional
 module-format adapters use mature Babel module transforms. Babel, Roslyn and the
@@ -16,7 +16,7 @@ TypeScript Checker are not shipped in application runtime bundles.
 
 | Route | Strength | Material limitation | Decision |
 |---|---|---|---|
-| Roslyn semantic IR → JS AST → JS, plus declarations | One semantic lowering pipeline, explicit runtime requirements, original C# origins and normal JS modules | Requires implementing C# semantics and a typed JS AST adapter | **Selected**; semantic probes, printer/maps and real bundler/browser follow-up provide bounded evidence |
+| Roslyn binding/source plans → official synthesis/static IL import → canonical region IR → JS AST/JS and declarations | One semantic lowering pipeline, explicit runtime requirements, original C# origins and normal JS modules | Requires implementing C# semantics and a typed JS AST adapter | **Selected**; semantic probes, printer/maps and real bundler/browser follow-up provide bounded evidence |
 | Roslyn semantic IR → TypeScript → JavaScript | A mature TS checker/printer can validate an intermediate syntax layer | TS types cannot supply checked arithmetic, struct copies, exception filters, generic statics or awaiter behavior; adds another full representation, compilation and mapping stage | Useful diagnostic/experimental output, not the canonical production route |
 | Translate C# syntax directly to JS/TS | Simple toy output | Loses bound overloads, conversions, ref categories, source evaluation order and many modern language constructs | Rejected as a compiler architecture |
 | Feed translated operations into Kotlin IR/backend | Mature lowerings, runtime, DCE and KLIB ecosystem | Kotlin IR and lowering invariants encode Kotlin semantics; C# still needs major extensions; introduces JVM/compiler-version coupling | Use algorithms/tests selectively; do not adopt the whole backend as an implementation dependency |
@@ -81,8 +81,7 @@ The backend accepts only a verified JS-ready IR capability set. It never guesses
 an overload, inserts a C# value copy by syntax heuristic, converts Task to Promise
 implicitly, or infers an npm import from a source identifier.
 
-The provider-independent AST is a C# discriminated record family. Its required
-node set includes:
+The provider-independent AST is the complete C# discriminated record family in [Backend/JavaScriptAst.cs](public-contracts-backend.md#backendjavascriptastcs). `JS-JS-AST` owns that declaration unit after Foundation's one-time seed. Its node set includes:
 
 | Family | Nodes/payloads |
 |---|---|
@@ -161,26 +160,9 @@ reserved for framed responses; diagnostics/logs use standard error. The default
 maximum frame size is 64 MiB, declared in the handshake. Large projects batch
 modules below that bound rather than relying on unbounded reads.
 
-```json
-{
-  "protocol": "korda.emit/1",
-  "requestId": 17,
-  "kind": "emitBatch",
-  "schemaVersion": "0.1.0",
-  "target": "es2020",
-  "moduleFormat": "esm",
-  "modules": [{ "moduleId": "Example", "language": "javascript", "ast": {} }],
-  "sourceFiles": [],
-  "options": { "sourceMaps": true, "embedSources": true }
-}
-```
+The payload is the canonical `EmissionRequest`, not a provider AST envelope with a different schema. Its `WorkerRequestHeader` carries string request ID, protocol version, generation ID, profile and input hash. Each `EmissionUnit` owns **one module identity**, its JS/declaration programs, its `OriginTable` and its approved `SourceMapInput` content. Equal local origin IDs from two modules cannot share one unqualified table. `EmitOptions` supplies maps, source exposure, ECMAScript target, names, minification and development policy; each `JsProgram` supplies its module format.
 
-The empty object above denotes the typed AST payload, not an unvalidated arbitrary
-provider AST. A handshake returns exact package versions, protocol/schema support
-and available formats. An `emitBatch` response contains each output's code,
-source map, content hash and structured diagnostics. IDs match requests; unknown
-node kinds, invalid operators, invalid source locations and unsupported options
-fail before publishing outputs.
+`WorkerHello` advertises the exact `ToolIdentity` (version, content, integrity and adapter revision), AST schema, features and maximum frame bytes. `EmissionResult` returns immutable `ArtifactContent` bytes with typed artifact metadata, structured diagnostics, printer identity and the matching input hash. Serialization must preserve these declarations under a versioned mapping, including exact literal payloads; it cannot accept arbitrary provider objects. Unknown node kinds, operators, locations or options fail before publication. All complete signatures are in [Backend/BackendContracts.cs](public-contracts-backend.md#backendbackendcontractscs).
 
 Cancellation is honored between modules. If a synchronous provider operation
 cannot be interrupted promptly, the caller terminates that worker, discards the
@@ -458,7 +440,7 @@ stale overload binding, metadata or type initialization.
 
 ## 8. Source maps and debugging seam
 
-Original C# locations come from JS-C03 origins. Convert UTF-16 offsets to one-based
+Original C# locations come from the relevant `EmissionUnit`'s JS-C03 origins. The selected frontend retains exact source-plan identity separately from Portable PDB sequence points; a sequence point alone is not a unique join key for native presence/Props semantics. Convert UTF-16 offsets to one-based
 lines and zero-based columns for Babel; preserve exact source paths relative to
 the project root. Map generated expressions/statements to useful original spans.
 Synthetic helpers can point to their parent origin or be unmapped; they must not
@@ -525,3 +507,19 @@ printer, bundler and runtime separately. The selected printer is justified by
 actual syntax/map behavior and mature upstream code; its end-to-end throughput
 must still pass the large-project acceptance workload. No blanket claim of
 zero runtime overhead or universal optimal bundle size is made.
+
+## 14. Canonical 0.2 ownership and implementation boundary
+
+`JS-EMITTER` is the sole post-Foundation owner of `Korda.JavaScript.Contracts/Backend/BackendContracts.cs`. Linker and incremental workers consume/review that file; their implementation directories remain separate. `JS-JS-AST` owns `Backend/JavaScriptAst.cs`. `LinkRequest`, `LinkResult`, `CacheFingerprint`, `SemanticCacheKey`, `ISemanticArtifactCache` and `IInvalidationPlanner` are those shared declarations, rather than independently declared module-specific substitutes. Cache fingerprints include roots, origins, profile, binding/public ABI graphs, pass implementations and provider content; artifact bytes are immutable.
+
+The broad round-two experiment emits ordinary functions through a typed static
+CFG and records original IL/source facts. R2-L16 separately verifies and consumes
+the actual public canonical region records for its loop/ref/filter/finally/async
+corpus. The consumer reads no original IL and checks a proof binding canonical
+bytes, exact-member catalog and the declaration assembly. Its two Babel modes
+are formatting evidence, not optimizer acceptance. Complete canonical coverage,
+localized dispatcher elimination and all optimizer legality gates still require
+their owner tests. [compiler-frontend.md](compiler-frontend.md),
+[language-validation-round2.md](language-validation-round2.md) and
+[bcl-validation.md](bcl-validation.md) distinguish these actual results from
+remaining implementation requirements.

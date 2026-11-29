@@ -1,10 +1,11 @@
 # Managed semantics on a JavaScript host
 
-Status: proposed design, version 0.1.0; contract JS-C05. This is the runtime and
+Status: proposed design, round-two candidate version 0.2.0; contract JS-C05. This is the runtime and
 semantic-lowering contract consumed by JS-C03. It is not a claim of completed
-production implementation. Source evidence DS-01 through DS-34 is defined in
+production implementation. Source evidence DS-01 through DS-37 is defined in
 [dotnet-sources.md](dotnet-sources.md); actual bounded results are in
-[semantic-validation.md](semantic-validation.md).
+[semantic-validation.md](semantic-validation.md) and the separately attributed
+[round-two language ledger](language-validation-round2.md).
 
 ## Representation principles
 
@@ -15,8 +16,8 @@ corresponding .NET abstraction. Helpers are emitted as independently reachable
 modules, with no mandatory monolithic managed runtime. Native interop types use
 their explicit ABI and remain distinguishable from ordinary managed types.
 
-Runtime contracts describe helper IDs and typed signatures in
-`src/JavaScript/Korda.JavaScript.Runtime.Contracts/`; JavaScript implementations
+The complete runtime declarations in [public-contracts-core.md](public-contracts-core.md)
+share the pure Korda.JavaScript.Contracts assembly, under its Runtime declarations; JavaScript implementations
 live under `packages/javascript/runtime/`. Semantic passes use helper IDs rather
 than hardcoded import paths or source strings. The linker can remove unused
 families and specialize common operations without changing the public C# API.
@@ -562,3 +563,57 @@ separate library/import/export tests, negative diagnostics and resource gates.
 The current hand-lowered runtime models are architecture experiments. Their
 success is a reason to implement the selected design, not permission to claim
 that the production compiler already supports these features.
+
+## Round-two executable refinements
+
+[Language implementation](language-implementation.md) and
+[the round-two ledger](language-validation-round2.md) record actual emitted-body
+experiments for Span/InlineArray/arenas, location identity, array covariance and
+rectangular storage, async iterators/value-task sources/cancellation, structured
+control flow and root-based body selection. These results add named evidence;
+they do not change untested rows to product-verified.
+
+EH attachment is separate from EH phase. A detached activation keeps its logical
+ID, ProtectedBody/Filter/Catch/Finally/Fault phase and pending transfer. Reconnection
+uses the current caller chain rather than reviving expired caller activations.
+The complete C05 declarations retain this distinction and use C03's exact
+MethodImplementation pairs for external value-type dispatch policies.
+
+The BCL reduction schedule is separately observable from C# checked operators.
+For the pinned Linux .NET 11 oracle, Int32 Enumerable.Sum over a sufficiently long
+array uses logical vector lanes; a filtered enumerable can take a scalar route.
+Cancellation within partial lane sums can therefore produce different overflow
+behavior even for the same mathematical sum. The exact BCL member manifest records
+this reduction shape and the tested lane count. A blanket scalar reduce rewrite
+is invalid; no change to ordinary checked-add semantics follows from this fact.
+
+### Additional generated semantic evidence
+
+R2-L12 now exercises exact closed interface slots, override declaring-type context,
+virtual and generic delegate identity, actual generated field events, single-agent
+Monitor reentrancy and boxed value equality. Descriptor base/interface information
+comes from actual metadata, not exception-name suffix heuristics. A selected
+interface/override supplies the declaring type's context separately from method
+arguments; two closed interface instances cannot be collapsed by definition name.
+
+R2-L13's reflection invocation owns a managed catch boundary before calling a real
+generated target. Target cleanup completes before wrapping in
+TargetInvocationException and searching wrapper callers. Argument conversion,
+ref/out storage and successful copy-back follow DS-35. The typed Expression
+interpreter uses the same calls/locations/exceptions and is confined to the library
+API. R2-L14 exercises a bounded managed dynamic binder with source argument flags;
+remaining rule families and bounded cache eviction remain planned work.
+
+R2-L15 refines String.Concat by exact overload: scalar empty concatenation and a
+one-element array can return the existing string, while a two-element array may
+allocate even when one member is empty. These observations are not permission to
+intern every library result or infer every Concat overload from one native join.
+
+R2-L16 independently consumes the canonical region records. Its verifier requires
+Read/Throw for unproven loads and Write/Throw for stores, carries the builder's
+Suspend effect, checks typed Boolean filter results, and rejects goto across
+protected/filter/catch/cleanup arms. The same EH ABI executes the generated
+canonical loop, ref, filter/finally and actual synthesized async bodies. Full
+lifetime verification, arbitrary EH graphs and cross-module runtime identity still
+have their own gates. The proof binds the exact-member resolver catalog as well as
+the canonical module; changing either invalidates consumer admission.

@@ -1,12 +1,8 @@
 # Compiler semantic IR and pass contract
 
-**JS-C03, version 0.1.0, proposed.** This document is the authoritative shared
-shape between the Roslyn frontend, semantic lowerings, runtime adapter, linker
-and JavaScript backend. It specifies future product implementation. Research
-probes validate selected mechanisms; no complete Korda compiler is claimed.
+**JS-C03, version 0.2.0 candidate.** This document specifies semantic invariants and algorithms between the frontend, lowerings, runtime, linker and backend. The complete declaration units in [public-contracts-core.md](public-contracts-core.md) are the sole C# boundary shapes; [public-contracts.md](public-contracts.md) records their compilation and ownership. All shared declarations live in the provider-free `Korda.JavaScript.Contracts` assembly. This is a product specification, not a claim that the research compiler already implements every canonical invariant.
 
-The selected pipeline is Roslyn semantic analysis → independent typed Korda IR
-→ C# semantic lowering → JavaScript AST → native JavaScript and declarations.
+The selected source pipeline is public Roslyn binding and source-plan capture → official `Roslyn.Emit` synthesis → verified static IL import → independent typed **region** IR → target semantic lowering → JavaScript AST → native JavaScript and declarations. The targeted source-operation route is retained for analysis and deliberately selected cases. Both must produce the same canonical `BoundModule`; a temporary stack/CFG experiment is not the canonical region contract.
 The core is implemented in C# and contains no Roslyn, Kotlin, React, TypeScript
 Checker or Babel object types. Those providers have isolated adapters. The
 reason is semantic ownership: Roslyn binds C#, Kotlin supplies useful compiler
@@ -20,8 +16,7 @@ phase ordering, and validation boundaries. KS-07–KS-10 establish graph-based
 reachability and dependency-aware incremental work. These are architectural
 references, not a replacement C# specification.
 
-Roslyn's official `CSharpCompilation`, `SemanticModel`, `IOperation` and
-`ControlFlowGraph` form JS-C02's source adapter. The pinned source and local
+Roslyn's official `CSharpCompilation`, `SemanticModel`, `IOperation` and `ControlFlowGraph` capture JS-C02's bound source facts before emission. Stable source plans preserve native presence, external binding, Props writes and source intent that IL alone cannot reconstruct. Official emission supplies closure, record, pattern and state-machine synthesis. `JS-STATIC-IL-IMPORT` then verifies metadata, stack joins, exception regions and exact source-plan correlation while building the canonical IR; it is a compile-time importer, not an ordinary-code interpreter. [compiler-frontend.md](compiler-frontend.md) owns that route and its gates. The pinned source and local
 semantic experiments are recorded in [dotnet-sources.md](dotnet-sources.md).
 The adapter starts at operation bodies and initializers, not at an assumption
 that each syntax node has a one-to-one operation. For example, a checked syntax
@@ -60,41 +55,14 @@ Future product ownership is deliberately narrow:
 
 | Owner | Future files | Responsibility |
 |---|---|---|
-| `JS-IR` | `src/JavaScript/Korda.JavaScript.IR/` | Immutable IR types, canonical IDs, serialization schema, visitors, verifier and dump format |
+| `JS-IR` | `src/JavaScript/Korda.JavaScript.Contracts/IR/Identity.cs`, `IR/IrModel.cs`; `src/JavaScript/Korda.JavaScript.IR/` | Sole owner of immutable shared IR declarations after Foundation handoff; schema, visitors, verifier and serialization implementation |
 | `JS-LOWERING` | `src/JavaScript/Korda.JavaScript.Lowering/Pipeline/` | Pass registry, scheduling, capability transitions and diagnostics; not every semantic pass |
-| JS-C02 frontend tasks | `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/` | Roslyn-specific binding and conversion into the contract |
+| JS-C02 frontend tasks | `src/JavaScript/Korda.JavaScript.Frontend.Roslyn/`; the static-import task's dedicated directory | Public binding/source plans, official synthesis, verified metadata/IL and region conversion; see the frontend ownership table |
 | C# semantic tasks | Dedicated `Lowering/Numerics`, `Values`, `Generics`, `Exceptions`, `Async`, `Iterators` subdirectories | Implement their own lowering families without changing another family's files |
 | `JS-JS-AST` / `JS-EMITTER` | `src/JavaScript/Korda.JavaScript.Backend/`, `packages/javascript/emitter/` | Final IR to provider-independent AST and isolated printer protocol |
 | `JS-MODULE-LINK` / `JS-DCE` / `JS-INCREMENTAL` | `src/JavaScript/Korda.JavaScript.Linker/`, `Optimizer/`, `Incremental/` | Symbol resolution, reachability, dependency summaries and cache decisions |
 
-The shape is illustrated with contract-level C# declarations. These are a
-specification, not committed product source:
-
-```csharp
-public sealed record BoundModule(
-    ModuleIdentity Identity,
-    TargetProfileId Profile,
-    IrSchemaVersion Schema,
-    ImmutableArray<TypeDefinition> Types,
-    ImmutableArray<MethodDefinition> Methods,
-    ImmutableArray<FieldDefinition> Fields,
-    ImmutableArray<SourceFile> Sources,
-    OriginTable Origins,
-    SemanticDependencyTable Dependencies,
-    PublicAbiModel PublicAbi,
-    ImmutableArray<ExternalBinding> ExternalBindings);
-
-public readonly record struct TypeId(uint Value);
-public readonly record struct MethodId(uint Value);
-public readonly record struct FieldId(uint Value);
-public readonly record struct NodeId(uint Value);
-public readonly record struct OriginId(uint Value);
-
-public sealed record MethodDefinition(
-    MethodId Id, SymbolKey Key, MethodSignature Signature,
-    GenericContextShape GenericContext, DispatchSlot? Slot,
-    RegionBody? Body, OriginId Origin, MethodAttributes Attributes);
-```
+The canonical `BoundModule`, declaration, expression, region, analysis and pass types are in [IR/IrModel.cs](public-contracts-core.md#irirmodelcs); IDs, references, origins, literal payloads and signatures are in [IR/Identity.cs](public-contracts-core.md#iridentitycs). `BoundModule.Metadata` is mandatory. Type/method/field accessibility, exact `MethodExecutionInfo`, field RVA data and custom modifiers are preserved, rather than reconstructed from public-name heuristics. `JS-FOUNDATION` seeds the declaration files once, then transfers complete-file ownership to `JS-IR`; consumers do not maintain competing shape copies.
 
 `PublicAbiModel` is defined by JS-C06. It contains data, not a TypeScript or Babel
 AST. `ExternalBinding` is a validated import/call/property description from the
@@ -170,31 +138,7 @@ for safely constructing provider literal objects after these semantic decisions.
 
 ## 4. Values, locations, effects and evaluation order
 
-Every expression has the following envelope:
-
-```csharp
-public sealed record ExpressionInfo(
-    TypeId Type,
-    ValueCategory Category,        // Value, Location, ManagedRef
-    CheckedMode Checked,
-    EffectSet Effects,
-    OriginId Origin);
-
-public sealed record ArgumentBinding(
-    int ParameterOrdinal,
-    int SourceOrder,
-    RefKind RefKind,
-    NodeId ValueOrLocation,
-    bool IsDefaulted,
-    bool IsExpandedParams);
-
-public sealed record MethodReference(
-    SymbolReference Definition,
-    ImmutableArray<TypeId> TypeArguments,
-    ImmutableArray<TypeId> MethodArguments,
-    DispatchKind Dispatch,
-    TypeId? ConstrainedReceiverType);
-```
+Every expression carries the canonical `ExpressionInfo` (type, value category, checked mode, effects and origin). Canonical `ArgumentBinding` records parameter ordinal and source order; `MethodReference` carries exact definition, type/method arguments, dispatch kind and constrained receiver. Their complete declarations are in [IR/Identity.cs](public-contracts-core.md#iridentitycs). They are shared records, not provider-owned operation objects.
 
 `CheckedMode` records the bound operation's rule, including explicit unchecked
 contexts; syntax inspection is insufficient. `EffectSet` includes at least
@@ -302,19 +246,7 @@ is an error. Both emission modes use the same semantic EH operations.
 
 ## 6. Exception search is not ordinary outer JavaScript catch
 
-The initial IR retains:
-
-```csharp
-public sealed record CatchClause(
-    HandlerId Handler, TypeId? ExceptionType,
-    LocalId? ExceptionLocal, RegionBody? Filter, RegionBody Body);
-
-public sealed record ExceptionRegion(
-    ExceptionRegionId Id, ExceptionRegionId? Parent,
-    RegionBody ProtectedBody,
-    ImmutableArray<CatchClause> Clauses,
-    RegionBody? FinallyBody);
-```
+The canonical `ExceptionRegion` retains protected body, ordered `CatchClause` entries, finally and IL fault bodies. A filter is a `FilterPlan(Body, BooleanResult)`, not only a body with an inferred last expression. Its normal exits define the designated Boolean node; imported `endfilter` Int32 truth is explicitly normalized. Throwing filter paths enter the filter barrier protocol. These complete declarations and verifier obligations are in [IR/IrModel.cs](public-contracts-core.md#irirmodelcs) and [the contract validation rules](public-contracts.md).
 
 `throw`, `throw;`, filter evaluation, handler entry and finally execution are
 different operations. A current-exception token preserves rethrow identity and
@@ -389,7 +321,7 @@ integration remains a required implementation gate.
 
 ## 7. Async, iterators and closures
 
-The high-level async IR records the bound awaiter pattern: `GetAwaiter`,
+Where the selected source adapter retains high-level async nodes, they record the bound awaiter pattern: `GetAwaiter`,
 `IsCompleted`, continuation registration and `GetResult`, plus state-machine
 builder requirements. A JavaScript Promise is not a universal representation
 of C# Task. A synchronously completed awaiter must continue synchronously when
@@ -398,7 +330,7 @@ Task/ValueTask, custom builders, cancellation and async enumeration are runtime
 and semantic-lowering responsibilities, with explicit Promise adapters at the
 JS boundary.
 
-Every async `MoveNext` execution, including the initial synchronous run, has a
+On the main route, imported Roslyn state-machine fields, methods, builder calls and catch scopes supply the existing synthesis. Target normalization connects them to the managed scheduler/EH runtime; it must neither re-synthesize the machine nor insert a duplicate completion catcher. A source-route machine must reach the same invariant. Every async `MoveNext` execution, including the initial synchronous run, has a
 synthetic catch-all activation outside its body and inside any active caller.
 Its handler kind is `AsyncCompletion`: an unhandled body exception selects that
 handler, unwinds the body's finally regions and reaches the bound builder's
@@ -463,13 +395,7 @@ JS-C06 boundary strategy, not runtime guessing inside every call.
 An intrinsic is recognized by a trusted assembly-qualified symbol/attribute
 contract, not by a bare method name such as `Element`. The core node is generic:
 
-```csharp
-public sealed record IntrinsicCall(
-    IntrinsicId Kind,
-    ImmutableArray<IntrinsicOperand> Operands,
-    IntrinsicMetadata Metadata,
-    ExpressionInfo Info);
-```
+`IntrinsicExpression` wraps the canonical `IntrinsicCall`; its operands are typed value, type, method or exact constant operands. `IntrinsicMetadata` is a closed record family including `NativeCallMetadata` and `RuntimeIntrinsicMetadata`, defined in [IR/IrModel.cs](public-contracts-core.md#irirmodelcs). New metadata forms require the shared schema/version and verifier to change together.
 
 The interop provider registers lowering handlers for native imports, properties,
 calls, constructors, optional slots, boundary adapters and element creation.
@@ -499,12 +425,12 @@ method. Each pass declares its implementation version and analysis invalidations
 
 | Stage | Input facts preserved | Transformation and output invariant | Owning family |
 |---|---|---|---|
-| P00 Bind and freeze | Complete bound symbols, source order, checked/ref/copy facts | Canonical IDs, typed expressions, no unresolved/error operation; public ABI gathered before destructive rewrites | JS-C02, JS-IR |
+| P00 Bind, synthesize, import and freeze | Complete bound symbols/source plans; official generated members; verified IL/metadata/regions | One canonical region module, exact source correlation, no unresolved/error node; ABI/source intent captured before synthesis | JS-C02, JS-STATIC-IL-IMPORT, JS-IR |
 | P01 Resolve target seams | Intrinsic identity, host types, external import/export intent | Bound external descriptors; portable API closure; no guessed member mapping | JS-C06, JS-C07, JS-C08 |
-| P02 Desugar source constructs | Evaluation/exception order, user-defined operators/conversions | Ordered call arguments, initializer operations, pattern decisions, using/foreach/lock expansion with explicit protocol calls | Semantic lowering tasks |
+| P02 Normalize remaining constructs | Evaluation/exception order, bound operators/conversions and already synthesized method bodies | Preserve official synthesis; expand only high-level nodes still present from a selected source adapter. Never synthesize a second closure/pattern/state machine over emitted code | Semantic lowering tasks |
 | P03 Make storage/context explicit | Value categories, captures, generic identity | Explicit copies/refs/boxing, shared cells, generic context and type-init operations; still typed structured regions; early ControlFlowPlan records region mode and leaves | Values/generics/closure tasks; JS-JS-AST analysis |
 | P04 Prepare exceptions | Full filter/finally regions, current-exception identity, current ControlFlowPlan and foreign-boundary facts | First-pass search and second-pass leave/unwind protocol with dynamic activation/filter/foreign barriers; no early conversion of filters into ordinary outer catches | JS-EXCEPTIONS, JS-C06 boundary adapters |
-| P05 Convert suspension | EH paths, live locals/locations, awaiter pattern | Async/iterator states, synchronous completion path, per-resume EH restoration; no forbidden ref lifetime crosses suspension | JS-ASYNC, iterator tasks |
+| P05 Normalize suspension | Official state-machine methods or explicitly retained high-level await/yield nodes; EH paths, live locations, awaiter/builder pattern | One state representation, correct synchronous path and per-resume EH restoration. Reuse official synthesis on the main route; synthesize only remaining high-level nodes | JS-ASYNC, iterator tasks |
 | P06 Select representations | Exact types and checked modes | Numeric/BCL/type operations lower to typed JS-compatible operations or versioned runtime helper calls | Numeric/runtime tasks |
 | P07 Link and dispatch | Canonical symbols, virtual slots, generic context | All required definitions resolved; export ABI frozen; runtime and callback roots recorded | JS-MODULE-LINK |
 | P08 Reachability and optimization | Observable effects, identities and exceptions | Conservative DCE fixed point, then optional proof-based local optimizations; public exports and effectful roots preserved | JS-DCE, optimizer tasks |
@@ -517,20 +443,7 @@ may run earlier only using the same typed semantic helpers as runtime operations
 Cross-module inlining is optional and must occur before final reachability,
 recording the exact implementation-body dependencies it creates.
 
-The pass API is bounded and deterministic:
-
-```csharp
-public interface IIrPass
-{
-    PassDescriptor Descriptor { get; }
-    PassResult Run(BoundModule module, PassContext context, CancellationToken token);
-}
-
-public sealed record PassDescriptor(
-    PassId Id, string ImplementationVersion,
-    CapabilitySet Requires, CapabilitySet Provides,
-    CapabilitySet Removes, AnalysisKindSet Invalidates);
-```
+The pass API is the compiled `IIrPass` / `PassDescriptor` / `PassContext` / `PassResult` contract in [IR/IrModel.cs](public-contracts-core.md#irirmodelcs). `JS-IR` owns these declarations; `JS-LOWERING` implements scheduling and consumes the same types. Required/provided/removed capabilities and invalidated analyses are explicit, deterministic data.
 
 `PassContext` supplies target/runtime ABI, immutable symbol services, a
 diagnostic sink and content-addressed analysis cache. A pass cannot reach a
@@ -585,8 +498,7 @@ a normal call generally depends on signature/slot ABI instead. A generated
 serializer or retained metadata consumer records its corresponding metadata
 dependency, not merely the method's spelling.
 
-`SourceOrigin` contains a project-relative path identity, source checksum,
-UTF-16 start/end offsets and original symbol name where applicable. A
+`SourceOrigin` references a module-local `SourceSpan` and optional symbol/binary origin; `SourceFile` owns the project-relative path, checksum and UTF-16 line starts. `BinaryOrigin` retains assembly content, method token and IL offset where source is unavailable. Cross-module diagnostics, roots and reachability reasons use `QualifiedOrigin(ModuleIdentity, OriginId)`, so equal local IDs in two modules cannot resolve against the wrong source table. A
 synthesized origin contains parent origins plus a reason (`ArgumentTemporary`,
 `Copy`, `AwaitResume`, `FilterDispatch`, etc.). It does not invent a line number.
 Inlining preserves call-site and definition origins; the mapping policy chooses

@@ -1,7 +1,7 @@
 # C# semantic experiments and their evidence boundaries
 
 Status: local research completed for the bounded experiments below; production
-compiler acceptance is pending. Version 0.1.0; contracts JS-C01, JS-C02, JS-C05
+compiler acceptance is pending. This ledger preserves first-round 0.1.0 evidence; contracts JS-C01, JS-C02, JS-C05
 and JS-C13. Executed on 2026-11-29. This report records results and reproduction
 design, not raw logs or a production implementation.
 
@@ -449,3 +449,19 @@ not promote these semantic domains automatically.
 The design/task packets must retain every missing obligation listed here. No
 unverified case is called impossible, and no handwritten model is described as
 production compiler evidence.
+
+## Round-two evidence is recorded separately
+
+The maintained [round-two language ledger](language-validation-round2.md) re-counts
+all historical rows, separates compile-time diagnostics, .NET-only observations,
+manual models and actual generated execution, and records the expanded static-IL
+frontend. This first-round ledger remains historical evidence: its prototype sizes
+and model scopes must not be silently replaced with later compiler counts.
+
+
+R2-L12–L15 add generated dispatch/delegate and bounded reflection/expression/binder
+caller evidence. R2-L16 is a separate actual C03 materialization/verifier/consumer
+experiment with controlled asynchronous snapshots and negative boundary tests.
+Those results do not convert SV-04/05/08/09/10's explicitly hand-lowered models into
+generated evidence, and the direct-operation numerical lane remains separately
+attributed from the selected hybrid Emit/static-import route.

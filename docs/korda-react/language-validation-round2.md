@@ -63,12 +63,22 @@ scenario and separately by input count.
 | R2-L09 | 6 / 6 | 6 / 241 | Rectangular array layout/ref iteration, vector covariance and invalid stores/refs/Span, UTF-16 char RVA data and bounds |
 | R2-L10 | 13 / 13 | 50 / 388 | Executable source extracted unchanged from 13 pinned Roslyn upstream tests; Console output compared to independent .NET execution; two initialization cases observe normal completion only |
 | R2-L11 | 1 / 2 | 14 / 69 | Exact root closure with both interface implementations, delegate target and cctor retained; six unreachable executable bodies removed in optimized output |
+| R2-L12 | 10 / 10 | 40 / 488 | Multiple closed interface implementations; constructed override context; virtual/generic/nominal delegate identity; field-event compare-exchange loop; reference variance; actual exception inheritance; same-agent reentrant Monitor; boxed struct equality |
+| R2-L13 | 14 / 14 | 29 / 593 | Generated reflection callers and real source target bodies; bounded member/constructor/generic/ref-out invocation plus reflection-owned exception wrapping; typed expression factories/evaluation without eval |
+| R2-L14 | 9 / 9 | 18 / 770 | Actual Roslyn CallSite/Binder payloads; dynamic arithmetic/text/member calls, compile-time argument flags, overloads, named evaluation order, checked overflow, failures and polymorphic rule selection |
+| R2-L15 | 4 / 4 | 6 / 139 | Exact scalar/array/ReadOnlySpan String.Concat overloads, identity-sensitive empty fast paths, null-array failure and five-part interpolation-like concatenation |
+| R2-L16 | 4 / 18 | 9 / 247 input nodes; 337 canonical expressions | Independent public C03 region import, compiled verifier and C03-only static consumer; loops, refs, filters/finally, actual synthesized await state and effects; two Babel formatting variants |
 
-All listed inputs passed both printed variants against .NET, with zero remaining
+
+All listed inputs passed their stated two output variants against .NET, with zero remaining
 active EH frames. Method counts include abstract declarations and compiler-generated methods in
 those assemblies, including bodies not reached by a particular scenario. They are not
-additional language feature counts. These increments total **83 distinct entry
-scenarios and 86 input cases per variant**; this is still a bounded corpus.
+additional language feature counts. R2-L01–L15 total **120 distinct entry scenarios and 123 input cases per variant**.
+The separately attributed canonical lane R2-L16 adds four source scenarios and
+18 inputs; its normal/compact Babel variants are formatting variations, not
+optimization evidence. No scenario, metadata definition, assertion or input count
+is a language-feature or branch-coverage count. The earlier published 83/86 was
+the L01–L11 checkpoint, not a claim that the later runs had already happened.
 
 R2-L04 consumes actual BCL owner bindings for comparer/StringBuilder members; an
 explicit helper binding is recorded independently from the generated source body.
@@ -265,14 +275,171 @@ retained but are not silently promoted to errors.
 | scoped_escape | `public class C {public static ref int M(scoped ref int x)=>ref x;}` | CS9075 |
 | required_sets_constructor | `using System.Diagnostics.CodeAnalysis;public class C {public required int X {get;init;}[SetsRequiredMembers]public C(){X=1;}}public class P{public static C M()=>new();}` | No errors |
 
-## 9. Outstanding coverage and next gates
+## 9. R2-L12: generic dispatch, delegates and identity
+
+All ten actual source methods now match .NET in both compiler variants. The first
+adversarial run failed nine of ten; the recorded repair changes general descriptor,
+slot, delegate and value rules rather than recognizing test names.
+
+| Source scenario | Exact observation |
+| --- | --- |
+| One class explicitly implements ISelect<int> and ISelect<string> | Results 11 and 22; the two closed slots remain distinct |
+| GenericDerived<T> overrides GenericBase<T[]>.Tag<U> | Closed type T=String and method U=Int32/String produce 11/12 |
+| Capture Base.Get and Derived.Get delegates from one derived instance | Both invoke override 2; delegates compare equal |
+| Generic<int> versus Generic<string> method delegates | false/true for different/equal closed contexts; removing an absent entry retains the original delegate identity |
+| Add same handler twice, invoke, remove once, invoke | Counter 3 through Roslyn's actual generated event accessors |
+| Combine Action with a different nominal delegate type | Equals=false; Combine throws ArgumentException |
+| IOut<string> viewed as IOut<object> | Type test and returned string both succeed |
+| ArgumentOutOfRangeException caught as ArgumentException; IndexOutOfRangeException as SystemException | Counter 3 from actual base metadata |
+| Nested lock on the same object | Counter 2; Monitor.IsEntered=false after exit; this is a single-agent test |
+| Separately boxed equal/unequal structs | Equals results 1,1,0; ReferenceEquals=0 |
+
+This does not accept worker synchronization, arbitrary interface ambiguity,
+all variance conversions or type equivalence. JS-TYPE-DISPATCH and
+JS-CLOSURES-DELEGATES own the additional algorithms and acceptance inputs.
+
+## 10. R2-L13 and R2-L14: generated callers of managed dynamic libraries
+
+These are ordinary generated C# callers invoking independently implemented,
+source-guided JS library algorithms. Their reflection/expression/binder helpers
+are not represented as generated CoreLib source ports. Reflection targets such as
+constructors, accessors, private methods and generic methods are actual generated
+C# bodies. Expression interpretation is restricted to the Expression library;
+ordinary C# compilation does not depend on that interpreter.
+
+| Evidence and case | .NET and generated observation |
+| --- | --- |
+| L13 exact Add(Int32) lookup/invoke | Result 5, target field remains 2, Name is Add |
+| L13 reflection ref/out argument array | Copy-back becomes 5/10 |
+| L13 field and property writes | Field 4, property 4, actual setter trace 1 |
+| L13 private method / constructor / Echo<int> / new T | Results 6 / 8 / 9 / 7 |
+| L13 ambiguous Add lookup | AmbiguousMatchException caught |
+| L13 invoked method throws inside finally | Target trace 12 completes before reflection wrapper's caller filter 3; final 123 and inner InvalidOperationException |
+| L13 typed lambda checked x*2+3 | Inputs 4/-2 produce 11/-1 |
+| L13 Block/Variable/Assign, Conditional, exact MethodInfo call | 25; 0/5; 12 |
+| L13 checked expression overflow | OverflowException caught |
+| L14 dynamic Int32 arithmetic with input 5 | 7/15 |
+| L14 dynamic managed string concatenation | abc |
+| L14 property write and actual generated method call | 3/7/trace1 |
+| L14 object-typed argument versus dynamic Int32 versus String | Selected overloads 1/2/3 |
+| L14 Pair(second:Mark(2),first:Mark(1)) | Result 12 with source-side effect trace 21 |
+| L14 checked overflow / missing member / invalid explicit conversion | Corresponding OverflowException / RuntimeBinderException / RuntimeBinderException caught |
+| L14 same call site receives Int32, Int64, Int32 | Sum 12, using rules guarded by actual managed type |
+
+The prototype does not yet implement all reflection constraints/attributes,
+expression capture/loop/try families, dynamic generic inference/ref-out/custom
+operators/indexers/events/Expando behavior or a bounded rule-cache eviction policy.
+The current dynamic rule Map is unbounded. These remain explicit task obligations;
+no missing operation is treated as raw JavaScript property access.
+
+## 11. R2-L15: overload identity and managed string allocation
+
+The unchanged actual C# expression `name + ":" + age.ToString() + ":" + count.ToString()`
+compiled to String.Concat(String[]) and first exposed the wrong result
+`Ada,:,42,:,1`. The repaired exact-overload dispatch returns `Ada:42:1`.
+For a fresh single-character string s, the observed ReferenceEquals sequence is:
+Concat(s,empty)=true; Concat(new[]{s})=true; Concat(new[]{s,empty})=false;
+Concat(Array.Empty<string>()) equals canonical Empty. ReadOnlySpan containing
+"a", null and "b" produces "ab"; a null array throws ArgumentNullException.
+The source basis is Runtime String.Manipulation.Concat, DS-37. Object/IEnumerable
+and other unimplemented overloads require their own exact binding; they do not
+inherit these results.
+
+## 12. R2-L16: executable canonical region boundary
+
+The same real C# assembly supplies nine methods and 247 imported executable nodes.
+An independent adapter builds the actual public C03 records: **337 expressions,
+40 RegionBody records, five TryStatement records, one recovered LoopStatement,
+one FilterPlan and two calls with Suspend effects**. Separate .NET producer and
+verifier projects reference the real Contracts assembly, with no copied model
+classes; each builds with zero warnings/errors. The verifier materializes
+BoundModule, verifies its typed records, and emits a content-bound proof. The
+independent JS consumer reads only the verified canonical records plus their
+verified exact-member catalog. It does not execute or recover original IL bodies.
+
+The catalog supplies declaration/signature facts for source and referenced members,
+including their full ModuleIdentity and closed type/method arguments. Actual PE
+metadata and the referenced runtime types determine module ownership. The proof
+binds **both** canonical bytes and catalog bytes, together with Contracts.dll.
+This is a verified module-plus-resolver closure, not a claim that one BoundModule
+file contains every external definition. The current research runtime's flat key
+ABI rejects colliding consumed identities instead of silently conflating modules.
+
+The reconstructible source shapes are:
+
+```csharp
+static int trace;
+static int LoopFinally(int n) {
+    int sum = 0;
+    try { for (int i = 0; i < n; i++) sum += i; }
+    finally { sum += 10; }
+    return sum;
+}
+static void Bump(ref int n) { n = checked(n + 3); }
+static int RefValue(int n) { Bump(ref n); return n; }
+static void Throw() {
+    try { trace = trace * 10 + 1; throw new InvalidOperationException(); }
+    finally { trace = trace * 10 + 3; }
+}
+static bool Filter() { trace = trace * 10 + 2; return true; }
+static int FilterFinally() {
+    trace = 0;
+    try { Throw(); }
+    catch (InvalidOperationException) when (Filter()) { trace = trace * 10 + 4; }
+    return trace;
+}
+static async Task<int> AsyncFinally() {
+    trace = 0;
+    try { trace = 1; await Task.Yield(); trace = trace * 10 + 2; }
+    finally { await Task.Yield(); trace = trace * 10 + 3; }
+    return trace;
+}
+```
+
+Loop inputs -1,0,1,2,3,4,10,100,1000 produce 10,10,10,11,13,16,55,4960,499510.
+Ref inputs -10,-3,0,1,2147483644,2147483645,-2147483648 produce -7,0,3,4,
+2147483647, OverflowException, -2147483645. FilterFinally produces 1234;
+AsyncFinally produces 123. Both canonical Babel formatting variants match all
+18 .NET observations, with no residual managed EH activations.
+
+A queued .NET SynchronizationContext and a controlled JS microtask queue execute
+the same synthesized await body one continuation at a time. Initial / first resume /
+cleanup resume snapshots are trace 1/12/123, pending true/true/false and queued
+1/1/0. JS has zero active synchronous frames at all three observation points.
+This tests suspension detachment and resume execution under a declared scheduler;
+it does not establish arbitrary ExecutionContext/SynchronizationContext support.
+
+Fifteen negative inputs exercise actual consuming boundaries:
+
+| Mutated input | Required observed refusal |
+| --- | --- |
+| Non-Boolean FilterPlan result; a method return inside filter | CANONV016; CANONV013 |
+| Store to a value; unknown expression; source span outside file | CANONV021; CANONV015; CANONV007 |
+| Lost leave exit chain; protected-body goto into its own catch | CANONV031; CANONV033 |
+| Changed generic context or declaring module | CANONV023 for each |
+| Missing Suspend or potentially throwing Load effect | CANONV017 for each |
+| Raw transport property inserted into RegionBody | Actual System.Text.Json unmapped-member rejection |
+| Catalog changed after verifier proof | CANONE011 before emission |
+| Same canonical name in a different module/load scope | Canonical reference resolves separately; current flat runtime adapter rejects collision with CANONE010 |
+| Unsigned branch without a normalized unsigned semantic operand | CANON0006, rather than silently emitting a signed comparison |
+
+The latter collision is a descriptor-adversarial test, not execution of a second
+.NET library. These refusals validate the stated boundary only. Full malformed PE,
+prefix/signature/lifetime verification, all canonical node kinds, arbitrary
+irreducible/exception combinations and general module loading remain explicit
+implementation gates. The source plan/canonical algorithms are specified in
+[language-implementation.md](language-implementation.md).
+
+## 13. Outstanding coverage and next gates
 
 The historical matrix remains the source of individual feature obligations.
 This ledger does not mark an entire family complete because one scenario passed.
-The new compile-time, upstream, memory and async increments close only the named
-subsets above. Additional stable rows, custom builders/context scheduling,
-dynamic/expression/reflection behavior, complete canonical IR conversion, native
-call-site metadata and cross-module/tooling behavior remain active work.
+The generated, compile-time, canonical and library increments close only their
+named subsets. Additional stable rows, custom builders/context scheduling, full
+dynamic/expression/reflection behavior, complete canonical/IL verification and
+cross-module identity remain active work. Native presence has a bounded generated
+marker experiment; source-level maps have a separate debugger experiment. Neither
+claim extends automatically to untested source shapes or modules.
 
 Future implementation tasks retain their existing authorization state. The local
 experiment is evidence for detailed algorithms; it is not a committed product
