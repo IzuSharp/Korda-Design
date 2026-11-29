@@ -164,6 +164,42 @@ A SQL cast or arithmetic operation requiring a different domain needs its own
 reviewed rule. This A02 contract confers no implicit cross-width arithmetic,
 generic raw-SQL inference or DECIMAL support outside the stated range.
 
+A declared column or parameter can carry its exact narrow protocol type. An
+expression result can be wider. MySQL may report LONGLONG and MariaDB LONG for
+`SELECT CAST(255 AS UNSIGNED), -128`. The exact closed reader for small
+integers accepts signed/unsigned TINY, SHORT, INT24, LONG and LONGLONG integral
+wire values in their actual signedness on both engines, then uses a checked
+range test for the logical destination. PostgreSQL projections use an explicit
+smallint/integer/bigint cast to the lossless storage width above when literal
+or NULL inference would otherwise be ambiguous. PostgreSQL admits int2/int4/int8
+integral results with checked narrowing, and SQLite inspects INTEGER storage
+after the NULL check. For decimal-integer also admit exact integral wires
+under the same checked rules; admit the profile's native exact decimal path
+only for PostgreSQL and MySQL/MariaDB. Fractional or floating wires and unsigned
+values beyond a signed target fail before a CLR value is returned. Exercise a
+parameter, projected structural value, typed NULL, wider accepted wire, negative
+unsigned target and positive overflow for each logical carrier and profile.
+
+BigInteger is not a CLR compile-time constant. The strict compiler recognizes
+only the exact BCL `new BigInteger(int|uint|long|ulong)` constructor symbols
+with an integral constant operand, and the explicit method
+`BigInteger.Parse(string, NumberStyles, IFormatProvider)` with a constant
+string matching `[+-]?[0-9]+`, the exact constant
+`NumberStyles.AllowLeadingSign` and the static
+`CultureInfo.InvariantCulture` property. Evaluate these closed recipes with
+bounded, checked compiler data and emit canonical tag 16 for the resulting
+integer; equivalent signed/leading-zero text yields identical bytes. Use the
+existing compiler resource limit with an explicit diagnostic when exceeded.
+Accept typed nullable NULL, emitting the ordinary NULL tag and its exact
+descriptor. Reject dynamic Parse, a local/captured BigInteger, arbitrary
+constructor or conversion and invalid digit sequences as strict structural
+inputs. Do not invoke user code or inline a bound value. Runtime `Literal`
+with a supplied BigInteger still represents an explicitly requested structural
+literal; `Value` accepts a computed BigInteger as a normal frozen slot. The
+compiler/Native parity corpus includes positive and negative values above 96
+bits via the constant digit recipe, constructor endpoints, invalid digits,
+dynamic text/local strict rejection and ordinary bound capture/replay.
+
 Tests exercise typed and nullable inference, width/sign-sensitive fingerprints,
 −128/127, 255, 65535, 4294967295, negative and positive multi-byte BigInteger
 sign-extension boundaries, values larger than 96 bits, each wire range boundary
