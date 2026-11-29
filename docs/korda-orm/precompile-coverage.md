@@ -489,6 +489,8 @@ the catalogue and no arbitrary callback member.
 | `TableFunctionNode` | Immutable database name or closed built-in operation ID; ordered SQL argument nodes; declared output-column descriptor vector; ordinality flag/column; lateral/correlation permission; alias and lexical RelationId; profile capability ID. Output shape is known before execution. |
 | `QuantifiedComparisonNode` | Comparison; left scalar or row; ANY/ALL; subquery or typed array; row degree and comparison descriptors. Preserve three-valued and empty-set semantics. |
 | `PredicateNode` additions | XOR, document/JSON predicates, binary and quantified pattern predicates, row OVERLAPS and row distinctness. An operation tag selects source-derived semantics; flags never stand for raw SQL. |
+| `SqlFragmentNode` (X01) | Exact profile; ordered literal segments; ordered hole indices; typed SQL children; optional scalar result descriptor (a condition has SQL three-valued truth). There is exactly one more literal segment than holes. |
+| `SqlFragmentTableNode` (X01) | Frozen fragment; fresh lexical relation ID; declared alias; nonempty ordered result shape with unique column names. Typed columns preserve conversion IDs and validate against this shape. |
 | `GroupingNode` | Empty, ROLLUP, CUBE or ordered GROUPING SETS; ordered lists of expression nodes. GROUPING result width/type is fixed by the selected operation. |
 | `SeekNode` | Ordered sort descriptors; before/after; typed key values; inclusive/exclusive rule; explicit NULL order. Bind to the same order list as the enclosing SELECT. |
 | Relation extensions | Lateral/correlation permission; JOIN type and ON/USING/key mapping; sample method/size/unit/repeatable seed; ordinality; table-function metadata; source/result shape; immutable alias and hints. Preserve lexical relation identity. |
@@ -1110,6 +1112,14 @@ path. Validate negative offset data at the prescribed runtime guard point.
 | X03 Parser/translator | ParserImpl, ParsingConnection, parser settings and dialect translation | Optional SQL-text frontend; a static literal can enter the shared SQL model after an independently accepted parser, without changing Fluent coverage | Parser absent does not block typed Fluent compilation; accepted parser inputs produce the same node graph; unsupported/commercial grammar is not silently ignored |
 | X04 Schema acquisition/diff/generation | Meta, Interpreter, Diff, jOOQ-meta, jOOQ-codegen | Static snapshots and typed schema metadata are compiler inputs; live schema acquisition/migration orchestration are separate tools | Schema hash/version mismatch invalidates affected plans; building does not need a live database or replay a migration unless explicitly requested by the schema tool |
 | X05 Documented unavailable/absent grammar | Section 9 | Record source/edition/dialect evidence separately; static expressibility alone is not an implemented renderer | Source-gap diagnostics preserve the exact feature/profile; declared SQL support cannot be counted as typed grammar parity |
+
+### X01 declared SQL expression and relation composition
+
+The pinned `Tools.renderAndBind` and `SQLField`/`SQLCondition`/`SQLTable` adapters compose typed children inside a larger SQL graph. The terminal `SqlTemplates.Declare` entry already consumes finished SQL and a physical layout. An intermediate fragment therefore retains child identities and allocates physical parameters through the surrounding writer.
+
+In pure Language, `Sql.Fragment(SqlProfile profile, string text, params SqlTemplatePart[] children)` returns a frozen `SqlFragment`. `SqlTemplatePart.From(IField)` and `From(Condition)` retain the child's node and captured values. `AsField<T>(SqlType<T> type)` declares a scalar result, `AsCondition()` declares a predicate, and `AsTable(string alias, ResultShape shape)` declares a relation with typed columns. Subqueries used as relation text include their required parentheses. The writer quotes the separate alias through the active dialect. Typed relation child references follow the surrounding FROM or lateral join scope.
+
+Both frontends call the same profile-aware lexical factory. Preserve quoted text and comments, process numbered and sequential holes in lexical order, and visit repeated children for each physical occurrence. Honor the registered PostgreSQL string mode and MySQL/MariaDB quote and backslash modes. Reject unknown holes, unused children, incomplete quoting and mismatched profiles before emission. Strict admission requires static text, profile, role and typed result metadata. Scalar/condition fragments represent one expression. Session raw SQL and explicit terminal declaration retain their respective execution contracts.
 
 ## 7. Required shared lowerings and exact safety conditions
 
