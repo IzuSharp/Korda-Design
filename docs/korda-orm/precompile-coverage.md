@@ -251,6 +251,57 @@ SQL renderer emits them, including dialects that reverse the endpoints.
 [PostgreSQL interval representation](https://www.postgresql.org/docs/18/datatype-datetime.html)
 and [Npgsql interval mapping](https://www.npgsql.org/doc/types/datetime.html#detailed-behavior-reading-values-from-the-database).
 
+#### E05 offset-date-time source disposition
+
+Track the four pinned DSL declarations individually. The raw
+`offsetDateTime(OffsetDateTime)` captures the supplied value. The string form
+`offsetDateTime(String)` converts at construction. The field form
+`offsetDateTime(Field<OffsetDateTime>)` performs a typed SQL conversion.
+`currentOffsetDateTime()` is a database clock and uses the active session's
+offset. Java's offset date-time exposes its local date/time and offset
+independently of its instant. For example, 2024-01-01T00:00Z and
+2024-01-01T01:00+01:00 denote the same instant and different local values.
+[DSL source](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/DSL.java)
+and [Java OffsetDateTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/OffsetDateTime.html).
+
+The declared `SqlTypes.TimestampTz`/nullable carrier accepts UTC instants with
+offset zero and its exact declared microsecond-or-coarser quantum. Raw or parsed
+values with a nonzero offset fail KORM-BIND-005 before normalization. The
+instant constructor can explicitly resolve a zoned string to its UTC instant.
+The offset-date-time constructor preserves the offset or fails. A date/time
+string whose interpretation needs a default zone requires a declared zone
+policy. Reject an otherwise valid zone-dependent form with KORM-TYPE-001 when
+the policy is absent. Malformed calendar text follows the ordinary nullable
+conversion result. An exact UTC field retains identity, facets and nullability.
+An unrelated field using the same CLR carrier fails KORM-QUERY-002.
+
+For the native source subset, require a PostgreSQL 18 profile with a verified
+`TimeZone=UTC` session when an operation exposes an observable UTC offset.
+The zero-argument function consumes the server transaction clock. Capture and
+render never read the host clock or change the connection's timezone. Preserve
+the actual UTC bind/read proof independently of SQL-grammar tests.
+PostgreSQL stores a UTC instant and derives the display offset from the session.
+The PostgreSQL JDBC and Npgsql offset date-time readers expose UTC here.
+[PostgreSQL 18 storage semantics](https://www.postgresql.org/docs/18/datatype-datetime.html),
+[pgJDBC Java time mappings](https://jdbc.postgresql.org/documentation/query/#using-java-8-date-and-time-classes)
+and [Npgsql date/time mappings](https://www.npgsql.org/doc/types/datetime.html).
+
+Keep the arbitrary original-offset requirement attached to each applicable
+source row with disposition `required-planned`. Record the UTC-only candidate
+method identities separately. The UTC subset alone cannot accept any source
+row that also exposes an arbitrary original offset. For PostgreSQL native
+timestamptz and SQLite's declared Unix-microsecond storage, the original offset
+has no physical representation. The MySQL 8.4 and MariaDB 11.8 temporal
+columns in the pinned profiles also lack a stored source offset. Give those
+physical original-offset paths a specific unsupported reason; keep the UTC
+path unimplemented on any profile without its verified codec and settings.
+A future declaration of composite storage or explicit encoded columns requires
+an independently reviewed logical identity, carrier bounds, canonical literal
+encoding, capture policy, SQL operand rules and actual per-provider Native AOT
+bind/read evidence. Do not synthesize the original offset from the host, a
+connection display format, or a hidden column. The date-less timetz policy
+and the UTC-instant type each retain their existing meaning.
+
 ### 2.2 Canonical source and package files
 
 The maintained input root is `src/Orm/Language/Catalog/`. Its exact file layout is:
