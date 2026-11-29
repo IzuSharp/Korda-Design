@@ -1,9 +1,14 @@
 # Korda JavaScript contract index
 
-Direction: **Korda-React-01**. All contracts below are **proposed version 0.1.0**.
+Direction: **Korda-React-01**. The revised complete declarations are **candidate version 0.2.0** in [public-contracts.md](public-contracts.md).
 They specify future implementation; publishing research does not authorize product
 work or change any historical contract/acceptance state. This independent index
 does not add JS contracts to the old database/ORM registries.
+
+The compiled declaration units are canonical for record/interface shapes. Domain
+pages own semantics and refer to those units; abbreviated historical snippets
+must not define a competing shape. Foundation instantiates these reviewed units
+in one pure Contracts assembly and does not invent missing cross-module APIs.
 
 ## Authoritative ownership
 
@@ -52,7 +57,7 @@ or extended by a worker without updating that frozen boundary.
 ## Foundation and parallel ownership
 
 JS-FOUNDATION seeds the frozen public record/interface declarations in their
-final owner directories and creates shared project/test registration. It supplies
+single pure Contracts assembly under their final namespace/file owners, and creates shared project/test registration. It supplies
 no fake production compiler implementation. Upon foundation acceptance, ownership
 of each seeded domain file transfers to its named implementation task. Foundation
 does not keep editing that file while the domain owner develops it.
