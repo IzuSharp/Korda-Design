@@ -277,9 +277,14 @@ the actual closed RuntimeTypeHandle; the shape identity is the static conflict/
 inventory evidence attached to its already-generated binder.
 
 Each parameter-generating assembly emits one public
-`Korda.Orm.Generated.RawParameterRegistrar_<inventoryHash>` with a unique static constructor
+`Korda.Orm.Generated.RawParameterRegistrar_<producerHash>_<inventoryHash>` with a unique static constructor
 and public `EnsureRegistered()` marked NoInlining. Its static constructor owns
 the local registrations and its module initializer calls EnsureRegistered.
+Use the same producer hash as generated external row registrars, the lowercase
+SHA-256 of the UTF-8 Roslyn assembly identity display name. Two libraries can
+emit identical inventories for one shared named parameter type. Their distinct
+registrar names let the final compilation resolve a direct call across both
+references. The producer hash participates only in the emitted type name.
 The generated assembly `CompiledRawBindings` marker contains this registrar and
 the binding-inventory identity; it does not attempt `typeof` on an unnameable
 anonymous type. The final consumer's normal generator inspects referenced markers
