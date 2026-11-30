@@ -293,6 +293,17 @@ third-party dependencies available. All ORM-owned runtime and build assets
 needed by the consumer are supplied within the distribution. Build hosts and
 analyzers keep their private dependencies out of application runtime assets.
 
+NuGet imports the single matching `buildTransitive/Korda.Orm.props` and
+`Korda.Orm.targets` pair. These register the three provider components and their
+four supported profile identities, and activate the normal generator and compiler
+once. Runtime provider choice uses the existing declared session/profile rules.
+The distribution also includes the framework-dependent schema CLI under
+`tools/net11.0/schema/`. Run its DLL with `dotnet exec` from the restored
+archive; its runtime configuration, deps file and private dependencies reside in
+the same directory. An offline help/validate/generate fixture resolves the path
+from the public PackageReference with `GeneratePathProperty`. Internal tool
+installation remains a component fixture.
+
 The table describes component ownership and internal verification inputs.
 Private local candidates may exercise each component in isolation. Their IDs
 are excluded from public publication and are never required from a consumer's
