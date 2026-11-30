@@ -1507,9 +1507,19 @@ independently maintained JSON readers or divergent defaults.
 | Original sources | Ordered Compile item full/logical paths, encoding, content checksum and relevant metadata; generated Korda replacement files are excluded from this original set |
 | Compiler references | Exact `ReferencePathWithRefAssemblies` paths, assembly identities, aliases, EmbedInteropTypes and content hashes; retain the implementation-path mapping where available |
 | Executed semantic implementations | The private pure Korda implementation DLL paths, assembly/contract identities and content hashes; compare against the application's selected matching runtime implementations, not its reference-DLL bytes |
-| Generators and schema | Analyzer configuration, AdditionalFiles paths/hashes, original and staged schema metadata, validated schema fingerprints, and source-emitter version; normal mapper/registrar generation remains a final-Csc stage |
+| Generators and schema | Analyzer configuration, AdditionalFiles paths/hashes, original and staged schema metadata, captured schema byte fingerprints, and source-emitter version; normal mapper/registrar generation remains a final-Csc stage |
 | SQL profiles | Explicit family/version/settings and placeholder policies for every requested profile, plus the shared semantic/render/adapter versions |
 | Output ownership | Fully normalized intermediate root, private per-project InvocationId, request-specific result-manifest path, expected input hash and the previous owned-output inventory |
+
+For a source schema, the lightweight task reads the declared generation namespace
+and hashes the original AdditionalFile bytes. In the request, SchemaInput.SchemaId
+is the claimed `korda-schema-v1:` namespace identity and SchemaInput.Fingerprint
+is that lowercase SHA-256 byte digest. The host rechecks the bytes and validates
+the complete snapshot with SchemaSnapshotCodec before use. It checks the claimed
+SchemaId against the validated namespace and reports the codec's canonical
+fingerprint in AnalyzedSchema.CanonicalHash. Whitespace-only edits can change
+the request hash while preserving the canonical schema identity. This also
+applies when no schema-specific MSBuild metadata was supplied by the consumer.
 
 Compiler reference assemblies and executable semantic implementations are
 separate identities in this protocol. A `.ref.dll` is metadata input, not a file
