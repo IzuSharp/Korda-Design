@@ -333,3 +333,66 @@ This demonstrates isolated managed runtimes in Node
 workers, not a shared managed heap, CLR threaded-memory/locking semantics,
 Browser Workers or automatic CancellationToken propagation. Worker termination
 is harness cleanup, not evidence of managed cooperative cancellation.
+
+## 12. Affected replay on the integrated values and numeric core
+
+The common runtime and emitter changed for
+[generated values](runtime-generated-values-round4.md) and
+[exact integral exceptions/effects](numeric-validation-round4.md). Registration,
+recipe admission, static initialization and emitted method bodies are therefore
+actually affected. The coordinator reconstructs only this section's existing
+g1/g2/g3 and cyclic source fixtures under the new frozen shared core, invokes the
+independent public-C03 verifier, and emits both JavaScript formats. Fresh native
+observations use these current fixture PEs. This is a necessary integration replay,
+not additional scenarios or a replay of all historical toolchain research.
+
+The shared version is `r4-c03-emitter/3-values`, with runtime fingerprint
+`37855905369d476512e6007d8a68876d4d28d925047ca47df7e14883726b4855` and runtime bytes
+`89bed3ace4471c21892169f022201dcf33d09c486ea63d71af730d78c0441da2`.
+The actual manifest writer's only semantic source change is to require that exact
+recipe version in both validation and recomputed recipe fields. It still verifies
+actual current consumer, runtime source, Contracts, verifier, Babel versions,
+module descriptors and artifact bytes. It does not start accepting arbitrary
+recipe versions. Public ArtifactManifest wire 0.2, the private Generation/2
+envelope and registration/1 descriptor are unchanged. The loader source is
+byte-identical to the first publication.
+
+| Executed affected check | Result on the new frozen core |
+| --- | --- |
+| g1/g2, both formats | Four native/generated complete-record routes agree; lazy installation does not run the managed initializer; exact failed-initializer caching remains intact |
+| Generation and upgrade controls | Captured generations remain 14/24 with separate statics; immutable snapshot holds; only the private Lazy body changes code while its ABI remains the same; the actual signature upgrade rejects the old consumer and returns 34 for the new one |
+| Manifest/path/content mutations | All original 22 authored refusal definitions are rejected |
+| Real cyclic PE/module initialization | Four first-entry/format routes preserve all three reads of 42 and the original static-state observations |
+| Real Node worker isolation | Eight actual workers execute the original four scenarios; independent 101/102 counters, surviving-worker 103 and old/new generation results all agree |
+| Independently authored review controls | The coordinator reruns the unchanged seventeen assertions and eight baseline routes, changing only output-stage paths; all pass |
+
+The last row is explicitly **coordinator execution of independently authored
+controls**, not a claim that their original author performed another fresh review.
+It again observes the actual manifest writer's refusal of missing declared
+dependencies, swapped output ownership, stale emitter/verifier/runtime facts and
+recipe inconsistencies. Real module installation faults, empty installation,
+cached stale namespaces and reused URLs remain refused, with failed generations
+poisoned before later calls. The five actual C03 layout/copy/closure refusals and
+two missing-layout-provider rollback routes are recorded in the values increment,
+not added to this established seventeen-assertion count.
+
+| New publication identity | SHA-256 |
+| --- | --- |
+| g1 public C03 transport | `1dfe23c03a3e05346c1c6b7bf532556f5743ead794753e8bba0d8dd0252adebf` |
+| g2 public C03 transport | `6976f2b3a1b9aa0fec3ea5bc897e85c582f07be83f3a158d58aeba813a570968` |
+| g3 public C03 transport | `496e112b56ba906cec0bc535dd6dea2e0b0f99006253815883fc64e81c83f893` |
+| Cyclic public C03 transport | `f42da0fc0df7ee5a7ed2114546fd01a66a38a57739a5bee61a837980ee0105b6` |
+| Manifest writer source / binary | `9b9cd83c0f71d8b4c92632618173de2183b2b45df34689cf514fd641db47ec44` / `8318f1a1a38d6f3c1bca29e2438ca3cab5d060e54ceec437b174768cd1b8c4c5` |
+| Unchanged loader source | `61305cc92fe2d60b3b90742582f7df022ad93bfe257eb51cabcd14e08f2bfea2` |
+| Generated complete records | `6c7dd0dd81af6a5aa3a93fcb6f069851fdf5f7b3e58782a31da814282a952b9c` |
+| Generation and 22-refusal observations | `a8efeb50658c132e37ee43546b8cfd97f08abdd732fea81031ffb4ca35f73606` |
+| Cyclic observations | `3a0db9800f9c5de7c75a75c05bc8f4e7c58a0b41d1da22814863ff8bf8c3e59e` |
+| Eight-worker/four-scenario observations | `ae137c90618b734a55465f7310e78d829c79c70df36eb7969236685ebb933e18` |
+| Coordinator replay of independent controls | `a6071371a7783ec2295f6088b427583e93038ee625639c69c1065220852a189b` |
+
+All eleven frozen core source/binary/contracts assets are checked after these
+replays and remain unchanged. The unchanged native Node engine controls are
+inherited without another execution. This increment performs no browser run;
+the concrete browser executable/download block in section 10 remains. Shared
+managed memory, full ABI coverage, state-preserving replacement and optimized
+source-level debugging are not inferred from these passing affected routes.

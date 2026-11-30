@@ -1,4 +1,4 @@
-# Round-four open bindings and closed specialization validation
+# Round-four public bindings and native lifecycle validation
 
 Status: active Linux x64 research. This increment continues
 [npm-round3-validation.md](npm-round3-validation.md); it does not replace its
@@ -38,6 +38,9 @@ builds also disable shared compilation and build-server reuse.
 | R4-N02 adversarial identity and review | 31 expected rejections, ten actual source variants; six additional invalid records rejected and two legal reviewed sources admitted after repairs | Semantic controls are distinguished from full independent hash admission; repeated runs add no semantic coverage |
 | R4-N03 closed AST specialization | 18 requests, 29 checked objects reduced to 28 value classes; separate public graph with 50 types, 18 declaration binders and one nominal recursion anchor | Actual Checker evaluation, public C07 admission and typed projection facts; not the complete public specialization service |
 | R4-N04 two installed typed packages | Two local NuGet packages, 18 facade methods, four shape classes, nine literal carriers; 15 positive and 13 negative C# consumers, 16 native .NET observations and eight installed payload comparisons | Authored type-only fixture; no new generated-JavaScript, native npm or React execution claim |
+| R4-N05 real Zod schema domains | 14 roots/40 public types, 24 TS and 28 C# consumers, 14 managed observations, 22 original-library Node scenarios; independent projection/name controls | Real original package, authored schema adapter; generated C# data carriers do not invoke Zod |
+| R4-N06 resumable React lifecycle | 28 native scenario instances and four retained repeated-abort failures; independent minimal reproduction and an isolated official canary comparison | Node renderer only, including its Web-stream API; baseline remains 19.3.1, no new C03/generated-C#/browser claim |
+| R4-N07 replay above a pending slot | Original canary: eight failures and eight positive controls; a local PR candidate repairs four development cases with independent algorithm/execution review | Open upstream proposal adapted to one copied development file; production failures retained, original packages unchanged, no official-release or generated/browser claim |
 
 The aggregate declaration candidate is 0.4.0 with 807 public types. C07 uses wire
 0.3, while C03 remains 0.2 and C10 remains 0.3. The final shared Contracts SHA-256
@@ -470,3 +473,369 @@ and its managed observations. It does not yet call Zod through C06/C03, execute
 C#-generated JavaScript, establish native-array ownership, or accept full open
 Zod/TypeScript assignability. Those obligations remain visible. The separately
 completed R3 generated Zustand path is not rerun or enlarged by association.
+
+
+## 8. R4-N06: resumable prerender, transport lifetime and a pinned-provider defect
+
+This increment follows the explicit pre-shell, backpressure and resumable-render
+boundary left by R3-N08. It does not repeat that increment's generated C# Hook,
+ordinary stream or hydration acceptance. The host is Node 24.22.3. The original
+`react` and `react-dom` packages remain 19.3.1, with scheduler 0.28.0 and MIT
+licenses. The baseline npm integrities are:
+
+| Package | Integrity |
+| --- | --- |
+| react 19.3.1 | `sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==` |
+| react-dom 19.3.1 | `sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==` |
+| scheduler 0.28.0 | `sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==` |
+
+The registry's react-dom gitHead is the existing inspected source revision
+`61aa00df822d0eb76d0362eb8b6fdd3527693efe`. Actual `react-dom/static` and
+`react-dom/server` resolution selects `static.node.js` and `server.node.js`.
+Both the Node-stream and Web-stream APIs in this probe call the Node renderer;
+these are two API surfaces in one host, not browser or edge executions. Load
+hooks compare the original module bytes with the files and retain their hashes.
+The development/production server renderer file hashes are respectively
+`6d62f012eae9a5f4f8e462914be8b5a98e422e38d947006662cfeb097e41e669`
+and `42f1bcb129059d13f44e3ccc65517994c151d493b89ec154eba7fb6f7953a563`.
+
+### One checkpoint: observed success and resource boundaries
+
+A complete html/head/body tree contains two separately keyed Suspense boundaries,
+application-owned promises, stable useId outputs, two shared resource preloads
+and one bootstrap module. The first pass waits for both actual render entries,
+then aborts outside rendering. It saves the native opaque postponed object as
+JSON without translating its fields. A separate process verifies the checkpoint's
+provider/source/hash manifest, reconstructs the same tree and supplies new
+application data. The checkpoint preserves rendering work; it does not serialize
+application promises, managed Tasks or arbitrary service state.
+
+Seven scenario families run under development/production and Node/Web APIs,
+producing 28 successful native instances. They use 44 successful render API calls,
+including four complete-render comparison baselines. Four additional attempts to
+abort the static continuation again fail as described below and remain failures.
+
+| Scenario | Actual observation |
+| --- | --- |
+| Checkpoint to server stream | A new process resumes the original boundary IDs and emits each completed leaf once; shell, useId values, both shared preload kinds and bootstrap script agree with the complete-render control without duplicate publication |
+| Checkpoint to completed static output | A new process completes `resumeAndPrerenderToNodeStream` or `resumeAndPrerender`, returns no remaining postponed state and produces the same completion bytes as the selected streaming route |
+| Signal aborted before the initial call | No root component executes; the API resolves an empty prelude with a resumable root checkpoint |
+| Pending root aborted before a shell | The API resolves an empty prelude/checkpoint while application data remains pending; explicit application settlement permits subsequent completion |
+| Actual root render error | The API Promise rejects with the original controlled error object and removes its signal listener |
+| Changed ancestor key during replay | The renderer reports the unmatched replay path and emits client-recovery instructions instead of falsely claiming that the deferred B leaf completed |
+| Destination cancellation | Node destination destruction and Web reader cancellation terminate their transports, while pending application work requires its own explicit cleanup |
+
+The slow Node destination holds its first write callback with highWaterMark 64.
+React's all-ready callback occurs before sink finish. Three native write calls
+return false, and the observed buffer reaches 263,299 bytes before release;
+`end()` has already been requested, so writableNeedDrain is false at that later
+observation. Releasing the callback finishes all three writes with intact payload
+bytes. This establishes a specific completion/backpressure interaction, not a
+hard memory bound. A highWaterMark alone cannot implement a resource budget.
+
+The Web route reads the same completion through 4,096-byte BYOB buffers in 66
+chunks. Its allReady Promise has resolved while the renderer's abort listener is
+still present; consumption to completion changes that listener count from one to
+zero. allReady is therefore insufficient as the sole transport-disposal signal.
+Web cancellation preserves the supplied reason at onError and closes the reader.
+Node destination destruction rejects the destination with its supplied error,
+while React reports its own destination-error category. Explicit renderer abort,
+reader cancellation, destination failure and application cancellation need
+separate ownership and conversion rules. No retained application promise is
+silently counted as cancelled by React.
+
+### Second checkpoint: the 19.3.1 failure and independent reduction
+
+The [official continuation API](https://react.dev/reference/react-dom/static/resumeAndPrerenderToNodeStream)
+describes repeated abort/continuation with an opaque serializable postponed state.
+On the actual 19.3.1 package, resuming an already emitted Suspense boundary while
+its data is still pending, then aborting outside rendering, instead rejects with:
+
+> It should not be possible to postpone at the root. This is a bug in React.
+
+The main two-boundary fixture reaches this result in all four configurations:
+A is ready, B is pending, and a second static checkpoint is never produced.
+The report explicitly keeps `allRequestedCapabilitiesPassed=false`. Successful
+direct server resume and successful completed static resume do not accept this
+second-abort capability.
+
+Independent review reduces the failure to a complete html/head/body tree with a
+single Suspense boundary and one pending promise. The same component definitions
+are used with an original in-memory checkpoint, a same-process JSON round trip,
+and a new-process JSON round trip, under both environments and both API surfaces.
+All twelve repeated-abort requests reject. Twelve initial checkpoints and four
+ready-data completion controls succeed. The 20 review processes make 28 API
+calls. Immediate rejection handlers establish that this is a catchable API
+Promise rejection: abort() returns normally, with zero uncaught-exception and
+unhandled-rejection events. All twelve rejected renders remove their signal
+listener; their application promises still require explicit settlement.
+
+The pinned [ReactFizzServer source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-server/src/ReactFizzServer.js)
+explains the failing path. `replaySuspenseBoundary` creates the resumed boundary
+without initializing its postponement tracking. A subsequent
+`finishAbortedTask` calls `trackPostpone`, whose `trackPostponedBoundary` requires
+that tracking and throws the observed invariant error. The original source file's
+Git blob is `1f249556b94a9c94a41921cd973405a4f1109cdf`, SHA-256
+`3faa2b7e3eeae7044e84f58884ebae2c372ce45b9186c170c377f90366616cbb`.
+The installed development renderer retains the same path. No React implementation
+was patched or substituted in the baseline experiments.
+
+### An actual official fix comparison, without changing the baseline
+
+This defect was already recognized upstream. [PR 37876](https://github.com/react/react/pull/37876)
+merged on 2026-10-19 as `e92156b119d847b8dfa0fd1c5bb77ef5563962ec`.
+Its source initializes tracking in `replaySuspenseBoundary`, keeps an already
+assigned boundary ID in `trackPostponedBoundary`, and routes partially completed
+postponed boundaries through the partial-output queue in `finishedTask`.
+The preceding [PR 37853](https://github.com/react/react/pull/37853) had retained a
+failing full-flow regression. These source records explain the observed defect;
+a merged source change alone does not establish a fixed npm provider.
+
+The registry supplies a matching original react/react-dom pair,
+`19.3.0-canary-edae846a-20261125`, gitHead
+`edae846a9a17442c00429f2b15375afbfa0376c9`. GitHub's comparison with the fix commit
+reports ahead 79, behind zero and that fix as merge base. The selected package
+therefore contains the known source fix; the comparison does not isolate the
+behavior of a single commit from the other subsequent changes. This exact pair
+is installed in a separate minimal directory. Its react integrity is
+`sha512-qxH+JM2Z2Mc7jv6sREa99t5USaim8w8PtvdB3QnlyFeMMe4E5EMdtfPwB0ScqrrjupocKPkRAkylu6FJIWrUeA==`;
+react-dom integrity is
+`sha512-tX504L0NOz3EWYTxJI4pOSev/tUqnpvDf/Atzs7K0Zj6ycPfozi3R8mAZLMJowJTcJFCobRMam2OLVPCpaZnig==`.
+
+One unchanged, provider-neutral full-document input is run against both pairs.
+All four 19.3.1 configurations reject the second static pass. All four isolated
+canary configurations complete initial abort, a second checkpoint with A complete
+and B still postponed, then the final streaming B completion. The original two
+boundary IDs survive; the combined output has one shell, one A and one B and no
+client-recovery instruction. Both abort phases keep their original reason
+identity, remove signal listeners and leave application cleanup explicit.
+Independent review repeats all eight provider/configuration runs and those value,
+identity and byte checks. This is an experimental native-provider comparison;
+the shared 19.3.1 pin and lock remain unchanged, and no canary becomes the product
+baseline by association.
+
+The provider-neutral first checkpoint has SHA-256
+`4d14b0403f6b11bad3c172b78710f08a4561359c2bdd42277cc7969465accd61`.
+Its bytes are equal across these selected provider/configuration runs. The
+canary's second checkpoint is
+`7cf2a2a9af4ceb5a39343ae92bc80f8d2f006dcf184114dce5f0705f2d709af6`.
+This finite equality does not establish cross-version checkpoint compatibility.
+The related [PR 37974](https://github.com/react/react/pull/37974), concerning abort
+while replaying above an inner slot, remains open and unmerged at the 2026-11-30
+inspection. That branch is outside this experiment's successful capability claim.
+
+### Reproduction, identity and remaining acceptance
+
+The local native suite is `interop/react-prerender`. `worker.mjs` and `run.mjs`
+produce the baseline matrix; `compare-provider.mjs` is the unchanged source used
+by `run-provider-comparison.mjs` for both original package pairs. Independent
+review additionally uses its own single-boundary source. Output directories,
+opaque checkpoints, complete loaded-module hashes, original failures and upstream
+source/PR records remain local. The key frozen SHA-256 identities are:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Main native worker | `ddf8f3c1678b151c5fc3e4426c44fa7e50982da51dc0fa2b4107eaabb781b9d1` |
+| Main matrix report | `b7eda93d66c6726c7d0ebe0b0700a9d7855bb6d336eb4726b0f656160d01f3d0` |
+| Independent complete matrix | `259648f6530fafbfeca3be4315f5e935b02bcbea1abeb09a4f7cddb72a483f50` |
+| Independent minimal single-boundary source | `757097b4143b4be73d0f775ebbcf4d54b59383eccdaa10f321263cb5adff3966` |
+| Independent twelve-failure reduction | `5b2075c554e305a3d3d48ec82e580ef4796ed10dd2b7c049f48d031cfb83002e` |
+| Unchanged two-provider input | `9dd87dfe20ece30708a5d3ef9933c7c0dabd3c3a00d479b58c06fbe19fae368c` |
+| Two-provider comparison | `44fdcc030a97e70d01d5f2542a49c122b2a877eb106d7a15ab10acb9781a3635` |
+| Independent two-provider comparison | `6ecdff2d092bb1c5d1675e1db3dd5dcd78f7e2717b4e85316231ec56e4bb64a3` |
+| Isolated canary package lock | `0df62eb299f3c1cb421e63ebfb571931ca8093288126148f98c41b82b816d6e6` |
+
+This suite directly invokes original React APIs. It does not enter the shared
+C03 producer, execute generated C# async/Promise/stream code, run browser hydration
+or validate DOM application of the completion scripts. It adds no generated-C#
+scenario to R3-N08. The binding product still needs typed static-result/postponed
+handles, exact provider/version admission, application/renderer/transport lifetime
+ownership and the corresponding real generated path. Baseline repeated abort,
+arbitrary replay-above-slot behavior, resource budgets, full application
+cancellation and browser lifecycle acceptance remain explicit gates.
+
+
+## 9. R4-N07: abort while replaying above a pending slot
+
+The isolated official canary from R4-N06 is tested without modification against
+the further scenario described by [open PR 37974](https://github.com/react/react/pull/37974).
+The experiment adapts that PR's synchronous/asynchronous test questions into a
+complete html/head/body tree. It invokes the installed original renderer, not the
+proposed patch or a reproduction of React's implementation.
+
+A Suspense boundary contains Wrapper, which returns a section containing Wait.
+During the initial pass Wrapper renders normally and Wait suspends. An external
+abort creates an opaque checkpoint and an initial prelude containing both the
+fallback and a hidden partial section with an inner placeholder. The continuation
+then changes only the application data condition: Wrapper itself suspends before
+React can reach the original Wait slot. One variant aborts synchronously from
+Wrapper, following the upstream proposed regression; the other aborts externally
+after the actual Wrapper entry is observed. No timing-only sleep determines when
+the request is interrupted.
+
+Development/production and Node/Web APIs inside Node produce eight above-slot
+cases. Every continuation Promise resolves, but `postponed` is null, no Hello
+completion is emitted and a `$RX` invocation targets the original boundary.
+This is client-recovery output, not a retained server continuation and not the
+19.3.1 invariant Promise rejection from N06. The abort reason remains the supplied
+object, signal listeners are removed, and application data still requires its own
+settlement. No browser has executed the recovery scripts in this experiment.
+
+Two controls per configuration preserve the exact same initial checkpoint.
+With the data ready, all four continuations emit the Hello completion without
+client recovery. If Wrapper remains available and interruption happens only after
+reaching the original inner slot, all four requests retain another checkpoint and
+later emit Hello. Both original template IDs have corresponding completion
+references. This isolates the failing point to interrupted traversal before the
+slot, rather than an invalid original checkpoint or general inability to complete.
+The total is sixteen processes, eight failed capabilities and eight successful
+controls; their 36 API invocations are execution bookkeeping, not 36 capabilities.
+
+The output oracle respects React's partial-output protocol. The initial hidden
+section can precede a later separate Hello segment and its insertion instruction;
+requiring one contiguous `<section>Hello</section>` in the final chunk was an
+incorrect initial harness expectation. The preserved correction verifies the
+actual placeholder references, emitted value and absence/presence of recovery
+instructions. It does not emulate a browser or claim that concatenating chunk text
+executes the insertion protocol.
+
+At the inspected PR head `9bd17764efdee0473de4efbc6b3a6cff64ceeef8`, the proposed
+change records remaining content nodes/slots in the boundary tracking object and
+handles both synchronous replay interruption and a replay task without a new
+Segment. The installed canary has the earlier tracking/ID repair but not those
+proposed fields/branches. The PR was still open and unmerged at inspection. This
+original-provider lane executes no proposed patch or source build and retains
+every failure. A separately identified local adaptation follows below.
+
+The frozen input SHA-256 is
+`f8b8e68e85c130d0ea105064428af3d811e27171d8e7b40870e68d1e95a592af`,
+its driver is
+`2d6c64d88d58581f9226e4932944f3e146bcd087124817b5d5525e3d04e48a5c`,
+and the initial complete observation report is
+`15db9e9f92163708ce141adff2a3d8cc1919e31883ebae771d6da163903337f6`.
+Independent review reruns all sixteen cases and parses their HTML/placeholder
+relationships without executing scripts. Its report is
+`3c4c2a48e40807c44e6966dd52b2656fd5bdeb7f091a8914d8c3f7d5bd3074fc`.
+A further independent fixture holds the exact same initial checkpoint and waits
+until Wrapper has suspended while the inner Leaf has not been called. External
+abort gives null postponed state/client recovery in all four configurations;
+merely fulfilling Wrapper's data gives one Hello text value without recovery in
+all four. Those eight runs/sixteen API calls isolate interruption from suspension
+itself; they are additional controls, not additional supported capabilities.
+Their report identity is
+`94d63496348160193c7be073bff41b30e71354ddad945a8cff91115b56ef9057`.
+
+The canary lock and loaded development/production renderer bytes remain unchanged
+throughout. As in N06, these are original native Node observations; shared C03,
+generated C#, browser completion and hydration receive no new acceptance claim.
+
+### Local adaptation of the upstream PR candidate
+
+A separate directory copies the original canary's react, react-dom and scheduler
+packages, then applies the proposed algorithm to the development Node renderer.
+This artifact is labelled `local-adaptation-of-upstream-pr-candidate`. It is not
+an official npm release, a merged upstream change, a rebuilt React distribution
+or a product provider. The original 19.3.1 installation, isolated official canary
+and their lockfiles remain unchanged. The copied acquisition lock records the
+original packages; its npm integrity must not be attributed to the patched file.
+
+The adapter checks the original file hash, requires exactly one match for each
+of three hunks, records the before/after text and variable mapping, and syntax
+checks the resulting JavaScript. A complete comparison over the three copied
+package directories finds exactly one changed file:
+`react-dom/cjs/react-dom-server.node.development.js`. Both API surfaces still call
+that existing Node renderer. No replacement renderer or result simulator is used.
+
+| Upstream algorithm at the inspected PR head | Adaptation in the installed development renderer |
+| --- | --- |
+| Preserve remaining replay content in the resumed boundary | Add contentNodes/contentSlots to the existing tracked object; source request/keyPath/childNodes/childSlots map to bundle replay/request/keyPath/type respectively |
+| Preserve slots when synchronous replay aborts before reaching them | In the existing replay catch, require an aborted request, tracked postponements and remaining content; record the original content arrays/slots in the postponed boundary instead of publishing client recovery; keep the existing recovery branch for other cases |
+| Preserve slots when an aborted replay task has no new Segment | Before the existing non-null-Segment path, handle a null Segment with tracked remaining content, record those slots, finish fallback tasks and the replay task; the following existing branch is byte-preserved |
+
+The unmodified development renderer SHA-256 is
+`cd90d7d64b8455a1cbc84b6f56690ccf2b28c63e161f44049da7f3e95d25cf43`;
+the candidate is
+`3db6e4a31c56d3f90a6b46573acad0db484dcb6018fb3857a559889e7b20ccce`.
+The production renderer remains
+`a5532ea2357e9f461404812f53dfe337a5c94ed3e19bd4ae7320196f99eba8db`
+and serves as an unchanged negative control. The adapter carries the inspected
+PR head `9bd17764efdee0473de4efbc6b3a6cff64ceeef8` and exact source mapping; it does
+not claim to reproduce an upstream production build.
+
+One provider-neutral observer runs the same tree and first/second interruption
+conditions against both directories. The Wrapper/Wait/App source is byte-identical
+to the earlier failing input. The observer follows a retained second checkpoint
+through a third pass instead of assuming that the previously observed failure
+must recur.
+
+| Provider and environment | Above-slot result, two interruption modes × two APIs |
+| --- | --- |
+| Original official canary, development | Four null-postponed/client-recovery failures remain |
+| Original official canary, production | Four null-postponed/client-recovery failures remain |
+| Local PR candidate, development | Four second checkpoints retained, then Hello completes with both original placeholder references and no client recovery |
+| Local PR candidate, production | Four original failures remain; this renderer was not patched |
+
+Each provider also passes the eight ready/inner-slot positive controls. The
+32 processes make 76 API calls, including the extra completion pass on each
+successfully retained candidate checkpoint. Initial checkpoint/prelude bytes are
+equal between providers; control outputs and all production results also remain
+equal. Development above-slot completion is the changed observation. These counts
+do not turn a finite local development repair into general replay acceptance.
+
+The affected N06 scope is rerun against both directories with its original tree
+body unchanged. Each provider passes the previous 28 lifecycle instances and
+44 API calls, including four complete-render baselines; the combined execution
+uses 56 worker processes. Per-configuration HTML, boundary/useId and resource
+observations, pre-shell/error outcomes, backpressure and cancellation observations
+agree. This is regression evidence for the three local hunks, not new scenario
+coverage or evidence for the untouched production failure.
+
+Independent review rebuilds the candidate in another directory and obtains the
+same development file bytes. Scanning all 85 files in the three packages confirms
+the single changed file; all three exact-match replacements replay identically.
+The reviewer separately retrieves the upstream file at the fixed PR head, Git
+blob `dfe69dcde540fc35c1fd2adf2727a7431a0282c2`, and checks each mapping against the
+actual replay nodes/slots and task assignments, including equivalence of the
+preserved non-null-Segment return path.
+
+Its own development fixture runs four processes/ten API calls on Node and Web
+APIs. The initial checkpoint matches its earlier official-canary control. Wrapper
+is already suspended and the inner Leaf has not been called when the experiment
+chooses abort or data fulfillment. Both abort cases now retain a second checkpoint
+and complete Hello on a third pass; both data-wake controls complete directly.
+The original `$RS(P:1)` and `$RC(B:0,S:0)` references are present, with one emitted
+Hello and no client recovery. No DOM insertion script is executed. At final static
+Promise fulfillment the signal listener count is still one; consuming the prelude
+changes it to zero. An initial review assertion expecting zero before consumption
+was corrected and retained, reinforcing the transport-lifetime boundary from N06.
+
+| Local candidate artifact | SHA-256 |
+| --- | --- |
+| Exact-match adapter | `e6bf985b525be71bba24f2be9ecdff4bbe056d7d1be8d3b1c1d79167d54cad09` |
+| Candidate manifest with three source mappings | `f1bc975b91b4e5c3b5a67c2d786cdd725b873778c33e3f440c53f745207470b5` |
+| Common two-provider observer | `655e6b21439c01cb7d58903ed48c576852f976d0fc06e23525bb73cbffdefb8a` |
+| Unchanged above-slot tree body | `ccad806dfe9fd4ed0f926d98bdf42db44c7d7b2e07cd5270cd2206382837c070` |
+| 32-process comparison | `41facb78218aafdf4cd2f4f92ed544cf46def93b02289753abfc38325cde443e` |
+| Provider-selecting regression worker | `4ac8aae39825780321cd804b2a6dfec0d25466f49ea2148871c16d7be844aca8` |
+| Unchanged N06 tree body | `2ce4591f8b57c7ef177820b6af1a856770a2e0b888c0ff40c1720e1cab063a70` |
+| Affected-scope comparison | `e1e140cf5eebc6ff0d81721e8a0cb899289ead000a8eb85c35c5728b656cef5c` |
+| Independent mapping, reconstruction and execution review | `95476dd498e24869eb4b966c7a18602ca52eee19aa8e848a947d40da4e0125ad` |
+| Independent abort/wake/third-pass execution | `eb02aec7c50fc73662ae3bc748fa81a7795d7b2159264f4c6080a8d738df4b4c` |
+
+The adapter, candidate packages, complete before/after mapping and observations
+remain local. The baseline and official-canary capability reports remain false
+for the failed operations. The candidate has no production, browser, hydration,
+generated-C# or shared-C03 acceptance. A future official provider must be admitted
+and tested under its own exact identity even if its upstream source incorporates
+this proposal.
+
+### Product capability boundary
+
+The product policy must gate the specific requested server-resume capability by
+its admitted provider/version. The 19.3.1 provider fails the repeated-boundary
+case; the isolated canary passes that finite case but fails replay-above-slot
+continuation. A fulfilled Promise and null postponed state are insufficient
+criteria for successful server completion when errors/client recovery occurred.
+If an application permits client recovery, retain that distinct outcome. A request
+requiring continued server rendering must reject the unproved capability rather
+than silently reporting recovery output as its successful completion.

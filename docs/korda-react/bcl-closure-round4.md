@@ -19,6 +19,11 @@ agree on all 3,210 request records. Independent instrumentation observes both
 outcomes at all sixteen generated conditional sites. No JavaScript implementation
 of these BCL APIs was authored, and no runtime IL interpreter executes their bodies.
 
+A later [affected replay after value and location changes](#affected-replay-after-value-and-location-changes)
+freshly executes these same 64 MethodDefs and 3,210 requests with the new frozen
+shared core. It adds no new member coverage and preserves the first publication's
+identities and branch-instrumentation evidence separately.
+
 Read this with [the target ledger](bcl-members.md),
 [source provenance](dotnet-sources.md), [round-three implementation](bcl-implementation-round3.md),
 [public C03](public-contracts-core.md) and [runtime semantics](runtime-semantics.md).
@@ -387,6 +392,84 @@ other unsupported C03 forms; official upstream suites; and every unexecuted
 selected member. Broader candidates should enter through this same body/closure
 resolver and shared compiler. A larger count of signature matches cannot satisfy
 those gates.
+
+## Affected replay after value and location changes
+
+The shared public C03 value/location/copy extension changes the producer,
+verifier, emitter, runner and runtime. Its `candidate3` freeze therefore received
+a new, independent affected replay of E01 and E02. This replay used the original
+request files, input records and expected values. It rebuilt neither CoreLib nor
+the shared compiler and did not copy the first publication's emitted JavaScript.
+The existing private collection campaigns were not rerun.
+
+The reviewer freshly imported the actual CoreLib IL, ran the independent public
+C03 verifier, emitted ordinary and compact modules, and executed both formats
+plus the native .NET oracle. The separate mathematical expectations remained
+positive-popcount characterization, fixed-width bit-string rotation, Euclidean
+parity, sorted extrema, exact products and fixed-width representation. Every
+record matched in all three execution lanes and against those expectations.
+
+| Affected campaign | Actual MethodDefs / called keys | C03 expressions | Unchanged requests | Result |
+| --- | ---: | ---: | ---: | --- |
+| E01 BitOperations | 12 | 426 | 702 | Native / ordinary / compact / independent expected agree |
+| E02 scalar members | 52 | 880 | 2,508 | Native / ordinary / compact / independent expected agree |
+
+All 64 positive actual call keys and their call counts agree with the original
+inputs. Each new method origin joins the same exact MethodDef token, declaring
+assembly, module, MVID and SHA-256-pinned PE, and therefore the same IL-body hash
+in the table below. The facade/declaration join still gives 37 B02, fifteen B03
+and twelve B34 rows. This is a new execution publication of the same members;
+the cross-publication union remains **524 keys / 519 rows**. No whole-BCL closure,
+new-member credit, upstream official-suite result or complete value-type
+implementation follows from this regression.
+
+The new verifier proof binds its actual binary and the unchanged 807-declaration
+Contracts assembly. Both producer/verifier output directories contain that same
+Contracts hash. The reviewer recomputed each emitted file hash and each emitter
+recipe fingerprint, checked the actual runtime bytes and module descriptors,
+and compared 229 input, compiler, runtime, protocol and Babel-package files
+before and after execution. Their identities were unchanged throughout. The
+reviewed assets and all ordinary/compact/runtime recipe fields match the owner's
+final `candidate3` seal.
+
+| New publication identity | SHA-256 or value |
+| --- | --- |
+| Producer binary | `f0e5c486547b7d34b75a55b977406829e82e0cdf6e768a4f35a3da16b1077f99` |
+| Verifier binary | `7609aaf721dccad29600bdd24da2a68ec45155e368a119d840bb6af37ee3253e` |
+| Consumer source | `40b6991dc059d7e8f871225218e2b065810ab66cf5f7b9cf143759128718e6f9` |
+| Runtime source | `cc6d5364cc7ebc24477e1fac625b73f8ce1ac9b8ca6caf577470ddf7531fb702` |
+| Emitted runtime | `89bed3ace4471c21892169f022201dcf33d09c486ea63d71af730d78c0441da2` |
+| Recipe version | `r4-c03-emitter/3-values` |
+| Runtime recipe fingerprint | `37855905369d476512e6007d8a68876d4d28d925047ca47df7e14883726b4855` |
+| New E01 canonical | `ec16a835e6329c5be31339512e11e49d384e5d095adcca88bf5a36676e9a1f5d` |
+| New E02 canonical | `31b28c9e958cef06786d051e25230a9b1233dabad635520b41b084ec880e7d62` |
+| Independent execution report | `f4bc9eeec79dd52330290c5a42335de21e9a8c07a38e1ff1adfd0741c19d09a8` |
+| Independent join to owner seal | `69d97bb42abdde0af21c9245eda1e6de506a25498a98498daa581424aee3d5b6` |
+| Owner freeze seal | `179d4c5c86555641a99aa65060e9e3db20c2f2775a647da6471a025c92656a2c` |
+
+E02's canonical bytes happen to equal the first publication. Its new verifier
+proof and JavaScript recipes still identify the changed verifier/emitter/runtime;
+equal public IR does not make an old proof or installed module current. E01's
+canonical revision differs while preserving its 12 methods and 426 expressions.
+The three lane output hashes remain `c8a352e390be9993a43228601832ecdd1afbe69f7c5fb88197cd5d5bf4064477`
+for E01 and `bfafa1fdb4789b2b3b2438ba77208775a1dd24192271ec524295cae77180c0c8`
+for E02.
+
+The temporary reviewer is `research/bcl/review_values_regression.py`, SHA-256
+`412c891ebbf37b886ba4b912cec3c8b097253abbc0cd03134a6f84e8e32f948b`.
+Run it against the stated frozen assets with a new output directory; it rejects
+an existing directory. It invokes producer → verifier → consumer, then native /
+ordinary / compact execution, and joins actual traces to the frozen exact member
+ledger. Its .NET subprocesses explicitly disable CLI telemetry and first-time
+experience. Reproduction must preserve the E01/E02 member and ordered-input
+construction specified above, including 64-bit decimal-string transport and the
+Linux x64 native-integer profile. The result was sealed separately under
+`research/bcl/review-values-candidate3`.
+
+This affected replay did not rerun the branch instrumenter. The sixteen sites /
+32 outcomes reported earlier remain bound to their original publication. The
+new observations establish retained behavior on the unchanged 3,210 inputs after
+the shared-core changes. Product task status and authorization remain unchanged.
 
 ## Executed original MethodDefs
 

@@ -42,8 +42,21 @@ projection controls in [the maintained npm record](npm-round4-validation.md).
 The layout evidence is a component fed by real PE metadata, the generic evidence
 is independent metadata resolution/native execution, and the Zod evidence is
 native package behavior plus typed projection/consumer validation. None is
-relabeled as generated C# execution. Actual value operations through the shared
-public-C03 compiler continue as a separate next integration gate.
+relabeled as generated C# execution. Their actual shared-compiler integration is
+recorded separately in the following increment.
+
+The third reviewed clean-environment increment executes
+[managed value copies, local references and cross-module layouts through actual
+public C03](runtime-generated-values-round4.md), and repairs
+[integer divide/remainder exceptions and effect declarations](numeric-validation-round4.md)
+on that same core. Necessary original-BCL-body and ESM/Node-worker regressions
+are rerun on its exact frozen recipe. The maintained npm record also adds real
+React prerender/continuation and transport-lifetime observations, two preserved
+provider failures, an isolated official-canary comparison and a separately
+reviewed local adaptation of an open upstream PR. These React observations remain
+native Node provider evidence; browser and generated-C# integration are separate
+gates. Array/cache, wider managed references, Full Stack, remaining language/BCL
+branches and complete research acceptance continue after publication.
 
 | Area | New actual evidence and decisions |
 | --- | --- |

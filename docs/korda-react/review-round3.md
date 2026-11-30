@@ -1563,3 +1563,115 @@ contract declarations stay at 807 types; the BCL exact execution ledger and
 75-task graph do not change. Actual generated value operations, array/static
 cache integration, remaining React lifecycle/Full Stack/debug work and complete
 research acceptance continue after publication.
+
+## Reviewed third clean-environment increment: integrated values and native continuation
+
+This increment joins newly generated value operations to the actual public-C03
+core and separately records new native React continuation evidence. The latter
+does not enter the generated-C# pipeline. The numeric and toolchain changes use
+the same frozen values core; no second numeric/layout/runtime implementation is
+substituted to obtain a passing result.
+
+### Generated value operations and malformed admission
+
+The coordinator's independently authored source covers local/nested value copies,
+legal Explicit reference aliasing, by-value arguments/returns, a nonescaping local
+reference and a closed generic struct. Four same/distinct/null reference pairs
+cross five integer boundaries for each of six roots. The final actual PE is
+`92e436dd9c22c55037ba8e3694c07470dfa727bc6307510ab35f317d0dbc7533`.
+The coordinator executes that identical PE natively and invokes both emitted
+formats through its own runtime-registration/comparison harness: all 120 complete
+records agree. The original scalar-profile opcode refusals, intermediate
+four-root/80-request execution and current six-root result retain separate
+identities in `runtime-generated-values-round4.md`.
+
+Two separately authored source roots then observe untouched default fields and a
+field location retained across resetting the complete containing local. The
+coordinator independently executes that same new PE using the frozen owner's
+oracle/runner: five records are `[2, 12, 2, 12, 2]` in all lanes. This is a second
+execution of those two roots, not a second independent harness or an expansion
+of the original 120 inputs. Its review identity is
+`b60db53263d5acac280d66d449a50f3234543e11ea92eac6130e28f250ce7cbc`.
+
+The independently authored 22-control set contains one legal roundtrip and 21
+malformed bundles. The earlier verifier admitted five malformed cases: a readonly
+field written outside its constructor, a disconnected body lifetime and a Location
+used directly as a return value, condition or conversion operand. The coordinator
+actually emitted the malformed return bundle: all twenty LocalCopy observations
+became zero instead of their native results. This was not merely a structural
+warning or a mutated-PE claim. The repair checks value consumers, location/readonly
+ownership and the body/local lifetime relation. The same 22 definitions now give
+the expected result on both the original v1 bundle and the final bundle; these
+are two publications of the same controls, not 44 newly discovered cases.
+
+The final bundle's positive serialization roundtrip is byte-identical before its
+semantic mutations are tested. The coordinator also executes five owner-authored
+GC-geometry, value-copy and cross-module dependency mutations and observes their
+specific semantic refusals. Its separate runtime exercise omits the leaf layout
+provider in both formats: commit rejects, rollback removes every staged module,
+and later calls fail through the invalidated generation. Five native/generated
+cross-module records also agree. Exact provider revision checks are conservative
+PE-content dependencies; no finest-grained incremental shape hash is claimed.
+
+### Numeric effects and affected shared consumers
+
+The coordinator discovers eleven divide/remainder differences on 68 requests in
+the preceding scalar recipe and preserves the original emitted PE/native records.
+After the common repair, fresh import, verification, emission and execution agree
+with all 48 values and twenty exceptions. Another authored PE contributes
+34 native-width operations, twelve side-effecting operations and 24 reset/read
+observations. Its seventy complete records agree, with trace 12 proving left then
+right exactly once, including exceptions. Each corpus's eight missing-Throw
+mutations is rehashed through actual public wire serialization and semantically
+refused. No BCL credit or optimization-performance claim follows from these
+authored operator fixtures. See `numeric-validation-round4.md` for the complete
+input definition, native source semantics and frozen identities.
+
+The BCL reviewer independently reimports and executes the existing 64 original
+CoreLib bodies and 3,210 inputs under the same values recipe. Native and both
+generated formats match its independent arithmetic expectations and exact
+MethodDef/PE/MVID/body/selected-row joins. This replay adds no member credit and
+does not claim that the old branch-instrumentation campaign was rerun. The
+coordinator separately passes the affected ESM generations, cycle/worker routes,
+22 author refusals and seventeen independently authored assertions. This last
+execution is correctly labelled a coordinator replay of independent controls.
+The eleven shared core assets remain unchanged throughout those reviews.
+The coordinator's twenty-file combined evidence join is
+`9a4d57847809aea1ca2d38ca159af84a25563befe25ff3f58ab9eb2a75ab56fa`;
+the later default/location probe above retains its separate review identity.
+
+### Native React failures and a bounded upstream candidate
+
+`npm-round4-validation.md` N06 preserves the 19.3.1 repeated-static-abort Promise
+rejection, with a minimal independent twelve-failure reduction and ready-data
+controls. A fixed official canary containing merged PR 37876 passes the selected
+three-stage continuation in all four provider configurations, while the original
+package retains its failure. Both pins remain distinct; a successful canary
+comparison does not silently change the shared baseline or accept production use.
+
+N07 then exposes a further original-canary failure: interruption while replaying
+above an old inner slot resolves the Promise but loses the continuation and emits
+client-recovery instructions. Independent same-checkpoint abort/data-wake controls
+isolate the interruption itself. A separate local adaptation of open PR 37974
+changes three precisely mapped segments in one development renderer file.
+Development continuation succeeds afterward; unchanged production remains a
+negative control. The candidate's previous 28-instance lifecycle scope is rerun
+against original and adapted providers without changed observable controls.
+
+Independent review reconstructs the exact candidate bytes, verifies that only one
+of 85 package files changes, retrieves the fixed upstream PR source and checks
+the variable/branch mappings. Its own four development processes retain and
+complete the interrupted checkpoint or directly finish after data fulfillment.
+The complete review is
+`95476dd498e24869eb4b966c7a18602ca52eee19aa8e848a947d40da4e0125ad`.
+The local artifact is neither a merged official change nor an official build or
+release. Node's Web API surface is not a browser execution. HTML/placeholder
+inspection does not execute insertion scripts or accept hydration. These precise
+boundaries, signal-listener disposal after stream consumption, application-owned
+promises and provider-specific capability gates are retained in the design.
+
+Shared declarations remain 807 public types. Product task states and the complete
+dependency graph remain unchanged. Actual array/cache integration, wider managed
+reference/async/Full Stack combinations and the remaining research register
+continue after this publication; none is closed merely because these reviews or
+documentation CI pass.
