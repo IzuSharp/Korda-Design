@@ -1162,6 +1162,28 @@ value, conversion, snapshot, guard and terminal-argument evaluation, then examin
 the actual Session at the original dispatch boundary. For explicit Bind or
 RenderAndBind, it uses that original binding boundary and supplied profile instead.
 
+Generated consumer code can receive an `OrmSession` from a method parameter or
+an effectful getter. The public generated-code entry point
+`OrmSession.MatchesCompiledProfile(OrmSession? session, SqlProfile candidate)`
+is a static, side-effect-free test for this dispatch. It returns true only when
+the actual and candidate profiles have equal complete metadata and reference the
+same non-null, provider-owned dialect rules. Generated code builds each candidate
+once from the corresponding pure provider factory, preserving its rules while
+copying the selected immutable interval, placeholders and settings. The stored
+template may keep its existing metadata-only profile. A missing session, missing
+rules, different rules or metadata mismatch returns false. The comparison reads
+only immutable session/profile data. It does not invoke provider services,
+admit work, examine cancellation or throw an execution error.
+
+Evaluate the session expression and other terminal arguments once in original
+C# order before this comparison. An exact candidate goes through the ordinary
+compiled terminal. A miss uses frozen replay and the same evaluated session and
+token. Both terminals retain their original null, disposed, cancellation and
+provider preflight behavior. No exception from either terminal triggers replay.
+The execution owner supplies the comparison and the compiler owner consumes it.
+A native consumer must exercise a caller-owned session hit, mismatch and
+metadata-only profile, as well as an effectful getter and pre-cancelled token.
+
 A transformed site can have two proved paths:
 
 - **Template hit:** exact profile identity and variant select static SQL/layout;
