@@ -839,3 +839,417 @@ criteria for successful server completion when errors/client recovery occurred.
 If an application permits client recovery, retain that distinct outcome. A request
 requiring continued server rendering must reject the unproved capability rather
 than silently reporting recovery output as its successful completion.
+
+
+## 10. R4-N08: original Zustand selector overloads and bounded generic projection
+
+The real Zustand 5.1.0 `subscribeWithSelector` middleware preserves both subscribe
+call signatures and the selected-value binder through an actual TS6 Checker,
+public C07 wire 0.3, independent typed .NET admission, and a generated C# surface.
+This closes one concrete endpoint inside R3-N10's remaining nonempty-mutator
+boundary. The original package, C07 model, generated declarations, managed carrier
+execution and original-library JavaScript are distinct evidence lanes. The new
+facades have no foreign-call implementation: generated C# invokes npm zero times,
+C03 requests are zero, and generated JavaScript execution is zero. R3's executed
+closed factory/package routes retain their own earlier identities and scope.
+
+### Exact provider, request and evidence lanes
+
+The isolated installation pins the original registry tarball
+[`zustand-5.1.0.tgz`](https://registry.npmjs.org/zustand/-/zustand-5.1.0.tgz), SHA-256
+`f3ce315f91392a416e3d4f4cc2da2db00934ed6140fbc688fadd2b5030c79c4b`, integrity
+`sha512-ciJZlP48M1PTQbVQq81CGVFxHTLpZNrFjKqwjtCU34AWuXTZT/jrF3p9+fI84Cf1eSCMLapxqBy/SNTfwOBuqA==`.
+All 52 regular package files, 111,698 bytes, match the tarball byte for byte,
+with no extra installed package file. The independent read-only source audit
+checks that join and actual SHA-512 integrity. Its target/Checker/C07/C03/native
+execution counts are zero; subsequent execution reviews are identified below.
+No shared TS/Babel/React/Zod dependency is reinstalled or changed by this increment.
+
+The source input is the following declaration request. The native observer uses
+its own fresh stores with the same initial shape; it does not execute this
+TypeScript declaration fixture as a generated C# program.
+
+```typescript
+import { createStore, type StoreApi } from 'zustand/vanilla';
+import { subscribeWithSelector } from 'zustand/middleware';
+export type DemoState = { count: number; label: string };
+export const initializer = subscribeWithSelector<DemoState, [], []>(
+  () => ({ count: 1, label: 'one' }));
+export const store = createStore(initializer);
+export type Subscribe = typeof store.subscribe;
+export type AppliedMutators = NonNullable<typeof initializer.$$storeMutators>;
+export type PlainSubscribe = StoreApi<DemoState>['subscribe'];
+```
+
+TS6 6.0.3 uses its public Program/Checker, the strict NodeNext/ES2024 configuration
+in §1, exact optional properties, unchecked indexed reads, no emit, and
+`skipLibCheck=false`. TS7 7.0.2 is a separate actual CLI oracle. The request
+contains 84 Program inputs: the fixture, 75 standard-library declarations, and
+eight original Zustand declarations. The real Checker reports one applied
+mutator tuple entry, `['zustand/subscribeWithSelector', never]`. Only `DemoState`,
+`Subscribe`, and `PlainSubscribe` become exported public C07 roots. This is not
+transport of the whole StateCreator definition, arbitrary Mps/Mcs algebra,
+conditional-type implementation, or module augmentation graph.
+
+| Lane | Actual final result | Limit on the conclusion |
+| --- | --- | --- |
+| Checker/public C07 | 25 canonical types, 12 signatures, 15 scopes, three aliases, 84 actual input byte joins | One nonempty middleware endpoint; three requested roots |
+| Separate .NET admission | Public records from the unchanged 807-type Contracts assembly; independent reference/scope/type/options/public-shape/content checks | The consumer does not rerun TypeScript or independently infer its declaration semantics |
+| Generated declarations | Two data classes, two interfaces and three Invoke methods; actual new DLL build | Original two Subscribe overloads plus one PlainSubscribe overload; no foreign implementation |
+| TS source consumers | 15 positives and ten exact-diagnostic negatives in each of TS6 and TS7 | 25 source definitions, not 50 different capabilities |
+| C# source consumers | 13 positives and 14 exact-diagnostic negatives against the actual generated DLL | Emission/typing only; these facade call bodies are not invoked |
+| Managed probe | 13 open metadata, three closed metadata and eight local carrier checks | 24 checks; local delegate execution is not npm or C03 execution |
+| Original package | Twelve author scenarios, 40 assertions, two actually loaded original ESM files | Counts include six package/load identity assertions; no browser or generated-C# route |
+| Negative transport/projection controls | Eight semantic, four complete-hash, one reexecuted-facts control; separate authored overload control | Expected refusals and authored types are not additional original-package runtime scenarios |
+
+The actual ESM runtime entries are `zustand/vanilla` and the
+`zustand/middleware` bundle. The latter contains the selector middleware; a
+child `.d.mts` re-export does not establish a same-named runtime child module.
+Node load hooks record the two returned source byte sequences and compare them
+with installed files before and after execution. Unsubscribe remains `() => void`
+in the public declarations and `Action` in C#; the implementation's incidental
+`Set.delete` boolean is not projected into that public result.
+
+### Signature ownership, optional domains and call-shape limits
+
+Each overload receives an owner path before signature scope derivation. A
+singleton callable retains its prior path; the two Subscribe calls use distinct
+ordered overload owners. The actual generic signature's U is reused at selector
+return, both selected-listener parameters and both equality-function parameters.
+Same spelling and ordinal do not identify a binder: upstream `Write<T,U>`, the
+fourth StateCreator parameter and `WithSelectorSubscribe`'s infer T have different
+owners. No printed type string is parsed into the graph. Unsupported checked
+kinds are refused rather than widened to object/any.
+
+The projector first reruns the pinned independent .NET consumer into a new
+facts file and compares the supplied snapshot byte for byte. It constructs the
+full output in memory before publication, carries source type/signature IDs and
+external names, and allocates managed names over complete member/type scopes.
+`DemoState` has double Count and string Label. `SubscribeOptions<U>` carries
+optional `Func<U,U,bool>` EqualityFn and optional bool FireImmediately. The
+ordinary Invoke accepts `Action<DemoState,DemoState>`; the generic Invoke accepts
+`Func<DemoState,U>`, `Action<U,U>` and optional `JsOptional<SubscribeOptions<U>>`.
+Both return `Action`. Reflection verifies the exact same method-owned generic
+parameter, not a matching display name, through all these positions.
+
+| Source domain | Admitted C07 meaning | Bounded C# representation and observation |
+| --- | --- | --- |
+| Optional options argument | CanOmit plus Options<U>/Undefined union | Default `JsOptional<SubscribeOptions<U>>`; omitted and explicit undefined TS arguments both correspond to absent carrier; C# omission and explicit default compile |
+| Optional property read | Bool/Undefined or equality-function/Undefined union | `JsOptional<bool>` or `JsOptional<Func<U,U,bool>>`; IsPresent distinguishes absence and reading Value while absent throws locally |
+| Exact-optional property write | Separately declared bool or equality-function domain; CanOmit remains true | Some accepts the declared type; explicit JsUndefined carrier is CS0029, and an undefined property initializer is TS2379 |
+| Present false | A present boolean value, distinct from omission | Some(false) retains IsPresent=true and Value=false in actual managed execution |
+| Carrier reset to default | Local data construction/absence policy | Does not establish an external property write, deletion, or JavaScript property omission |
+
+This JsOptional carrier has absent/Some(T) states and no present-Undefined state
+for those exact property domains. It collapses omitted and explicit-undefined
+optional arguments. No serializer or foreign-call bridge has executed argument
+elision, object-property omission or deletion. The earlier native-facing
+CounterPatch SetCount repair remains valid; the local data carrier here does not
+replace an independently specified foreign setter/conversion policy.
+
+TypeScript and C# accept different callback source shapes. TS accepts a single
+parameter callback returning `state.count` for the two-parameter void listener,
+and also accepts a two-parameter callback returning the sum of the two counts.
+The matching C# expressions produce CS1593 and CS0201 respectively; a proper
+two-parameter block/statement listener compiles. These measured differences
+prevent an inference of complete TS-to-C# assignability or callback-shape parity.
+
+### Twelve reconstructible original-package scenarios
+
+
+Every row uses a fresh store initialized to `{count:1,label:'one'}`. Each
+subscription is disposed by its own returned callback when it was successfully
+created. Errors use a fresh sentinel object and compare caught identity, not its
+message. The 40 assertions include six package/load-identity checks; they are
+not 40 independent capabilities.
+
+| Case | Exact action and expected observation |
+| --- | --- |
+| Two overloads and two closed U values | Register count selector, label selector, then whole-state listener. Set label to `two`, then count to 2: label `(two,one)`, whole `(1,two;1,one)`, number `(2,1)`, whole `(2,two;1,two)`. Dispose all; setting both to 3/three adds no events. |
+| One-argument value-returning callback | Call `subscribe(state => { record(state); return state.count; })`. No initial call; label two then count 2 produces whole states `(1,two)`, `(2,two)`. Return value is ignored; it is the plain overload. |
+| Immediate identity and off | Select the state object with `fireImmediately:true`. Immediate pair is the exact same reference with count 1. Call off twice, set count 2: still one callback. |
+| Immediate setState reentry | Immediate count callback records `(1,1)` and sets count 2 once. New listener is not registered yet. After subscribe returns, set count 3: second event is `(3,1)`, not `(3,2)`. |
+| Immediate setState then throw | First install a whole-state listener. Immediate selected callback records `(1,1)`, sets count 2, then throws sentinel. Catch exact sentinel; count remains 2. External set count 3 calls existing listener `(3,2)`, while failed outer selected callback remains at one call. Existing listener also observed `(2,1)`. |
+| Initial selector throws | Initial selector increments a counter then throws. Exact sentinel is caught; a later count 2 update produces no further selector or listener call: counters `(1,0)`. |
+| Object.is | Set count NaN before subscribing. Then set NaN, +0, -0, -0. Five selector evaluations total; listener pairs exactly `(0,NaN)`, `(-0,0)`. |
+| Custom parity equality | Select `{parity:count%2, observed:count}`. Set 3, 4, 6. Equality pairs use observed values `(1,3)`, `(1,4)`, `(4,6)`; only listener event `(4,1)`. Suppressed slices do not replace the last notified slice. |
+| Equality throws | Throw from equality when new slice is 2. The update already committed count 2, but saved slice stays 1. Next update 3 emits `(3,1)`; equality observed `(1,2)`, `(1,3)`. |
+| Listener throws | Listener records then throws at next=2. State and saved slice have advanced. Next update 3 emits `(3,2)` following `(2,1)`. |
+| Notification selector throws | Initial selector returns 1; at state 2 it throws. Store state 2 remains, saved slice stays 1; update 3 emits `(3,1)`. Selector inputs were 1,2,3. |
+| Nested registration during immediate callback | Immediate outer callback installs an inner count subscription. Updating count 2 runs inner `(2,1)` before outer `(2,1)` because inner registration preceded outer registration. Each off removes its own listener. |
+
+These observed orderings agree with the fixed bundle's sequence: read equality
+option, evaluate initial selector, read immediate option, call immediate listener,
+then invoke the original subscribe. A thrown immediate callback prevents that
+outer registration but does not roll back effects already performed. The two separately authored review groups below are recorded separately.
+
+
+### Twenty-five TS and twenty-seven C# source definitions
+
+Each TS row is a separate source unit with imports of `store` and the types
+`DemoState`, `Subscribe`, `PlainSubscribe` from the fixture above. No diagnostic
+is filtered. The following statement bodies define all 15 positive and ten
+negative inputs; listed sets are exact unique diagnostic-code sets in both
+compiler versions.
+
+| Case | Exact statement body after the common imports | Expected TS6 and TS7 outcome |
+| --- | --- | --- |
+| T01 plain-overload | `const off:()=>void=store.subscribe((next,previous)=>{const n:number=next.count+previous.count;});off();` | Zero diagnostics |
+| T02 number-selector | `store.subscribe(s=>s.count,(next,previous)=>{const n:number=next+previous;});` | Zero diagnostics |
+| T03 string-selector | `store.subscribe(s=>s.label,(next,previous)=>{const n:string=next+previous;});` | Zero diagnostics |
+| T04 record-selector | `store.subscribe(s=>({parity:s.count%2,label:s.label}),(next,previous)=>{const n:number=next.parity+previous.parity;},{equalityFn:(a,b)=>a.parity===b.parity});` | Zero diagnostics |
+| T05 typed-options | `store.subscribe(s=>s.count,(next,previous)=>{}, {equalityFn:(a,b)=>a===b,fireImmediately:true});` | Zero diagnostics |
+| T06 explicit-undefined-argument | `store.subscribe(s=>s.count,(next,previous)=>{},undefined);` | Zero diagnostics |
+| T07 empty-options | `store.subscribe(s=>s.label,(next,previous)=>{},{});` | Zero diagnostics |
+| T08 function-selector | `store.subscribe(s=>()=>s.count,(next,previous)=>{const n:number=next()+previous();},{equalityFn:(a,b)=>a()===b()});` | Zero diagnostics |
+| T09 independent-U-instantiations | `store.subscribe(s=>s.count,(a:number,b:number)=>{}, {equalityFn:(a:number,b:number)=>a===b});store.subscribe(s=>s.label,(a:string,b:string)=>{}, {equalityFn:(a:string,b:string)=>a===b});` | Zero diagnostics |
+| T10 plain-type-call | `declare const plain:PlainSubscribe;plain((next,previous)=>{const s:string=next.label+previous.label;});` | Zero diagnostics |
+| T11 single-argument-return-is-ignored-listener | `const off:()=>void=store.subscribe(state=>state.count);` | Zero diagnostics |
+| T12 two-argument-return-is-ignored-listener | `const off:()=>void=store.subscribe((state,previous)=>state.count+previous.count);` | Zero diagnostics |
+| T13 optional-read-includes-undefined | `type Options=NonNullable<Parameters<Subscribe>[2]>;declare const options:Options;const flag:boolean\|undefined=options.fireImmediately;` | Zero diagnostics |
+| T14 outer-generic-forwarding | `function forward<U>(selector:(state:DemoState)=>U,listener:(next:U,previous:U)=>void):()=>void{return store.subscribe<U>(selector,listener);}const off=forward(s=>s.count,(a:number,b:number)=>{});` | Zero diagnostics |
+| T15 detached-callable-independent-U | `const detached:Subscribe=store.subscribe;detached(s=>s.count,(a:number,b:number)=>{});detached(s=>s.label,(a:string,b:string)=>{});` | Zero diagnostics |
+| T16 missing-all-arguments | `store.subscribe();` | TS2554 |
+| T17 number-selector-string-listener | `store.subscribe(s=>s.count,(a:string,b:string)=>{});` | TS2322 |
+| T18 number-selector-string-equality | `store.subscribe(s=>s.count,(a,b)=>{}, {equalityFn:(a:string,b:string)=>a===b});` | TS2322 |
+| T19 wrong-fire-type | `store.subscribe(s=>s.count,(a,b)=>{}, {fireImmediately:"yes"});` | TS2322 |
+| T20 optional-read-is-not-required-bool | `type Options=NonNullable<Parameters<Subscribe>[2]>;declare const options:Options;const flag:boolean=options.fireImmediately;` | TS2322 |
+| T21 explicit-undefined-equality-property | `store.subscribe(s=>s.count,(a,b)=>{}, {equalityFn:undefined});` | TS2379 |
+| T22 explicit-undefined-fire-property | `store.subscribe(s=>s.count,(a,b)=>{}, {fireImmediately:undefined});` | TS2379 |
+| T23 plain-type-has-no-selector-overload | `declare const plain:PlainSubscribe;plain((s:DemoState)=>s.count,(a:number,b:number)=>{});` | TS2554 |
+| T24 fourth-argument | `store.subscribe(s=>s.count,(a:number,b:number)=>{}, {}, 1);` | TS2554 |
+| T25 one-U-cannot-be-number-and-string | `store.subscribe(s=>s.count,(a:number,b:string)=>{});` | TS2345 |
+
+Each C# row is independently emitted with C#15, nullable checking and warnings
+as errors. It references the newly compiled binding DLL and the net11.0 reference
+pack. The common wrapper imports System and the generated namespace, declares
+`public readonly record struct Slice(double Parity, string Label)`, and places
+the shown body in `static void Run(Subscribe api, PlainSubscribe plain)`. These
+bodies are not run. The 13 positives and 14 negatives are as follows.
+
+| Case | Exact body of the common C# Run method | Expected emitted result |
+| --- | --- | --- |
+| C01 positive-plain-overload | `Action off=api.Invoke((next,previous)=>{_ = next.Count+previous.Count;});off();` | Success, zero diagnostics |
+| C02 positive-number-selector | `api.Invoke(s=>s.Count,(next,previous)=>{double value=next+previous;_ =value;});` | Success, zero diagnostics |
+| C03 positive-string-selector | `api.Invoke(s=>s.Label,(next,previous)=>{string value=next+previous;_ =value;});` | Success, zero diagnostics |
+| C04 positive-record-selector | `api.Invoke(s=>new Slice(s.Count%2,s.Label),(next,previous)=>{_ =next.Parity+previous.Parity;});` | Success, zero diagnostics |
+| C05 positive-typed-options | `var options=new SubscribeOptions<double>(JsOptional<Func<double,double,bool>>.Some((a,b)=>a==b),JsOptional<bool>.Some(true));api.Invoke(s=>s.Count,(a,b)=>{},JsOptional<SubscribeOptions<double>>.Some(options));` | Success, zero diagnostics |
+| C06 positive-explicit-undefined-argument | `api.Invoke(s=>s.Count,(a,b)=>{},default);` | Success, zero diagnostics |
+| C07 positive-empty-options | `api.Invoke(s=>s.Label,(a,b)=>{},JsOptional<SubscribeOptions<string>>.Some(new()));` | Success, zero diagnostics |
+| C08 positive-function-selector | `api.Invoke(s=>(Func<double>)(()=>s.Count),(next,previous)=>{_ =next()+previous();});` | Success, zero diagnostics |
+| C09 positive-independent-U-instantiations | `api.Invoke<double>(s=>s.Count,(a,b)=>{});api.Invoke<string>(s=>s.Label,(a,b)=>{});` | Success, zero diagnostics |
+| C10 positive-plain-interface | `plain.Invoke((next,previous)=>{_ =next.Label+previous.Label;});` | Success, zero diagnostics |
+| C11 positive-optional-read-presence | `var options=new SubscribeOptions<double>();JsOptional<bool> flag=options.FireImmediately;_ =flag.IsPresent;` | Success, zero diagnostics |
+| C12 positive-mutable-typed-options | `var options=new SubscribeOptions<double>();options.EqualityFn=JsOptional<Func<double,double,bool>>.Some((a,b)=>a==b);options.FireImmediately=JsOptional<bool>.Some(false);` | Success, zero diagnostics |
+| C13 positive-outer-generic-forwarding | `static Action Forward<U>(Subscribe target,Func<DemoState,U> selector,Action<U,U> listener)=>target.Invoke<U>(selector,listener);_ =Forward<double>(api,s=>s.Count,(a,b)=>{});` | Success, zero diagnostics |
+| C14 negative-number-selector-string-listener | `api.Invoke(s=>s.Count,(string a,string b)=>{});` | CS0411 |
+| C15 negative-explicit-U-string-listener | `api.Invoke<double>(s=>s.Count,(string a,string b)=>{});` | CS1661, CS1678 |
+| C16 negative-number-options-string-equality | `new SubscribeOptions<double>(equalityFn:JsOptional<Func<string,string,bool>>.Some((a,b)=>a==b));` | CS1503 |
+| C17 negative-wrong-fire-type | `var options=new SubscribeOptions<double>();options.FireImmediately=JsOptional<string>.Some("yes");` | CS0029 |
+| C18 negative-optional-read-is-not-required-bool | `var options=new SubscribeOptions<double>();bool flag=options.FireImmediately;_ =flag;` | CS0029 |
+| C19 negative-explicit-undefined-equality-property | `var options=new SubscribeOptions<double>();options.EqualityFn=JsOptional<JsUndefined>.Some(JsUndefined.Value);` | CS0029 |
+| C20 negative-explicit-undefined-fire-property | `var options=new SubscribeOptions<double>();options.FireImmediately=JsOptional<JsUndefined>.Some(JsUndefined.Value);` | CS0029 |
+| C21 negative-plain-interface-no-selector-overload | `plain.Invoke(s=>s.Count,(double a,double b)=>{});` | CS1501 |
+| C22 negative-fourth-argument | `api.Invoke<double>(s=>s.Count,(a,b)=>{},default,1);` | CS1501 |
+| C23 negative-missing-all-arguments | `api.Invoke();` | CS1501 |
+| C24 negative-independent-options-cannot-cross-U | `api.Invoke<double>(s=>s.Count,(a,b)=>{},JsOptional<SubscribeOptions<string>>.Some(new()));` | CS1503 |
+| C25 negative-selector-must-be-callable | `api.Invoke<double>(5,(a,b)=>{});` | CS1503 |
+| C26 negative-one-parameter-void-listener-shape | `api.Invoke(state=>state.Count);` | CS1593 |
+| C27 negative-two-parameter-value-expression-void-listener-shape | `api.Invoke((state,previous)=>state.Count+previous.Count);` | CS0201 |
+
+The separate managed probe loads the exact generated assembly and checks its
+hash before inspecting metadata. Its 13 metadata checks cover that loaded
+identity, two Subscribe overloads, method-owned U, selector U/input, both listener
+U positions, options U, both equality U positions, optional bool carrier,
+optional argument default, callable void unsubscribe, complete-state ordinary
+listener and the plain interface. Three MakeGenericMethod checks close U as
+double, string and Func<double>. Eight executed carrier checks cover initial
+absence, present false, two numeric delegate calls, separate string delegate
+values, packed options reference identity, absent Value refusal, null Some
+refusal and mutable state values. No foreign facade method is invoked.
+
+### Actual local failures, fixes and rejection controls
+
+
+The 13 public graph/snapshot controls are separate from the package's API cases:
+
+| Mutation | Gate | Expected diagnostic |
+| --- | --- | --- |
+| Reuse ordinary overload owner scope for generic overload | Semantic, hashes deliberately bypassed | KJSB1172 |
+| Remove method binder list | Semantic | KJSB1173 |
+| Put generic U in ordinary overload return | Semantic | KJSB1173 |
+| Change U ordinal from 0 to 1 | Semantic | KJSB1172 |
+| Use one signature in two overload owner slots | Semantic | KJSB1172 |
+| Erase undefined from optional property read | Semantic | KJSB1162 |
+| Point optional read at missing node | Semantic | KJSB1163 |
+| Give U a foreign scope | Semantic | KJSB1172 |
+| Change source-input hash without updating graph content | Complete hash admission | KJSB1183 |
+| Change number node to string without updating type identity | Complete hash admission | KJSB1180 |
+| Change public-shape hash | Complete hash admission | KJSB1182 |
+| Change complete-options hash | Complete hash admission | KJSB1181 |
+| Change admitted facts number to string while retaining admission/content claims | Reexecute fixed typed consumer and byte-compare facts | KJSB1183; all three existing generated files and compiled DLL stay unchanged |
+
+The original N04 consumer actually refused the first new overloaded graph with
+KJSB1172 (`output-v2/original-consumer-refusal.json`). Its original declaration
+profile was narrower; it was not silently changed. The new local consumer adds
+per-overload owner paths while preserving singleton paths.
+
+An initial local extraction incorrectly reused the property symbol type for an
+optional read without including implicit undefined. The producer now keeps the
+declared exact-optional write type separate from the wider read union; the new
+consumer refuses the preserved old graph with KJSB1162
+(`output-v3/old-optional-read-refusal.json`). The thin prior source/binary is in
+`revisions/before-optional-read`. This is a repaired local extractor/admission
+defect, not a Zustand or TypeScript provider failure.
+
+
+### Same-named overload binders and the actual C# ambiguity
+
+
+This is an authored type-only control, not a third real package overload or an
+extra native capability. `source-inputs/authored-overload-scopes.mts` replaces the
+logical Subscribe alias with a type literal containing the original plain
+overload plus two independently generic `<U>` overloads. Both generic overloads
+have selector/listener/optional-options; the second additionally has an optional
+fourth marker of its own U. The two U parameters share name and ordinal 0 but
+have different owners and public IDs. TS6 resolves a two-argument call to generic
+overload index 1, and TS7 accepts the same caller.
+
+The original local projector emitted both as C# overloads; generation and DLL
+build succeeded, but an actual two-argument caller failed CS0121. That observed
+failure, old projector source, inputs, generated source/DLL, and compiler result
+remain in `source-controls-authored-before` and
+`project-before-overload-guard.mjs`. The historical probe's successful process
+exit means its expected **CS0121 negative** was verified, not that the caller
+compiled successfully.
+
+The fixed projector conservatively compares the accepted arity intervals and
+alpha-normalized parameter-domain prefixes of method overloads with equal generic
+arity. If an accepted arity has identical C# parameter prefixes, it refuses
+KJSB1201 before writing C#; resolved-overload dispatch has not been implemented.
+The exact same public graph now takes that refusal. Borrowing the first U in the
+second selector return is independently refused KJSB1173. Reprojecting the real
+package baseline leaves all three generated source/project/metadata files
+unchanged. The earlier attempted intersection source was separately refused by
+the producer and is preserved under `source-controls-before`; intersection
+projection is not claimed.
+
+
+For reconstruction, replace only the fixture's Subscribe alias with the type
+literal below and keep the original initializer, state and other aliases. This
+is the authored control's complete three-overload shape.
+
+```typescript
+export type Subscribe = {
+  (listener: (state: DemoState, previous: DemoState) => void): () => void;
+  <U>(selector: (state: DemoState) => U,
+      listener: (next: U, previous: U) => void,
+      options?: { equalityFn?: (a: U, b: U) => boolean;
+                  fireImmediately?: boolean }): () => void;
+  <U>(selector: (state: DemoState) => U,
+      listener: (next: U, previous: U) => void,
+      options?: { equalityFn?: (a: U, b: U) => boolean;
+                  fireImmediately?: boolean }, marker?: U): () => void;
+};
+```
+
+Call an ambient value of this type with `api(s => s.count, (next, previous) => {})`.
+TS6 resolves index 1 and TS7 accepts it. Before repair the analogous C# call is
+CS0121. The same graph after repair reaches KJSB1201 before C# output. The two
+U records both have ordinal zero and name U but different public IDs/scopes;
+mutating the second selector return to the first U is KJSB1173 in the separately
+labelled semantic mode. The preserved first attempt expressed the extra shape as
+an intersection and was refused by the producer; it has no successful C07 or C#
+credit. Supporting that intersection or resolving this overload family remains
+separate work.
+
+### Independent execution and new legal-API controls
+
+The coordinator executes the frozen author replay in a new output directory.
+It checks 499 input rows and 199 result/history rows, 695 distinct resolved file
+targets, against the seal before and after execution. All remain unchanged. The complete 25-case
+TS6/TS7 suite, 27-case C# suite, 24 managed checks, twelve native scenarios,
+13 graph/snapshot controls and authored-overload controls execute successfully.
+All sixteen stable result comparisons pass; the seal check is separate from that
+sixteen-entry dictionary. This is independent execution of the author's driver,
+with zero independently authored new cases in that review.
+
+Generated source bytes remain identical. The fresh DLL is
+`968a603316baeccff52edf64077a5ad16d54642084e8efa3d7fe143836a4a38c`,
+while the author's fresh-directory DLL is
+`37c63693dcf99b6e9a13591367fc6eee633a25884498ee6e546fb1d85e9363ff`.
+These are distinct binary revisions from separate fresh builds; each probe
+checks the hash of the DLL it actually loads. The independent managed probe is
+`4a49f6e061167951e25ab090ac7653214b5cd81e609c8310c490ecaa209044bd`.
+The review does not claim binary identity or new foreign runtime execution.
+
+A second reviewer prepares its source and handwritten expected object before
+execution, then runs two original-package API groups under the frozen provider.
+Both complete observed objects equal the handwritten expectation. They supplement
+the author matrix, whose count stays twelve.
+
+| Independently authored group | Complete input and decisive result |
+| --- | --- |
+| Inner subscription survives outer immediate failure | Begin at 1/one and install an existing whole-state listener. Outer count subscription uses fireImmediately. On its first callback, record outer 1/1, create an inner count subscription, set 2/two, then throw the exact sentinel. No outer unsubscribe returns; an inner handle does. Existing and inner observe 2/1. Set 3/three: existing then inner observe 3/2. Invoke inner off, set 4/four: only existing observes 4/3. Invoke existing off, set 5/five: no event. Outer/inner/existing totals are 1/2/3; cumulative event counts are 3/5/6/6. State updates and the separately completed inner registration are not rolled back. |
+| Plain callback identity versus selected wrappers | Use two fresh 1/one stores. On the first, subscribe the exact same whole-state function twice, set count 2, invoke first off, set 3, invoke second off, set 4. Cumulative callbacks are 1/1/1; the shared function is one Set entry. On the second, subscribe the exact same selector and selected callback twice. Initial selector calls are two; set 2 invokes both wrappers, first off then set 3 invokes the remaining wrapper, second off then set 4 invokes neither. Cumulative callbacks are 2/3/3 and selector counts at registration/2/3/4 are 2/4/5/5. Each selector registration owns its wrapper and unsubscribe. |
+
+The same review compiles two independent original-declaration TS sources under
+TS6 strict/exact-optional/unchecked-index checking with no skipped library checks.
+Five compile-only subscription witnesses are a detached number call, detached
+string call, plain-call assignment, and outer generic forwarding closed once as
+number and once as string; the wrapper forwards selector, listener and equality
+function with the same U. A type equality witness confirms the one-entry mutator
+tuple. That witness function is not imported or invoked by the runtime driver.
+These are two TS6 source files and five compile-only witnesses, not five extra
+runtime calls or a second TS7 review. The reviewer executes no author replay,
+C07 mutation, C03 or managed program in this separate review. All original package
+files and the ten shared dependency pins remain unchanged.
+
+### Identity, reproduction and remaining implementation work
+
+| Current or retained artifact | SHA-256 |
+| --- | --- |
+| Declaration fixture | `bdce5448581c28fcadb2f5e9988d8c37763fe5f4abda57f8102cb31023782568` |
+| Original provider manifest | `fdc1e86d05b4b2bebc53cc8935b64f2d360ca73793a3325c19eed57a405433ae` |
+| Loaded original middleware bundle | `3f4497e1c6b41b12a8895cadefed805cfbebefa3ee335a2ad75ec312bd3c07f9` |
+| Loaded original vanilla entry | `27f48c11ca4de834f68c505b695d5e2db1c1ebface7303c0e920ab3957260357` |
+| Original selector declaration | `7841bca23a8296afd82fd036fc8d3b1fed3c1e0c82ee614254693ccd47e916fc` |
+| Native twelve-scenario observer | `13b943031ab0c09f4351f2bfed867b83e73b6e8bfe9d183e9bf57adef7eed9bf` |
+| Current producer source | `fcf9fac9f2ff3b37c7213be8e30d20e4431daaf688a297806a77839d52c520df` |
+| Current typed consumer source / DLL | `f9093fa61ac5bfe7d34f661a08be006e3b7571ceff89fc0e2de10d30862ecbb8` / `fac607cc6648a6272f85551c0df3b469674c27317b006e2366a6e89422cb82bb` |
+| Prior optional-read producer / consumer source | `e787a85329a724cc1050aaebf5bae9af0184adffbd67798bac55c2352d73c1fa` / `8cb106d8c1f4515f1e89a40d657ff75f941cb6521f3e55cac22e9b164cc9c23c` |
+| Prior optional-read consumer DLL | `ffd050abc89ca8b37ca74af3489b7c264df8c6af2703531ba3ce713a680373eb` |
+| Projector before overload guard / current | `155977887cd9da3ccac5a4b8d4537d35f2d43695245db536ee83d4cf93ca31ca` / `8b4bde955ff48351d74a5fe98f92dd75030a5f9d03651e131efb0e4178c9d249` |
+| Authored overload source / graph content | `13f6875471a31c48b9f6299af73e9376488674ed3558e68567f1c7cc10cada2d` / `72ab0f5ef8ccd5d0a1e0810b60cfca0f1778b94fce14c02e3f38d7486a0c96a9` |
+| Prior ambiguous C# DLL / actual caller diagnostic report | `30f45337ca783618a1949338e058655819ec9b95efa44c48db67124aeadc5848` / `b68b4f584e6f56e1b29300aa3b87cbcbe230ae34d22d1e16930b0c71069ed006` |
+| Generated C# source | `819c5eed3d0313faf02052c8367be8cab196b5b0703c8536d5e35763576fbe6c` |
+| Public graph content / public shape | `0b4982ff199207e12a3713ef0eb35aa426ef582a5772ee8852975eeae55229ca` / `5d1b77384433cdc090eab4f43240399f21bf1943abb004ae00d01e897bb93f70` |
+| Frozen author seal / summary | `a30c1ae1c2c611e17195393cf24812297e1ef6715de0942de3495c3c2809fd88` / `caab339c76506b6415a55a702114ea4bce34c9d444d5067f59d796fd2c45b90a` |
+| Independent read-only original-package review | `da0650b209700f205e47e453d1f691955247734139f74c0678bb752722c6cee1` |
+| Coordinator's complete frozen replay review | `915fc3bd9053fef3515d906fceb5f8e6bfafdc31d60dec642bb6004f8b0cc994` |
+| Separately authored original-API/TS review | `a6d93a9bc46edec11c19df633948a779c2a2219d40bf1d8062d321ce867d3907` |
+
+The scratch suite is `interop/zustand-selector`; its single replay takes a new,
+nonexistent output directory. Reconstruct the package from the exact tarball and
+integrity, use the source definitions and options above, and rebuild the unchanged
+shared Contracts candidate before the separate consumer. Rejoin every actual
+Program source to its graph input hash, independently admit C07, reexecute that
+consumer before private-facts projection, build the generated source, and feed
+that actual DLL to both C# compilation and the loaded managed probe. The replay
+uses explicit Compile items and isolated output/intermediate directories; it does
+not rebuild the shared core, reinstall npm or reuse a stale generated reference.
+Source/provider/configuration changes require their own graph and downstream
+identities. Re-executing the same suite adds confidence, not new semantic coverage.
+
+The aggregate candidate remains 0.4.0/807 and the Contracts hash remains the one
+in §1. No new public kind is introduced. The bounded producer/projector excludes
+general intersections, recursive shapes, arbitrary unions, constructors/indexers,
+arrays, mixed callable/property objects, explicit receiver/rest profiles, nested
+open generic delegates, and constraints/defaults without a specified projection
+rule. It does not establish arbitrary overload resolution, complete assignability,
+all middleware combinations, a package distribution route for these new facades,
+or React integration. Number, string, simple record and function U examples are
+finite typing evidence. Runtime conversion, callback retention/exception order,
+argument/property presence and native ownership must be implemented and tested
+through the actual C06/C03 route before these newly generated interfaces can claim
+npm execution. Product tasks remain planned candidates.

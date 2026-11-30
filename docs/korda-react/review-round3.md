@@ -2073,3 +2073,219 @@ false. Independent managed-object admission execution, actual interface slots,
 wider reference/CFG/ABI semantics, nonempty npm mutator projection, generated
 async/transport and the complete remaining capability register continue. This
 publication records bounded completed work and preserves its unfinished gates.
+
+## Seventh clean-environment increment: exact interfaces, selector bindings and Worker termination
+
+The maintained [managed-interface design](runtime-managed-interfaces-round4.md)
+now records actual public-C03 dispatch, two different identity failures and their
+repairs. The final candidate-2 seal is
+`3dbdad52bec1c2dca25b20372ed49317328827ee63802216efd047edd662e417`.
+Its recipe remains `r4-c03-emitter/6-managed-interfaces`; the dependency content
+profile is `r4-c03-dependencies/3-interfaces`. Contracts remain 807 public types
+at aggregate 0.4.0, C03 wire 0.2 and C07/C10 wire 0.3. The earlier candidate and
+all failed outputs remain distinct historical evidence.
+
+### Producer fidelity and verifier consistency are separate failures
+
+The preceding object core actually refuses the original three-root ITuple
+request at its first interface call and emits no canonical C03. That is one
+stopped request, not three independently observed refusals. The interface
+increment imports abstract declarations and actual selected implementations,
+preserves declared InterfaceImpl views and derives demanded effective bindings
+through the exact pinned runtime's GetInterfaceMap. An effective binding can be
+inherited or implicit; it is not necessarily a physical MethodImpl row.
+
+Two independently authored provider assemblies then expose a real producer
+identity error. They define the same interface namespace, name and method
+signature; each provider even reuses the same local metadata token numbers.
+The legal host implements both interfaces with different explicit bodies whose
+metadata names and signatures are also identical. The former key merges two
+physical bodies, leaving nineteen methods instead of twenty-one. Each generated
+format has twelve differences: six values and six traces. One result changes
+from 370 to 352 and its trace from 34 to 33.
+
+The coordinator independently executes the retained pre-repair JS and confirms
+all twelve differences in each format against the already established native
+baseline. This inspection does not run a new producer or native oracle. The
+repair includes the complete sorted, deduplicated module-qualified raw MethodImpl
+declaration set in explicit body identity, with constructed interface signatures.
+Physical MethodDef numbers, MVIDs and PE hashes remain provenance, not semantic
+identity. The four distinct host bodies survive, the two providers' abstract
+declarations remain bodyless, and the unmodified fourteen other host keys stay
+equal. Two declarations sharing one implicit body remain legal, as demonstrated
+by a separately replayed three-record owner positive. The former C03 was
+internally coherent after the producer's loss; this defect is not classified as
+a verifier false admission.
+
+A later coordinator-authored single C03 control finds a different real failure.
+The existing GenericSplit implements `IKind<Int32>` and `IKind<Boolean>`; both Apply
+signatures are `(Int32) -> Int32`, but their explicit bodies and traces differ.
+The control swaps only the two MethodImplementation.Body references and refreshes
+the declared content and module hashes. It leaves the exact declaration type
+arguments, method keys, executable bodies, source revisions and dependency edges
+intact. Candidate 1 accepts this internally inconsistent explicit association.
+The generated thirty-record suite then has ten differences per format: five
+values and five traces. At seed zero, 114 and trace 78 become -114 and trace 87.
+No new producer or native execution is claimed for that malformed-input run.
+
+The independent source review identifies the missing comparison: candidate 1
+matches the open declaration symbol but ignores the constructed interface type
+already retained in the explicit body key. The candidate-2 verifier recursively
+reconstructs the full nominal/module identity and arguments, substitutes each
+type parameter under the selected body owner's argument context, and requires
+equality with the bound interface. The only two changed sealed assets are verifier
+source and DLL; the other fifteen core/helper assets and three runtime-provider
+pins are byte-identical. The actual verifier dependency changes all three recipe
+fingerprints and therefore the fresh generated artifact identities.
+
+The coordinator replays the exact malformed canonical
+`109999fda258f57494543c7cd049df7a2632676b2eb053a75c2ccb33383416b3`.
+Candidate 2 exits 3 with exactly
+`C03_REJECT: explicit body declaration identity`; it produces no new malformed
+JS execution. This is the same one consistency definition, not an additional
+negative scenario for each revision.
+
+### Final positive execution, body credit and scope of admission
+
+The coordinator independently executes **244 records per lane** on the final
+freeze: the original four ITuple inputs plus 240 reviewer-authored legal C#
+fixture records. The latter comprise 183 basic/generic/inheritance/ordering
+records, thirty cross-module records and twenty-seven new explicit-owner records.
+Fresh import, separate public verification, static emission and an independent
+native oracle all consume the fixed original PEs. Native, ordinary and compact
+records agree with the separately prepared complete expected values/errors.
+The prior six canonical hashes are unchanged by the verifier-only correction.
+
+The twenty-seven new records protect valid substitutions that a superficial
+closed-type guard could reject. `Direct<T>` explicitly implements `IApply<T>` for
+Int32 and Boolean receivers. `Permutation<TUnused,TActual>` inherits `Base<TActual>`'s
+explicit body: Base's ordinal zero is substituted using the selected base-body
+context, not Permutation's ordinal zero. `Nested<T>` implements `IApply<Box<T>>`,
+preserving the whole nested construction. Nine behaviors, each expanded into
+Reset/behavior/Trace, cover -1, zero and Int32.MaxValue. A separate reviewer
+checks the source-derived formulas and physical metadata without adding target
+executions. The owner's three-record shared-body positive and the original
+phase-one Tuple eight-record replay are separately executed and not added to
+the 244 independently reviewed records.
+
+The [BCL phase-two review](bcl-managed-reference-round4.md#8-phase-two-original-ituple-dispatch-and-member-accounting)
+independently executes the original four records and checks every actual body-call
+delta. Each JS format calls eight distinct bodies thirteen times. Tuple's private
+explicit Length body is entered twice, the authored alternate body once, and the
+abstract declaration never. The null input enters only its root. Reference
+accessor 060012f0, original CoreLib body 060027ba and MethodImpl 190007a9 join one
+already-selected B08 private property row. The cross-publication union adds one
+key and one row once, reaching **529 keys / 524 rows**; final-candidate replay adds
+zero further credit. Public ITuple is outside the selected 206-type inventory.
+
+That review also preserves a distinct reader failure: after all native/generated
+stages succeeded, the reader wrongly expected closed Int32 arguments on the open
+Tuple MethodImplementation. A readonly finalizer binds exact Parameter.Owner and
+Ordinal using the actual allocation. It changes no compiler bytes and performs
+no extra target execution. The corrected independent reader then freshly replays
+the same four inputs on candidate 2. This does not erase either the initial reader
+failure or the separate verifier consistency defect.
+
+The owner reruns 26 public-C03 controls, comprising two legal cases and 24 expected
+refusals, and fourteen private Runtime registration definitions in both formats,
+giving 28 observations. The coordinator's closed-slot consistency control is a
+separate independently authored execution. The earlier twenty-one managed-object
+admission preparations remain **unexecuted**. No combination of positive records,
+owner controls or read-only inspection supplies that missing gate. The actual
+ITupleInternal visibility correction also remains narrowly scoped: both nonpublic
+DefinedShape views become Assembly in this interface profile, without claiming a
+full accessibility audit of earlier profiles.
+
+Necessary final-candidate affected execution repeats 179 object/call/constructor
+records, 149 array/cache/address/String/closed-entry records, 130 value/default/
+closure records, and 138 numeric records plus sixteen effect controls. The value
+semantic and missing-provider rollback cases also pass. A separate reviewer
+replays the original 64 BCL methods and 3,210 inputs, preserving exact identities
+and call joins with zero new member credit. The owner separately repeats ten
+source records, 26 prior C03/publication refusals, six malformed PE cases, one
+valid-CLR EH profile refusal and eight registration/rollback controls. Historical
+broader language, collection, layout and host campaigns retain their older scope.
+
+### Nonempty Zustand mutator and strong projection review
+
+R4-N08 in [the npm record](npm-round4-validation.md) consumes original Zustand
+5.1.0 bytes and actual public TypeScript 6 Checker results for a nonempty
+subscribeWithSelector mutator. Public C07 keeps the overload-local generic
+owners across selector, listener and equality signatures. An independent consumer
+and generated strong C# consumers check that graph without substituting authored
+constants for Checker facts. TS6 and independent TS7 each run 25 compile cases
+(15 positive, 10 exact-diagnostic negative); C# runs 27 cases (13/14). The native
+provider corpus contains twelve scenarios and forty assertions, not forty
+separate capabilities.
+
+The preserved findings include an older consumer's unsupported overload-owner
+path, a real producer omission of undefined from optional property reads, and a
+valid TS overload pair whose generated C# caller is ambiguous. The first two
+receive local producer/consumer repairs. The last now receives the conservative
+KJSB1201 projection refusal; no general overload dispatch is claimed. Exact
+optional writes still exclude undefined, and a local carrier's default-reset
+behavior does not prove foreign setter/deletion semantics.
+
+The coordinator executes the complete frozen replay with sixteen stable result
+comparisons, all passing. All 695 resolved file targets remain unchanged. The
+fresh generated DLL has the same source but a different binary digest; it is
+treated as a separate binary revision without inventing a new logical
+AssemblyIdentity or an unisolated build-path explanation. A second reviewer
+authors two additional native boundary groups: a fireImmediately callback that
+creates an inner subscription and then throws, and plain-callback Set deduplication
+versus separately wrapped selector subscriptions. Their exact event order and
+unsubscribe effects match hand-written expectations. Five extra TS6 witnesses
+are compile-only. This increment has zero C03/foreignInvoke/generated-C# native
+package invocations and no new browser execution.
+
+### Actual termination ordering and refreshed toolchain artifacts
+
+The final toolchain replay regenerates the existing eight packages and passes
+the original ESM, generation, cycle, refusal and rollback routes. The writer's
+whole source delta from the preceding object publication is still only the two
+expected recipe literals; its current source/binary and loader do not change
+between interface candidates. The earlier isolation/invalidation combinations
+observe a peer Runtime being invalidated before the surviving call, with both
+threads terminated later for cleanup. The captured-generation combinations remain
+separate; the two categories across two formats use eight Workers in total.
+
+A new independent control supplies the missing actual-termination ordering.
+For each format, Workers A and B load the same immutable g1 package, both return
+Get(10)=14, and independently produce Tick=101/102. The host terminates A and
+observes both exit and completed termination before sending B's next requests.
+B returns Get=14 and Tick=103; only then is B terminated. The two format
+definitions use four Workers, twenty protocol requests, sixteen generated
+Get/Tick invocations and **zero invalidate requests**. Four actual host
+termination calls include the two survivor cleanups.
+
+Each Worker observes six actual code loads: the unchanged entry, loader, Runtime
+and three chunks. The full 48-path input inventories are unchanged. Independent
+root review checks source, actual event ordering and actual loaded bytes without
+adding executions. The first run belongs to candidate 1; after verifier repair,
+the same definitions are actually replayed on new candidate-2 packages with the
+same outcomes. That replay adds no new definitions. This establishes bounded
+isolation between already loaded independent Node runtimes, without implying a
+shared managed heap, abrupt-termination finally behavior, Worker replacement,
+browser execution or complete build/watch acceptance.
+
+| Final execution or independent inspection | SHA-256 |
+| --- | --- |
+| Coordinator 244-record final execution | `893a212d104d7a0a3c867f61f2e25591344132b2644617f7e6c8e2a1144d8c73` |
+| Independent closed-binding failure / exact repaired rejection | `28aa759a2db1d4a9924fd324f043d0731da53002993a1d552b6fa1cbd92b272d` / `8850a02f3eee5b5c25e463648c9ff632bfe0394b59bd8cab68d5f7d74433c143` |
+| Separate shared-body three / old Tuple eight execution | `0ce202593cea0dca90878d7420890fb6275b8809454a6b70b752f6f9f591fd46` |
+| Independent explicit-owner source/metadata review, zero executions | `9b1d4c69bbea589f2171f6e1a94f87ad2d52dcb61f9a33d4bb4e71c65c4832be` |
+| Final original-ITuple four-record review / exact member rejoin | `bbb826b35c993ac35d187b609c96c055f7a0a1e7423bcc96f8f7a09fbc3e5992` / `75471c02475161882efe9a227a7961a239d892f26ed8da6a203cfbadac370a6b` |
+| Final 64-body BCL replay / freeze join | `9b4421ece25ca24491893dc5043f156e37febe6454ba4f710f080110c0c7417d` / `7871a7813730f795fff74f7f0e07086acd28fbd271283fbecb0f0b8b4c45e7b1` |
+| Coordinator affected class/array/value/numeric replay | `61f674f7e4a88423b0a9fd011d0ecdae6d96809b12a6071a8b3ad37c12d6272d` |
+| Owner final source/IR/PE/registration affected replay | `0a75df447024e8442e5f1634b2e15764c917b892f132457996e5a0333334453a` |
+| Final toolchain replay | `5fdc9b1cecf6db99792f0c952a86fca82b58ec35318f4305dc73a1812f9bfd99` |
+| Final actual-termination replay / root readonly review | `214e96970b1acbc65b2ba64ca9260f69799bacf8e0a0c1a367ef5359fbaaf5b1` / `c05e546e2bbb2446e32dbc9d1d380f9dc35399359f1ff4981fb873b8eb8972a2` |
+| Complete coordinator Zustand replay | `915fc3bd9053fef3515d906fceb5f8e6bfafdc31d60dec642bb6004f8b0cc994` |
+| Independently authored native selector boundary review | `a6d93a9bc46edec11c19df633948a779c2a2219d40bf1d8062d321ce867d3907` |
+
+All 75 product tasks remain planned candidates with implementation authorization
+false. The next exact generic-owner/token cases have native/metadata preparation
+only at this publication. Wider reference lifetimes, CFG/EH, generic ABI,
+typed foreign callback execution, generated Full Stack transport and the complete
+remaining capability register continue. Document publication and CI do not close
+those gates or grant product implementation authority.

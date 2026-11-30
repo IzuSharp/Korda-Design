@@ -108,6 +108,38 @@ These remain native policy results. Interface dispatch, wider lifetimes,
 nonempty npm mutators, generated async/transport and the complete remaining
 capability register continue after publication.
 
+The seventh reviewed increment executes [exact managed interface dispatch and
+explicit implementation identity](runtime-managed-interfaces-round4.md). Two
+independent failures distinguish a producer that merges lawful same-name bodies
+across interface providers from a verifier that accepts swapped bodies for two
+closed instantiations of one interface. Both original failures remain recorded.
+Independent execution of the repaired candidate passes 244 fixed-PE records per
+native/ordinary/compact lane: 240 reviewer-authored legal records plus four reused
+original ITuple records, including direct, inherited and nested generic explicit-owner contexts;
+the exact malformed binding is now refused. An owner-authored shared-body
+positive remains separate. General class virtual calls, variance, default
+interface methods and constrained value receivers retain their own gates.
+
+[Original Tuple interface calls](bcl-managed-reference-round4.md#8-phase-two-original-ituple-dispatch-and-member-accounting)
+join one private explicit Length body to one already-selected declaration row.
+The cross-publication union becomes 529 method keys / 524 rows; the abstract slot,
+authored alternate class and repeated candidate execution add no extra credit.
+[R4-N08's actual nonempty Zustand mutator](npm-round4-validation.md)
+adds public TS6/C07 extraction, independent consumption, strong C# compile
+consumers and native callback-order review. Optional read/write and overload-local
+generic rules are explicit. This increment has no generated-C# foreign package
+execution, and a valid TS overload pair that cannot yet project unambiguously
+to C# is conservatively refused.
+
+The [toolchain record](toolchain-validation-round4.md#17-calling-a-survivor-after-actual-peer-worker-termination)
+also adds an independently executed lifecycle control: after one actual Worker
+exits and termination completes, its peer continues calling the original
+generated g1 package and retains its own static state. This is separate from the
+older explicit Runtime-invalidation sequence. The earlier twenty-one independent
+managed-object admission preparations remain unexecuted. Exact generic member
+ownership, wider reference/CFG/ABI behavior, generated async/transport and the
+remaining capability register continue after this publication.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

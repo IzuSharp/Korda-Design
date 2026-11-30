@@ -398,3 +398,311 @@ recipe hashes and the selected-reference/member join. Reuse the full input
 definitions in the earlier closure record for the affected sixty-four-body
 replay. Keep static metadata discovery, valid-input execution, any future
 negative admission review and member credit as separate report fields.
+
+## 8. Phase-two original ITuple dispatch and member accounting
+
+Phase two independently executes the four previously prepared interface records
+through profile `r4-managed-interfaces-c03`. The original NativeProbe PE and
+provider revisions in §2 are unchanged. Three static roots execute four records
+in native .NET and in each generated format: values 2, 2 and 31, followed by the
+complete expected NullReferenceException. The publication contains two modules,
+nine physical method definitions, eight executable bodies and seventy public
+C03 expressions. One imported definition is the abstract ITuple Length slot;
+it has no body and receives no actual body call.
+
+This candidate-1 positive result adds **one exact original BCL key and one
+already-selected private property row**. The maintained cross-publication union
+becomes **529 keys / 524 rows**. The preceding phase-one 528 / 523 result remains
+its own historical publication. Repeating the same body on a subsequent repaired
+candidate cannot earn another key or row. The shared dispatch mechanism and its
+separate admission evidence belong to
+[managed interfaces](runtime-managed-interfaces-round4.md).
+
+### 8.1. Reference declaration, concrete body and abstract slot
+
+The selected row is B08 line 66, whose existing declaration is
+`private int System.Tuple<T1, T2>.System.Runtime.CompilerServices.ITuple.Length { get; }`.
+Its property identity is
+``P:System.Tuple`2.System#Runtime#CompilerServices#ITuple#Length`` and its accessor
+identity is
+``M:System.Tuple`2.System#Runtime#CompilerServices#ITuple#get_Length``.
+These two documentation identities describe one selected row, not two new
+executed members. The row's historical target-only marker remains unchanged.
+
+| Identity role | Exact fixed identity | Executable body and credit |
+| --- | --- | --- |
+| Selected reference accessor | System.Runtime 11.0.0.0, MethodDef `0x060012f0`, declaring generic definition ``System.Tuple`2`` | Reference declaration used for the exact signature join; no execution credit by itself |
+| Actual explicit implementation | System.Private.CoreLib 11.0.0.0, MethodDef `0x060027ba`, declaring generic definition ``System.Tuple`2`` | Private managed body, IL `182a`; two actual calls per generated format; one new selected key and row |
+| Public interface declaration | System.Private.CoreLib 11.0.0.0, `System.Runtime.CompilerServices.ITuple.get_Length`, MethodDef `0x060081d0` | Public abstract declaration, RVA zero, absent IL and public C03 Body; zero body calls and zero new credit |
+| Physical binding | CoreLib MethodImpl row `0x190007a9` | Binds declaration `0x060081d0` to body `0x060027ba`; the row is not itself an executed member |
+
+The first three method signatures are exactly `200008`: instance, nongeneric,
+no declared parameters and Int32 return. The join retains the two full assembly
+identities and MVIDs in §2, the exact owner, calling convention, recursive
+signature and original PE revision. Public ITuple is not one of the 206 selected
+types, and its abstract property is not a separate row in the 11,076-declaration
+selection. Public accessibility is therefore neither the selected-row test nor
+evidence that a body executed.
+
+The concrete original IL digest is
+`7f83f7bda2d63959d34767689f06d47576683d378d9eb8d09386c9a020395c53`.
+The current concrete public key has SHA-256
+`9aa92e30dfdda27a45e556173dbba2de9fd6e6c1cc8574f2e5e6d2c137c4f8a1`;
+the abstract declaration key has SHA-256
+`a34a40fcbfcfe541310ad2556473b191f6749a473bc473d719f4d379374105f8`.
+Both are joined through complete module-qualified symbols and physical Origins.
+The raw IL digest is not a public RegionBody content hash.
+
+The interface profile extends the instance key for an explicit implementation
+with its complete module-qualified explicit-declaration associations, including
+the constructed interface type. HasThis remains explicit. A declaration's
+display name, MethodDef number or substituted return type cannot identify that
+association. The generic Tuple definition still owns one open Length body;
+the actual receiver here is `Tuple<Int32,Int32>`.
+
+The earlier selected-source candidate for System/Tuple.cs remains the fixed
+Runtime commit recorded in §2. This increment reads actual reference and
+implementation PE metadata and IL. It does not add a downloaded-source byte
+comparison, rebuild the provider, or execute an upstream test suite.
+
+### 8.2. Complete four-record test definition
+
+Reconstruct three public static, parameterless, nongeneric Int32-returning methods
+on `ReferenceProbe.Roots`. Use the SDK's actual Tuple and ITuple definitions.
+Use an authored sealed class `ReferenceProbe.AlternateTuple : ITuple` only for
+the distinct concrete receiver control; its explicit Length getter returns 31,
+its explicit Object-valued indexer returns null for any Int32 index, and its
+public parameterless constructor calls Object's constructor. The indexer is
+required by the C# interface implementation but is never invoked by these tests.
+
+| Root | Complete operation | Original fixture MethodDef and IL |
+| --- | --- | --- |
+| `TupleLength()` | Construct a fresh `Tuple<Int32,Int32>(11, 29)`, store it in a local statically typed ITuple, and return that local's Length property through the interface. | `0x060002af`; `1f0b1f1d736303000a6f3900000a2a` |
+| `AlternateLength()` | Construct a fresh AlternateTuple, store it in an ITuple local, and return Length through the same interface declaration. | `0x060002b0`; `73b40200066f3900000a2a` |
+| `NullLength()` | Set an ITuple local to null and return its Length property through the interface. Do not replace the call with an authored throw. | `0x060002b1`; `146f3900000a2a` |
+
+There are no fixture statics, retained receiver objects, setup calls or warm-up
+iterations. Each first-root invocation constructs a new tuple. Execute the rows
+below in order in one native request stream, and repeat the same stream in each
+separately installed fresh JavaScript runtime. Every argument vector is empty.
+
+| Order | Record identity | Root | Arguments | Complete expected observation |
+| --- | --- | --- | --- | --- |
+| 1 | `tuple-slot-first` | TupleLength | `[]` | Int32 value `2` |
+| 2 | `tuple-slot-repeat` | TupleLength | `[]` | Int32 value `2` |
+| 3 | `same-slot-other-class` | AlternateLength | `[]` | Int32 value `31` |
+| 4 | `null-slot-no-body-use` | NullLength | `[]` | Error type `System.NullReferenceException`, message `Object reference not set to an instance of an object.`, and `inner: null` |
+
+For each successful row the observation is `{id, value}`. The failing row is
+`{id, error: {type, message, inner}}` with the exact strings and null above.
+The native reflection harness unwraps the invocation wrapper before serializing
+the target exception. All three lanes equal these complete records; comparing
+only an exception type would be a narrower result.
+
+The two Tuple invocations are distinct records, not an aggregate repeat count.
+The third row distinguishes two concrete targets for one declaration. The fourth
+requires null checking before any target body is entered even though the original
+Tuple Length body itself only returns a constant. These bounded observations do
+not establish all interface inheritance, generic variance or default-interface
+method behavior.
+
+### 8.3. Actual body attribution and exact member credit
+
+Each JavaScript run snapshots the runtime call map before and after every root
+invocation. The difference must equal the complete role map below, not merely
+contain the desired Length symbol.
+
+| Record | Required actual-call delta in each generated format |
+| --- | --- |
+| `tuple-slot-first` | TupleLength root once; original Tuple constructor once; original Object constructor once; original private Tuple Length body once |
+| `tuple-slot-repeat` | The same four bodies, once each |
+| `same-slot-other-class` | AlternateLength root once; authored AlternateTuple constructor once; original Object constructor once; authored private AlternateTuple Length body once |
+| `null-slot-no-body-use` | NullLength root once; no constructor, concrete interface body or abstract-slot body call |
+
+| Body or declaration | Physical provider / MethodDef | Calls per generated format |
+| --- | --- | --- |
+| TupleLength root | Original fixture / `0x060002af` | 2 |
+| AlternateLength root | Original fixture / `0x060002b0` | 1 |
+| NullLength root | Original fixture / `0x060002b1` | 1 |
+| AlternateTuple constructor | Original fixture / `0x060002b4` | 1 |
+| AlternateTuple private Length | Original fixture / `0x060002b2` | 1 |
+| Tuple constructor | CoreLib / `0x060027ac` | 2 |
+| Tuple private Length | CoreLib / `0x060027ba` | 2 |
+| Object constructor | CoreLib / `0x06000634` | 3 |
+| Abstract ITuple Length declaration | CoreLib / `0x060081d0` | 0; no body |
+
+Thus each generated format executes eight distinct bodies and thirteen calls.
+The fixture supplies five bodies; CoreLib supplies three. Tuple construction and
+Object construction already received credit in phase one. Only private Tuple
+Length is new. Neither Item1 nor Item2 is called in these four records. Native
+value/exception equality is reported separately; these call counts do not claim
+that the native JIT preserves separately observable constructor calls.
+
+The ledger reader reuses the exact formal-row and reference/implementation joins
+and recomputes membership in the disjoint historical sets: 460 keys / 455 rows,
+the existing 64 keys / 64 rows, and phase one's 4 keys / 4 rows. The new concrete
+getter is absent from all three sets. Joining its current actual call to the
+selected accessor produces 529 / 524. The abstract declaration, authored
+fixture methods, MethodImpl row, property alias and closed receiver instances
+add zero further credit. This is a cross-publication union, not an assertion
+that 529 methods were executed by this interface publication.
+
+### 8.4. Independent execution, reader correction and remaining gates
+
+The reviewer freshly executes native .NET, imports the unchanged original PE,
+runs the separate public verifier, emits both formats and executes all four
+records. It checks complete outputs, physical Origins and original IL, current
+public symbols, proof/recipe/output hashes, aggregate calls and the per-record
+differences above. All seventeen sealed core/auxiliary assets and the three
+readonly runtime metadata providers match before and after; the positive driver
+records 267 unchanged used asset identities.
+
+The first analysis reader then failed after all six target stages had succeeded.
+It had incorrectly required closed Int32/Int32 arguments directly on Tuple's
+open MethodImplementation. Valid public C03 keeps the declaring-owner parameters
+there; the actual NewObjectExpression and constructor reference carry the closed
+receiver arguments. A separate readonly finalizer binds each parameter by its
+complete `Parameter.Owner` and `Ordinal`, substitutes from that actual receiver,
+and compares the complete declaration/body references. It does not substitute by
+name or assume that every parameter belongs to Tuple. The original failure,
+driver, outputs and canonical C03 remain preserved. This reviewer assumption
+correction changes no producer/runtime bytes and performs zero additional target
+executions.
+
+The separately prepared twenty-one independent admission controls in §5 remain
+unexecuted. This four-record positive review does not supply that missing gate.
+After candidate 1 was sealed, a separate root-owned review observed a different
+closed-interface association admission defect and the owner began a verifier
+repair. That result does not invalidate the successful original-PE observations
+or duplicate their member credit. Candidate 1 is retained as this historical
+positive publication; a repaired candidate requires its own final positive and
+affected-replay receipts before release. No candidate-2 success is inferred here.
+
+### 8.5. Candidate-1 identities and reproduction procedure
+
+| Phase-two artifact or observation | SHA-256 |
+| --- | --- |
+| Interface candidate-1 seal | `e346f94644c947486a9da652ba5cb9f8e5b685071ba09c6eecda346aa92a082c` |
+| Frozen positive-review preparation | `ce6c240275f833d995c2253ab093103c6f5c2b4df5a98ce5e30af61bb52dd577` |
+| Fresh canonical C03 | `124a4b3d6dee8c9f4be7da0ae635448406fb0f974bf8d85dcbac2c843ae4a400` |
+| Separate verifier proof | `c7eb01b7d686032e8738b49025f00fa4bd4aaec2110f94362079f34c5fd04760` |
+| Emission manifest | `a049b6273dfa5d34620b1ad3d7b21a3fd785b90d7d25eab8d84cd7aeff593951` |
+| Each complete four-record native / ordinary / compact output | `63c198a0774c6c18e18da7bff33dc9085e916d2c2db45566b8ce5923e959caae` |
+| Independent positive review after readonly finalization | `d7a97176973c63a6b3b2426c91c0a58fa497bc3680a1c16c3c119cfeb41d4a59` |
+| Actual-body / selected-member join | `02f3cb94e54d0607321795fa0efc12226588e2aebdea18c015f2ebfeb51de51d` |
+| Exact owner/ordinal substitution analysis | `28f0055776fae61e716e5f552514464c13d4e8cb76af837f67bbbf4865111990` |
+| Preserved first reviewer-reader failure | `3d3d6028e303c3b82fb2cc6f1ccb5bf546515f315fef0179519834907a728d1e` |
+
+The emission recipe is `r4-c03-emitter/6-managed-interfaces`. Its candidate-1
+ordinary, compact and runtime fingerprints respectively are
+`da3cecb2c75ba4f21fa073e10f95c55919326411273cc4f20e58facd1a715119`,
+`315b2abfb4d4577a007c6e216bbbf7d06cd4c6fa60079050e62025758a9b3c43`
+and `1e99f8facfb16bfb174e3e58485e826192356efa150178646f2812c25b8de30f`.
+The unchanged Contracts identity remains the 807-public-type binary in §7.
+
+For reconstruction, use the original fixed provider and fixture if retained;
+otherwise compile exactly the three operations and AlternateTuple declaration
+in §8.2 as a new optimized net11.0 C# fixture and pin its own PE/MVID/raw IL.
+Rebuilding creates new physical identities, not the old hashes by assertion.
+Create a root request with `Builds=[]`, the exact fixture path, the three full
+static method signatures, empty parameter/type/method argument vectors and
+profile `r4-managed-interfaces-c03`. Supply precisely the four ordered records
+above. Set both .NET telemetry/first-run environment variables specified in
+Appendix A on every .NET invocation.
+
+First invoke that PE through an independent native reflection harness and compare
+the complete values/errors. Then import the same request into public C03, verify,
+emit both formats and run each in a fresh runtime. Resolve the actual call map's
+complete module/symbol keys through BinaryOrigin's provider revision and MethodDef.
+Read and compare the exact original private body, abstract declaration and
+MethodImpl relationship; instantiate open-owner arguments from the actual
+allocation as in §8.4. Require precisely the per-record and aggregate call maps
+in §8.3, including no target call for null. Finally, recheck all sealed assets,
+provider pins, proof, emission recipes and historical ledger intersections.
+Keep native execution, generated body calls, static metadata, admission controls
+and selected-member credit as separate fields. The transient review scripts are
+convenient implementations of this procedure, not the only test definition.
+
+### 8.6. Final candidate-2 positive replay
+
+Candidate 2 changes only the verifier source and DLL among the seventeen sealed
+core/auxiliary assets. The separate root-owned review had shown that matching an
+explicit body's interface declaration symbol alone could admit a different
+constructed interface argument binding. The repaired verifier checks the complete
+constructed-interface membership. The new generic-interface control and its
+repair evidence belong to the managed-interface record; this original ITuple
+fixture uses a nongeneric interface and does not independently establish that
+negative guard.
+
+After the new freeze, the reviewer freshly executes the same four original
+records again through native, import, verification, emission and both JavaScript
+formats. The corrected owner/ordinal reader is now part of a separately pinned
+positive driver. It constructs no new test cases. The new execution confirms the
+same canonical bytes, complete values/errors, exact implementation mappings and
+all per-record actual call differences in §8.3. It revalidates the already-credited
+private Tuple body and adds **zero** further keys or rows. Candidate 1's first
+execution, reader failure, readonly finalization and member join remain intact.
+
+All seventeen final core/auxiliary assets, the three readonly provider pins and
+272 used positive-review asset identities are unchanged before/after. The final
+public Contracts binary still has 807 public types. The new verifier changes
+the proof and the bound emission recipes even though this canonical is byte-for-
+byte unchanged. Runtime source is unchanged; the emitted runtime includes the
+new recipe identity and therefore has a different artifact hash.
+
+| Final phase-two artifact | SHA-256 |
+| --- | --- |
+| Interface candidate-2 seal | `3dbdad52bec1c2dca25b20372ed49317328827ee63802216efd047edd662e417` |
+| Corrected positive-driver preparation | `52eef6461ddf51e1a11ed296cd2fa1794a370d102711ca6757ef2b36ffa7a1ee` |
+| Final verifier DLL | `4de256c64e9ceb67897ce888a88c8ab670096b7c3f7f8a1e7fa6dcf522629c8a` |
+| Fresh final verifier proof | `1acbe4b8d5a9a17c393590f757fd7d94fc26cb8c0c5174cfa92714ff413e71da` |
+| Final emission manifest | `c5b718a9a19f9214e9335d35d567dbede99a288869041d35e55549b59579d232` |
+| Final emitted runtime | `e0cd21ef6cdec1b816a35e5f18bd569b3689d632e34a5092a31169756abeabdd` |
+| Fresh four-record positive review | `bbb826b35c993ac35d187b609c96c055f7a0a1e7423bcc96f8f7a09fbc3e5992` |
+| Fresh actual-body/member rejoin | `75471c02475161882efe9a227a7961a239d892f26ed8da6a203cfbadac370a6b` |
+| Final positive and affected-evidence index | `6564fe03d387de1671f4c1f742fa81a52f4ca2121f8cf374e26db950bf05521a` |
+
+The final ordinary, compact and runtime recipe fingerprints respectively are
+`e40e8b19cf6b334e18ef0bcc59390a73e888de0b2f27ec55f13a900a95f94130`,
+`17e83748a7543cf95b1b0626927e46b4b5c427a5510623ad07305662789a4824`
+and `57959c8d1f564d376553808d0cf23b9cb57afae7f6ef9cf38fb09e619ff22955`.
+The profile's private dependency policy is
+`r4-c03-dependencies/3-interfaces`; the managed-interface record defines the
+additional interface-declaration and dispatch-binding content requirements.
+Physical IL, public semantic content, proof and recipe identity remain separate.
+
+### 8.7. Final affected replay of the existing sixty-four bodies
+
+Only after candidate 2 freezes does the reviewer rerun the unchanged sixty-four
+original BCL bodies and 3,210 records defined in §6 and the linked closure
+reproduction section. The existing positive driver, request files, input order,
+expected values and physical member ledger are unchanged. This is fresh native,
+public-C03 import/verification, emission and ordinary/compact execution, with the
+same independent mathematical expectations. There are no newly generated inputs.
+
+| Existing group | Actually replayed bodies / records per lane | Public expressions | Result |
+| --- | --- | --- | --- |
+| BitOperations leaves | 12 / 702 | 426 | Native, both generated formats and independent expectations all equal |
+| Scalar methods | 52 / 2,508 | 880 | Native, both generated formats and independent expectations all equal |
+
+All sixty-four called keys, exact call counts, original CoreLib MethodDefs,
+MVIDs, PE/body joins and the old member ledger remain unchanged. The two public
+canonical hashes remain `500cb74ca810573ebea886509a0d906179a234bfcacaa6b070561bc462c130f7`
+and `59c3afd83d37a2ef1d4ebe895e62896a47c49b0eee80e307037d027e21716dd0`.
+Their final proof hashes respectively are
+`5747c3c71f13801a22853dfe4238d08b3bacccb5aac8c4db662fce1b035e7286`
+and `cc60bf20cca8587dcf0d270b448f55522b46b315221fcf756047586927bcbded`.
+New proofs and recipes bind the current verifier; unchanged canonical bytes do
+not allow reusing an old proof as the final execution evidence.
+
+The affected report is
+`9b4421ece25ca24491893dc5043f156e37febe6454ba4f710f080110c0c7417d`;
+its seventeen-core-plus-three-provider freeze join is
+`7871a7813730f795fff74f7f0e07086acd28fbd271283fbecb0f0b8b4c45e7b1`.
+The driver checks 229 assets before/after; the explicit join also verifies seven
+input/driver/historical-ledger pins, including the unchanged earlier joint seal
+`2e06581ca94036ba21113d43bbff008f1e420fef2a05393a402bedf4f0723617`.
+All pass. This affected run adds zero keys and rows. It does not rerun historical
+collections, the older branch instrumenter, the interrupted twenty-one admission
+preparations, or another agent's interface matrix. The final maintained union
+remains 529 / 524 across the separately pinned publications.
