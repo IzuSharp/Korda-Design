@@ -161,6 +161,25 @@ Reconstructing a compiler requires new identities and verification. Generic
 null-this, wider reference/CFG/ABI, actual typed foreign calls, generated
 async/transport and the remaining register continue after this publication.
 
+The ninth reviewed increment [rebuilds the finite public-C03 compiler and executes
+generic null receivers](runtime-rebuild-generic-null-round4.md). The unchanged
+sixteen declaration units again compile to 807 public types, with a new DLL
+identity. The new Producer, independent Verifier and static Babel consumer earn
+their own current evidence: 33 fixed-PE records per native/ordinary/compact lane,
+with 202 actual managed-body calls per generated format. The historical 611-record
+replay does not transfer to this reconstructed implementation.
+
+The record preserves a real parent/child-effect defect and its independent
+rejection, eight new schema/semantic controls, the exact call/callvirt PE pair,
+ordered values/exceptions/traces, and separate author execution of nine original
+inputs through actual Roslyn Emit. A consumer-only recipe correction binds eleven
+installed Babel packages and 165 files; the same 33 records pass again while all
+five C03 and five proof artifacts remain byte-identical. A separate typeof(T)
+probe has 24 native observations and two actual ldtoken profile refusals, with no
+generated result. Original Zustand's five-step native baseline also remains
+separate from ongoing typed binding/callback integration. The older twenty-one
+independent object controls and broader generated capabilities remain open.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

@@ -2406,3 +2406,111 @@ Generic null-this has no new generated conclusion in this increment. Restore
 the shared static pipeline, then continue precise generic/null/constraint behavior,
 reference CFG/lifetimes, actual typed foreign calls and callbacks, generated Full
 Stack transport and the complete remaining register after publication and CI.
+
+
+## Ninth clean-environment increment: rebuilt public C03 and generic null receivers
+
+[The complete rebuilt-core record](runtime-rebuild-generic-null-round4.md) gives
+this implementation fresh identities after the earlier workspace reset. Sixteen
+unchanged formal declaration units compile to a new Contracts DLL with 807 public
+types; aggregate 0.4.0, C03 wire 0.2 and C07/C10 wire 0.3 remain unchanged. The new
+Producer, independently authored Verifier and static Babel consumer/runtime use
+actual public BoundModule/RegionBody records. The old 611-record execution remains
+historical and supplies no acceptance credit to these new components.
+
+### Current execution and separate development outcomes
+
+The coordinator actually runs import, independent verification, static emission,
+same-PE CLR, ordinary JS and compact JS for five publications. Thirty successful
+stage processes cover 33 records in each lane: nine original generic-owner input
+definitions and 24 selected generic null-receiver inputs. Ordered values, exact
+exception type/message/HResult/inner and traces agree; CLR/JS stack text is not
+compared. Each generated format performs 202 managed-body calls, joined to exact
+public methods, physical body rows and closed owner contexts. Host trace-field
+resets and reads are separately observed and excluded from that count.
+
+A real Producer defect initially omitted child effects from parent Store metadata.
+Unioning each node's own and operand effects repairs it. The final Verifier
+actually rejects the preserved original canonical with CHILD_EFFECTS at NodeId 8,
+no canonical and no proof. Separate Verifier development restrictions concerning
+HasThis conventions, type/field dependency consumers, Default and nested spill
+transfers were corrected as admission implementation gaps. They are not relabeled
+as source/CLR counterexamples or earlier successful independent false admissions.
+
+The complete new source and six changed opcode locations establish the exact
+callvirt/direct-call pair. Constant calls Mark(7), returns 61 and does not read
+this, a field or T. For both Int32 and Object owners, six null callvirt inputs
+throw before Constant; the corresponding direct calls enter the real body. The
+compiler captures receiver/arguments before the explicit nonnull intrinsic, and
+plain call does not acquire a blanket callvirt check. These finite observations
+establish no universal generic null-this rule. Source-local roots optimize to
+stack duplication and branches with zero IL local slots; compiler-generated spill
+locals do not supply missing typed IL-local coverage.
+
+The coordinator also actually submits eight newly authored malformed/adversarial
+bundles: three schema and five semantic refusals, each at the expected category
+and rule, with no canonical/proof or target execution. Semantic mutation content
+pins are refreshed independently. The older twenty-one independent managed-object
+controls remain unexecuted; these eight and the positive corpus do not replace
+that gate or establish complete hostile-input admission.
+
+### Recipe completeness and affected replay
+
+Read-only review found that the first successful recipe fixed Babel versions and
+lock bytes without installed dependency contents. The consumer-only revision
+binds actual resolved files from eleven packages, 165 files in total. Its aggregate
+includes real paths and hashes; it is a local physical identity, not a portable
+package hash or the complete OS. Node/CLR/OS evidence stays separate.
+
+The coordinator then repeats the same thirty stages and 33 inputs per lane with
+recipe 2. All pass again, with 202 body calls per generated format and 260 frozen
+files unchanged before/after. Only consumer source changes between candidates.
+Five canonical and five proof artifacts remain byte-identical; new generated
+artifacts retain the new recipe fingerprint. The same input definitions are not
+counted as additional coverage.
+
+Independent read-only review joins all per-record body/context counts and all
+actual load observations: 127 observations, 56 distinct paths, 122 returned-source
+byte comparisons and five CommonJS disk-only observations. It also recomputes
+all 165 package-file hashes/sizes and recipe fingerprints. An earlier reader's
+incorrect assumption that every CommonJS load exposed source bytes is corrected
+without changing the compiler or running another target.
+
+### Source route, native derivative and continued work
+
+The Producer author separately uses real CSharpCompilation.Emit on the original
+three generic-owner source files, then actually executes those same nine records
+through same-PE CLR and both generated formats. The new PEs, version 0.0.0.0 and
+distinct source scope have their own physical/logical identities. This is author
+execution through independently authored components, not nine additional input
+definitions or another coordinator review. After recipe 2, only emission and the
+two JS lanes repeat against preserved same-PE native results, 42 body calls per
+format; Roslyn Emit, Producer and native execution do not repeat in that check.
+
+A derivative Constant reads typeof(T) between Mark(7) and Mark(8). Twenty-four
+actual native invocations retain the callvirt-null failures and return the correct
+61/62 closed-context values for direct calls, including six null receivers. This
+observes no context-induced failure and infers no universal CLI/JIT behavior.
+Two actual current Producer attempts both refuse ldtoken at IL offset 6 before
+C03. They are profile refusals, not internal failures or generated results.
+
+Original Zustand 5.1.0 also executes a separate five-step native baseline using
+the original subscribe reference: two callbacks, then none after unsubscribe.
+Its callback-count observation is not off()'s incidental return value or managed
+Entry.Release execution. Fresh TS6/C07 binding work continues; this native baseline
+has no managed/C07/C03/generated execution credit.
+
+| Completed evidence | SHA-256 |
+| --- | --- |
+| Current recipe-2 independent 33-record execution | `f807cc7d4358890e0788438f6e16b5c017911ee1f7240a692a7d3f09b22dff64` |
+| Independent read-only candidate-2 review | `0843caa45a1c7464710b507a8673e1a7079bdd5c3376b8d496474ca9d9edccc3` |
+| Independent recipe/package/load byte review | `bd97d21c50d13ed6a1b4bf05a7a9bb415026bb4cb685a7b4594c2cd5a6447e73` |
+| Eight new admission controls | `f2643946429cf88451ca8ac6f89cbb7ebf421e755f1600d7d19e4708587defff` |
+| Actual source-route author nine / affected recipe-2 nine | `8024de0e7f45223b43ad26a486784c7e905337b97f5865a3395cf5030f37782c` / `7ac0197fb440b1589d4730db288d733f58a94f230df020645b21c869e77d1370` |
+
+No BCL-member credit is added; the historical union stays 529 keys / 524 rows.
+The finite rebuilt profile does not restore older array/value/interface, byref,
+async, Worker, browser or npm execution. The 75 planned-candidate states and
+implementation authorization remain unchanged. Continue precise generic and
+reference-lifetime behavior, actual typed foreign callbacks, generated Full Stack
+transport and the complete remaining register after this publication and CI.
