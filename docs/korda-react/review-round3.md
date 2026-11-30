@@ -1772,3 +1772,134 @@ AOT, complete BCL member coverage or product implementation. The 807 public
 types, wire versions, 75 planned candidates and graph remain unchanged. Actual
 array integration, the started-property failure policy and the remaining research
 continue after the formal publication.
+
+## Fifth clean-environment increment: arrays, dependencies and explicit writer policies
+
+The array candidate is frozen under seal
+`ac6f0b2adbc370bc17855fb9936a12840d05fe8be466be12df5f203cb28c5022`.
+Its eleven compiler/runtime/contracts assets and six mutation-helper assets are
+checked before and after the independent executions and affected replays. Public
+Contracts remain 807 types, aggregate 0.4.0 and C03 wire 0.2. The static route uses
+the original PE bodies, public RegionBody, a separate verifier and a C03-only
+JavaScript consumer; ordinary methods do not use a general IL interpreter.
+
+### Original bodies and independently executed array behavior
+
+One reviewer reimports the original twenty BCL fixture roots and executes all
+fifty records with two native oracles and both JavaScript formats. All 27 selected
+physical MethodDefs are actually called. The original Array.Empty, its private
+closed-cache initializer and Enumerable.Empty bodies are retained. The observed
+closed initializer counts are four, one and two in the three separate runtime
+publications. Their two public BCL keys already have historical credit, leaving
+the 524-key/519-row cross-publication ledger unchanged.
+
+The coordinator independently reimports four other fixture groups and executes
+95 same-PE observations per lane, then separately executes the four closed-entry
+records. These, together with the fifty-record review, cover the eight selected
+149-record publications; repetition is not additional feature coverage. The
+value-element address controls distinguish stelem's Index/RHS trace 12 from an
+ldelema failure's trace 1, with negative allocation failing at trace 0. Copies,
+independent default elements, covariant stores and live element-field locations
+are observed through generated code.
+
+Two equal-text String comparisons initially fail because raw JavaScript strings
+erase the native JSON bridge's separate nonempty String identities. Explicit
+managed carriers and host import/export boundaries repair these actual cases.
+Ten independently authored host definitions run in both formats, including raw,
+forged and foreign-runtime carrier refusals before generated-body effects.
+A separate three-input native CompareOrdinal control catches a reflection-harness
+null-to-empty conversion; its repair adds no generated String BCL credit.
+
+### Admission failures and independent public-byte reconstruction
+
+Candidate 1 admits eleven invalid forms in the reviewer's 23-control set. Actual
+consumer triage demonstrates incomplete RequiredModules, a forged provider which
+fails later registration, redirected entry aliases and discarded generic
+arguments. The corrected verifier requires exact actual call/field/type edges,
+consumer/provider/origin/content identity and bidirectional cctor ownership.
+Both positive controls and all 21 refusals now match. Eight body-changing controls
+explicitly refresh valid incoming pins, so a stale hash cannot hide their intended
+semantic check. The owner's 27 controls overlap this set and are not added as a
+count of distinct defects.
+
+The additional fourteen controls include three positives and eleven refusals.
+An independently compiled helper exports public Wire body/field bytes and adds
+literal versioned domains without using the shared content-hash routines; Python
+independently hashes those bytes. The actual Array.Empty requirement matches
+1,734 public body bytes plus a twenty-byte domain, yielding
+`1b1409810ed289c57e22ff91ab5f7362913c3a2251c6b74474387912f175ab8a`.
+Field content also matches independently. Stale provider content, old raw-IL
+hashes, wrong providers with otherwise correct hashes, missing field edges and
+invalid closed entry arguments reach their intended refusals. This verifies
+public-content consistency, not arbitrary-publisher PE equivalence.
+
+Two legal cases remain separate from malformed-input admission. `__proto__`
+must remain one of all thirteen exported aliases and return zero in both formats.
+A closed Int32/String entry must retain its actual argument vector and separate
+static state; the same original PE gives `[1,1,2,2]`. Banning the alias or dropping
+generic arguments does not satisfy these positive controls.
+
+### Necessary affected replay and actual SDK input selection
+
+The same frozen recipe receives actual affected replays of 64 original BCL bodies
+and 3,210 inputs; 130 value/default/cross-module records; and 138 numeric records
+plus sixteen effect-removal refusals. Existing semantic, malformed-PE,
+registration and missing-provider rollback controls also pass. Fresh ESM
+generations, cycles, twenty-two authored refusals and eight actual workers pass.
+The coordinator executes the unchanged seventeen independently authored
+toolchain controls; their original author is not credited with another run.
+Historical collection, language, host and debugger campaigns are inherited.
+
+The serializer review also catches an actual SDK fixture error: prior custom
+output directories become candidate assembly inputs and outrank the repaired
+DLL's HintPath. Actual loaded hashes reject the stale run. The corrected explicit-
+item fixture selects the intended bytes. A separate read-only cross-review checks
+the installed SDK search order, real ReferencePath/CopyLocal results and source
+identities. Another read-only review checks all current toolchain receipts and
+the writer's two-literal recipe change. Neither adds another execution count.
+
+### Started-property policy, operation ownership and remaining scope
+
+The independent reviewer executes both the original and corrected fifty-call
+policy corpus and its 1,021 assertions. All 39 final matrix rows and four scope
+control records agree; intermediate progress snapshots remain nonidentical.
+RejectDrift retains repeated source effects until an explicit changed-selection
+failure. Snapshot deliberately retains the first selection and suppresses later
+getter/predicate evaluations. They are different semantics, and neither is
+presented as transparent native parity or an upstream provider repair.
+
+Twelve new entry cases make fourteen attempts per revision. Before admission
+repair all fourteen enter native serialization; afterward six do, while eight
+reject before native effects. Tests preserve the Native flow-suppression positive,
+require exact root/metadata/mode pairing and prove that a failed second use cannot
+clear the first active scope. Seven further metadata cases contain one native
+positive, two installation refusals and four entry refusals after repair.
+Equivalent-behavior delegate replacements do not substitute for the actual
+installed wrappers. Four complementary author controls receive an eleven-check
+read-only source/artifact/result audit, not another independent execution.
+
+The corrected policy entry is actually submitted once to this array candidate's
+producer and refuses instance calls before canonical output. The coordinator
+audits its request, hashes, error and absent artifact without rerunning it.
+Native provider malformed-success cases remain failures. Repeated aliases,
+general graphs, callback flow changes, generated async/EH, HTTP/browser behavior
+and broader source reuse remain separate research gates.
+
+| Review or affected receipt | SHA-256 |
+| --- | --- |
+| Original BCL array independent evidence index | `c15bbe6f868dd76ee442ca3a754e898024d0aac50445377b2eb4eee91f73ea9d` |
+| Independent 95-record group / closed entry | `6d059f0054eafa9993dcf591f5e0ea2252063685e52e90676e7b2b2aa64d4002` / `4ff4fc64db0cf600612ab9a26f433c33a969a35fce5abcedd7820422e6a941ed` |
+| Independent host String boundary | `02410c6aa9a8f6e45762c82529cb4b702d910c0eab56aa474075515200b5953e` |
+| Independent 64-body BCL affected replay | `37c907cf83c05e995d94ba35f4b953d20f45871323b3390d4272365b1eb46a92` |
+| Current value / numeric affected replay | `952a4e8f2b14d15fb4ab2d54864e63a130df7d0b711fc3295e7e88b1e786cd1a` / `bda0d17e771f2fb88ef9b50802ae373ba11d8ac6dfc83e8a848e4fd4232f49fb` |
+| Compiler-owner affected controls | `f3297432a8740a30a9b3d565bd88f5a5c415e0cd1ee02c65290abe7ba3d3c957` |
+| Current toolchain execution / read-only cross-review | `35ab10f7f0d736edff5a2730dd29199790994faa5010ccb79d6f1989cec03480` / `36f254db756eddc12583dea94705c0ff4aab48a296a153e538c3a6201a955a99` |
+| Explicit writer-policy independent review | `280c721a2a0d19ed81715a6b7a0452035f9a20a589f464697f8ebc8541710670` |
+
+The full algorithms, original failures and formal case definitions are maintained
+in runtime-arrays-round4.md, bcl-array-cache-round4.md, full-stack-validation-round4.md
+and toolchain-validation-round4.md. All 75 product tasks remain planned candidates
+with implementation authorization false. The next connected work includes actual
+managed class construction/fields and precise instance/interface calls, wider
+managed references, alias-occurrence serializer state and the complete remaining
+capability register. This reviewed publication does not close that register.

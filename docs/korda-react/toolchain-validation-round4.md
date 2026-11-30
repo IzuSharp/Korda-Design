@@ -396,3 +396,118 @@ inherited without another execution. This increment performs no browser run;
 the concrete browser executable/download block in section 10 remains. Shared
 managed memory, full ABI coverage, state-preserving replacement and optimized
 source-level debugging are not inferred from these passing affected routes.
+
+## 13. Actual reference resolution can precede the requested hint path
+
+The independent started-property-policy review exposes a separate build-fixture
+failure on SDK 11.0.100. Two revisions of `PolicyOracle.dll` have the same assembly
+name/version. The review first builds against the original binary into a custom
+`bin-before` directory inside the project, then changes `HintPath` to the repaired
+binary and builds into `bin-after`. Both custom directories fall within the
+project's default item globs. The second executable actually loads the original
+binary. Its seven observations are preserved as a stale-reference execution and
+are not credited to the repaired policy. A subsequent Rebuild with an absolute
+current hint still copies the original binary; the binary-identity check rejects
+that result before another semantic execution.
+
+The actual `ResolveReferences` output identifies the cause. `ReferencePath` and
+`ReferenceCopyLocalPaths` retain the requested current `HintPath`, but their
+`FullPath` points to the old DLL in the custom output subtree and `ResolvedFrom`
+is `{CandidateAssemblyFiles}`. The installed SDK's
+`Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.props` places that search source
+before `{HintPathFromItem}`. Its `Microsoft.Common.CurrentVersion.targets` passes
+the project's `Content` and `None` items to the candidate-file parameter. This
+matches the official [reference-resolution search rules](https://learn.microsoft.com/en-us/visualstudio/msbuild/resolveassemblyreference-task)
+and [SDK search-path explanation](https://learn.microsoft.com/en-us/visualstudio/msbuild/troubleshoot-assembly-references).
+Rebuild does not change the declared search order. This is an input-isolation
+error in the review project, not an observed SDK defect.
+
+For this single-source review project, `EnableDefaultItems=false` plus an explicit
+`Compile Include="Program.cs"` removes prior artifacts from the candidate input
+set. The final build's copied and actually loaded policy hashes match the repaired
+binary. The same seven C# control definitions now give one admitted native
+serialization, two installation refusals and four operation-entry refusals;
+29 independent assertions pass. The policy implementation is unchanged by this
+build correction. The complete serializer scope and failure distinctions belong
+to [the Full Stack record](full-stack-validation-round4.md).
+
+| Actual build/review identity | SHA-256 |
+| --- | --- |
+| Original policy actually selected in the rejected build | `2d1b46a6b0753ac07ccbc659bd1b3ba9a69f34c3654692d12cb3c0ee329d67db` |
+| Repaired policy requested and finally loaded | `20d5a1aa9bf62c50e54b2e93adef2708207df534659704e854fca028a1893b38` |
+| Installed SDK common targets / SDK props | `85fef9a5d1f8b3652572ffad3533e4a236593e975ee60f7cf408b2b8056da205` / `7fd232e82336f58e087b850af9bfb3522320c0b1807049cd13ca73d319e0383f` |
+| Actual reference-resolution output | `a464242dfa907ea5347ed4b08af74031c75b7d1569af7bbd1b24df730c2a5a8d` |
+| Unchanged seven-control source | `b0294bb7bf5c336ceded597fee96e44c16fdf0c2a5508e8a66938482193880c8` |
+| Explicit-input project / final reviewer binary | `9be07d48c24de0e199fe2883f07fc8cf4ec440219db010dc89b5189fcdd28ab5` / `07bebf4a53b67f96d3b9272550b0d20c1b2f55ad1d33acefb5aa0a39dc43d1d4` |
+| Final seven-control review / source-and-resolution audit | `096dbf346f894e1188305a4c6db30f5cd4aea36ad363302e12b881ad03e9cf7a` / `64b1d387c1721cba9460df01693f687aa9954c4a8068f8879abfb0ba48d60123` |
+| Independent read-only SDK/input-resolution cross-review | `b75674245e306d0f69b1c9b09de5d516ef0440e4e9e3d12dafe121354b74c8c5` |
+
+The independent cross-review checks thirteen source, selected-path and identity
+facts against the actual SDK files and both resolution-output tables. It does not
+rebuild the fixture or add another seven-case execution.
+
+JS-BUILD must capture the actual resolved compiler/reference inputs after SDK
+resolution, including the selected path/content and resolution provenance. A
+requested hint or matching assembly name cannot substitute for that observation.
+Generated output, history and cache directories must be excluded from source and
+candidate-item discovery, or deliberately included in the declared input graph.
+The production SDK should retain legitimate user resources and normal MSBuild
+resolution semantics; the review project's explicit-item setting is not a blanket
+replacement for arbitrary application item lists. Cache/watch decisions must
+account for the effective item and resolution inputs, then verify the selected
+bytes. This measured case strengthens those obligations without claiming a new
+complete watch, SDK or package-upgrade acceptance campaign.
+
+## 14. Affected replay on the array and dependency-admission core
+
+The [array integration](runtime-arrays-round4.md) changes emitted parameter
+metadata, String carriers, entry generic arguments, registration recipes and
+public-body/field dependency checks. The coordinator therefore rebuilds this
+document's existing g1/g2/g3 and cycle publications from their original source
+definitions on the frozen array candidate, then repeats their affected native,
+ordinary/compact and real-worker routes. This is current integration evidence,
+with no additional scenario or BCL-member credit.
+
+The seal is
+`ac6f0b2adbc370bc17855fb9936a12840d05fe8be466be12df5f203cb28c5022`.
+The recipe is `r4-c03-emitter/4-arrays`, Runtime fingerprint
+`88aad3c5b1fb08578d53749ce8c21bdea644db7d786805db20125e0d7354d80a`
+and emitted Runtime SHA-256
+`fd7ccd5984771da79b17c985cf167276dd042847abc872d36b834fe54bd2fa39`.
+Current C03 proofs require `r4-c03-dependencies/2`; method bodies now use the
+versioned public RegionBody content domain described in the array record. Old
+raw-IL requirements are not relabelled as those semantic hashes. Fresh imports
+and current verifier/consumer receipts cross this boundary.
+
+The manifest writer changes only its two required recipe-version literals from
+the values recipe to the array recipe. The loader source is unchanged. Public
+ArtifactManifest wire 0.2, Generation/2 and registration/1 remain unchanged.
+Both the writer and loader continue to check the actual artifacts and admitted
+recipe fields; changing a version label alone does not admit stale output.
+
+| Actual affected execution | Result |
+| --- | --- |
+| g1/g2 in ordinary/compact | Four complete native/generated records agree, including lazy installation and failed-initializer identity |
+| Captured generations, immutable snapshot, private body and signature change | All four existing generation controls pass; old/new calls remain 14/24, and the new signature returns 34 only to its matching consumer |
+| Authored manifest/path/content negatives | All 22 existing refusal definitions pass |
+| Reciprocal cycle, first A/B in both formats | Four routes retain the expected reads and initialization state |
+| Node worker_threads | Eight actual workers complete four original isolation/termination/generation scenarios |
+| Independently authored controls executed by the coordinator | Eight baseline routes have zero differences; all seventeen admission/rollback assertions pass |
+
+| Current artifact or observation | SHA-256 |
+| --- | --- |
+| g1 / g2 public C03 | `14407ba14b7adf5ac817ba2b3e0242e3395442336bb8b09955d83f07b0b4088e` / `24b631b74cd1b85be982b4974993ccee02cf738e9eb5919f33f45e9c64b13998` |
+| g3 / cycle public C03 | `ca69688361a24431cfafd27dc582348036d490979f70047768908c5a18a3a8a1` / `79ea29272fff5a6f6d326e7887d369e65bfe6a0168ee14b0e5963e2bbd51c005` |
+| Manifest writer source / binary | `d632808e00ed0487d44a294e6a67f3e32a78500994253fe30b22a0dccf654305` / `554150fba2d015e05d4a03e116750934a24e1ba322b7bdf6425fbf751678b5a9` |
+| Unchanged loader | `61305cc92fe2d60b3b90742582f7df022ad93bfe257eb51cabcd14e08f2bfea2` |
+| Generated complete records / generation and refusal records | `c77387b11a906fb09c7d41c1535677ee465b0c23f0fd493d801268832e0efc41` / `6cbf9f37685e6ca40fa4b2481cbbeb960602a7c7bff5a099a46753bb78181e5f` |
+| Cycle / worker records | `aa0f3a5e61365431e270706d898de6273b58f50fb2ddd119eb706e041a2afa3f` / `29d3dd586ab656ac91d3a8ffe80f2189b9d18d2d8be9116a14d1d64a33d47d29` |
+| Coordinator execution of independent controls | `4b4e4f2cb45407f2013b2c80d42f2bb49683373d74f5e5cec016b10c38a67f2a` |
+| Full affected execution/identity receipt | `35ab10f7f0d736edff5a2730dd29199790994faa5010ccb79d6f1989cec03480` |
+
+All eleven core and six auxiliary rehasher assets are checked before and after
+this replay and remain unchanged, as do the writer and loader during execution.
+The separate original ten native Node host controls are inherited. There is no
+new browser run, source-debugging campaign, shared managed worker heap, complete
+generic ABI or state-preserving hot-replacement claim. The concrete browser block
+and the remaining toolchain research stay open.

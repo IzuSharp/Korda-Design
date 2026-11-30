@@ -8,7 +8,10 @@ It does not rerun those generated-JavaScript experiments or accept a generated
 streaming serializer. E01's then-frozen shared C03 producer actually refuses its
 two native entrypoints. E02 adds output continuation and a concrete native
 predicate failure, with three refusals under a separately identified later
-producer. Those limitations remain part of the results.
+producer. E03 executes two explicit metadata policies and fixes their operation
+admission, while preserving the unmodified provider failures and one actual
+refusal of the adapter by the frozen Array-candidate-2 producer. These limitations
+remain part of the results.
 
 ## 1. FS-R4-E01: exact provider and new question
 
@@ -488,3 +491,253 @@ capability policy before a generated writer can admit it. Existing synchronous
 and previously generated writer evidence remains intact. Neither an adapter nor
 a future source fix may be counted as an unmodified-provider pass or as generated
 C03 execution without its own exact artifact and end-to-end validation.
+
+## 12. FS-R4-E03: two explicit policies for an already started property
+
+E03 tests a concrete response to E02's native failure using public JsonTypeInfo
+modifiers. The installed System.Text.Json provider remains unchanged. A separate
+managed assembly references E02's exact `086802dd` fixture assembly, executing its
+actual getter, callback, converter, Stream and iterator bodies. This is a local
+adapter experiment, not an upstream runtime fix or generated C03 serializer.
+
+The admitted shape is deliberately narrow: the direct `SequenceEnvelope` root,
+its one `IAsyncEnumerable<Atom>` property, an explicit predicate and a new operation
+scope for each call. It does not admit arbitrary nested graphs, repeated aliases,
+custom collection converters or callback code which changes execution-context
+flow. These two policies make different promises:
+
+| Policy | User effects and selected value | Behavior when a continuation differs |
+| --- | --- | --- |
+| RejectDrift | Executes the original getter and predicate on each selected native continuation; compares enumerable reference and inclusion result | A changed reference or decision produces this operation's explicit policy exception, then native exception cleanup runs |
+| Snapshot | Reads the actual property once at its first getter phase, then evaluates its predicate once; wrapper re-entry returns that selection | The originally selected value converter continues; later user getter/predicate evaluations are intentionally absent |
+
+RejectDrift is a conservative rejection policy. It preserves the selected repeated
+effects up to the new failure, but is not native parity for rejected inputs. Its
+reference comparison can reject a newly created equivalent enumerable. Snapshot
+is an explicit semantics change: later getter/predicate exceptions are suppressed
+because those calls do not occur. It caches the selected enumerable reference,
+not a deep copy of the object, stream elements or converter state. Neither policy
+may silently replace the native mode or the earlier synchronous writer contract.
+
+The main matrix executes thirteen inputs under Native, RejectDrift and Snapshot:
+39 actual SerializeAsync calls. Inputs cover first/second pending MoveNext,
+genuinely pending disposal, initial omission, changed getter values, second/third
+getter or predicate exceptions, and a predicate becoming false after MoveNext or
+only after PendingDisposal. A further control combines that third false predicate
+with an actual disposal failure. Every disposal suspension uses the reviewed
+captured-Pending acknowledgement from E02.
+
+DefaultBufferSize is 16,384. The first-pending iterator returns false when its
+first MoveNext is released, so its stable result is an empty array. The other
+iterator yields raw Atom value 1, converted to 101, then suspends its second
+MoveNext before returning false. Whenever native execution reaches disposal, the
+controller releases it only after the provider has actually observed Pending.
+A false predicate is selected on the second or third
+actual user invocation, as named below; the third-false/failing-disposal case
+releases the same pending disposal with its captured DisposeError.
+
+Each scenario/mode cell starts with a fresh state, converter, root, options,
+metadata, sequence and operation scope; converter counts do not carry between
+table rows. For M2, hold the first WriteAsync, observe the pending move and actual
+write entry, release that write and await its AfterFirstWrite completion
+acknowledgement before completing MoveNext(false). M1 has no first-pending flush
+and releases its pending move directly. These gates make P1 an actually committed
+prefix, rather than an assumed
+buffer state.
+
+The complete input definition is below. `M1` means the first-pending schedule
+above; `M2` means the one-element/second-pending schedule. `DS` releases the actual
+pending disposal successfully; `DF` releases it with the captured disposal error.
+The schedule applies when that path is reached: initial omission acquires no
+enumerator, and a false resumed native predicate can skip disposal altogether.
+Every unmodified getter returns the same original enumerable A; every unmodified
+predicate returns true. Invocation numbers count actual user calls, excluding
+adapter cache hits. Getter-switch returns one fixed alternative B on every call
+after the first; B would yield raw 999 if enumerated, but no tested mode enumerates B.
+
+`S(x)` means both native and wrapper Tasks are RanToCompletion with byte sequence
+x. `F(e,x)` means both are Faulted with the exact captured exception object e and
+byte sequence x. G is the original getter exception, P the original predicate
+exception, D the original disposal exception, and R this operation's drift
+exception. These are object-identity checks, not message/type matching.
+
+| Byte label | Exact UTF-8 output, with no BOM or trailing newline |
+| --- | --- |
+| Z | Empty byte sequence |
+| O | `{}` |
+| E | `{"Items":[]}` |
+| V | `{"Items":[101]}` |
+| B0 | `{"Items":[}` — malformed successful result |
+| B1 | `{"Items":[101}` — malformed successful result |
+| P1 | `{"Items":[101` — committed prefix on failure |
+
+| Exact input | User getter/predicate change and move/disposal schedule | Native | RejectDrift | Snapshot |
+| --- | --- | --- | --- | --- |
+| stable-first | No change; M1, DS | S(E) | S(E) | S(E) |
+| stable-second | No change; M2, DS | S(V) | S(V) | S(V) |
+| initial-omit | Predicate false on every call; no move/disposal reached | S(O) | S(O) | S(O) |
+| getter-switch | Getter A on call 1, fixed B on every call greater than 1; M2, DS | S(V) | F(R,P1) | S(V) |
+| getter-second-throws | Getter throws G only on call 2; M2, DS | F(G,P1) | F(G,P1) | S(V) |
+| getter-third-throws | Getter throws G only on call 3; M2, DS | F(G,P1) | F(G,P1) | S(V) |
+| predicate-second-throws | Predicate throws P only on call 2; M2, DS | F(P,P1) | F(P,P1) | S(V) |
+| predicate-third-throws | Predicate throws P only on call 3; M2, DS | F(P,P1) | F(P,P1) | S(V) |
+| predicate-first-false | Predicate false only on call 2; M1, DS if cleanup is reached | S(B0) | F(R,Z) | S(E) |
+| predicate-second-false | Predicate false only on call 2; M2, DS if cleanup is reached | S(B1) | F(R,P1) | S(V) |
+| predicate-third-false | Predicate false only on call 3; M2, DS | S(B1) | F(R,P1) | S(V) |
+| predicate-third-false-dispose-fails | Predicate false only on call 3; M2, DF | S(B1) | F(R,P1) | F(D,P1) |
+| dispose-fails | Getter/predicate unchanged; M2, DF | F(D,P1) | F(D,P1) | F(D,P1) |
+
+| Selected false-predicate phase | Original provider | RejectDrift | Snapshot |
+| --- | --- | --- | --- |
+| Resume after first or second MoveNext | Task succeeds with malformed JSON; original iterator has no native Dispose call | Explicit policy failure; original iterator is disposed once | Complete valid JSON from the original selection; iterator is disposed once |
+| Third property entry after pending disposal succeeds | Task succeeds with malformed JSON although Dispose has already run once | Explicit policy failure; no duplicate disposal | Complete valid JSON; no duplicate disposal |
+| Third entry after that disposal actually fails | Task still reports malformed success without returning the disposal error as its API failure | The new policy failure occurs before re-observing the failed converter task | The exact original DisposeError is returned |
+
+The last row fixes the exception-priority boundary precisely; the two adapters do
+not have identical failure semantics. Stable user getter/predicate failures and
+the stable-predicate disposal failure retain their selected original identities
+under RejectDrift. Snapshot intentionally eliminates failures which exist only
+in the suppressed later getter/predicate calls. The initial-false control remains
+a valid `{}` with no iterator acquisition.
+
+The Native column retains four malformed successes, two with an acquired iterator
+left undisposed. Each adapter has zero malformed successes and zero such abandoned
+iterators in its thirteen selected inputs. A failed adapter call can retain an
+already committed prefix; neither policy provides transactional output. Original
+native Task status, wrapper Task status, raw bytes, parser result, callback events
+and native versus caller cleanup are recorded separately.
+
+## 13. Operation isolation and admission fixes
+
+Nine additional calls reuse the same object, options, metadata and converter:
+for each mode, an actual disposal failure is followed by initial omission and
+then a successful fresh-sequence retry. The omission writes `{}`; the successful
+retry writes 201, retaining the converter's prior increment. Policy values,
+decisions and receiver references are cleared in finally, and the caller's
+AsyncLocal value is restored. This is per-operation selection, not converter reset.
+
+Two overlapping Snapshot calls share the same root/options/metadata. The first
+selects sequence A; the second selects B before A resumes. B finishes while A
+still has its pending move and open scope. B writes 201 and A writes 101, with one
+acquisition/disposal per original iterator. This proves the
+selected controlled asynchronous overlap, not arbitrary user-code thread safety.
+The complete matrix therefore has 50 native calls, with 1,021 control assertions.
+
+Independent entry tests then exposed gaps outside the initial correct-call matrix:
+suppressed execution-context flow lost the policy's ambient scope after suspension;
+unmodified metadata paired with a policy scope bypassed the policy; wrong roots,
+installed modes and closed scopes rejected only after native effects. Sharing one
+active Snapshot scope was worse: a second operation reused the first false
+decision without evaluating its own getter/predicate, returned `{}` and cleared
+the first scope while its output write was still pending. The original failures,
+assembly identities and independently compiled consumers are retained.
+
+The corrected entry now validates before any native SerializeAsync invocation:
+
+1. The mode must be supported. RejectDrift and Snapshot require ordinary
+   ExecutionContext flow at entry; the Native positive control under SuppressFlow
+   remains allowed. The caller's suppression intent is not overridden.
+2. A policy requires the exact installed JsonTypeInfo/mode pair, frozen options
+   and metadata, the original installed property object, and unchanged property
+   name/type and getter/predicate delegate references. A mode label alone cannot
+   establish that the wrappers are present. Installation rejects duplicates.
+3. The root receiver must match exactly, and an atomic compare/exchange must claim
+   a previously unused operation scope. A failed second claim cannot clear an
+   active first operation. Only a successfully admitted call owns final cleanup.
+
+The fixed Runtime
+[ExecutionContext source](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Threading/ExecutionContext.cs),
+Git blob `706e368d49c60e59e12cc5d9cb97d62c18d15a79`, confirms that suspension capture
+respects flow suppression. The experiment suppresses only around entry and
+restores flow before awaiting. The DTO and iterator capture their own state, so
+the Native positive control is not confused with a missing ambient fixture value.
+The entry check is not a proof that arbitrary later user callbacks preserve this
+precondition; such callbacks remain outside the accepted adapter profile.
+
+Four additional author controls reject a changed property name, a replacement
+property with equal name/type and the very same getter/predicate delegates, mutable
+installed metadata, and missing installation. All four initial rejections have
+zero native calls, callbacks, property evaluations, iterator operations and writes.
+After the missing-installation refusal, the same still-unused scope can be paired
+with correctly installed metadata and succeed with 101 and one disposal. That
+group has five entry attempts but only one native call; 58 assertions pass.
+
+## 14. Independent policy execution and reconstruction
+
+Independent execution reruns the original and corrected fifty-call assemblies,
+and the 1,021-assertion validator. All 39 final matrix records and four scope-control
+records agree with the corresponding author runs, and the corrected final records
+also agree with the original correct-call matrix. Small raw intermediate byte-
+progress snapshots differ and remain retained; the reports are not called
+byte-identical. Repetition verifies the same inputs and adds no new behavior count.
+
+The independently written twelve-case entry fixture uses fourteen entry attempts
+per revision and unchanged source. Originally it made fourteen native API calls;
+after the fix it makes six, with eight invalid attempts rejected before all native effects.
+Its 57 checks retain the valid Native suppressed-flow result and verify that a
+rejected active-scope reuse leaves the first call open to finish normally.
+
+A separate, unchanged seven-case metadata fixture records seven original native
+calls and only one after the fix. Two refusals occur during Install and four at
+Serialize entry; one positive initial-omission call still executes. Its 29 checks
+cover equivalent-behavior getter/predicate substitutions, duplicate installation,
+unsupported install/operation modes and a Native scope paired with installed
+Snapshot metadata. This checks actual wrapper identities, not a self-reported tag.
+
+The reviewer caught an unrelated build-harness identity error while preparing
+this comparison: custom output directories entered SDK CandidateAssemblyFiles,
+causing an old same-name PolicyOracle assembly to win resolution before the new
+HintPath, even during Rebuild. Loaded-assembly hashes exposed the mistake. The
+review project now disables default items and explicitly includes its intended
+source; the same seven-case source is rerun against verified old and new dependencies.
+The rejected stale-reference run is retained and receives no fixed-assembly credit.
+The four author controls receive a separate eleven-check read-only artifact/result
+audit, not an independent replay. The measured reference-resolution cause and
+primary SDK sources are recorded in
+[Toolchain section 13](toolchain-validation-round4.md#13-actual-reference-resolution-can-precede-the-requested-hint-path).
+
+| Frozen policy artifact | SHA-256 |
+| --- | --- |
+| Original fifty-call PolicyOracle.dll, preserved before admission fixes | `2d1b46a6b0753ac07ccbc659bd1b3ba9a69f34c3654692d12cb3c0ee329d67db` |
+| Corrected adapter/driver source | `900245f05f9ed30aba86638e5718dbd96aefd82679345f856e9c53839ee81c80` |
+| Corrected PolicyOracle.dll | `20d5a1aa9bf62c50e54b2e93adef2708207df534659704e854fca028a1893b38` |
+| Corrected artifact seal | `267fe80af11df14d81e6fa0a0bf7c17a1a58a8769ffc5312e8a6d27bcdd364d5` |
+| Corrected author fifty-call observations | `f8726a2f226d0f022ae19c225b7b057722c5b7b52808e135a3158af4aa21ae35` |
+| Independent corrected fifty-call observations | `40e7945dae8e2432ff4433c2fcbc48e4a3d5a5b4ceaab67d5f8f3c183fe589ea` |
+| Unchanged main validator | `423f809215c977c411720e6e0cbdeddbc5cdcee9c5442a49e58648dd4992ce66` |
+| Independent corrected entry review | `c7b5975184f62db9fb85fac64f5013aa22382619d4d6ed42f1aaa1acbfdf0c3b` |
+| Independent metadata review | `096dbf346f894e1188305a4c6db30f5cd4aea36ad363302e12b881ad03e9cf7a` |
+| Four additional author-control observations | `33baa11c39084a7fe4d641a9dc5224c2d3a3bfaa9a03616847acda7d4782dbb9` |
+| Read-only review of those four controls | `56a1b596c1938557384df994ea20be86ab45f0bd26bc7308e895fc4ee24e356d` |
+| Combined independent policy review | `280c721a2a0d19ed81715a6b7a0452035f9a20a589f464697f8ebc8541710670` |
+
+Local reconstruction uses `interop/stream-stateful-write-policy`: build its
+net11.0/C#15 project without telemetry/shared compilation, run PolicyOracle.dll
+with a fresh output directory, then validate.py on observations.json. The original
+source/assembly, failed comparisons and current seal remain separately identified
+in local history. Raw code, binaries, reports and copied framework source are not
+committed to the design repositories.
+
+## 15. E03 actual current-profile refusal and bounded decision
+
+One actual producer invocation submits the corrected adapter's
+`PropertyPolicy.Serialize` entry, preloading its exact policy and original fixture
+assemblies, under `r4-static-arrays-c03`. The frozen Array-candidate-2 producer is
+`ac241e33ee127df4a9d7971ffd6428bd23aeb1f90b23f4907f749f6b6a9f7355`;
+its source is `326546d19d69baed4af60badf8861b4853e326fd3efa2e6da1b01b31087f7a21`.
+The actual result is exit 2, `PROFILE instance call`, with no canonical.json and
+no consumer execution. The candidate seal, producer, Contracts and both input
+assembly hashes are unchanged before and after the invocation. The refusal record
+SHA-256 is `6b46e13f96836618124db9cfa8e699c115e8ef8db67baea1e9ef4449d907038d`.
+Independent review checks the frozen request, physical identities, actual error
+and absent canonical output; it does not rerun that producer invocation.
+This is distinct from E01's f0e5c486 and E02's a532f706 producer identities; it is
+not a combined final Array/compiler acceptance.
+
+The bounded design result is an executable conservative rejection option and an
+explicit first-selection snapshot option, with tested ownership and admission.
+The original provider's four failures remain, and
+`allRequestedNativeCapabilitiesPassed=false`. Neither adapter is silently selected
+as a product default or labelled universal native parity. General property/alias
+occurrence state, callbacks which change flow, wider graphs and generated
+Task/async/EH execution retain separate admission and execution obligations.

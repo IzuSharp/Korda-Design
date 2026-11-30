@@ -71,6 +71,22 @@ observations with actual current-at-experiment C03 refusals, not new generated
 serializer or browser acceptance. Array integration and the remaining research
 continue separately.
 
+The fifth reviewed increment brings [original empty-array BCL caches](bcl-array-cache-round4.md)
+and [typed array storage, value-element locations and managed String identity](runtime-arrays-round4.md)
+through the same public-C03/static-JavaScript route. Independent review repairs
+dependency and entry admission, a legal export-name failure and lost closed entry
+arguments. Public body/field content hashes are independently reconstructed;
+affected value, numeric, original-BCL and module/worker publications pass on the
+same frozen recipe. Existing BCL member credit is retained without counting the
+two already-covered empty-array APIs again. The [Full Stack record](full-stack-validation-round4.md#12-fs-r4-e03-two-explicit-policies-for-an-already-started-property)
+adds explicitly different reject-drift and first-selection snapshot policies,
+including independently repaired scope/metadata admission. These remain native
+adapters with a real current-C03 refusal and preserve the original provider failure.
+[Actual SDK reference selection and the affected toolchain replay](toolchain-validation-round4.md#13-actual-reference-resolution-can-precede-the-requested-hint-path)
+retain precise input identities. Managed class construction/dispatch, broader
+reference lifetimes, alias-occurrence serialization and the remaining research
+continue after this publication.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
