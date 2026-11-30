@@ -148,6 +148,17 @@ reruns the original PEs with fresh import/emission and the composed primitive
 providers. It preserves these exact member scopes and creates no additional rows. Most of the 11,076 selected declarations still
 require body/dependency closure and semantic assertions.
 
+[E18](bcl-validation-round3.md#bcl-r3-e18-original-hashset-bodies-and-typed-dependency-closure)
+adds the original HashSet source-body profile and 158 ordered behavior inputs.
+Its 47 retained member records, 42 compiled HashSet method definitions, 166 broader
+family definitions, 32 registered public facades and thirty observed facades are
+different quantities. No new direct member-to-declaration join is admitted here:
+the cumulative count remains 460 keys / 455 rows, with the prior outside-inventory
+and private dependencies unchanged. Two registered but unobserved facades,
+unexecuted original official tests, set algebra beyond UnionWith and HashSet's
+randomized collision threshold retain separate gates. Dictionary's threshold
+proof does not establish the corresponding HashSet branch.
+
 ## Per-overload strategies and acceptance rules
 
 Every row carries its exact documentation identity, full declaration, linked accessors, proposed body/semantic route and applicable acceptance rules. The type paragraph supplies full assembly identity and the canonical source family. The member suffix in a strategy is a source-symbol join target, not a claim that a same-named method body has already been reviewed. Full overload signature, generic/ref layout and source conditions must agree before replacement admission.

@@ -1236,3 +1236,159 @@ it does not claim another source compilation or repeat the already reviewed 434
 inputs when their compiler/provider/algorithms did not change. There is no new
 public-member credit. Full official collision/alternate-lookup/serialization and
 large outer-loop suites remain unexecuted beyond the stated authored controls.
+
+## Ninth checkpoint: original HashSet and physical generic layouts
+
+This increment follows the published checkpoint-eight Design 72bb20a and Plan
+d4ca3b9 without replacing their sources, failures or publication scopes. It closes
+specific original-HashSet dependency failures and the newly exposed physical-size,
+finite-discovery and runtime-generic layout cases. It leaves the complete research
+acceptance gate open. The source authority remains Runtime
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT, under Linux x64.
+
+### Original HashSet source and dependency behavior
+
+[E18](bcl-validation-round3.md#bcl-r3-e18-original-hashset-bodies-and-typed-dependency-closure)
+retains the original 112-input caller and complete native records. The first
+same-PE generated candidate has 103 differences per output. The repaired final
+publication passes 158 ordered requests, composed of those 112, 38 dependency
+controls and eight Single raw-NaN/zero controls: 131 results and 27 complete
+exception records. The 38 controls also execute independently in isolation.
+These are authored controls; no original official HashSet test is claimed.
+
+The source port retains 47 original member records, compiles 42 HashSet method
+definitions without shadowing their bodies and registers 32 exact public facades,
+of which thirty are observed. The complete family closure contains 166 method
+definitions. Dependency repairs provide exact Int32/List calls, typed shallow
+SZArray.Clone and four pinned neutral-English exception resources. Existing
+source assertions and exception messages are not weakened. The shared
+SZGenericArrayEnumerator<T>.Empty used by the HashSet generic-interface path
+changes its Current message after MoveNext;
+isolated and prior-call execution deliberately preserve the two native orders.
+
+Independent review actually repeats native and both generated variants for all
+158 and the isolated 38. It reruns Roslyn source extraction from the fixed source
+and spec, obtains identical selection JSON, checks original UTF-16 source spans,
+resource text, public routes and the unchanged 38-file core/provider baseline.
+It does not claim a second full source compilation. Review
+`fdfb775c29a53362c429ad01d2e43833581a4a882f9580f1815778fed794cf9e`
+accepts checkpoint
+`699b52fb998d9df2153d52e611e6b68508a26e64306aef2b38e4ac95e4a27476`
+and provenance
+`0c59e056f383cdedf8438b59ce8983276fdff11839b586bbbaa50caec7e52767`.
+
+No member-row credit is added: 460 direct keys still join 455 selected rows.
+Unobserved explicit ICollection.Add and nongeneric HashSet enumeration, derived
+carrier constructor fast paths, other set algebra, alternate keys, serialization,
+localization and HashSet randomized collision thresholds remain explicit gates.
+The separately accepted Dictionary threshold result is not transferred to HashSet.
+
+### Physical sizes, exact keys and finite generic discovery
+
+[Language validation §30](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts)
+retains sixteen physical-size requests that distinguish real extent from the
+hash-specific nested-field contribution of one. Independent review then exposes
+prototype-property collisions for real C# types named toString, constructor and
+__proto__. Twelve new requests execute sizeof, packed wrappers, structured-array
+byte-offset access and pointer stride. On the same PE, the first repair fails
+nine; an exact Map for sizeof leaves three array failures; changing both the
+size and primitive-memory tables leaves zero. Original failure reports remain
+must-fix records. The final physical-v2 review actually repeats 28 positive and
+six negative controls in both variants; its audit of the older 359 is explicitly
+a record/identity audit.
+
+Finite discovery tracks direct/wrapped dependence by formal parameter position,
+including method and declaring-type arguments. Constants cut dependencies;
+permutations and finite resets do not become false growth merely because actual
+arguments contain each other. Only successfully scanned contexts enter the
+processed set. A later finite path can revisit a deferred context. The original
+32, supplement 23 and alternative-path four requests are retained in ordinary and
+scoped PEs. The corrected producer plus physical size matches fifty of these 59;
+nine valid native requests still need runtime layouts. Independent finite review
+rebuilds both hosts, reimports twelve modules identically and actually repeats
+forty native/eighty JS requests on the old runtime to reproduce its residuals.
+It does not rename those executions as forty passing requests.
+
+The template producer adds owned open-TypeDef fields and separately measured
+native alignments while preserving exact closed rows. Its 48 fixture alignment
+observations distinguish, for example, Size=7 from alignment four. Independent
+review rebuilds both hosts, imports eight modules, executes native controls and
+checks sixteen equivalent re-emissions. The original scoped join accepted nil
+FieldDef RID and a valid token plus 2^32; the separate v2 join rejects both.
+
+| Accepted input or producer component | Independent review SHA-256 |
+| --- | --- |
+| Physical-size v2, including both exact-key Map repairs | 64ea6eb26af4303e156a0288fe341c909396bce488bcfde0791c628f9fcbddab |
+| Finite generic discovery, preserving remaining factory requirements | 965341d92228982a92cf47d291b03b6b7fc803921dcf1e7fe421d27d51cf63c5 |
+| Template/alignment producer v1 with strict scoped join v2 | cb2ee04691224eb6b6aaf8266a8350ecb0f7a6e318bfb8cef23af5b6b14bee33 |
+
+### A separately composed on-demand layout factory
+
+[Implementation §20](language-implementation.md#20-physical-size-and-on-demand-closed-generic-layouts)
+ports the pinned Sequential placement, metadata Size and InlineArray extent rules.
+Exact rows take precedence. Missing closed rows may be derived only for owned,
+reference-free, non-byref-like Sequential generic values with validated templates
+and actual child alignments. Completed physical extent has a lower bound of one;
+empty types retain any larger nonzero metadata Size. No user body supplies layout
+facts. Failed parents do not enter the completed layout cache, independently
+completed children may remain, and hash-eligibility state is separate.
+
+The owner actually reruns 59 preserved, twenty deeper and 42 new requests in both
+PE shapes and JS variants. The new depth values include nine and seventeen;
+no closed-type list of those depths is installed. Fresh imports cover 28 physical/
+name controls and 129 older hash/cache/scoped requests. Another 359 memory inputs
+use fresh native controls and retained static JS with one exact runtime-import
+replacement in memory. That route does not claim fresh import/emission. A separate
+full three-source compiler publication passes all 42 requests and strict complete-
+record, per-call-frame and before/after closure checks.
+
+Independent native probes cover 184 distinct (PE closure, closed key) rows and
+398 field observations across eight exact PE closures. They correspond to 186
+ordinary-output occurrences in fourteen groups. Sizes, field offsets/sizes,
+alignments and hash flags/contributions match; verifier output never feeds the
+JS layout factory. The reviewer separately runs all 242 native and 484 generated
+behavior requests. Its extra four empty closed types are separate observations,
+not additions to the 184-row or 242-request counts.
+
+The initial factory still accepted RID zero and cached its derived row. Its
+checkpoint remains a must-fix record. The final sibling changes only the field
+integer-range predicate among nineteen top-level compiler modules; the existing
+2^32-wrap rejection was already correct there. Final transport controls comprise
+23 refusals and three positive controls per shape/output, each repeated twice.
+An exact-size mutation fails first in the actual C# hash operation; a separate
+direct sizeof check establishes PhysicalLayout rejection. Correcting a harness
+that expected the latter first does not change the caller or native expectation.
+Independent controls additionally verify failed-parent retry, completed-child
+retention, exact-row priority and isolation of the returned cache snapshot.
+
+Independent factory review
+`5583dd777c68248bf59c210a9dabf7e254c57141d334c88cdf7766d01c8bfa98`
+accepts owner checkpoint
+`b2400d15b3f927a2e5c9d2da2de5fac423afa222e154db43005416748f720aa4`
+and source-publication provenance
+`33e56ce825d62b88473e789b4dc3a3dc12bf8b315641c70ef098df375135e8ca`.
+Its independent full-publication identity gate and audit of 818 candidate files,
+seventeen links and 339 referenced-file identities do not substitute for another
+source compilation. Those 339 identities comprise 167 external files and 172
+candidate-local files; they are not 339 additional external files.
+Owner physical28/hash129/memory359, the full transport matrix and publication42
+are record/identity checks in this review; actual reviewer executions are the
+242/484 behavior runs, native geometry and separately enumerated cache/empty
+controls. No remaining must-fix is recorded within the accepted profile.
+
+### Scope and implementation ownership
+
+The maintained runtime and type/metadata/memory/hash task packets now describe
+the actual algorithm, source authority, failure order and required controls.
+Language associations remain 181 generated-associated history rows and 23
+supplements; no whole-feature credit is inferred. The BCL target remains 206
+types, 11,076 declarations, 1,544 accessors and 34 families. All 75 tasks remain
+unauthorized planned candidates and the existing graph topology is unchanged.
+
+The new factory is a Linux x64/Node private composition. Public C03 transport,
+open Auto/Explicit, GC-containing, byref-like and broader external construction
+need separate implementation and acceptance. Earlier 8,547 language executions,
+collection-provider publications and E04–E07 Browser compositions retain their
+original compiler identities; this increment does not claim to have rerun them
+all on the later core. Remaining official BCL suites, broader dynamic/async,
+interop/React, services/lifetimes and build/debug work remain active research.

@@ -1751,12 +1751,14 @@ same namespace/name from B; `[crossEquals, ABoxHashEqual, BBoxHashEqual, sameTyp
 is `[0,1,1,0]`. These observations establish the stated equality/side-effect
 relations; they do not assert cross-process raw hash values.
 
-Repeated identical closed contexts terminate through a visited set. A recursively
+At this checkpoint, repeated identical closed contexts terminate through a visited set. A recursively
 expanding context, such as a repeat of the same method definition with a strictly
 containing type argument, is recorded as deferred instead of allowing unbounded
 metadata expansion. This is an unfinished runtime generic-layout dictionary
 requirement, not a CLR-invalidity or JavaScript-platform prohibition. The bounded
-success above does not erase that remaining case.
+success above does not erase that remaining case. Section 30 records the later
+counterexamples to this containment heuristic, the repaired finite discovery and
+the independently tested runtime factory for a stated Sequential profile.
 
 ### 28.5. Producer composition and table admission
 
@@ -1894,3 +1896,286 @@ count, then recheck complete publication identity. Downstream BCL and Full Stack
 publications have their own fresh integration gates. This finite combination
 does not close all C03 families, general dynamic semantics, recursive expanding
 generic layouts or the complete language/BCL research register.
+
+## 30. Physical size, finite discovery and on-demand closed layouts
+
+R3-L20 continues the exact input and source boundaries of §28–29. It found three
+distinct issues: physical size was approximated by a field sum; the discovery
+guard confused finite substitutions with growth and recorded deferred contexts as
+visited; genuinely new runtime instantiations had no layout construction path.
+Independent review then exposed inherited JavaScript property lookups and invalid
+FieldDef token acceptance. Each earlier candidate, original PE, complete result
+and observed failure remains retained. The final mechanism is specified in
+[implementation §20](language-implementation.md#20-physical-size-and-on-demand-closed-generic-layouts).
+
+### 30.1. Actual physical storage and the prototype-name counterexample
+
+The sixteen original C# entries exercise fifteen scalar widths; nested generic
+values; Pack=1/2 versus default packing; explicit offset/Size; empty/static-only
+and mixed-static values; InlineArray; Nullable; enums; reference slots; a value
+containing a reference; a generic sizeof call; pointer stride; hash-before-size;
+size-before-hash; cold InlineArray behavior; and a type-initializer sentinel.
+They return 59 scalar components, not 59 requests. Native and both generated
+variants agree after the physical-size repair; the former field-sum runtime
+differs on fifteen of the sixteen requests.
+
+Representative physical sizes are Wrap<Int32>=8, Wrap<Wrap<Int32>>=12 and
+Pack=1 Pair<Int32,Wrap<Int32>>=13. Their hash declared sums are respectively
+5, 2 and 6. The explicit overlay with Size=24 occupies 24 bytes although its
+declared field widths sum to thirteen. The tested unannotated empty value occupies one byte. The
+InlineArray with three Wrap<Int32> elements occupies 24 bytes. These facts do not
+authorize substituting physical size for the hash-specific contribution sum.
+
+Independent review of the first repair found that a normal JavaScript object
+lookup could return an inherited property for a legitimate managed type name.
+The added real C# fixture defines three global structs:
+
+| Global type | Instance fields in order | Native size | Pack=1 byte/T/byte wrapper size | Two-element pointer stride | Array element observed through AddByteOffset |
+| --- | --- | ---: | ---: | ---: | ---: |
+| toString | Byte Head, Int32 Value | 8 | 10 | 16 | 73 |
+| constructor | Int64 Value, Byte Tail | 16 | 18 | 32 | 7919 |
+| __proto__ | Int16 Value, Byte Tail | 4 | 6 | 8 | 311 |
+
+Each row supplies four entries: Unsafe.SizeOf<T>, sizeof(wrapper), a structured
+array byte-offset access and pointer addition followed by byte subtraction.
+The same twelve-request PE produces nine differences with the first candidate.
+Changing only the sizeof lookup to Map leaves three array failures: memory.spec
+also reads inherited properties and selects the primitive DataView path for a
+struct. Changing both exact-key tables gives twelve matching records. Table
+contents are unchanged: fifteen size entries and fourteen memory specifications.
+The 9 → 3 → 0 sequence is independently executed in both JS variants.
+
+The accepted physical-v2 checkpoint is
+`71d8a4303f0c4cd8a6b29380d40be19ff99fccae1c95cc8fc7266f394ecc889f`;
+its independent review is
+`64ea6eb26af4303e156a0288fe341c909396bce488bcfde0791c628f9fcbddab`.
+That reviewer actually repeats the new twelve, the original sixteen and six
+transport negatives in both variants, imports both small PEs afresh and rebuilds
+the four positive/twelve negative outputs byte-for-byte. Its audit of the 359
+older memory inputs is a record/identity audit, not another execution. The first
+candidate's must-fix review
+`c9f5477fb38f6aa1a9d3d126bc1776627994b37a904143c982cd98afb31e586f`
+remains unchanged. Physical-v2 alone accepts neither runtime generic construction
+nor a new full compiler publication gate.
+
+### 30.2. Reconstructing the preserved generic inputs
+
+Use Sequential Wrap<T> with fields T Value and Byte Tag, and a Pack=1
+Pair<T,U,TTag> with T First, U Second and Byte Tail. TTag distinguishes nominal
+type/cache contexts without an instance field. Observe two default Pair values
+whose tails are n and n+1, returning hash equality, value equality, unboxed/boxed
+hash agreement and sizeof(Pair). Compare complete arrays; raw process-specific
+hash values are not normalized or compared across processes.
+
+| Original entry family | Type transformation on recursion |
+| --- | --- |
+| Repeat | Same T,U context |
+| Swap | T,U → U,T |
+| Constant | T → Wrap<Int32> |
+| Rotate | T,U,V → U,V,T |
+| Reset | ResetA<T> → ResetB<Wrap<T>> → ResetA<Wrap<Int32>> |
+| Holder | Holder<T>.Swap<U> → Holder<U>.Swap<T> |
+| Grow | T → Wrap<T> |
+| GrowMutual | Alternating GrowA/GrowB with another Wrap<T> |
+
+Execute each family at depths 0/1/2/3 with n=7: 32 requests. Compile one PE and
+an equivalent Types/Methods/App three-PE closure. Keep both forms throughout.
+The 23-request supplement executes Shift, Mixed, NoLayout, RefSwap and Anchored
+at those same four depths, followed by AnchorOne/Two/Six at depth zero. Shift
+substitutes (Wrap<U>,Int32); Mixed alternates (Wrap<U>,Int32) and (Int32,T), so
+the composed path matters. NoLayout grows a generic family but returns n+37
+without demanding a value layout. RefSwap alternates the two reference/value
+arguments of RefPair; Anchored grows Wrap<T>, while the three explicit anchors
+make one, two and six closed Wrap levels visible in metadata.
+
+Four additional requests are ARecursive at depths 0/1/2 and ZFinite at zero,
+again n=7. The latter reaches the same closed context along an independent finite
+call chain after a growing path deferred it. This exposed the premature visited
+entry. The successful-context-only processed set repairs that actual failure.
+
+The formal-variable representation follows the direct/nested dependency and
+expanding-cycle distinction in pinned
+[RecursionGraph](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/generics.cpp).
+Its native parent/interface rejection policy is not transplanted onto legal
+method recursion. No arbitrary unrolling depth is used, and the producer does
+not claim a maximal finite prefix of every mixed expanding graph.
+
+| Group, per PE shape and JS variant | Inputs | Preserved old host/runtime | Finite-v2 host plus physical size | Final on-demand path |
+| --- | ---: | --- | --- | --- |
+| Original recursion | 32 | 11 missing layouts, 17 returned size differences | 27 matching, 5 missing layouts | 32 matching |
+| Supplement | 23 | 8 missing layouts, 7 returned size differences | 20 matching, 3 missing layouts | 23 matching |
+| Alternative finite path | 4 | 3 missing layouts | 3 matching, 1 missing layout | 4 matching |
+
+The nine remaining requests before the factory are Grow-1/2/3,
+GrowMutual-2/3, Mixed-2/3, Anchored-3 and ARecursive-2. All succeed natively.
+Finite-v2 changes only layout/discovery fields in the twelve imported modules;
+261 existing layout occurrences remain unchanged. The checkpoint is
+`d54c82611eec4bb7c0ac19f0eed2c70b055864c4484fe161c44d359b00974a6c`;
+independent review is
+`965341d92228982a92cf47d291b03b6b7fc803921dcf1e7fe421d27d51cf63c5`.
+That reviewer independently rebuilds both hosts with identical DLL bytes and
+imports all twelve modules with identical decoded JSON. Its actual forty selected
+native/eighty JS executions use the old runtime and deliberately reproduce its
+size/missing-layout residuals. The full 59 and prior 129 are separately complete
+record audits in that review; they are not relabeled as forty passing cases.
+
+### 30.3. Templates, independently measured alignment and runtime controls
+
+The producer preserves all exact native layout rows and adds open owned templates
+and separate closed alignment facts. Its Pack=64 byte-prefix/T probe never calls
+a user constructor or hash. Twenty-four fixture types have a second native C#
+sizeof/address-difference oracle in both PE forms, giving 48 observations.
+
+| Fixture type | Native size | Native field alignment | Native probe wrapper size |
+| --- | ---: | ---: | ---: |
+| Boolean | 1 | 1 | 2 |
+| Empty struct | 1 | 1 | 2 |
+| Pack=1 Byte/Int64 | 9 | 1 | 10 |
+| Explicit Size=13 with Int64 at zero and Byte at eight | 13 | 8 | 24 |
+| Sequential Size=5 with Int32/Byte | 5 | 4 | 12 |
+| Sequential Size=7 with Int32 | 7 | 4 | 12 |
+| Three-element Int32 InlineArray | 12 | 4 | 16 |
+| Outer<Byte>.Inner<Int64> | 16 | 8 | 24 |
+
+The remaining probe indices cover Byte, Char, Int32, Int64, native Int, Double,
+byte/long enums, explicit Pack=1 Size=3, ordinary/packed wrappers, generic Size=5/7,
+generic InlineArray, phantom generic and a true override. The scoped proof joins
+twelve templates and 59 exact layout/alignment keys from 75 alignment occurrences.
+
+The 42 runtime requests execute fourteen families at depths 0/1/2 with n=7:
+Size5, Size7, Pack1, Bool, Enum, Inline, Empty, Nested, GenericSize5, GenericSize7,
+GenericInline, Override, Hidden and PackedOuter. Recursion wraps T in Envelope<T>
+(T Value followed by Byte Tail), except PackedOuter's Pack=1 wrapper. GenericSize5
+uses Size=5 with T plus Byte; GenericSize7 uses Size=7 with one T field. Compare
+two tail values using the same four-field observation as above. GenericSize7 and
+true override compare the same default value to itself. The true override returns
+113 and type-tests Equals; Hidden declares new methods returning 223 and false.
+Its typed versus boxed calls expose the actual Object slot separately.
+
+GenericInline calls hash twice and Equals twice, recording each expected
+NotSupportedException before returning physical size. At depth two its array is
+[1,1,1,1,36]. Hidden at depth two returns [223,0,1,1,12]. The ordinary Inline
+family also exercises nesting an existing InlineArray in another value, retaining
+the public/internal hash-cache distinction. The producer-only baseline has
+fourteen matching depth-zero requests, 26 KJS.ValueHashLayout and two
+KJS.PhysicalLayout records per PE shape/output. The latter are Override-1/2:
+their actual override body ran before sizeof demanded the missing layout.
+The final factory matches all 42 complete native records in both shapes/outputs.
+
+The deeper supplement reuses the original PEs. Grow, GrowMutual, Mixed, Anchored
+and ARecursive each run (depth,n)=(4,7),(9,7),(17,7),(4,-19), twenty requests
+per PE shape. The last call reuses a previously constructed type with different
+data. All records agree; no fixed list of seventeen specializations is installed.
+
+The producer checkpoint is
+`499e24c32a90070411d716d471c93211e2a63b4d72b4e67a9ce980d30699c805`.
+Independent review found that its original join accepted nil RID and 2^32-wrapped
+FieldDef tokens. The accepted join is the separate v2 checkpoint
+`4e86c299ea750da283f53be57904255172ae601a04593664b34d65e70aff8036`,
+helper `b1c9cb5cad5a0e1e69bcae4f6256dc393d51974a66547cb40572e2bbb7136ad7`.
+The combined producer review is
+`cb2ee04691224eb6b6aaf8266a8350ecb0f7a6e318bfb8cef23af5b6b14bee33`:
+two independent identical host builds, eight fresh PE imports, 130 native behavior
+and 48 native alignment requests, two extra native Auto-layout observations,
+actual 42-request before-factory execution in both shapes/outputs, nineteen
+refusals, eight positive merge groups and sixteen byte-identical re-emissions.
+The original join's two failures remain failures. The extra Auto observations do
+not establish an Auto template factory.
+
+### 30.4. Independent factory geometry and rejection boundaries
+
+An independently written and compiled native probe resolves the actual derived
+closed keys within each exact PE closure. It measures sizeof, every instance
+field's offset/size and Pack=64 field alignment, and independently reconstructs
+the hash flags/contribution sum. Across eight PE closures it checks 184 distinct
+(PE closure, closed key) rows and 398 field observations, corresponding to 186 ordinary-output occurrences
+across fourteen groups; optimized rows are equal by key. There are zero physical
+or flag differences. The native verification results are never inserted into the
+JS layout table.
+
+The first factory still accepted token 0x04000000 for the first field. Both JS
+variants actually ran the affected Grow request twice and cached the derived row.
+The original factory checkpoint
+`480bb7c1bec5e40ce38dd74ca00579e9998c2f74821fbb5bd25fc02e8b8f3705`
+is retained with this must-fix; valid-input observations are not erased. The final
+factory requires a safe integer in 0x04000001..0x04ffffff plus strict order.
+Its placement and hash algorithms are otherwise unchanged.
+
+The final transport matrix contains 23 refusal controls and three positive
+controls per PE shape/JS variant, each invoked twice. Refusals cover absent
+templates/alignment, invalid alignment/Pack/Size, missing/reordered/mismatched
+fields and types, invalid/nil/wrapped tokens, virtual-slot and arity/InlineArray
+inconsistency, unsupported Auto/Explicit/byref-like templates, physical overflow
+and invalid exact size. Positive controls establish exact-row precedence over an
+unusable template, derivation of a removed known closed row and equivalent
+duplicate-template admission. These are transport mutations, not 26 C# features.
+
+The invalid exact-size control evaluates hash before sizeof in its unchanged C#
+caller. The fast-byte reader therefore first rejects KJS.ValueHashLayout; a
+separate direct sizeof check rejects KJS.PhysicalLayout. An initial harness that
+expected the latter first was corrected with both observations retained. No
+native expectation or caller was changed to hide a semantic difference.
+
+The independent reviewer also runs eight isolated cache/token programs, twenty
+calls across both JS variants. Invalid/nil tokens repeatedly reject; a completed
+child remains usable after its parent's failure; repairing that parent's metadata
+allows a later retry; mutating a returned snapshot cannot change cached rows;
+and an exact row wins over a damaged template. Four additional closed empty
+Phantom types, two in each PE shape, have native size/alignment one and no fields.
+Eight direct sizeof observations in ordinary JS match. Their C#-emitted metadata
+ClassSize is one: these are separate controls, not four more rows in the 184
+geometry count or an artificial ClassSize=0 IL experiment.
+
+### 30.5. Final composition and limits
+
+The final private composition reruns the 59 preserved, twenty deeper and 42 new
+requests in both PE shapes and both JS variants. It also freshly imports and
+executes the 28 physical/name controls and the 129 prior hash/cache/scoped
+requests. The latter contain 123 results and six expected exceptions. All full
+records agree, with zero per-call remaining EH frames.
+
+The 359 older memory requests run again against fresh same-PE native controls and
+their retained static JS with exactly one runtime import rebound in memory.
+Original/executed source hashes and the inverse single replacement are recorded.
+This is actual execution, but not a new PE import, emission or publication gate.
+A separate full compile of the three new layout source files produces a new PE,
+typed IR, AST, maps and ordinary/optimized JS; its 42 requests pass strict complete-
+record and before/after publication checks. The repeated 42 and the repeated PE
+shapes are execution routes, not additional semantic features.
+
+The final owner checkpoint is
+`b2400d15b3f927a2e5c9d2da2de5fac423afa222e154db43005416748f720aa4`;
+the full-source publication provenance is
+`33e56ce825d62b88473e789b4dc3a3dc12bf8b315641c70ef098df375135e8ca`.
+Independent review
+`5583dd777c68248bf59c210a9dabf7e254c57141d334c88cdf7766d01c8bfa98`
+accepts that stated profile. It actually reruns all 242 native and 484 JS behavior
+requests from the 59/20/42 groups, executes the independent native geometry and
+cache/empty controls, and verifies 818 owner files, seventeen symlinks and 339
+referenced-file identities (167 external and 172 candidate-local files). Its
+checks of the owner's 28/129/359 regressions, 26-control
+matrix and full-source 42-input publication are record/identity audits, not a
+second execution or full compilation. The publication identity gate itself is
+independently rerun. Prior physical/producer reviews retain their separate scopes.
+
+The original audit field named externalFilesVerified counted all 339 absolute
+referenced paths. Read-only count clarification
+`bc94bc3782fe32c510fab4658a687046582e6402ff20158cadb5cc999aa73c79`
+rechecks each hash and partitions them into the 167 external and 172 candidate-
+local identities above. It changes no sealed bytes or execution count.
+
+The candidate's only top-level module change from the rejected first factory is
+the FieldDef predicate in value-layout.mjs, final SHA-256
+`0177c032faa1acc150a7e3c644fcccaf7e5fdce0367704360fa9dc4d7047ff69`.
+Physical placement and hashing on valid PEs are unchanged. Incomplete disk-full
+and obsolete-input-path setup attempts are preserved separately from their
+complete retries; they are not reported as semantic successes or failures.
+
+Scope remains Linux x64 native and Node. The new factory handles only the stated
+owned, reference-free Sequential generic profile; exact known native layouts do
+not imply arbitrary open Auto/Explicit, GC-containing, byref-like or external-type
+construction. No Browser, public C03 schema, unrestricted raw aggregate storage,
+whole-language, BCL-member or product acceptance is inferred. Checkpoint-eight
+publications retain their original core and scopes; this increment does not
+relabel all 8,547 historical executions or Full Stack/browser publications as
+fresh executions on the later core.

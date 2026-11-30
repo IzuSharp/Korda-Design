@@ -946,5 +946,40 @@ separately execute initialization, Type.Name, nested hashes, reference callback
 effects and scoped same-name equality. Their metadata producer also carries
 simple names, abstract flags and public parameterless-constructor facts from the
 actual defining PE. Those facts do not by themselves implement all constructor
-constraints. Expanding generic instantiations, public C03 layout admission and
-arbitrary runtime-created layouts remain independently tracked requirements.
+constraints. This checkpoint-eight producer is extended by the separately
+reviewed physical-size and layout-factory increment below. Public C03 admission
+and layout categories outside that profile remain independent requirements.
+
+### Physical size and runtime-created closed layouts
+
+[Language implementation §20](language-implementation.md#20-physical-size-and-on-demand-closed-generic-layouts)
+defines one closed-layout resolver for physical sizeof and default-value hashing.
+An exact native row takes precedence over a cached derivation and an owned open
+template. Physical size includes padding, metadata Size, overlays and InlineArray
+extent; it is never the hash contribution sum. Primitive and memory-specification
+tables use exact Map keys so toString, constructor and __proto__ remain ordinary
+managed type names.
+
+Finite metadata discovery tracks formal parameter positions and direct/wrapped
+dependencies; constants cut dependencies. Only a constructor-bearing cycle
+defers expansion. A deferred context is not marked successfully processed, so an
+independent finite path can still scan it. These rules do not impose a semantic
+depth limit or execute a user body to infer layout.
+
+The runtime factory currently constructs owned, reference-free, non-byref-like
+Sequential generic values from validated field templates and independent native
+child alignments. It caps each field alignment by Pack, uses actual child sizes,
+preserves nonzero metadata Size without an extra alignment round, floors completed
+size at one and extends the complete instance size for InlineArray. Exact Object
+slots and the separate nested-value hash contribution of one remain authoritative.
+Safe one-based FieldDef tokens, matching fields/types/arity and complete-success
+caching are required. A failed parent publishes no partial row; a completed child
+may remain cached independently. Layout caching and hash-eligibility caching have
+separate state.
+
+[Validation §30](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts)
+records preserved failed candidates, same-PE native/generated observations,
+independent physical probes and transport refusals. Known exact Auto/Explicit or
+reference-containing layouts do not establish an open factory for those types.
+The new Node composition is not a rerun of every earlier Browser, C03, BCL or
+Full Stack publication. Their affected closures still require separate admission.

@@ -1662,3 +1662,225 @@ are still explicit per-group contributions, not a universal all-domain BCL manif
 It does not retroactively refresh unrelated earlier publications or accept their
 unexecuted branches. Full product ownership, admission and acceptance gates remain
 unchanged.
+
+## BCL-R3-E18: Original HashSet bodies and typed dependency closure
+
+**Observed:** 158 authored public-C# requests execute on one native PE and its
+ordinary/optimized generated JavaScript. Both variants match all 131 result
+records and 27 top-level exception records, including complete messages, with
+zero per-request EH-frame violations. The independent reviewer repeats all 158
+and a separate fresh 38-request observer run, re-extracts the fixed original source
+and audits dependencies. The additional 38 replay is an overlapping order control,
+not 38 more distinct inputs. No original official HashSet test or new member row
+is credited; the cumulative exact-member join remains 460 keys / 455 rows.
+
+### Original source, exact facade and dependency boundary
+
+The source authority is Runtime
+[`HashSet.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/HashSet.cs)
+at the fixed commit, MIT. Roslyn selects 49 normalized records; removing the
+serialization constructor and unselected alternate-lookup declaration leaves
+47 original records, including fields, properties and nested Entry/Enumerator
+bodies. Rename only the source namespace/container and declare the selected
+ICollection<T>/IReadOnlyCollection<T> interfaces. Keep all retained member bodies,
+including the scalar modulo branch selected with TARGET_64BIT undefined. The
+[implementation section](bcl-implementation-round3.md#18-original-hashset-bodies-and-typed-dependency-closure)
+fixes the six constructor overloads, content/copy/capacity/predicate/enumerator
+signatures and their exact algorithm/dependency mapping.
+
+The public fixture still constructs System.Collections.Generic.HashSet<T>. Its
+32-key facade routes to 42 compiled original HashSet definitions, preserving
+public reference identity, closed generic arguments, typed value-enumerator
+copies, out locations and interface slots. Thirty public keys are observed;
+explicit ICollection<T>.Add and HashSet's nongeneric IEnumerable.GetEnumerator
+are registered but unobserved. The 166-definition source-family audit is not an
+executed-method, public-member or official-test count. No private HashSet
+algorithm key is shadowed, and no JavaScript Set/Map supplies set results.
+
+Nine source files from E16's hash/comparer/Marvin/storage/empty-enumerator closure
+are unchanged. Its tenth, ThrowHelper, retains original bodies and adds the `match`
+and `other` argument names plus the four restored resources below. Three original
+E17 dependency files supply Int32 guards/leaves, List algorithms and their separate
+ThrowHelper; only their declared exact routing/storage helpers are included.
+Array.Clone is a new explicit typed SZ-array storage primitive. All 40 module
+dependencies are identified and all 38 frozen core/host/provider files retain
+their earlier hashes. This private contribution does not refresh old E16/E17
+publications or install a universal all-BCL provider.
+
+### Preserved failures and actual repairs
+
+The first v1 source/PE and its original 112 requests produce **103 differences
+per JS variant**. An actual second run of that same PE/JS/input set reproduces
+all 103 and zero EH leaks. Both complete failure sets remain retained. The rows
+below classify the first observed failure of each request; earlier missing
+operations can conceal later dependency failures.
+
+| First observed cause | Requests | Repair in the independent source candidate |
+|---|---:|---|
+| Missing ThrowIfLessThan<Int32> | 43 | Original E17 ArgumentRange body, exact Int32 comparison leaf and exception constructor |
+| Missing ThrowIfNegative<Int32> | 31 | Original E17 ArgumentRange body and Int32 IsNegative leaf |
+| Missing List(IEnumerable<Int32>) | 6 | Original E17 constructor and declared live List storage helpers |
+| Missing Array.Clone | 2 | Exact runtime element type/length allocation and typed shallow copy |
+| Empty Current exception has an empty Message | 21 | Restore the actual four neutral-English CoreLib resource values; preserve original Current/ThrowHelper timing |
+| Total | **103** | Original selected HashSet bodies and expected records remain unchanged |
+
+The original HashSetCases.cs bytes are identical across v1, v2 and v3, SHA-256
+`0f62dd44a3768f6e821d674ea39c81170f3c25d471bdb3b4f1a2a981ae9ef527`.
+Every native record in the final 112-request prefix equals the corresponding v1
+native record. The original 27 enumeration calls still end at their top-level
+empty-Current exception. A separately named observer catches that exception to
+inspect subsequent state; it supplements those calls rather than replacing them.
+No exception-message normalization, fixture weakening or expected-value edit is
+used to make the original inputs pass.
+
+The four constants are read from pinned CoreLib
+[`Resources/Strings.resx`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/Resources/Strings.resx),
+file SHA-256 `2d6018218a6b48b3bed8a0d998264c4558076988629ebd5b036125a08341d115`:
+
+| Resource key | Exact neutral-English value |
+|---|---|
+| InvalidOperation_EnumEnded | `Enumeration already finished.` |
+| InvalidOperation_EnumFailedVersion | `Collection was modified; enumeration operation may not execute.` |
+| InvalidOperation_EnumNotStarted | `Enumeration has not started. Call MoveNext.` |
+| InvalidOperation_EnumOpCantHappen | `Enumeration has either not started or has already finished.` |
+
+### Reconstructing all 158 ordered requests
+
+Each lane starts in a fresh process/runtime. Concatenate the original 112 requests,
+then the additional 38, then Single's eight requests. Within each matrix, use the
+listed dimension order from left to right, with the last dimension varying fastest.
+Booleans are false then true. Integer folds use unchecked `fold * 31 + value` in
+actual enumeration order. Copy folds include the entire allocated destination,
+including untouched default elements. Compare complete typed records, exact IEEE
+bit observations and per-call frame state; do not sort sets or normalize NaNs.
+
+| Group and public fixture entry | Exact argument matrix and construction | Requests |
+|---|---|---:|
+| HashSetCases.Basic(n,seed,holes) | n=0,1,3,8,21 × seed=-3,17 × holes=false,true. Start capacity 3; holes pre-adds then removes 1000..1019. Insert seed+i, retry seed, remove even i, query all input values, re-add even i, EnsureCapacity(100), TrimExcess, CopyTo(count+2 array,1), TryGetValue(seed) and missing -10000, then Clear | 20 |
+| HashSetCases.Constructors(kind,n,sparse) | kind=0..5 × n=0,3,20 × sparse=false,true; input[i]=i%7. Routes: default, capacity n, array, List with default comparer, exact HashSet with the same comparer, exact HashSet with ProbeComparer(100). Source HashSet starts capacity 0 or 300, removes 1 and 3 if n>2; add 999 to the source after copying. Then UnionWith(input), CopyTo, ICollection.IsReadOnly and IReadOnlyCollection.Count | 36 |
+| HashSetCases.Strings(mode,includeNull) | mode=default/Ordinal/OrdinalIgnoreCase × false,true. Capacity 3; insert alpha, ALPHA, ёж, ЁЖ, empty, beta, alpha, then null twice when enabled. Probe ALPHA/ЁЖ, remove/re-add alpha, EnsureCapacity(80), TrimExcess and CopyTo(count+2,1,count) | 6 |
+| HashSetCases.Custom(mode,failure) | modulus=100,7 × failure=none/next hash/second following equality. Constant hash forces chains. Insert 0..7, attempt Add(15), disable throwing, then Contains(8), Remove(3), Add(10), TryGetValue(10), EnsureCapacity(80), TrimExcess | 6 |
+| HashSetCases.Floating(variant) | variant=0..3; even/odd choose the two Double bit/zero orders below; 0/1 use implicit default and 2/3 explicit default. Insert two NaNs and both zero signs, query stored values, EnsureCapacity(50), TrimExcess, enumerate, remove/re-add the second NaN and query through the first | 4 |
+| HashSetCases.Enumeration(n,mutation) | n=0,1,5 × mutation=0..8 below. Capacity 40; insert 1..n. Inspect concrete generic Current, move and copy the value enumerator, box/reset one copy, mutate, move each copy, then acquire two empty generic-interface enumerators. Original unhandled empty Current remains | 27 |
+| HashSetCases.Predicate(mode) | mode=0,1,2 on values 0..7; remove evens, also remove value 2 inside its callback, or throw at value 3 after prior removals | 3 |
+| HashSetCases.Guard(kind) | kind=0..9: negative constructor; null enumerable constructor; negative EnsureCapacity; TrimExcess below Count; null CopyTo array; negative array index; negative count; insufficient array; null RemoveWhere predicate; null UnionWith enumerable. Return exact exception type and ParamName | 10 |
+| HashSetObservationCases.Enumeration(n,mutation) | Same ordered 3×9 matrix, separately authored to catch empty Current; return copied/boxed state, movement/reset results, count/capacity, shared-empty identity and generic/nongeneric Current outcomes | 27 |
+| HashSetObservationCases.ArrayClone(kind) | kind=0..4: Int32 array; string[] through object[]; struct with reference field; nested reference array; Array.Empty<Int32>. Exact controls below | 5 |
+| HashSetObservationCases.EnumerationMessage(kind) | kind=0..5: empty generic Current; empty nongeneric Current; nonempty nongeneric Current before start; MoveNext after Add(9); nongeneric Current after end; Reset after Add(9). Nonempty initial value is 5; return exact type and Message | 6 |
+| HashSetFloatingCases.Single(variant,comparerMode) | variant=0,1 × mode=implicit default, explicit default, custom Single.Equals, custom bit equality. Use the exact Single bit/zero orders below; query, EnsureCapacity(40), TrimExcess, CopyTo(count+2,1), enumerate, remove/re-add second NaN and query through first | 8 |
+| Distinct ordered authored requests | 112 + 38 + 8; zero original official test methods | **158** |
+
+The nine mutation modes are no operation, Add(1), Add(999), Remove(1), Clear(),
+EnsureCapacity(current capacity), EnsureCapacity(100), TrimExcess(current capacity)
+and TrimExcess(). Add(1) is a duplicate only when the initial set is nonempty;
+the n=0 row deliberately exercises a real insertion. Step returns Current+100 on
+successful movement, -1 on end and -77 for InvalidOperationException. The catching
+observer uses -77 for invalid nongeneric or empty generic Current. Its 14 fields
+are initial generic Current, first step, copied step, boxed Current, Reset status,
+Current after Reset, original/copy/boxed movement after mutation, Count, Capacity,
+empty-enumerator identity, empty generic Current and empty nongeneric Current.
+
+For custom Int32 comparison, hash calls update
+`log = log*31 + 1000 + x`; equality calls update
+`log = log*31 + 2000 + x*17 + y`, then compare remainders modulo 100 or 7. The
+throw-next-hash and throw-second-equality counters are armed only for Add(15).
+Return counters and logs before and immediately after that attempt and at the end,
+along with the set folds, count/capacity, phase result, lookup/removal/duplicate
+flags, stored TryGetValue result and comparer identity. The predicate observer
+returns callback count/log, assigned RemoveWhere result, caught-error flag and
+final count/capacity/fold, retaining partial mutations after a throw.
+
+Double's even-order NaNs are `0x7ff8000000000001` and `0x7ff8000000000033`;
+odd-order NaNs are `0xfff8000000000002` and `0xfff0000000000001`. Single uses
+`0x7fc00001`/`0x7fc00033` and `0xffc00002`/`0xff800001` respectively. Even/variant-0
+inserts negative zero then positive zero; odd/variant-1 reverses that order.
+Observe original stored payloads through TryGetValue, enumeration/copies and
+remove/reinsert. Single's custom comparer always returns hash zero and logs raw
+bits; semantic equality uses Single.Equals, whereas bit equality compares the two
+Int32 encodings. Its output has 25 fixed fields plus every copied array element's
+raw bits: add/query flags and stored bits; initial count; grown/trimmed capacity;
+enumeration fold; remove/re-add/requery and replacement bits; final count;
+before/after hash/equality/log counters; comparer identity; copy length and data.
+
+The five independent shallow-copy controls have expected Int32 vectors:
+`[2,99,0,3]` for modifying only a cloned primitive element;
+`[3,5,1,0]` for string[] runtime type and separate array identity;
+`[7,99,8,1]` for copied struct scalar and shared reference field;
+`[99,0,1]` for separate outer/shared inner array; and `[0,0]` for a new empty array.
+The source ConstructFrom still performs its own dense clone or sparse reinsert
+branch; the primitive never computes membership, comparer or capacity results.
+
+### Shared empty-enumerator order and complete observations
+
+The isolated 38-request observer batch starts without the original 112. Its
+empty generic and nongeneric message records (extra-EnumerationMessage-32 and
+-33) contain `Enumeration has not started. Call MoveNext.`. In the final ordered
+158-request stream, precisely those two records contain
+`Enumeration already finished.`. Both native and both generated lanes agree
+within each order. These are overlapping controls, not conflicting expectations.
+
+Pinned HashSet's empty generic-interface path returns
+[`SZGenericArrayEnumerator<T>.Empty`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Array.Enumerators.cs).
+Earlier constructor/UnionWith inputs enumerate an empty set. Original MoveNext
+changes the shared singleton's index from -1 to 0, and Dispose does not reset it.
+A later Current therefore selects Ended rather than NotStarted. This state must
+remain shared per T and per runtime; allocating a replacement empty enumerator or
+resetting it between requests would change the observed source behavior.
+
+### Trace, independent review and reconstruction gates
+
+The final traces retain 1,261 generated AddIfNotPresent, 238 FindItemIndex,
+2,856 GetBucketRef, 117 Resize(Int32,Boolean), 67 Resize(), 50 TrimExcess(Int32) and
+six ConstructFrom calls per variant. Nine Array.Clone calls include four from two
+dense constructors and five direct controls. Actual Int32 comparer callbacks are
+138 hashes / 509 equalities; Single callbacks are 36 / 61. One HashStorage seed
+initialization occurs, but RandomizedStringEqualityComparer.Create has zero calls.
+Neither that seed nor E16's separately executed Dictionary threshold establishes
+HashSet randomized-threshold execution.
+
+The facade uses direct runtime.invoke for mapped original entries, so those entry
+calls need not create a second runtime.call counter row. Audit the exact target
+mapping and the nested generated trace rather than inventing direct counts. The
+initial audit-harness assumption to the contrary remains documented separately;
+it was an instrumentation correction, not a HashSet implementation repair.
+
+| Sealed identity | SHA-256 |
+|---|---|
+| Candidate checkpoint | `699b52fb998d9df2153d52e611e6b68508a26e64306aef2b38e4ac95e4a27476` |
+| Final source/publication provenance | `0c59e056f383cdedf8438b59ce8983276fdff11839b586bbbaa50caec7e52767` |
+| Final native PE | `77b18e02bdff0cad95b6a206a5fed2bf2705433d15c199677ba86623a331e69b` |
+| Ordered 158-request file | `9a25a289a91185711d94c329dda571d06b0e13f91a61b30bab66d312edf1dbca` |
+| Independent review | `fdfb775c29a53362c429ad01d2e43833581a4a882f9580f1815778fed794cf9e` |
+
+The independent reviewer actually runs native and both JS outputs for all 158
+and separately for the overlapping 38. It reruns the fixed Roslyn extractor and
+obtains the same 49 selected normalized records, checks all retained source spans,
+reconstructs the 47-member body, reads the resource bytes from the fixed Git pin,
+and audits 42 private HashSet definitions, the larger 166-definition source family,
+32 registered/30 observed facade keys, 40 dependencies and 38 unchanged frozen
+files. Original v1's 103 failures and the three prior publication stages are
+record/source audits in that review, not independently repeated execution. The
+reviewer does not perform a new full source compile or source-map publication.
+
+To reconstruct, extract the named original HashSet members and exact E16/E17
+dependencies from their fixed sources; apply only the container/interface, argument
+name, resource and explicit primitive boundaries above. Compile the 17-source
+final directory with the frozen composed compiler, official Roslyn Emit and the
+seven manifests in order: five inherited manifests with old linear HashSet keys
+removed, the exact HashSet facade, then the E17-guard/List and Array.Clone additions.
+Write a new publication destination. The source-native oracle uses the real public
+HashSet, while the generated public calls resolve through the audited facade.
+For an exact-PE rerun, import that publication's original PE into a new destination
+with the same manifests. Execute the same ordered 158 requests on that PE and both
+outputs; execute the separate 38 in new runtimes; compare all raw records, messages,
+IEEE bits, callbacks and frame counts. Verify source, binding, dependency and core
+hashes before and after. Source compilation, exact-PE import and replay are separate
+reported gates; derived-file lossless archives do not alter their identities.
+
+The full original official HashSet suite, set algebra beyond UnionWith,
+CreateSetComparer, alternate lookup, serialization, large allocations, concurrent
+mutation stress and HashSet's randomized collision threshold remain unexecuted.
+The constructor facade admits exact public HashSet carriers only; derived-set and
+other variance profiles are not accepted. Array.Clone covers typed SZ arrays,
+resources cover four neutral-English strings, and guards cover Int32. No browser,
+general localization, new member-row join or product acceptance is claimed.

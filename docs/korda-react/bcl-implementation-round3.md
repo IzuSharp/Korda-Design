@@ -26,6 +26,7 @@ requires the exact public facade, typed dependency closure and all declared test
 | Public List bulk, predicate and storage state | Three constructors; Add/Insert/AddRange/InsertRange, Clear/RemoveAt/RemoveAll; Find/FindAll/FindLast, six FindIndex/FindLastIndex signatures, Exists/TrueForAll/ForEach; three CopyTo signatures, EnsureCapacity and Count/Capacity/Item accessors | Original List bodies with live typed storage, source growth/validation/version order, exact array collection slots and reference-containing tail clearing; bounded List/null ToList dependency | BCL-R3-E14 |
 | Public TimeSpan arithmetic | Five constructors, components/totals, integer/floating factories, comparison/equality/hash, arithmetic and operators; 66 exact TimeSpan entries | Original TimeSpan bodies, scalar BigMul and private Int128 word arithmetic, original Int64 comparison/hash and Math rounding/absolute-value dependencies; exact typed value/field/virtual-slot boundary | BCL-R3-E15 |
 | Original Queue/Stack and enumeration dependencies | Exact public constructors/content/capacity/enumeration entries; scalar Array searches; SequenceEqual, ElementAt and expanded ToList dependencies | Original Queue/Stack/EnumerableHelpers/empty-enumerator bodies, E14 live List storage, exact interface slots and bounded scalar comparer/span adapters | BCL-R3-E17 |
+| Original HashSet and typed dependencies | Six exact constructors; content/capacity/predicate/copy/enumeration entries for the specified Int32/String/Double/Single profiles | Original HashSet bodies, E16 hash/comparer closure, E17 Int32 guards/List source, explicit typed Array.Clone and four pinned enumeration resources | BCL-R3-E18 |
 | Exact infinity predicates | Double.IsNegativeInfinity(Double), IsPositiveInfinity(Double) | Runtime Double equality bodies with the shared raw-NaN value boundary; exact UInt64 bit construction in the compiled caller | BCL-R3-E02b |
 
 Conversions include their return type in the canonical research method key. Four
@@ -1047,6 +1048,165 @@ all-domain provider join remains separate. The omitted original/stress tests,
 optimized LINQ Iterator paths, other closed generic types and primitive storage
 reinterpretations stay named gaps.
 
+## 18. Original HashSet bodies and typed dependency closure
+
+[BCL-R3-E18](bcl-validation-round3.md#bcl-r3-e18-original-hashset-bodies-and-typed-dependency-closure)
+executes 158 authored public-C# requests against the real native PE and both
+JavaScript variants. It contributes a bounded original-source HashSet path for
+Int32, String, Double and Single, including the specified custom comparers. The
+independent reviewer reruns all 158 requests and the separate 38-request observer
+batch, re-extracts the fixed source and checks the facade/dependency closure.
+No official HashSet test or new public-member row is credited.
+
+### Exact source and signature mapping
+
+The authority is Runtime
+[`System.Private.CoreLib/src/System/Collections/Generic/HashSet.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/HashSet.cs),
+MIT, file SHA-256
+`9251e15c62a0bff756de0ec18fcf64b53b753b935221e2c1454be85d56adb367`.
+Roslyn selection returns 49 normalized records. Excluding the serialization
+constructor and unselected alternate-lookup nested declaration leaves 47 records,
+including fields, properties and the nested Entry/Enumerator declarations; these
+are neither 47 public methods nor 47 tests. All retained member bodies remain
+unchanged. The container is renamed to `ResearchHash.HashSet<T>` and declares
+ICollection<T>/IReadOnlyCollection<T>; its selected members compile to 42 method
+definitions. `TARGET_64BIT` remains undefined, so GetBucketRef uses the original
+unsigned scalar modulo branch, as in E16.
+
+The facade registers 32 exact public keys. In the table, `H` means
+`System.Collections.Generic.HashSet<T>` and `E` means its nested `Enumerator`;
+`T` is the closed type argument, and every overload is a separate key. Each key
+maps by the exact public/private declaring-type substitution to the retained
+original member, including explicit interface names and byref parameters.
+
+| Exact public contribution | Original generated body and state | Required dependencies |
+|---|---|---|
+| H constructors `()`, `(IEqualityComparer<T>)`, `(Int32)`, `(Int32,IEqualityComparer<T>)`, `(IEnumerable<T>)`, `(IEnumerable<T>,IEqualityComparer<T>)` (6) | Constructor chaining, comparer selection, Initialize, effective-comparer comparison, ConstructFrom or UnionWith, optional duplicate shrink | Original HashHelpers/comparers; ICollection count/enumeration slots; typed arrays; Array.Clone and E17 List constructor for reached branches |
+| H `Count`, `Capacity`, `Comparer` getters (3) | `_count - _freeCount`, entry-array capacity and public effective-comparer exposure | Original comparer wrappers and identity-preserving public carrier |
+| H `Add(T)` and explicit `ICollection<T>.Add(T)` (2) | AddIfNotPresent, original stored value on duplicate, exact slot result and version change | Default/custom comparer dispatch, stored hash, GetBucketRef, free-list reuse and Resize |
+| H `Contains(T)`, `Remove(T)`, `TryGetValue(T,out T)` (3) | FindItemIndex or removal chain; return the stored element; default out value on a miss | Exact hash/equality callback order, managed out location and reference-containing clear |
+| H `Clear()` and `UnionWith(IEnumerable<T>)` (2) | Original clear/reset; null guard, same-effective-comparer empty-set shortcut or source foreach insertion | Exact generic enumeration and original ConstructFrom dependency |
+| H `CopyTo(T[])`, `CopyTo(T[],Int32)`, `CopyTo(T[],Int32,Int32)` (3) | Original guard precedence and scan of live entry slots | ThrowIfNegative<Int32>, real typed destination stores and source exception policy |
+| H `RemoveWhere(Predicate<T>)` (1) | Original live-slot scan, value copied before callback and removal count only after successful Remove | Generated delegate invocation and real reentrant/throwing predicate |
+| H `EnsureCapacity(Int32)`, `TrimExcess()`, `TrimExcess(Int32)` (3) | Prime sizing, original resize/compaction and source-specific version policy | HashHelpers, ThrowIfNegative/ThrowIfLessThan<Int32>, new typed entry/bucket arrays |
+| H explicit `ICollection<T>.IsReadOnly` getter (1) | Original constant false | Exact ICollection slot |
+| H `GetEnumerator()`, explicit generic and nongeneric `IEnumerable.GetEnumerator()` (3) | Original value enumerator; generic empty path returns per-T SZGenericArrayEnumerator<T>.Empty | Source interface slots, boxing, typed enumerator copy and original empty-enumerator bodies |
+| E `MoveNext()`, generic `Current`, `Dispose()`, explicit nongeneric `Current` and `Reset()` (5) | Original captured version, live-slot traversal, current/index checks and reset | Typed value state and exact InvalidOperationException resources |
+
+Thirty of these 32 registered keys have positive public binding observations in
+both final outputs. Explicit ICollection<T>.Add and H's nongeneric
+IEnumerable.GetEnumerator remain registered but unobserved. An interface call,
+registration, selected source record and direct inventory row are distinct facts.
+No exact member join was prepared; the earlier 460-key/455-row aggregate stays
+unchanged.
+
+The facade preserves one public reference carrier per private collection and
+copies the underlying typed Enumerator value when C# copies or boxes it. The public type policy
+declares exact ICollection, IReadOnlyCollection, ISet/IReadOnlySet and enumeration
+slots; declaration alone is not evidence that each slot was exercised. Constructor arguments
+unwrap only exact public HashSet carriers for the private ConstructFrom type test.
+Derived HashSet and wider variance profiles are not admitted. No JavaScript Set
+or Map implements the collection; none of the 42 private HashSet definitions is
+shadowed by a binding.
+
+### Hash state, callback order and version rules
+
+Buckets contain one-based entry indices. Each Entry stores HashCode, Next and
+Value. Live chains use zero-based Next with -1 as the terminator; removed entries
+encode the free-list link with `StartOfFreeList = -3`. Count subtracts `_freeCount`
+from the occupied high-water mark `_count`. AddIfNotPresent obtains a hash through
+the original default-value or explicit-comparer branch, traverses the bucket and
+returns the existing location without replacing an equal stored element. New
+insertion reuses a free slot or grows, reacquires the bucket after Resize, writes
+the entry and increments `_version`. FindItemIndex, Remove and TryGetValue retain
+that exact hash/equality order and the source chain-corruption guard.
+
+Remove unlinks the entry, clears a reference-containing Value, encodes the free
+link and increments `_freeCount`; it does not increment `_version`. Clear resets
+buckets, entries and counts without changing that version. EnsureCapacity retains
+existing enumeration on both no-op and growth paths. TrimExcess validates against
+Count, returns when the new prime cannot reduce capacity, and otherwise increments
+version and compacts only live entries, rebuilding buckets and clearing free-count
+state. Successful new Add invalidates existing enumerators; duplicate Add does
+not. HashSet Enumerator.Dispose is the retained empty body. Generic Current reads
+`_current`; nongeneric Current additionally rejects the source-defined unstarted
+or ended index. These policies must not be replaced by another collection's rules.
+
+ConstructFrom first returns for an empty source. With equal effective comparers,
+it compares `ExpandPrime(source.Count + 1)` with source bucket capacity. The dense
+path clones both arrays and copies count/free-list state; the sparse path
+initializes for live Count and reinserts entries whose Next is at least -1.
+Ordinary enumerable construction reserves from ICollection.Count, performs
+UnionWith and trims when capacity/count exceeds `ShrinkThreshold = 3`. The fixture
+mutates the original set after construction to verify independent storage.
+RemoveWhere saves the current value before invoking its predicate, so a predicate
+that removes that item itself is not counted twice; an exception leaves earlier
+mutations visible.
+
+### Dependencies repaired without changing HashSet bodies
+
+Nine E16 hash/comparer/Marvin/UTF-16/storage/empty-enumerator source files are copied
+exactly. The separate ThrowHelper copy retains its bodies, adds the `match` and
+`other` argument names, and restores four resource constants. Three E17 files are
+also copied exactly: ArgumentRange/Int32 and array dependencies, the distinct
+ResearchLinear ThrowHelper and List algorithms. Only their declared exact source
+routing and storage helpers are composed with the frozen provider. Guard
+instantiations here are Int32; no general numeric static-interface admission
+follows.
+
+Array.Clone is an explicit managed storage primitive at the pinned
+[`Array.Clone`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Array.cs)
+MemberwiseClone boundary. It requires a real typed SZ array, allocates the same
+runtime element type and length, and copies each element with managed typed-copy
+and typed-store operations. The array identity changes; reference elements and
+references inside copied value elements retain their aliases. A string[] viewed
+as object[] remains string[] after cloning. The five actual C# controls cover
+primitive values, covariance, a struct containing a reference, nested arrays and
+empty storage. Multidimensional and nonzero-lower-bound arrays remain outside
+this adapter profile. This primitive supplies no HashSet algorithm result.
+
+The four enumeration strings come from pinned CoreLib
+[`Resources/Strings.resx`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/Resources/Strings.resx):
+`InvalidOperation_EnumEnded`, `InvalidOperation_EnumFailedVersion`,
+`InvalidOperation_EnumNotStarted` and `InvalidOperation_EnumOpCantHappen`.
+Their original throw sites and timing remain unchanged. This is a neutral-English
+resource closure, not general localization or formatting. It resolves all 21
+original empty-Message differences by comparing the unchanged original caller's
+complete exception records.
+
+The source empty IEnumerable path reuses SZGenericArrayEnumerator<T>.Empty.
+Its MoveNext changes `_index` from -1 to 0 even for an empty array, and Dispose
+leaves it there. Consequently the two empty-Current message controls report
+NotStarted in a fresh isolated 38-request run and Ended after the original 112
+requests have enumerated an empty set. Both native and generated outputs preserve
+that ordering effect; tests must not reset the singleton or rewrite expected text.
+
+### Trace, review and remaining work
+
+Both final traces contain 1,261 generated AddIfNotPresent calls, 238 FindItemIndex,
+2,856 GetBucketRef, 117 Resize(Int32,Boolean), 67 Resize(), 50 TrimExcess(Int32) and
+six ConstructFrom calls. Array.Clone runs nine times: four from two dense-copy
+constructors and five standalone controls. The Int32 custom comparer records
+138 hash/509 equality calls; the Single comparer records 36/61, with complete
+argument logs retained. The source-family audit covers 166 definitions and ten
+explicit entropy/casing/raw-buffer/List-storage boundary keys, with no algorithm
+shadow. Those quantities are not executed-method or public-member totals.
+
+The publication has 40 module dependencies and preserves all 38 frozen
+core/host/provider files. One HashStorage seed initialization is observed, but
+RandomizedStringEqualityComparer.Create has zero calls: E16's separate Dictionary
+threshold evidence does not prove HashSet's conditional rehash branch. The
+validation section specifies the unchanged 112-request prefix, extra observations,
+raw Single/Double bits, full exception comparisons and independent review.
+
+The full official HashSet suite, set algebra beyond UnionWith, CreateSetComparer,
+alternate lookup, serialization, large allocations, concurrent mutation stress,
+derived/variance constructor profiles and HashSet-specific randomized rehash remain
+open. Browser execution, a universal provider manifest and a new direct member
+join are also outside this increment. The recorded source compile/publication
+and the reviewer's actual replay/source extraction are separate gates; the
+reviewer did not perform another full compile.mjs/source-map publication run.
+
 ## Selected-surface audit and remaining algorithm work
 
 E07 maps the original public Enumerable calls to renamed compiled bodies from
@@ -1082,7 +1242,7 @@ join after the shared compiler/helper revisions change.
 | Remaining domain | Concrete closure still required |
 |---|---|
 | B02/B03/B05 numeric types | E06 executes 38 exact BigInteger entries; remaining BigInteger and Int128/UInt128 signatures, remaining generic static-interface dispatch, complete conversions/parsing/formatting and arithmetic source/test closure stay open |
-| B09/B10 collections | E14 executes 31 exact List keys; E16 adds original Dictionary Int32/String bodies and 24 independently accepted authored natural-threshold rehash controls; E17 adds selected original Queue/Stack constructors/content/capacity/enumeration and exact dependency slots with 412 private-composition requests. Full official collision tests, alternate-key/serialization/ref-return entries, remaining generic-type/hash strategies and unexecuted List/Queue/Stack/interface branches, linked/HashSet/tree operations, persistent builders, frozen factories and concurrent families remain open |
+| B09/B10 collections | E14 executes 31 exact List keys; E16 adds original Dictionary Int32/String bodies and 24 independently accepted authored natural-threshold rehash controls; E17 adds selected original Queue/Stack constructors/content/capacity/enumeration and exact dependency slots with 412 private-composition requests; E18 adds 158 authored requests through original HashSet bodies and typed dependencies, without new member-row credit. Full official collection/collision suites, HashSet set algebra beyond UnionWith and its randomized threshold, alternate-key/serialization/ref-return entries, remaining generic-type/hash strategies and unexecuted List/Queue/Stack/interface branches, linked/tree operations, persistent builders, frozen factories and concurrent families remain open |
 | B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; E16 adds two-parameter Contains; E17 extends E14 ToList to admitted Array/List/Queue/Stack carriers and adds both SequenceEqual overloads plus Int32-index ElementAt with span-storage and disposal controls. Contains with comparer, optimized ToList/Iterator branches, remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type evidence; Queryable retains its provider protocol |
 | B17/B18 time/globalization | E15 executes 66 exact TimeSpan entries with original arithmetic/dependency bodies, 64 direct TimeSpan row joins and separate virtual-slot/field evidence; parsing/formatting/provider/span and remaining interfaces, DateTime/DateOnly/TimeOnly/DateTimeOffset/calendar/timezone behavior stay open. E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open |
 | B20 Regex | E10/E11 execute selected invariant-culture construction/match/capture/collection/split and instance replacement/Result facades; static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |

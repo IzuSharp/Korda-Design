@@ -642,7 +642,9 @@ or GetHashCode to infer these facts.
 Initial declared-type enumeration is insufficient. For each actual referenced
 closed MethodSpec, read IL operands and local signatures with the resolved
 declaring-type arguments and method arguments. This discovers a closed wrapper
-that exists only inside a generic body. The algorithm is:
+that exists only inside a generic body. The following is the checkpoint-eight
+producer algorithm. Section 20 replaces its containment heuristic and premature
+visited marking with parameter-position flow and successful-context tracking:
 
 ```text
 queue = referenced closed method contexts within the admitted owned set
@@ -721,6 +723,156 @@ native-owned type enumeration separately, and preserves the actual old
 assembly-only discovery failure. The six-module table mutation test is an
 additional admission check; it does not replace those executions. Consumers bind
 source, host binary, imported PEs, module graph, helper closure and outputs before
-and after execution. Public-contract admission, runtime-created expanding layouts
-and broad external hash providers continue to require their own implementation
-and acceptance evidence.
+and after execution. Section 20 extends this private route with finite-context
+discovery and a selected runtime layout factory. Public-contract admission,
+remaining layout categories and broad external hash providers retain separate
+implementation and acceptance obligations.
+
+## 20. Physical size and on-demand closed generic layouts
+
+R3-L20, recorded in [validation §30](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts),
+separates physical storage, metadata discovery and default-value hash policy.
+The source authority remains Runtime
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT, on the named Linux x64 profile.
+This is an internal research extension. It changes no public C03 declaration,
+wire version, task authorization or product implementation status.
+
+### 20.1. Physical size is a closed-type requirement
+
+The previous sum of instance-field widths misses nested padding, explicit field
+offsets, declared class size, empty-value storage and InlineArray repetition.
+Use the actual closed layout's positive physical size. A missing or damaged size
+fails explicitly; it never falls back to declaredFieldSize or to a field sum.
+Hash bookkeeping remains independent: a nested value contributes one to the
+pinned hash packing test even when its physical storage occupies many bytes.
+
+Primitive widths are exact-key entries. Reference, pointer, function-pointer and
+admitted managed-reference storage slots use eight bytes under this profile;
+this does not describe the size of a referenced object or its host address.
+Both the size lookup and primitive-array storage lookup use Map entries rather
+than inherited JavaScript object properties. Legal global type names toString,
+constructor and __proto__ must reach their own value layouts. A structured array
+of these values must retain its element-location path, not be mistaken for a
+primitive DataView because an inherited property was found.
+
+### 20.2. Discover finite substitutions without running user code
+
+Keep generic executable bodies shared. The producer reads metadata under a
+closed declaring-type/method context; it does not invoke the body to discover
+types. Track formal parameter positions across every owned method transition.
+Each source-to-target parameter edge records no dependency, a direct parameter,
+or a parameter under a type constructor. Constant arguments introduce no edge.
+Compose those relations along the path to a repeated method definition.
+
+A cycle that contains a constructor edge identifies an expanding requirement.
+Direct permutation cycles, finite rotations and paths whose dependence is cut by
+a constant must not be rejected merely because one actual argument happens to
+contain another actual argument at a different position. For example, swapping
+Int32 and Wrap<Int32> is a finite permutation of two parameters.
+
+The processed set contains only contexts whose metadata was successfully read.
+A deferred context is recorded separately. If a later finite path reaches it,
+read that context and remove its prior deferral. Marking a context visited before
+deferral incorrectly blocks this later route. There is no arbitrary nesting
+depth or closed-type count used as a semantic cutoff. Execution watchdogs bound
+an experiment; they do not define which otherwise valid C# programs are legal.
+Conservative discovery still hands genuinely runtime-created requirements to the
+factory below instead of manufacturing a CLR-invalidity diagnostic.
+
+### 20.3. Transport templates and native alignments separately
+
+Preserve existing exact valueLayouts rows. Add two separate internal tables:
+
+| Table | Required facts and ownership |
+| --- | --- |
+| valueLayoutTemplates | Owned open generic value TypeDef key and arity; layout kind; raw Pack and declared Size; byref-like and InlineArray facts; exact Object Equals/GetHashCode override slots; ordered instance field identities, open TypeRefs, FieldDef tokens and explicit offsets |
+| valueLayoutAlignments | Closed, reference-free native key and actual field alignment; no inference from total size |
+
+The producer obtains alignment using its own Sequential Pack=64 probe with a
+byte prefix and a T field. A DynamicMethod computes the field-address difference.
+This measures the native field-alignment requirement without calling a user
+constructor or hash method. An independent C# probe in the fixture PE uses unsafe
+addresses and sizeof to check these facts. Size and alignment differ: a Size=7
+Int32 struct has physical size seven and alignment four.
+
+The scoped join requires both new tables from every participating module. Union
+by full scoped key; collapse equivalent duplicates and reject conflicts. A
+template must join an owned generic value definition with the same arity,
+byref-like/InlineArray facts and ordered instance field keys, names and open
+types. FieldDef tokens must be safe integers in 0x04000001 through 0x04ffffff,
+strictly increasing. RID zero is nil; a bitwise high-byte test also incorrectly
+accepts values wrapped by 2^32. Alignment rows must join an exact reference-free
+layout and supply an admitted power-of-two alignment; every such exact layout
+requires its alignment row in this composition. These checks supplement the
+existing definition, external-header, initializer and exact-layout joins.
+
+### 20.4. Instantiate a layout only when its closed key is requested
+
+Use one resolver for sizeof and default-value hash lookup. An exact closed row
+always has priority. Otherwise consult a fully completed cached derivation, then
+the owned open template. The admitted factory profile is reference-free,
+non-byref-like Sequential generic values. Template presence alone does not admit
+Auto, Explicit, reference-containing or byref-like runtime construction.
+
+Substitute the actual type arguments through every field and compare the result
+with the runtime descriptor's instance fields. Require matching field order,
+identity and type, valid token range/order, exact arity, InlineArray metadata and
+true Object virtual-slot flags. A hiding method is not an override. Static fields
+do not contribute. Primitive and enum-underlying storage uses the named scalar
+width/alignment. A nested value uses its complete physical size and either an
+independently measured native alignment or the alignment of a completed derived
+layout. Reference fields require the separate managed Auto-layout algorithm.
+
+Port the following rules from classlayoutinfo.cpp and MethodTableBuilder:
+
+1. Pack=0 selects the pinned DEFAULT_PACKING_SIZE of 64. For each instance field,
+   cap its actual alignment by Pack, align the current offset upward, then add
+   its full physical size with checked UInt32 arithmetic. Keep the maximum
+   effective field alignment, with a minimum of one.
+2. With nonzero metadata Size, use max(last field end, declared Size). Do not
+   subsequently round this result to the field alignment. With Size=0, round the
+   last field end to that alignment. Floor the completed extent at one byte;
+   preserve a larger nonzero metadata Size even when there are no instance fields.
+3. InlineArray multiplies the complete one-element instance size returned by the
+   preceding rules by its element count. Preserve the pinned field-descriptor
+   extent checks; do not substitute the unrounded raw field width.
+4. Emit actual field offsets and sizes, plus the distinct hash contribution sum.
+   These Sequential rows have no overlay. Their hash packing flag compares total
+   physical size with that separate contribution sum. Copy actual override and
+   InlineArray flags; do not guess them from names or object storage.
+5. Cache a row only after its entire construction succeeds. Remove the active
+   construction marker on failure; never publish a partial row or mark a deferred
+   context complete. Successfully completed child rows may remain independently
+   cached. Keep this layout cache separate from Equals/hash eligibility state.
+
+The pinned implementations are
+[managed layout](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/classlayoutinfo.cpp),
+[method-table construction](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/methodtablebuilder.cpp),
+[field alignment](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/methodtable.cpp),
+[default packing](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/fieldmarshaler.h)
+and [field extent limits](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/field.h).
+Known exact native layouts remain usable without pretending the factory has
+implemented every possible category. A known reference-free child can supply
+opaque size/alignment facts; broader child combinations require actual controls.
+
+### 20.5. Admission and remaining work
+
+Retain the original 32 recursive requests, 23 supplements and four alternative-
+path requests. Add genuinely deeper instantiations rather than enumerating a
+fixed set of closed types at build time. The new layout fixtures must distinguish
+Size=5/7 from alignment four, nested/packed/empty values, true versus hidden slots,
+and cold/repeated InlineArray calls. Match complete results and exception records
+against each unchanged native PE in ordinary and scoped compositions.
+
+Use independent native sizeof, field offsets, field sizes and alignment probes
+for the actual rows produced at runtime; never feed those verification outputs
+back into the JavaScript table. Preserve malformed-table failures separately from
+valid C# behavior. Replay a failed construction to detect accidental cache
+acceptance, and verify that an exact row wins over an unusable template.
+
+Every changed composition owns its actual source/helper/host/PE closure and
+affected execution records. A source-compile publication, a fresh PE import and
+an existing static module with one rebound runtime import are different gates.
+The complete language register, public C03 transport, arbitrary managed Auto or
+Explicit construction, byref-like layouts, broad external generic types and
+unrestricted physical memory remain independent obligations.
