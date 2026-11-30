@@ -339,7 +339,9 @@ internal sealed record RowInNode(RowValueNode Row, QueryNode Query, bool Negated
 
 Explicit target int16/int32 Cast nodes receive cast.int16.checked /
 cast.int32.checked on all profiles. PG emits SMALLINT/INTEGER and reads that native
-width; SQLite INTEGER and MySQL/Maria SIGNED read native Int64 then narrow checked.
+width. SQLite INTEGER and MySQL SIGNED read Int64 and narrow checked. MariaDB
+11.8 reports SIGNED expressions as signed INT or BIGINT depending on the operand.
+Its explicit cast codecs admit both wire types, read through GetInt64 and narrow checked.
 Ordinary readers stay strict. Unknown/wrong-closed-type conversion is MAP-002,
 conversion overflow TYPE-005, required physical DBNull MAP-003; native SQL cast
 errors stay native. Int64/Double widening has null conversion ID.
