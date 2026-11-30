@@ -1392,3 +1392,66 @@ collection-provider publications and E04–E07 Browser compositions retain their
 original compiler identities; this increment does not claim to have rerun them
 all on the later core. Remaining official BCL suites, broader dynamic/async,
 interop/React, services/lifetimes and build/debug work remain active research.
+
+## Clean-environment continuation: public contracts, body closure and ESM
+
+The old task-owned environment was removed only after published branch/worktree
+checks. New experiments reconstruct the minimum shared declaration/compiler seam;
+no historical collection, layout, Full Stack or browser suite is relabeled as a
+new execution. Four new records contain formal algorithms and exact fixtures:
+[public C03](il-closure-validation-round4.md),
+[BCL closure](bcl-closure-round4.md),
+[C07/projection](npm-round4-validation.md) and
+[independent ESM](toolchain-validation-round4.md).
+
+The review is executable, not a prose-only approval:
+
+- An independent full reference/implementation scan reproduces all 12,620 target
+  joins, 30,762 MethodDefs plus one synthesis, 4,332 type definitions and 380,720
+  reason edges. Fourteen counterexamples preserve exact identity, return-type,
+  inherited-newslot, generic and runtime-synthesis distinctions. Static discovery
+  is not executable closure.
+- The final shared recipe independently reimports, verifies and executes twelve
+  original BitOperations and 52 original scalar bodies. All 3,210 request records
+  agree in .NET and both static JS formats, with an independent mathematical
+  oracle and both outcomes of all sixteen observed conditionals. Exact
+  ModuleIdentity/MethodDef/IL-body joins map to 64 target rows: B02 37, B03 15,
+  B34 12. Historical 460 keys/455 rows remain a separate compiler publication;
+  a 524-key/519-row historical ledger union is not current-core acceptance.
+- C03's actual typed-return false acceptance, ambiguous root return signature,
+  initializer owner and delimiter-key collisions were repaired. Twenty-three
+  canonical mutation refusals, stale publication/proof/verifier identity controls,
+  six malformed PE controls and eight registration-transaction controls retain
+  their specific boundaries. A valid EH method refused by the narrow compiler is
+  a profile gap, not invalid CLR.
+- Real Checker alias-body equality proved that declaration arity/defaults can be
+  lost without an explicit alias binder. The minimal public GenericAliasType
+  addition changes aggregate 0.4.0 to 807 types and C07 wire to 0.3; the full sixteen
+  declaration units compile together. Independent review found four unknown-enum
+  admissions, dangling/missing graph relationships and two mishandled legal
+  sources. Their six rejections and two legal admissions now pass, together with
+  31 original negative controls and ten source variants. Unicode scope hashing
+  and mapped readonly handling retain their original failures and exact repairs.
+- The actual closed-C07-to-C# chain is distinguished from its preliminary private
+  snapshot prototype. Independent empty-cache installation of the two 0.0.4
+  packages gives zero build warnings, sixteen native observations, fifteen positive
+  and thirteen negative exact-diagnostic C# consumers, correct installed payloads
+  and full admission of each 50-node/18-alias graph. These are typed managed
+  identity probes, not new npm/React or generated-JS execution.
+- Independent ESM review found actual missing-dependency, swapped-output,
+  stale-URL, resolved-profile and partial-install defects after the ordinary
+  baseline passed. A further empty-install counterexample exposed a missing
+  registration-count check. Final review reproduces all eight original-DLL/static
+  JS routes and seventeen refusal assertions; the generation becomes permanently
+  invalid after installation failure. Eight actual Node workers independently
+  demonstrate four runtime-isolation/generation scenarios. The fault-injection
+  layer and trusted-writer boundary remain explicit.
+
+Complete research acceptance is still open. The rebuilt compiler's scalar/static
+profile does not inherit every executable family of old compiler experiments.
+BCL's static graph does not close dynamic/virtual/generic/host dispatch. The ABI
+fingerprint exercised by g3 is bounded. The missing browser executable and HTTP
+403 from the pinned browser download block fresh browser replay, not independent
+Node/layout/npm work. GC-bearing/Auto/Explicit layouts, closed-context dependency
+propagation and additional mature npm roots continue after this publication.
+All future product tasks remain planned and unauthorized.

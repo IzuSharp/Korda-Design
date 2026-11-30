@@ -1,6 +1,8 @@
 # JavaScript interoperability and npm binding contracts
 
-Contracts: **JS-C06 interop, JS-C07 bindings, JS-C09 host bindings; version 0.2.0**.
+Contracts: **JS-C06 interop and JS-C09 host bindings, version 0.2.0;
+JS-C07 bindings, version 0.3.0**. C07 wire schema 0.3 adds an explicit alias
+declaration binder; the earlier 0.2 closed-profile evidence remains historical.
 Status: proposed implementation contracts with source and finite local evidence.
 The normative C# records/interfaces are in
 [public-contracts-ecosystem.md](public-contracts-ecosystem.md); common ID/owner
@@ -83,6 +85,24 @@ string/symbol keys, CanOmit, independent read/write types and origins. Signature
 order, tuple positions, generic scopes and symbolic operands are preserved.
 Use the exact declarations in the ecosystem contract; there is no alternate
 short-form Property/Signature/Module serialization.
+
+`GenericAliasType` retains the owning `BindingSymbolId`, declaration scope,
+ordered parameter IDs and target type. Its parameter list may be empty. Alias
+declaration identity is separate from target structural identity: `Plain = number`
+and `Phantom<T, U = number> = number` may share the same number target, while the
+latter retains two parameters and its default. The original TS6 experiment
+observes the same Checker body object with no alias argument metadata for both.
+Obtain the binder from the actual declaration and bind references through Checker
+symbols; do not infer unused parameters from a body traversal or store hidden
+arity in a string/property shape. No runtime object is introduced by this record.
+
+A 0.2 reader rejects a 0.3 graph before constructing nodes. It also rejects an
+unknown alias kind in a graph falsely labelled 0.2. A 0.3 reader declares support
+for the alias kind and validates every binder/reference; successful JSON parsing
+is not capability admission. No automatic downgrade may erase parameter lists,
+defaults, constraints or symbolic operands. An explicitly requested closed
+projection can produce a separate supported graph after actual Checker evaluation;
+it is a new artifact with its own source relation and hashes.
 
 An unresolved symbolic type is retained with its operands, declaration and
 instantiation requirements. It is never replaced by `object`, `dynamic` or `any`

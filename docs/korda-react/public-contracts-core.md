@@ -1,6 +1,6 @@
 # Core semantic declarations
 
-Direction: Korda-React-01. Round-three declaration candidate, 0.3.0. C10 wire schema is 0.3; other protocol schemas retain their independent versions.
+Direction: Korda-React-01. Round-three declaration candidate, 0.4.0. C07 and C10 wire schemas are 0.3; C03 remains 0.2 and other protocol schemas retain their independent versions. These core declaration units are unchanged by the C07 alias amendment.
 
 Read [the compilation and ownership contract](public-contracts.md) first. The
 following complete declaration units were compiled together on Linux with C# 15

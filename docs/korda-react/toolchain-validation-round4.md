@@ -1,0 +1,335 @@
+# Independent ESM loading and immutable generations: round four
+
+Status: active Linux x64 research, 2026-11-30. This continuation closes selected
+independent-chunk questions from TG-R3-05/10 using the actual public C03 route.
+It does not replay historical generator, Vite, debugger, package-installation or
+process-publication suites. It does not accept a complete SDK or optimizer.
+
+## 1. Executed path and exact boundary
+
+The shared producer invokes official Roslyn Emit, reads the resulting managed IL
+and writes the declared `BoundModule`/`RegionBody` records. An independently built
+.NET verifier checks that transport. A separate Node consumer reads verified C03,
+emits static JavaScript, and prints ordinary and compact ESM with Babel. Ordinary
+methods do not use a generic IL interpreter. Compact is a printer format, not an
+optimization pass. The manifest writer and loader described below are independent
+consumers of these outputs. The original DLLs execute separately in collectible
+.NET load contexts as the result oracle.
+
+The installed environment is Linux x64, SDK 11.0.100, runtime 11.0.0, C# 15,
+Node 24.22.3, Babel parser/types 8.1.3 and generator 8.1.4. Actual SDK Roslyn reports
+`5.12.0-1.26529.118+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f`; this is not silently
+identified with the separately pinned Roslyn source/package commit. The common
+contract DLL contains 807 public types from all sixteen declaration units,
+aggregate candidate 0.4.0; C03 wire remains 0.2.
+
+The emitted integer/static-field profile, independently compiled producer and
+verifier, identity encoding and refusal boundaries are specified in
+[il-closure-validation-round4.md](il-closure-validation-round4.md). This experiment
+adds cross-module delivery and registration; it does not infer support for all
+C03 nodes, arbitrary dynamic code, complete public ABI hashing or browser delivery.
+
+## 2. Native Node controls establish host behavior
+
+Ten small native ESM controls execute independently of generated C#:
+
+| Control | Observed Node 24.22.3 result |
+| --- | --- |
+| Before lazy import | Module evaluation counter is zero |
+| Three simultaneous imports of one URL | One evaluation and the same namespace object; the outer Promise objects are distinct |
+| Query and fragment variants | Separate module instances and static counters |
+| Symlink to the same real path | Same namespace as the canonical path |
+| Evaluation throws, then file is rewritten | Same cached error object; the replacement body does not evaluate |
+| Missing file is created after resolution failure | First `ERR_MODULE_NOT_FOUND`, then a successful value of 42 |
+| Syntax error is repaired at the same URL | First `SyntaxError`, then a successful value of 7 |
+| Deferred cyclic imports | Successful value of 28 |
+| Eager read through a cyclic temporal dead zone | `ReferenceError` |
+| Query on a parent module | Does not propagate to its relative sibling import; direct and parent-exported sibling objects are identical |
+
+The syntax control disproved the initial harness assumption that a parse failure
+would remain cached like an evaluation failure. The observed successful retry is
+retained; it is not a repaired Node defect. These are native host controls, with
+no generated-language or BCL member credit.
+
+The exact-version [Node ESM documentation](https://nodejs.org/download/release/v24.22.3/docs/api/esm.html)
+and [ECMAScript 2026 cyclic module evaluation](https://tc39.es/ecma262/2026/multipage/ecmascript-language-scripts-and-modules.html#sec-moduleevaluation)
+provide the host model. Korda additionally imposes immutable generation URLs;
+its publication policy need not inherit every native retry behavior.
+
+## 3. Actual separately compiled chunk fixtures
+
+Compile three DLLs with deterministic Emit and portable PDBs. `ChunkCore` defines
+`Counts.Runs`, `Counts.Failures` and `Arithmetic.Add(x) = unchecked(x + 3)`.
+`ChunkApp` reads those two counters without referencing the lazy DLL. `ChunkLazy`
+contains two explicit static initializers:
+
+- `State` increments Runs and sets Counter to 100. `Get(x)` returns Add(x)+Runs;
+  `Tick()` increments Counter.
+- `BadState` increments Failures, then computes `1/(Failures-1)`. `BadRead()` reads
+  its initialized field, thereby observing the failed initializer.
+
+The g2 body adds ten to Get without changing its signature. The g3 body changes
+Get to two Int32 parameters and adds the second argument. Compile/import each
+complete input generation independently. Public C03 contains three modules,
+eight method definitions and four fields; g1 has 101 expressions and g2/g3 107.
+
+For each of ordinary/compact and g1/g2, the actual generated route and original
+.NET DLLs agree on the complete record:
+
+| Observation | g1 | g2 |
+| --- | --- | --- |
+| Runs before and immediately after lazy module installation | 0, 0 | 0, 0 |
+| Two concurrent requests for Get(10) | 14, 14 | 24, 24 |
+| Inputs Int32.MinValue, -1, 0, 5, Int32.MaxValue | -2147483644, 3, 4, 9, -2147483645 | -2147483634, 13, 14, 19, -2147483635 |
+| Two Tick calls | 101, 102 | 101, 102 |
+| Final Runs and Failures | 1, 1 | 1, 1 |
+
+Both BadRead calls throw `System.TypeInitializationException`, with message
+`The type initializer for 'Research.Lazy.BadState' threw an exception.` and inner
+`System.DivideByZeroException`, message `Attempted to divide by zero.` The second
+outer exception is the same object. The shared runtime's corrected initializer
+owner resolution and cached exception wrapper are exercised; ESM installation
+itself does not eagerly run the managed initializer.
+
+The four routes have zero complete-record differences. Concurrent loads return
+the same namespace and install the lazy module once. This is same-isolate
+asynchronous scheduling, not parallel execution of managed methods on threads.
+
+## 4. Actual reciprocal metadata and initializer cycle
+
+Bootstrap a temporary CycleB declaration, compile CycleA against it, then compile
+the final CycleB against CycleA. Only the final two DLLs participate in import and
+execution. A's initializer calls B.Bump and sets A.Value=17. B's initializer calls
+A.Bump and sets B.Value=23. Each Bump increments its own counter. Both Read roots
+sum the two counters and two values.
+
+The final metadata graph is genuinely A→B→A. Its public C03 has two modules,
+six methods, four fields and 86 expressions. The loader imports every required
+namespace and registers the complete group before any managed call. Immediately
+after registration the initializer-state table is empty. Ordinary/compact crossed
+with first-call A/B gives four independent runtime instances. Original .NET and
+all four generated routes return 42 for the first read, ReadA and ReadB; their
+four stored fields are 1, 1, 17, 23. Recursive initialization observes the legal
+partially initialized state without turning ESM evaluation into a managed cctor.
+
+## 5. Manifest production derives facts from verified inputs
+
+The research writer uses the real public `ArtifactManifest` and `OutputArtifact`
+records. Its private generation envelope version 2 adds admission receipts without
+changing those public records or their wire version. For each module it:
+
+1. Checks the canonical-byte hash and the exact contract and current verifier DLL
+   hashes in the independent proof. A successful proof from an older verifier is
+   insufficient.
+2. Finds the one actual BoundModule by complete ModuleIdentity. Independently
+   hashes that module's minified wire JSON, read with `JsonElement.GetRawText`.
+   The producer revision and emitted registration must carry that same hash.
+3. Reads the actual PE assembly/module identity, MVID and content hash. Logical
+   identity remains separate from revision and semantic content.
+4. Derives required modules from actual C03 dependency-provider identities,
+   excluding self and deduplicating complete identities. Both the emitter's
+   registration descriptor and the caller's claimed dependencies must agree.
+5. Checks the exact ordinary or compact output hash against the emitter receipt.
+   A correctly rehashed file attached to the wrong truthful PE identity is refused.
+6. Reconstructs the emission-recipe fingerprint from a fixed-order eight-string
+   JSON array: recipe version, consumer source hash, runtime-template hash,
+   contract DLL hash, verifier DLL hash, Babel parser version, Babel generator
+   version and output variant. Every source/provider identity is checked against
+   the actual current file. Runtime has its own recipe variant and receipt.
+7. Computes a bounded public ABI from the fixtures' actual public types, methods,
+   return/parameter/ref shape, generic arity, staticness and fields. This fixture
+   algorithm is not a claim to hash every attribute/default/export/layout input
+   required by the complete public ABI contract.
+
+Each generated module exports a registration descriptor with schema, complete
+ModuleIdentity, PE hash, per-module semantic hash, required modules, recipe
+fingerprint and ordinary/compact variant. Its static `install(runtime)` registers
+that descriptor and emitted bodies. The runtime module exports its recipe
+fingerprint. No module embeds the whole bundle hash: a private lazy-body edit
+must not rewrite otherwise unchanged App/Core modules.
+
+The independent C# writer and Node loader agree on canonical manifest/envelope
+hashes. Text is UInt32 little-endian UTF-16-unit length followed by UInt16 units;
+counts and artifact lengths have explicit UInt32/UInt64 widths. Arrays use
+specified ordinal sorting and complete module-key framing. Domain/version,
+profile, ABI, outputs, dependency identities, public ABI and registration receipts
+are included; a manifest does not include its own hash. This is integrity and
+pipeline binding within the trusted compiler/publication boundary, not a digital
+signature or proof that arbitrary adversarial JavaScript implements an IR.
+
+## 6. Loader algorithm and atomic registration
+
+Admission copies and recursively freezes the generation envelope. It checks
+schema, ABI, exact resolved Linux/x64/Node policy, module scopes, complete module
+and dependency uniqueness, output paths/kinds/lengths/hashes, registration-owner
+and dependency consistency, eager roots, individual manifest hashes and the final
+envelope hash. A logical profile named Node is insufficient when its resolved
+policy fingerprint differs.
+
+Every allowed output is a simple relative `.mjs` filename. Resolve its real path,
+reject missing paths or symlink aliases, read its bytes, and verify length/hash
+before native import. A process-wide URL-to-content registry binds each physical
+file URL immutably, including failed evaluation attempts. Changed bytes require
+a new generation URL. Parent query strings are not used to version a dependency
+graph. After import, compare the namespace's descriptor or runtime recipe against
+the admitted receipt: this also checks stale namespaces that Node cached through
+an earlier import outside this loader.
+
+Collect the transitive module dependency group with a visited set, then import
+all namespaces before installation. Import waits never depend on another member's
+registration, so a valid cycle does not deadlock. Serialize the synchronous
+registration phase for concurrent loads:
+
+1. `beginRegistration()` returns an opaque transaction token.
+2. Each install must actually register its expected complete descriptor exactly
+   once through the controlled registration facade; a matching exported descriptor
+   with an empty install is insufficient. It stages methods, fields and types.
+   Managed calls and field access are forbidden during staging.
+3. `commitRegistration(token)` validates duplicate/owner requirements and the
+   complete dependency set against existing plus staged modules, then atomically
+   replaces the registration maps.
+4. Only after commit does the loader mark the complete group installed. A thrown
+   install, invalid transaction or unsupported asynchronous install discards the
+   staging state and permanently invalidates the whole runtime generation.
+   Previously exposed runtime handles reject managed operations as well. A failed
+   generation cannot be retried as if its earlier partial installation succeeded.
+
+The loader does not transplant live state into another runtime. A request captures
+its generation before awaiting import. A later published generation uses another
+runtime and another immutable path. Incompatible ABI requests fail before loading
+the changed module.
+
+## 7. Generation and negative controls
+
+Four generated controls execute:
+
+- Hold g1's lazy import at a barrier, start g2 and obtain 24, then release g1 and
+  obtain 14. Their counters independently produce 101/102 and 101.
+- Mutate the original caller-owned manifest object after loader construction;
+  the frozen snapshot still returns 14.
+- Change only the private lazy body: App/Core emitted bytes and all public ABI
+  hashes remain unchanged; Lazy bytes change.
+- Compile the real two-parameter g3 signature. Its public ABI changes. An old ABI
+  expectation is rejected before lazy import; the admitted new consumer returns
+  34 for Get(10,20).
+
+Twenty-two authored refusal controls cover envelope/module schema, runtime/module
+ABI, generation and scope, profile, missing output, query alias, kind, length,
+hash format, duplicate path/module, stale manifest/envelope, missing/duplicate
+exact dependency, missing eager root, corrupted file, missing file and symlink.
+All pass on the current generated fixtures. These controls are bounded checks;
+independent review then deliberately tested mechanisms they did not exercise.
+
+## 8. Independent review counterexamples and repairs
+
+The first independent review reproduced all eight generated/native route records
+without differences, then found five real admission defects in the earlier
+writer/loader. Their original inputs and observations remain retained locally:
+
+| Counterexample | Original observation | Required repair |
+| --- | --- | --- |
+| X01 remove actual App→Core dependency in writer input | Writer seals it; loader marks App installed, then Start fails on an unloaded field | Derive and compare dependencies against actual verified C03 |
+| X02 swap actual App and Lazy JS files under truthful PE identities | Writer recomputes hashes and accepts; Start fails on an unloaded method | Bind actual output bytes to the emitter receipt and module registration owner |
+| X03 overwrite g1's physical directory with correctly sealed g2 | A new runtime returns stale g1 value 14, despite g2 byte hashes and expected 24 | Immutable URL/content binding plus cached-namespace semantic/recipe checks |
+| X04 replace resolved policy with zero hash and reseal | Loader admits and executes | Compare actual resolved policy and current host compatibility |
+| X05 register Lazy, then throw from install | Get(10) remains callable with value 14; retry fails on duplicate registrations | Stage a dependency group atomically; poison the entire generation after failure |
+
+These are mechanism defects, not passing tests with altered expectations. The
+revised writer/loader and shared registration runtime implement the repairs in
+sections 5–6. Root execution repeated the eight affected generated routes, four
+generation controls and twenty-two original refusals. The independent reviewer
+also executes all eight native/generated routes without differences and rejects
+external-preimport stale module/runtime namespaces, stale consumer/runtime/proof
+receipts and recipe-field inconsistencies.
+
+The reviewer then found X13: an install body omitted registration while exporting
+a truthful descriptor. The first revised loader still marked it installed. The
+final facade requires exactly one matching actual registration per install; X13
+now fails the generation, leaves the installed set empty and rejects Get through
+the already exposed runtime. Final review executes seventeen named assertions
+covering the original fixes and new controls, with source/binary hashes unchanged
+before and after. Its result SHA-256 is
+`f432ad99ffc9d070bfcdc96609064460ca3e675e780cff5d2cff904b50cd6d16`; final loader source
+is `61305cc92fe2d60b3b90742582f7df022ad93bfe257eb51cabcd14e08f2bfea2`.
+The writer already rejects post-emitter changed code. X05/X13 deliberately reseal
+a fault-injected package outside that writer to exercise installation failure;
+they do not create a claim to sandbox malicious arbitrary JavaScript.
+
+## 9. Evidence identities and reconstruction
+
+The current common contract SHA-256 is
+`4ce13a70956f425e6f1a837f7a27c11c2354d647bd594f95b1a663b956ba10c3`.
+Verifier is `c6c94f3e1ffd05a3c670c9175d67bc9b14704a32da3b1e98af669987dc46fdaa`;
+static consumer is `fb1c93524f4024ea96990042348a01319dca5a9550b9b1fb5cc5e41d42aeb551`.
+The runtime-template hash is
+`6d78673454f393b26e175883464a14d422fa880c7b448b97303cabbf5374619d`.
+Runtime recipe is `acffb5bbc1253c6639a4c92484cb6221482664d9f3a1a8140424883166d2ff49`.
+
+| Current artifact | SHA-256 |
+| --- | --- |
+| g1 canonical transport | `de45f17e1699b965ac57604dedb787788feb45dbdd6bc6a0f3ebc9d92f7756ec` |
+| g2 canonical transport | `6a81a6a2cf41ab59590a02cefc7f9b1c424498b3952bdabad49a715935be646e` |
+| g3 canonical transport | `e91203d831fdeb86a996111834c985f61d8539f19c40ba54d0b73767683185e1` |
+| Cycle canonical transport | `13b7e383e458fb3ec081b3502a137b603c510756ebbf9a7eb9a47eae32c3ced9` |
+| Independent manifest writer DLL | `820c88ee75d51c57318cbf367b9bd86c00488dc0ab2fd23706df5855537ad7e5` |
+| Original-DLL native oracle | `e234e1f8220c4915331a573a35fc54bec31ea9968abea253f2d7022c00dbe2df` |
+| Generated complete-record observations | `48e5a4f67b11e1e70d2aa5e05eedc1a6e6069e3d37249c36f5aa8dcd865a2ada` |
+| Generation and 22-refusal observations | `50e73fbf4b1eb5b6972905dde2478db7014fd071e7e46b0e52cf8bd32a62ce1e` |
+| Cycle observations | `aa0f3a5e61365431e270706d898de6273b58f50fb2ddd119eb706e041a2afa3f` |
+| Native host controls | `99d792beabc7ae4ca29a992691dd7d1986af2e9b00bcbc85163aa3924ba2f1af` |
+
+Hashes identify retained experimental evidence, not permanent downloads. Rebuild
+from the explicit fixture algorithms, actual Emit options and shared C03 route;
+re-run the independent verifier before emission, then produce both artifact
+variants and manifest envelopes. Execute original DLLs in separate load contexts
+and compare entire records, including exception identity. Reconstruct every
+refusal from its stated mutation. Preserve dependency/body/signature differences
+and inspect actual emitted-file hashes. No expected return values are inserted
+into generated code. Only these formal algorithms, test definitions and
+conclusions belong in the repositories; temporary implementations and reports do
+not.
+
+## 10. Remaining boundary and environment evidence
+
+A fresh browser replay was attempted separately. `/usr/bin/chromium` is only a
+launcher in this environment; `/usr/lib/chromium/chromium` is absent and the real
+launch fails. No usable browser executable was found in the shared tool/cache
+locations inspected. The installed Playwright 1.62.0 selects pinned Linux Chrome
+Headless Shell 151.0.7922.34 (revision 1234). Its ordinary installation download
+returns HTTP 403 `Site Unavailable`; all downloader retries fail. There is no new
+browser or worker success result in this publication. Earlier explicitly
+published Chromium evidence remains valid at its original versions.
+
+The delivery adapter is not a replacement for browser, worker or SSR host policy.
+Complete C03 object/reference/async semantics, actual browser delivery and
+source-map/debugger composition of these new independently loaded modules remain
+separate acceptance work. State-preserving hot replacement is not inferred from
+new-runtime generation isolation. The earlier TG-R3-08–10 process/packaging/debug
+results are inherited, not relabeled as re-executed under this core.
+
+## 11. Actual Node worker isolation
+
+Eight real `node:worker_threads` workers execute four combinations against the
+same sealed generated modules: ordinary/compact crossed with same-artifact and
+captured-generation scenarios. Each worker imports the loader, verifies its own
+manifest, creates its own runtime and invokes the actual generated C03 entry keys.
+Its entry script transports only bounded operation names and integer arguments;
+it does not contain replacement implementations of Get or Tick.
+
+For two workers using g1's identical physical module paths, Runs is zero before
+and after lazy installation, Get(10) returns 14 in each, and their first/second
+Ticks are independently 101/102. Explicitly invalidate one worker's runtime:
+its next call rejects while the other still returns 14 and Tick advances to 103.
+For each format, hold an old worker before its g1 lazy import, run g2 in a new
+worker and obtain 24, then release the old worker and obtain 14. Both first Ticks
+are 101. Real worker thread IDs are distinct; these are not same-loop Promise
+substitutes for workers.
+
+The result record is SHA-256
+`f9b5c0445fa990f5ba22892a891a21fed5cd8b21ae385ea81db979713234f636` and retains every
+package/output/runtime hash. An independent reviewer reran all four routes, observed eight distinct worker
+thread IDs and checked every actual module byte hash against its manifest.
+This demonstrates isolated managed runtimes in Node
+workers, not a shared managed heap, CLR threaded-memory/locking semantics,
+Browser Workers or automatic CancellationToken propagation. Worker termination
+is harness cleanup, not evidence of managed cooperative cancellation.

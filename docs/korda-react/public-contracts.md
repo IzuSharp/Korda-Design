@@ -1,14 +1,15 @@
 # Compiled public contracts and implementation boundaries
 
-Direction: **Korda-React-01**, round-three declaration candidate **0.3.0**, Linux only.
+Direction: **Korda-React-01**, round-three declaration candidate **0.4.0**, Linux only.
 This document makes the previously incomplete cross-module declarations concrete.
 It does not accept the experimental compiler as a complete implementation of them.
 These complete candidate declarations supersede the first-round proposed 0.1.0
 snippets. Domain algorithms and the final Plan consume this single assembly layout.
-The round-three change is the evidence-driven C10 service activation extension
-in section 7. Its wire schema is 0.3; the independent C03, runtime, binding, build
-and package protocol versions do not change merely because this declaration
-assembly changes. Historical compilation observations below retain their versions.
+The service activation extension in section 7 introduced C10 wire 0.3. The
+clean-environment continuation adds the evidence-driven C07 generic-alias binder
+in section 8 and C07 wire 0.3. C03 wire remains 0.2; runtime, build and package
+protocol versions retain their independent values. Historical compilation and
+execution observations below retain their original declaration and wire versions.
 
 ## 1. Complete declaration units
 
@@ -123,6 +124,12 @@ fixture reconstruction. JS-INTEGRATION owns solution and dependency registration
 15. Schema validators reject unknown variants, invalid discriminants, missing
    references, inconsistent field combinations and unsupported versions before
    printing or publication. C# record construction alone is not semantic validation.
+16. A declared generic alias and its target type have separate identities.
+   GenericAliasType preserves the declaration owner, lexical scope, ordered
+   parameters and target even when the Checker interns its body with a nongeneric
+   primitive. An unused parameter, default or constraint is not erased from the
+   callable projection contract. Inferred and mapped binders retain their own
+   lexical visibility; a valid reference is not necessarily visible everywhere.
 
 The authoritative algorithms and diagnostics remain in JS-C02–JS-C15. These
 declarations fix their data boundaries; a type count is not a feature pass count.
@@ -310,3 +317,34 @@ valid only when there are no unresolved service references. Several callbacks
 selected by one resolver retain one aggregate activation object; they do not
 independently rerun its factory. These checks verify a bounded wire protocol,
 not execution of all service factories or complete semantic validation.
+
+## 8. Clean-environment generic-alias amendment
+
+The actual TypeScript 6.0.3 Checker gives `type Plain = number` and
+`type Phantom<T, U = number> = number` the same body type object, with no body
+alias metadata retaining Phantom's two parameters. Traversing only that object
+cannot recover the declaration's arity or default. GenericAliasType therefore
+adds an explicit declaration-owned binder to the existing closed BindingType
+union. Its complete declaration is in
+[BindingContracts.cs](public-contracts-ecosystem.md#bindingbindingcontractscs).
+The extraction, scope/identity rules, independent-consumer failures and strong
+closed projection are specified in
+[the implementation](interop-implementation.md) and
+[the new validation record](npm-round4-validation.md).
+
+The amended sixteen units compile as one provider-free assembly with **807 public
+types**, zero warnings and zero errors under the same SDK 11.0.100 / C# 15 baseline.
+The actual assembly SHA-256 is
+`4ce13a70956f425e6f1a837f7a27c11c2354d647bd594f95b1a663b956ba10c3`.
+The final C07 consumer references this assembly directly; the earlier local
+candidate subtype was removed from its compilation. The affected new public-C03
+producer/verifier/static consumer and module-loading experiments also rebuild
+against this assembly. This is new bounded integration evidence, not a replay of
+the historical 116-check service corpus or all earlier compiler experiments.
+
+C07 wire 0.3 is required for GenericAliasType. A legacy 0.2 reader rejects 0.3
+before consuming graph nodes; disguising the new node as a 0.2 graph also fails
+the closed variant check. Preserve an explicit legacy reader where old closed
+artifacts are supported. Regenerate the graph and its canonical fingerprints for
+0.3; do not guess unused binders from the target, printed type text or a provider
+object ID. C03 wire 0.2 and C10 wire 0.3 are not renumbered by this amendment.

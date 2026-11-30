@@ -1,6 +1,6 @@
 # Implementation rules for native types and generated bindings
 
-Revision 0.2, including round-three research. Connected execution is in progress.
+Revision 0.3, including the open-alias binder increment. Connected execution is in progress.
 This article deepens JS-C06/C07/C08/C09; it does not accept product implementation.
 The current host scope is Linux. BrowserMain, DedicatedWorker, ServiceWorker and
 Node remain separate capability profiles within that host scope.
@@ -122,6 +122,84 @@ especially `src/compiler/checker.ts` (`getTypeOfAccessors`,
 and the public type contracts in `src/compiler/types.ts`. This is Apache-2.0 code.
 Keep source/function/license and adapted-test lineage for any targeted port;
 calling the public Checker does not require porting its whole type system.
+
+## Open alias binders and lexical admission
+
+C07 wire 0.3 introduces the canonical `GenericAliasType` declaration record.
+Enumerate actual TypeAliasDeclaration parameters before examining the checked
+body. Install the alias and its parameter records before walking constraints,
+defaults or recursive references. The observed `Phantom<T, U = number> = number`
+has the same checked target as a nongeneric number alias and no body alias
+metadata. A graph that begins only at that checked target loses declaration
+arity and defaults. The new record retains them without changing the target's
+number representation or creating a native object.
+
+The finite open-binder profile uses the following reproducible rules. They extend
+the earlier closed profile without reclassifying its observations:
+
+1. Keep alias symbol identity from the normalized package/module/declaration key.
+   Derive its scope from the profile name, canonical key and the `alias` owner
+   path. Anonymous infer, mapped and signature owners use labelled semantic paths
+   from that named root, not source offsets, parameter names or Checker object
+   IDs. Different owners cannot claim one scope. Parameter positions are ordered,
+   contiguous and unique; every parameter has exactly one declaration binder.
+2. Preserve declared constraint/default edges. A default can reference enclosing
+   scopes and earlier parameters, not itself or a later parameter. Retain legal
+   nominal recursive constraints; reject direct circular parameter constraints.
+   The actual Checker still owns language typing. Independent transport validation
+   checks represented ownership and relations, not all TypeScript assignability.
+3. A conditional's inferred parameters are bound for its extends representation
+   and true branch. Its false branch retains only the enclosing environment.
+   Resolve shadowed names through the actual Checker symbols. Preserve repeated
+   inference of one parameter as one binder. A mapped key binds its name/value
+   expressions; its constraint is evaluated in the enclosing environment. A
+   generic call signature binds its parameter and result types independently.
+4. A named instantiation identifies its declaration and argument list. Verify
+   required/defaulted arity before requesting specialization. Named recursion
+   remains finite; do not expand a recursive alias until a budgeted semantic
+   request requires it. Direct transport cycles that bypass declaration references
+   are outside this finite profile and receive an explicit diagnostic.
+5. For this profile's type/signature IDs, use schema-declared graph edges and the
+   rooted partition/refinement encoding established by the closed experiment.
+   Include alias definition identity, scopes, parameter positions, constraints,
+   defaults and symbolic operands. Exclude origins, allocation IDs and the display
+   name of a generic parameter from semantic identity. Preserve names in content
+   and public API shape: alpha-renaming can keep type IDs while changing the
+   generated declaration spelling and content hash.
+6. Verify IDs independently after typed record admission. Keep complete-options,
+   public-shape and full-content hashes distinct. A leading comment and physical
+   checkout relocation do not change semantic identity; arity, default and
+   constraint changes do. Check capability/schema before records, and reject a
+   new kind even if an incompatible sender supplies an old schema label.
+
+Admission checks every schema reference in every table entry, including records
+not reached from exports. Signature.ThisType is a separate reference and binder
+use; the receiver is not an ordinary positional parameter. Reject unknown enum
+values instead of accepting an integer outside the declared enum. Re-entering the
+same binder through a property's read/write paths is idempotent; a different owner
+claiming the same parameter remains an error. Final graph diagnostics use the
+binding range KJSB1160–1184, not the persistent-collections KJSB24xx range used by
+the preliminary local probe.
+
+The canonical JSON identity profile orders keys by ordinal UTF-16 units and
+escapes each unit at or above U+007F with four lowercase hexadecimal digits.
+Both producer and independent consumer implement that rule, including surrogate
+pairs; native observable literals/keys retain NativeUtf16Text. Native JSON encoder
+defaults are not an identity contract. Greek/non-BMP declaration names and distinct
+lone-surrogate/replacement literals are actual source controls.
+
+For a closed mapped shape, read effective readonly modifiers from the public
+Checker's expanded TypeNode members. Original property declarations can be absent
+or retain a modifier removed by mapping; neither is the effective closed result.
+The final bounded projection experiment serializes a new closed public graph and
+admits it independently before exporting C# projection facts. Its readonly optional
+constructors cover a finite literal subset and retain read/write/presence metadata;
+they do not establish a general creation domain from a readonly read type.
+
+The bounded new source, protocol and specialization evidence is maintained in
+[npm-round4-validation.md](npm-round4-validation.md). Closed third-round records,
+complete generic assignability, merged declarations and every symbolic C07 kind
+retain their separate evidence boundaries.
 
 ## Projection invariants
 

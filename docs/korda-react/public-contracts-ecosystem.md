@@ -1,6 +1,8 @@
 # Interop, wire and evidence declarations
 
-Direction: Korda-React-01. Round-three declaration candidate, 0.3.0. C10 wire schema is 0.3; other protocol schemas retain their independent versions.
+Direction: Korda-React-01. Declaration candidate 0.4.0. C07 and C10 wire schemas
+are independently 0.3; C03 remains 0.2. Earlier declaration and wire evidence
+retains its recorded version.
 
 Read [the compilation and ownership contract](public-contracts.md) first. The
 following complete declaration units were compiled together on Linux with C# 15
@@ -101,6 +103,11 @@ public sealed record TupleType(BindingTypeId Id, ImmutableArray<BindingOrigin> O
 public sealed record GenericParameterType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
     BindingScopeId Scope, int Position, string Name, BindingTypeId? Constraint,
     BindingTypeId? Default) : BindingType(Id, Origins);
+// A declaration binder survives even when the Checker erases every parameter
+// from its target. This record introduces no JavaScript runtime wrapper.
+public sealed record GenericAliasType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
+    BindingSymbolId Definition, BindingScopeId Scope,
+    ImmutableArray<BindingTypeId> TypeParameters, BindingTypeId Target) : BindingType(Id, Origins);
 public sealed record NamedInstantiationType(BindingTypeId Id, ImmutableArray<BindingOrigin> Origins,
     BindingSymbolId Definition, ImmutableArray<BindingTypeId> Arguments,
     BindingTypeId? ExpandedType) : BindingType(Id, Origins);

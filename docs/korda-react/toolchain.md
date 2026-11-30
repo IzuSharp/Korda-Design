@@ -524,3 +524,26 @@ executed closure outside the product algorithm. The observations narrow a
 closure-liveness/baseline-debug interaction; the exact engine defect has not been
 proved or repaired. No public compiler contract or managed language semantics
 change follows from this host recovery profile.
+
+## 10. Immutable independent-module delivery
+
+[Round-four toolchain validation](toolchain-validation-round4.md) supplies actual
+separate public-C03 ESM, lazy initialization, reciprocal metadata/cctor cycles and
+captured-generation evidence on Linux Node. Use immutable generation directories
+for all relative imports. A logical generation ID or root query alone cannot
+prevent a host from reusing stale cached namespaces.
+
+Build publication must bind emitter receipts to actual verified module/PE content
+and required dependency identities. Runtime admission separately checks resolved
+host policy, actual output bytes and namespace registration/recipe descriptors.
+Atomically register the complete imported dependency group; an installation error
+invalidates that runtime generation and all its callable handles. The previous
+complete generation can continue serving requests which captured it, while the
+new generation receives independent state. An incompatible public/runtime ABI
+requires an explicit reload boundary.
+
+This private research envelope does not create another public build or artifact
+contract. JS-C04 manifests, JS-C12 build results and C05 runtime ownership remain
+authoritative. The compact output is a formatting variant. A missing browser
+binary and rejected pinned browser download block fresh browser replay in the
+clean environment; Node results are not promoted into browser/Worker acceptance.

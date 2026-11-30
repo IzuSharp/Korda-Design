@@ -6,7 +6,7 @@ C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
 Status: round-three research active; complete research acceptance remains open.
-The complete compiled declarations are candidate 0.3.0 in
+The complete compiled declarations are candidate 0.4.0 in
 [public-contracts.md](public-contracts.md), with implementation owners and acceptance
 gates in the matching Plan. The first-round review is retained as historical evidence.
 The product is not implemented or accepted by these documents, and product execution
@@ -24,6 +24,16 @@ are never counted as separate implemented features. Source compilation, algorith
 ports, manual models and unverified rows keep distinct evidence states.
 
 ## Round-three active increments
+
+The clean-environment continuation inherits the ninth checkpoint without
+replaying its closed suites. It adds [automatic reference-to-implementation and
+IL dependency closure](bcl-closure-round4.md), a [new public-C03 static
+cross-module route](il-closure-validation-round4.md), [open C07 alias binders and
+strong projection](npm-round4-validation.md), and [independent ESM generation
+loading](toolchain-validation-round4.md). Each record separates discovery,
+generated execution, inherited evidence and unresolved branches. The amended
+Contracts assembly has 807 public types; C07/C10 wire 0.3 and C03 wire 0.2 remain
+independent. Complete research acceptance remains open.
 
 | Area | New actual evidence and decisions |
 | --- | --- |

@@ -558,3 +558,30 @@ consumer without IL transport. Unsupported families, including general
 array-initializer/rank lowering, complete ref-like lifetimes and other constraint
 combinations, remain diagnosed or explicit acceptance work. This does not
 establish all-node lowering, canonical DCE or cross-module C03 linking.
+
+## 16. Independent chunk admission and registration
+
+[Round-four ESM evidence](toolchain-validation-round4.md) exercises the actual
+public C03 across separately emitted modules and preserves five independently
+found admission defects. Content hashes alone do not establish a file's semantic
+owner, dependency closure or a host's cached namespace identity. Manifest
+production joins actual PE revision, independently verified per-module semantics,
+required-module identities and emitter-recipe/output receipts. The loader checks
+the resolved policy and namespace registration descriptor after import, as well
+as reading the bytes before import.
+
+Publish each generation under immutable URLs for its complete relative graph.
+Bind a physical URL to one content hash; do not assume a query on a root versions
+its siblings. Include compiler, verifier, contract, runtime-template and printer
+identities in the emission recipe without embedding a whole-bundle hash into each
+module. A private Lazy change must leave unrelated App/Core bytes unchanged.
+
+Import the dependency group before registering its bodies. Registration is a
+synchronous transaction with no managed calls or field reads until commit. Validate
+closure before exposing any staged maps. A failed install invalidates the entire
+generation, including existing runtime handles, and cannot leave callable methods
+or a retry path through duplicate registrations. Managed static initialization is
+still the C05 state machine, independent of ESM evaluation. The recorded A/B cycle,
+lazy cctor, cached initializer failure and captured-generation cases establish
+this bounded route; they do not establish arbitrary-module ABI or hot-state
+migration support.
