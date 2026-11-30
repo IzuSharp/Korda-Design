@@ -2289,3 +2289,120 @@ only at this publication. Wider reference lifetimes, CFG/EH, generic ABI,
 typed foreign callback execution, generated Full Stack transport and the complete
 remaining capability register continue. Document publication and CI do not close
 those gates or grant product implementation authority.
+
+## Eighth clean-environment increment: exact generic member declaration owners
+
+The previously prepared three-assembly fixture was actually executed through the
+shared producer, public C03, separate verifier and both static JavaScript formats.
+[The complete generic-owner record](runtime-generic-owners-round4.md) preserves
+its source, ordered inputs, physical identities and repair. The seventh
+publication's earlier preparation-only statement remains historical.
+
+### Two observed import failures and one shared repair
+
+Three roots each use `[-1,0,MAX]`. BaseMember calls the inherited method and
+returns `w(11+n)`; OwnMember calls the derived method and returns `w(22+n)`;
+OwnField writes/reads the own field and checks that the base field remains zero,
+returning 3. `w` is unchecked signed Int32 reduction. The two nonzero field
+inputs distinguish physical fields that the zero input alone could not separate.
+
+The first run submits three separate unchanged requests with their own inputs.
+BaseMember passes all three native and ordinary/compact records. Each JS format
+actually calls five bodies three times: root, derived/base/Object constructors
+and BaseRead. OwnMember and OwnField each stop at producer import with
+`InvalidOperationException: Sequence contains more than one matching element`.
+The stacks identify `Importer.Open` and `Mod.FieldRef`. Each failed request has
+one import command, no canonical and no subsequent verifier, emitter, native or
+JS execution. These are actual internal lookup failures on legal fixed PEs,
+not explicit profile refusals, CLR target errors or public-C03 rejection evidence.
+
+The separate reflection inventory shows why: OwnRead and inherited BaseRead
+both use `06000001`; OwnValue and inherited BaseValue both use `04000001`.
+Their declaring modules, types and MVIDs differ, while ReflectedType can be the
+same derived type. This inventory enumerates open generic definitions; the
+executed fixture constructs Int32 instances. The inventory itself is not a
+compiler execution, and its prior preparation-only status is preserved.
+
+`DeclaredDefinition<TMember>` now takes the actual DeclaringType's generic
+definition, enumerates declared-only members and requires exact declaration type,
+Module and MetadataToken within the requested member kind. Open-method recovery
+still normalizes a method-generic definition first. FieldRef and FieldKey share
+the helper; closed field arguments still come from the original declaring owner.
+FieldKey's correction is not counted as a third independently observed failure.
+Physical tokens do not enter public semantic identity.
+
+Only Producer source and executable change in the twenty-asset core/provider
+freeze. Contracts, verifier, consumer, Runtime, recipe version/fingerprints,
+wire schema and logical key formats are unchanged. The generic-owner candidate-1
+seal is `12328a5c4b87abfea12fb9949f4af8f5de25a8c154601c9a5b9793738c1a1563`.
+
+### Independent repaired execution and precise attribution
+
+The owner and then the coordinator independently execute the original nine
+inputs through fresh import/verification/emission, same-PE .NET and both JS
+formats. All values match the manual expectations. The twenty core/provider and
+twenty-three fixture pins match before and after the independent replay. Each
+publication has four modules and respectively five, five and four executable
+methods; these publication-local counts are not unique BCL-member credit.
+
+Public-C03 inspection joins BaseRead and OwnRead to their correct module and
+MethodDef `06000001`, and checks the derived/base field definitions and their
+closed Int32 references. Physical FieldDef tokens come from separate metadata;
+field Origin.Binary is null. Owner and independent canonical/proof/manifest
+artifacts agree. BaseMember's three artifacts also remain identical to its
+successful before publication.
+
+The owner separately repeats ten existing generic/collision source records.
+Those PEs are freshly emitted, with new physical revisions, and each is compared
+across native and both generated formats. Canonical differences are confined to
+Origins and revision identities; Modules excluding Origins and Entries remain
+equal. This is not fixed-old-PE byte reproduction, and no unsupported cause for
+the changed PE digests is asserted. The nine new inputs have no method-generic
+method and do not inherit broader coverage from these separate ten records.
+
+The coordinator also executes 244 existing interface, 179 class, 130
+value/default/closure, fifty generic BCL-array/cache and eight Tuple records:
+**611 records per lane**, all passing against their original fixed PEs. The value
+driver also runs its existing twenty-two semantic controls and missing-provider
+checks. These do not replace the still-unexecuted twenty-one independent object
+controls, and no new negative definitions are added.
+
+An independent read-only comparison checks eighteen affected publications:
+canonical C03, proof, manifest, Runtime and both formats of every generated module.
+All **152 artifact pairs are byte-identical** to their preceding interface
+candidate-2 counterparts. This is an artifact count, not 152 unique capabilities.
+Unchanged assets and identical affected publications do not turn older standalone
+scalar-BCL, numeric, Worker or toolchain campaigns into new executions.
+
+| Observation or review | Recorded SHA-256 |
+| --- | --- |
+| Original fixture preparation seal | `6c129b8088dd134d0b5f542efd990de4f3cc6e86902fa6ac1fce3a8d9c1ec83f` |
+| First actual import/native/generated attempt | `a3f10cb71ef7f54ce1ba0d50577b373d3892006374afbfa956392c491e374451` |
+| Independent read-only before classification | `317d5bc93c3ff2a1e90b01a1b0852e29e95526bebde9541814839beb114d28f8` |
+| Owner fixed-PE nine / existing source ten | `5ed07db4e31d1277baa365e0a702d499fb0670cd1066a25915074660cd628fa4` / `0d0dd3250e3f6fb126c4c016a12a32bc231983f284b6cc7e01df6815852a87bb` |
+| Independent final nine / C03 owner join | `7534f3377422b377f13beda76ba27a972e2485536bbdb076f818864386b3434e` / `2dc3a439ff03172923397da17b596c4075b79f6f947867bc44c93faf3ea35232` |
+| Existing 611-record affected execution | `6b76c4445e4e0d5270cc86001be54e5527554c65a427ab94dab16ddd368c4bd3` |
+| Eighteen-publication artifact comparison | `5621cb01cb5def9444086146a42f4d5e2995c5b6f00ad4373b1f3ef072de1cd5` |
+
+### Later environment recovery and continued work
+
+After these executions, a transient-workspace reset removed the local research
+prototype, checkpoint copies and raw outputs. The formal record was reconstructed
+from the retained session observations and reviewed source definitions. The three
+C# source blocks still reproduce their previously recorded source hashes.
+The report hashes above identify the completed earlier executions; they are not
+claims that the old files survived or that restoration reran the compiler.
+
+The published seventh Design/Plan commits were recovered unchanged. The official
+SDK 11.0.100 archive was downloaded again and checked against its release SHA-512;
+CoreLib, System.Reflection.Metadata and libcoreclr matched the three prior pins.
+Recovering those dependencies does not recover the missing compiler prototype.
+Any regenerated implementation or fixture receives fresh identities and its own
+execution checks before current generated compatibility is claimed.
+
+This increment adds no BCL keys or rows; the historical union remains 529/524.
+All 75 tasks remain planned candidates with implementation unauthorized.
+Generic null-this has no new generated conclusion in this increment. Restore
+the shared static pipeline, then continue precise generic/null/constraint behavior,
+reference CFG/lifetimes, actual typed foreign calls and callbacks, generated Full
+Stack transport and the complete remaining register after publication and CI.

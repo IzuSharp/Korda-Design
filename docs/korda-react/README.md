@@ -140,6 +140,27 @@ managed-object admission preparations remain unexecuted. Exact generic member
 ownership, wider reference/CFG/ABI behavior, generated async/transport and the
 remaining capability register continue after this publication.
 
+The eighth reviewed increment executes the previously prepared
+[cross-module generic member-owner cases](runtime-generic-owners-round4.md).
+The inherited base-method route already passes, while the derived method and
+field routes expose actual producer exceptions: inherited members from different
+modules can reuse the same metadata token. Exact lookup now uses the member's
+declaring generic definition, declared-only candidates and its module/token pair.
+The public logical keys, Contracts, verifier, runtime and emitter recipe do not
+change. Independent fixed-PE execution passes all nine original inputs after
+repair, with correct declaring owners and closed Int32 arguments.
+
+The affected fixed-PE replay passes 611 existing interface, class, value, generic
+BCL-array/cache and Tuple records per lane. Eighteen existing publications retain
+all 152 compared canonical, proof, manifest, runtime and generated-module artifacts
+byte-for-byte. Ten separately replayed source inputs are freshly emitted PEs and
+retain their own physical revisions. No BCL member credit is added; the historical
+union remains 529 keys / 524 rows. A later transient-workspace reset removed the
+local prototype and raw outputs; this record preserves the completed observations.
+Reconstructing a compiler requires new identities and verification. Generic
+null-this, wider reference/CFG/ABI, actual typed foreign calls, generated
+async/transport and the remaining register continue after this publication.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
