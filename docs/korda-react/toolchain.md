@@ -469,3 +469,58 @@ an old archive filename and receiving a successful install is insufficient:
 TG-R3-09 exposed stale npm payload reuse and fixed its experiment with a distinct
 version plus installed-byte checks. Immutable package publication remains the
 product rule. Local packing and inspection do not authorize public publication.
+
+### 9.6 Versioned late-attach recovery
+
+TG-R3-10 separately establishes a recovery without navigation for the reported
+Linux Chromium 158.0.8127.0 revision and the accepted TG09 package artifact. Keep
+the ordinary debugger-before-navigation route and explicit reload/rebind fallback.
+A version-specific recovery profile does not turn an accepted breakpoint into a
+confirmed execution hit. Its source and implementation rationale are recorded in
+[toolchain-debug-sources.md](toolchain-debug-sources.md).
+
+1. Admit the artifact, map chain, source texts, runtime/debug ABI and current
+   script identity before binding. Match the tested host product, reported build
+   revision and engine version; an untested browser range is not automatically
+   accepted. Rebind after a new script or artifact generation.
+2. Resolve original-source ranges through every matching map source index and
+   the actual engine's executable locations. Record bound and observed states
+   separately. An unexecuted code path is not evidence of the warm-attach failure.
+   Do not automatically repeat an arbitrary application call to manufacture a hit;
+   use the developer's normal action or an explicitly owned diagnostic fixture.
+3. Offer the versioned recovery as an explicit debug-session action. Explain that
+   it performs garbage collection and may affect weak-reference/finalizer timing
+   and pause latency. The tested retained objects/closures survive; this is not a
+   promise that all application-observable GC behavior remains unchanged.
+4. Run the recovery only while that session is running, with its source
+   breakpoints already installed. Await one HeapProfiler.collectGarbage response.
+   The pinned inspector posts a non-nestable foreground task and acknowledges
+   completion after collection. Do not initiate this operation while holding the
+   application at a breakpoint, silently resume a user pause, or replace the
+   response with an arbitrary sleep. GC before attachment is a distinct operation
+   and does not establish this recovery order.
+5. Preserve the original breakpoint registrations and accepted script. On the next
+   intended application execution, require a real pause mapping to the requested
+   C# position and resolve actual typed argument/storage values. A successful
+   protocol response, an unchanged result or a pause elsewhere is insufficient.
+   Keep the state unconfirmed if no matching execution has occurred.
+6. Associate asynchronous responses with session, artifact and script generation.
+   Cancellation, detach, navigation or HMR invalidates the pending confirmation.
+   Discard stale observations and release only this session's temporary resources;
+   do not remove unrelated breakpoint registrations or claim to cancel a GC that
+   already ran. A failed or unavailable recovery retains the explicit diagnostic
+   and the existing reload/rebind option.
+
+The complete experiment first recovers one 0-to-14 source check and then observes
+four source/variant checks totaling 77 post-recovery pauses in the same context.
+The later three already pause before their respective GC. It is recovery followed
+by coverage of four locations, not four independent repairs. The retained runtime
+vectors use the original TG09 exception-message normalization.
+
+Temporary native-function breakpoints explain a useful diagnostic difference:
+the inspected V8 branch discards all baseline code rather than only the selected
+function's code. Keep that experiment, engine tier flags and retaining every
+executed closure outside the product algorithm. The observations narrow a
+closure-liveness/baseline-debug interaction; the exact engine defect has not been
+proved or repaired. No public compiler contract or managed language semantics
+change follows from this host recovery profile.

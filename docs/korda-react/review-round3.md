@@ -767,3 +767,47 @@ This acceptance is limited to the declared metadata, ordinary object/scalar,
 configuration, callback and single-value profiles. It does not admit arbitrary
 converter factories, every metadata member, streaming continuations, concurrent
 workers, general array-path traversal or native allocation/performance behavior.
+
+## Sixth checkpoint: independently reproduced debugger recovery
+
+TG-R3-10 addresses TG09's actual missed warm browser breakpoints while preserving
+the installed bundle, source map and managed compiler/runtime bytes. The independent
+reviewer executes the coordinator's six-strategy harness and complete four-check
+extension without changing their source. It separately decodes all 59,576 map lines,
+checks repeated source contents and joins the reported Chromium revision to its
+official DEPS-selected V8 commit and sixteen pinned source files.
+
+The review corrects two possible overstatements. The sequential before counts are
+0/12/26/25 and the after counts are 14/12/26/25: the 77 post-recovery pauses cover
+four source/variant checks, but only the first demonstrates a repair in that
+context. The twelve-input vectors retain TG09's omitted uncaught Run(-1) message;
+they do not establish full raw exception-message parity. Strongly held identities
+and a working DOM listener survive the operation, while weak reachability,
+finalizers and latency remain outside that observation.
+
+Independent timing and location/tier controls reject the tested waiting, extra
+calls, broad-location lookup and concurrent-baseline-only explanations. A new
+normal-flag extraction reproduces the missed pause using two unchanged generated
+Core expressions and a small diagnostic JS runtime. Keeping the executed run
+closures strongly retained prevents that extracted failure. Separate handwritten
+controls reproduce only with forced baseline tiering and a specified GC order;
+their default-flag counterparts already pause. Those experiments narrow the
+mechanism without claiming a minimal universal reproducer or a proven V8 defect.
+
+The reviewed algorithm is an explicit, versioned action for a running session:
+bind first, await the actual GC response, and confirm only a subsequent intended
+execution's real mapped pause. No silent application re-execution, navigation,
+permanent tier suppression or unlimited closure retention is part of the plan.
+The inspected inspector implementation supports the non-nestable foreground-task
+and completion ordering; a post-binding GC is not replaced by a delay.
+
+Independent review hash
+`e920053ebf8d054e34d258dacbf8f0aa0a973f8f8e75456b24e3ddac10487282`
+joins the exact inputs and observations in
+[toolchain-validation-round3.md §12](toolchain-validation-round3.md#12-tg-r3-10-versioned-late-attach-recovery-without-reload).
+The coordinator independently checks eighteen referenced artifact hashes and the
+source/algorithm/document boundaries, producing review
+`a2d3ec2977090cd846e135347380b0ba2fe23c85279f411cb5adad71066a980f`.
+No compiler contract, selected BCL member count, task status or product authority
+changes. Other host revisions, Node Inspector and ongoing asynchronous workloads
+retain their distinct research and implementation gates.

@@ -673,8 +673,9 @@ pauses map to the original Core C# line. The developer workflow therefore offers
 debugger-before-navigation and an explicit retained-breakpoint reload when late
 attachment has no confirmed hits. Reload resets application state and must be
 shown as a user-visible action. Disabling JIT is a diagnostic experiment, not the
-selected product workaround. Late attachment without reload remains a recorded
-host/debug limitation until separately repaired and retested.
+selected product workaround. Unassisted late attachment remains a recorded
+host/debug limitation. Section 12 separately admits a version-specific recovery
+without reload; it does not rewrite this original failed observation.
 
 The reviewer checked actual NuGet/cache bytes, symbols, installed npm payload,
 native TS7 execution, zero bundle imports, composed source texts and both debug
@@ -685,3 +686,176 @@ Independent generated binding-package consumption is separately executed in
 [N11](npm-round3-validation.md#13-r3-n11-independently-installed-binding-nuget-and-original-npm-runtime).
 Complete SDK/watch behavior,
 peer upgrades, arbitrary package graphs and all IDE policies keep separate gates.
+
+## 12. TG-R3-10: versioned late-attach recovery without reload
+
+This batch preserves TG-R3-09's installed bundle and composed map. Their hashes
+remain `9ec561342229e7b16d92903aade79c5ef4eceb16b1513d8196888b8865565a4d`
+and `10e97934deed8111dee520b2a19e7750a0199262c2ac85b365beb3a72f5b1097`.
+No compiler, runtime, original bundle or map bytes are changed. A successful
+runtime result and an accepted breakpoint still do not establish an observed
+source pause.
+
+The actual host reports Linux Chromium 158.0.8127.0, revision
+`df5c5abe6527926adf7ebf8540a8e6a0f9df7945`, and V8 15.8.62. Independently retrieved
+Chromium DEPS at that revision selects V8
+`50e276f4a8110c6458b7a8db41bd0ab91298741d`; its version header confirms 15.8.62.0.
+[toolchain-debug-sources.md](toolchain-debug-sources.md) records exact upstream
+files, the implementation branches inspected and the distinction between a
+mechanism hypothesis and a demonstrated engine root cause. This identifies the
+reported build's upstream inputs; it is not a reproducible-build attestation.
+
+### 12.1 Six strategies on the unchanged installed artifact
+
+For each strategy start a fresh ordinary Chromium process, load the package,
+execute the twelve requests in each variant, then enable CDP debugging. Resolve
+all 26 executable locations mapping to SharedRule.cs line 6, including both
+variant source indexes, and install location breakpoints. Calling ordinary
+Run(4) returns 57 with no source pauses. Preserve that observation before applying
+exactly one strategy and calling the same entry again.
+
+| Strategy | Operation after the initial missed source pause | Observed source pauses afterward |
+| --- | --- | --- |
+| Unchanged | No intervention | 0 |
+| Native function breakpoint | Obtain Math.max's remote function object, install a function-call breakpoint with condition false, then remove it without invoking Math.max | 14 |
+| Precise coverage | Enable Profiler and start precise coverage with callCount and detailed enabled | 0 |
+| Explicit GC | Await HeapProfiler.collectGarbage | 14 |
+| Debugger re-enable | Disable/enable Debugger and reinstall the same locations | 0 |
+| Ordinary entry breakpoint | Temporarily break on fixture.raw, invoke it, resume and remove that breakpoint | 0 |
+
+The independent reviewer copies and executes the original six-strategy harness
+without modifying its bytes; only its own report directory follows its new
+location. The result remains 57, the script identity and bytes remain unchanged,
+and a strongly held object keeps its identity and value 37. The temporary native
+breakpoint establishes a useful diagnostic control; it is not selected as the
+product recovery mechanism.
+
+To challenge timing, independently randomize eighteen fresh-process trials with
+a fixed seed: three repetitions each of unchanged state, a two-second delay,
+four no-op CDP evaluations, eight extra Run(4) calls, explicit GC and the temporary
+native breakpoint. Every initial invocation misses. All twelve delay/no-op/
+extra-call/unchanged trials still miss; all six GC/native trials produce fourteen
+source pauses. The independent strong object, closure function and captured
+object identities remain equal. This rejects the tested waiting and extra-call
+explanations; it does not claim independence from every possible scheduling or
+memory-pressure condition.
+
+Nine further single-session controls distinguish source-location lookup and tier
+configuration. Using one previously observed exact location or all 26 without
+getPossibleBreakpoints still misses. Narrow and broad possible-location queries
+also miss, as does waiting two seconds before attachment. Disabling concurrent
+Sparkplug compilation or baseline batch compilation does not restore the hits;
+forcing Sparkplug also still misses. Disabling Sparkplug produces fourteen hits.
+These diagnostics do not prove that a specific background-compilation race caused
+the failure, and disabling the baseline tier is not the product plan.
+
+### 12.2 Independent JavaScript extraction and closure-liveness controls
+
+Twenty initial native-JS controls do not reproduce the failure: flat, nested,
+retained-closure, captured-state and state-machine functions, each warmed 8, 32,
+256 and 4,096 times, all pause normally. Five module-form controls and five
+forced-Sparkplug controls also pause normally. These are unsuccessful attempts
+to reproduce the host failure, not failed semantic tests or evidence that every
+nested function is broken.
+
+A smaller independent extraction does reproduce it under ordinary Chromium
+flags. Copy the complete two Core registration expressions from the verified
+bundle: the structured expression has body hash
+`581edd3a9c7dbb06cfb050d18634114ac01c06f6573ad20bc54076ce2dd74ecf`, and the
+ordinary state-machine expression has
+`c1748008fb62fd9b4827f125a8e65e06d9aaa7e8ee49ef0f861c29bbd2cdf78d`.
+Supply a small standalone JS runtime with a Map of registered functions,
+identity copy/type operations, Int32 multiplication and enter/exit placeholders.
+Its ordinary entry calls the nested run function and returns 16 for argument 4.
+The original two registration expressions remain byte-identical; this replacement
+runtime is explicitly a debug diagnostic, not the real managed runtime or a new
+language-conformance acceptance.
+
+Warm the ordinary entry 256 times using arguments i&7, attach, and install the
+three possible locations on its first stack-push statement. In fifteen randomized
+fresh-process trials, three per strategy, every initial invocation misses.
+Unchanged state, a 250 ms delay and four no-op CDP evaluations still miss.
+Post-installation GC or the temporary native breakpoint each restore three pauses
+in all three repetitions. Results remain 16 and retained marker identities stay
+equal. The extracted source hash is
+`99938542e4239a77eb8098c37cfc581f80f11acb0fce074d1fd84a7e56b22cef`.
+The shorter 8/32-warm ordinary cases and all three structured-variant controls
+already pause; this is not a claim that every execution of that source fails.
+
+Change only the private diagnostic enter helper to retain every received run
+closure in an array. Leave the Core expressions unchanged. All six resulting
+trials, two each for unchanged/GC/native strategies, pause three times before
+any recovery operation. Retaining the actually executed closures is therefore a
+discriminating control; it is not proposed as a product strategy that leaks every
+activation.
+
+GC order also matters in a separate diagnostic tier profile. Under
+--always-sparkplug, warm the small handwritten nested and state-machine functions
+32 times, collect before attachment, then bind and invoke: both now miss.
+A second GC after binding or the temporary native breakpoint restores their
+three or one target pauses. These six trials use an explicit engine flag. Eight
+corresponding default-flag controls at 256/4,096 warms already pause and do not
+reproduce that reduction. The ordinary-flag extraction and the forced-tier
+handwritten cases must remain separate evidence. No claim of a globally minimal
+reproducer or a proven V8 root-cause fix is made.
+
+### 12.3 Recovery followed by four installed-source checks
+
+The complete package experiment warms both twelve-input variants, attaches and
+checks Core in the installed shared assembly and Apply in the generated source,
+each in both variants. Bind exact URL/location breakpoints, record a before
+invocation, await GC, then invoke through a timer and record actual CDP pauses.
+The independent reviewer reruns the original extension harness byte for byte.
+
+| Sequential check in one context | Pauses before that check's GC | Pauses after it |
+| --- | --- | --- |
+| Core, ordinary | 0 | 14 |
+| Core, optimized | 12 | 12 |
+| Generated Apply, ordinary | 26 | 26 |
+| Generated Apply, optimized | 25 | 25 |
+
+There are **77 actual post-recovery pauses across four checks**. Only the first
+check independently demonstrates a missed-to-hitting transition in that context;
+the later three already hit before their own GC. It would be incorrect to report
+four independent GC repairs. Every pause maps to its requested C# source/line,
+and each check reads the actual argument 4. Run(4) remains 57.
+
+Before and after the debug checks, both twelve-request runtime vectors match.
+This retains TG09's normalization: Run(-1)'s uncaught exception message is omitted
+from the oracle/fixture comparison. It is not a full-raw .NET message-parity claim.
+The package API still exposes no EH frame count.
+
+The retained-state control keeps fixture/raw function identities, a strong Map
+key/value association, the same Uint8Array bytes [1,2,255], a strongly retained
+WeakMap key, a captured value 37 and an actual DOM click listener. Four clicks
+advance its counter from one through four; the navigation remains navigate and
+the loaded script identity and complete text do not change. These observations
+do not establish unchanged weak reachability, finalizer scheduling, arbitrary
+application state, allocation or latency.
+
+The reviewer independently decodes all 59,576 mapping lines from the actual
+composed map and obtains the metadata table exactly. Both selected C# documents
+have two identical source-content occurrences, one per variant. The verification
+does not infer original C# positions solely from a generated function name.
+
+### 12.4 Reviewed evidence and remaining implementation work
+
+Independent aggregate review SHA-256 is
+`e920053ebf8d054e34d258dacbf8f0aa0a973f8f8e75456b24e3ddac10487282`.
+The installed four-check replay and independent map audit are
+`b031044c38bccd56aead1576fc5cab5a930c09535afd0babe971cf29f717e55a` and
+`a6f41e7b478c7da00b9aec101b7291578108e65f137043ce92a952643d1a2ede`.
+The fifteen-trial extraction replay is
+`cb735d1c9cba605c7b7d40349d531b2f669e8e24bbb184617fc4523d019d8599`;
+the source inventory is
+`ca3f9d90a33420a288a0219eba5076d9540b06746bec99cc57ec722903b0f0fa`.
+The aggregate joins every script/source/result hash, original arguments and trial
+count; these local diagnostics are not added to the language parity denominator.
+
+The evidence admits the versioned, explicit recovery order in
+[toolchain.md §9.6](toolchain.md#96-versioned-late-attach-recovery).
+It does not authorize an automatic GC on every attach, arbitrary application
+re-execution, silent reload or permanent JIT suppression. Other browser versions,
+Node Inspector, running asynchronous workloads and weak-reference-sensitive
+programs require separate acceptance. Product implementation remains
+planned_candidate and implementation_authorized false.
