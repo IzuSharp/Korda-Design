@@ -58,6 +58,19 @@ native Node provider evidence; browser and generated-C# integration are separate
 gates. Array/cache, wider managed references, Full Stack, remaining language/BCL
 branches and complete research acceptance continue after publication.
 
+The fourth reviewed increment examines [stateful streaming reads, writes and
+async-enumerator continuation](full-stack-validation-round4.md) in the original
+System.Text.Json provider. Independent controls distinguish retained application
+effects, bytes committed to the stream, task completion, JSON validity and
+resource ownership. A real provider failure completes a task with malformed JSON
+when a resumed property predicate changes its decision; the original failure
+remains explicit. Independent replay also corrects a fixture gate that did not
+prove the provider had observed a pending disposal. The prior once-only getter
+rule retains its verified synchronous Metadata scope. These are native Linux
+observations with actual current-at-experiment C03 refusals, not new generated
+serializer or browser acceptance. Array integration and the remaining research
+continue separately.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

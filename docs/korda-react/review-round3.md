@@ -1675,3 +1675,100 @@ dependency graph remain unchanged. Actual array/cache integration, wider managed
 reference/async/Full Stack combinations and the remaining research register
 continue after this publication; none is closed merely because these reviews or
 documentation CI pass.
+
+## Fourth clean-environment review: native streaming and continuation
+
+The maintained [fourth-round Full Stack record](full-stack-validation-round4.md)
+adds source-generated Metadata contracts running on the original System.Text.Json
+11.0.0 provider. Its actual assembly, MVID and informational version join through
+the fixed dotnet/dotnet VMR manifest to the declared Runtime revision. The relevant
+read/write source files are checked independently against exact official content
+and Git blobs. These joins establish the selected source explanation, not a
+reproducible build or byte comparison of the whole runtime.
+
+### Stateful reads, cancellation and retry
+
+FS-R4-E01 independently reexecutes all 52 input combinations and 94 Deserialize
+calls. The observations are byte-identical and all 540 author assertions pass.
+Separately authored source-generated contracts add six scenarios and eighteen
+native calls. Their cancellation, copied-options/retained-converter and trailing-
+input controls distinguish application state from operation success. A fresh
+stream or a copied options object does not reset an already retained converter;
+OnDeserialized may occur before final EOF validation or cancellation prevents
+result delivery. Parameterized construction and fully buffered input retain their
+different effect schedules. The complete independent review is
+`9be07e8deb2a63d65f6bd2bd8f741ee5f1b2d41819ef1fc762f93f6c887e6885`.
+
+### Writer continuations and an independently discovered fixture race
+
+FS-R4-E02 initially exposes a real difference between independent and author
+executions: the pending-disposal scenario observes two property getter calls
+instead of the expected three. Eleven raw differences and the actual failing
+legacy validator are preserved. DisposeAsync entry notification did not prove
+that the serializer had observed its returned ValueTask as incomplete. The
+controller could release it before that check, selecting a synchronous completion
+path. This is a fixture race, not evidence that the two identical providers have
+different semantics.
+
+The replacement gate uses IValueTaskSource.GetStatus. It captures the actual
+Pending result, acknowledges that observation and returns the captured status
+unchanged; the controller waits on the separate acknowledgment task before
+settlement. Only the serializer receives the supplied ValueTask. The controller
+does not manufacture the acknowledgment by querying that ValueTask itself.
+Independent synchronous-disposal and genuinely pending-disposal controls remain
+separate: the selected paths produce two and three getter/predicate calls,
+respectively, while retaining one original enumerator acquisition and disposal.
+
+The reviewer actually reruns the replacement 21-scenario/33-SerializeAsync corpus
+and its 701 assertions. All 21 complete final observations agree, including
+effects, error identities, bytes/JSON, retry state and cleanup. The raw reports
+are not byte-identical: five differences remain in explicitly identified
+intermediate task/write/flush snapshots. They remain in the review and are not
+deleted or relabelled as provider divergence. The original final two-versus-three
+getter difference is separately retained and is not disguised as one of those
+later intermediate-only differences.
+
+Ten separately authored native calls pass 267 independent assertions. Seven
+exercise the original receiver, repeated getter/predicate values, actual pending
+disposal, a synchronous positive control and failure precedence. Successful
+disposal preserves the original resumed getter/predicate error; failing disposal
+replaces it with the exact disposal error. A third getter can fail after the one
+original disposal has already completed. Newly returned sequences are observed
+as getter/predicate values but do not replace the stored original enumerator.
+
+### A real native failure is not successful JSON capability
+
+The other three independent calls isolate a native provider failure. A predicate
+returns true initially and false after the first or second pending MoveNext.
+The native task completes and OnSerialized runs, but the original enumerator has
+zero native DisposeAsync calls. Exact emitted bytes are `{"Items":[}` or
+`{"Items":[37}`; native JsonDocument and an independent parser both reject them.
+The constant-getter control always returns the same sequence and reproduces the
+second output, isolating the predicate change from a changing getter receiver.
+Later caller cleanup is recorded separately and cannot repair the native count.
+These are controls of one failure family, not three distinct missing features.
+
+The original synchronous Metadata once-only writer evidence remains valid in its
+stated scope. The unqualified Plan wording is narrowed accordingly. Async resume
+can repeat getter and predicate evaluation; a started property needs an explicit
+continuation policy and actual acceptance for its JSON and enumerator lifetime.
+Task success and OnSerialized alone are insufficient. The provider failure is
+retained as unresolved, and neither a source explanation nor a passing checker
+is described as its repair.
+
+The combined writer review is
+`55673cd9029898f7200d4f32e46c5a7f8a9cd36ad6b19a76e900d0c9b7155349`;
+its separately authored controls are
+`cc05a29fed9fca673e1a7d07a694fe900fe69255801175329f3daeb917bc3697`.
+The author actually attempts three new native entrypoints with the then-frozen
+array-candidate producer and records an instance-call profile refusal for each.
+The reviewer audits those exact compiler/request/log identities without claiming
+an independent importer rerun. E01's two earlier refusals retain their distinct
+values-producer identity. Neither set produces canonical output or generated JS.
+
+This increment adds native Linux stream and async-enumerator observations. It
+does not accept a generated serializer, HTTP/PipeReader/browser transport, Native
+AOT, complete BCL member coverage or product implementation. The 807 public
+types, wire versions, 75 planned candidates and graph remain unchanged. Actual
+array integration, the started-property failure policy and the remaining research
+continue after the formal publication.
