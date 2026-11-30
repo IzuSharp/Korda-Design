@@ -180,6 +180,27 @@ generated result. Original Zustand's five-step native baseline also remains
 separate from ongoing typed binding/callback integration. The older twenty-one
 independent object controls and broader generated capabilities remain open.
 
+The tenth reviewed increment connects [typed original-package subscriptions to
+actual generated C# callbacks](runtime-native-subscription-round4.md). Fresh TS6
+Checker facts project into compiled nominal C# bindings, real IL becomes public
+C03, and verified static JS calls original Zustand subscribe and returned off.
+An author five-step route executes fourteen managed bodies per format. Five
+independently authored schedules then pass 28 ordered steps, ten callbacks and
+23 actual managed-body calls in each ordinary/compact format, including separate
+releases, the same delegate subscribed twice, view reference identity and Int32
+wrapping. Host observations remain separately counted.
+
+Twelve hash-refreshed semantic controls expose a real false admission: a bodyless
+helper can be assigned to the wrong static owner. Exact actual-PE declaring-type
+validation repairs it; the same twelve inputs are now refused, with no target
+execution. The positive schedules and all 33 older fixed-PE records pass again
+on the final Verifier, preserving 202 body calls per generated regression format.
+Full source definitions, intermediate failures, proof/recipe identities and
+review attribution remain explicit. No general closure, state-property, throwing
+callback, async/browser/worker or full-package acceptance follows. The older
+twenty-one object controls remain unexecuted, BCL credit is unchanged, and
+generated exception/lifetime, generic/reference and Full Stack work continues.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

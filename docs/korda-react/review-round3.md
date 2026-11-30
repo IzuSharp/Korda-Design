@@ -2514,3 +2514,141 @@ async, Worker, browser or npm execution. The 75 planned-candidate states and
 implementation authorization remain unchanged. Continue precise generic and
 reference-lifetime behavior, actual typed foreign callbacks, generated Full Stack
 transport and the complete remaining register after this publication and CI.
+
+## Tenth clean-environment review: typed original-package subscription
+
+The [complete native-subscription record](runtime-native-subscription-round4.md)
+connects fresh TS6 public Checker facts, compiled nominal C# declarations, actual
+IL import, public C03 admission and static JavaScript to original Zustand 5.1.0.
+The original subscribe function and returned off execute without a provider
+substitute. Generated callback bodies come from the C# PE through public C03;
+the host never supplies a handwritten callback to that generated lane.
+
+### Evidence ownership and independent observations
+
+The frozen binding author prepares nine C07 types, three signatures, generated
+facade/view/delegate source and a real binding PE. The checker input closure
+contains 84 Program sources and three actually read package metadata files.
+Ten TS6 controls, eighteen C# surface controls, ten malformed-C07 controls and
+one admitted-snapshot mismatch retain distinct definitions and meanings. Two
+separate authored-entry compilations are not relabeled as more surface controls.
+Root independently executes the frozen author's nine-stage replay, reproducing
+the graph, admitted facts, generated source and PEs. The full 406-input/127-artifact
+comparison is measured after replay; the pre-run check is narrower. Replaying
+those definitions does not invent a second independently authored control set.
+TS7 executes zero times in this increment.
+
+The Producer author's actual Roslyn Emit route has five observations and fourteen
+managed-body calls in each format: Install once, two generated OnState calls,
+five ReadCalls, five ReadTrace and Release once. Root's separately authored fixture
+is compiled by the offline SDK csc, then imported from its fixed PE. It defines
+five schedules, nine root entry methods and four callback bodies. Each generated
+format has 28 host steps, 23 managed-body calls (thirteen roots plus ten callbacks),
+seven original subscribe calls, seven original returned-off calls and 112 typed
+public-static Int32 reads. The actual original-package reference programs use
+their own comparison callbacks; none is loaded by a generated target.
+
+The five schedules check zero, negative and wrapping counts, two independent
+subscriptions released separately, and one managed delegate object subscribed
+twice. The last state's nominal view is the next callback's previous-state view.
+Each format records ten ForeignEntry and 54 ForeignCall entries, balanced at
+every observed step. Active subscription records retain two explicit roots per
+handle and release only the selected handle after its real off succeeds. These
+are bookkeeping and behavioral observations, not forced-GC or leak evidence.
+The duplicate case says nothing about separately allocated equivalent delegates.
+Neither callback state properties nor their number/string contents are accessed.
+
+### Actual false admission, minimal fix and unchanged control bytes
+
+Root authors twelve new native-C03 semantic controls against its accepted fixed-PE
+canonical. It independently reconstructs 403 positive dependency hashes, then
+refreshes every affected body/type/signature/native-binding/PublicAbi/RuntimeAbi
+content pin and ABI/catalog digest. The header, generated PE and actual native
+provider bytes remain unchanged. Stale content rejection cannot satisfy the
+semantic test. The older twenty-one managed-object preparations remain unexecuted.
+
+| New semantic mutation | Final actual rejection rule |
+| --- | --- |
+| Unknown native binding | NATIVE_CALL_BINDING |
+| Different existing native signature | NATIVE_CALL_PROFILE |
+| Listener at the wrong native argument position | NATIVE_ARGUMENT_EVALUATION |
+| Undefined caller evaluation NodeId | NODE_REFERENCE |
+| Existing caller Int32 instead of nominal listener TypeId | NATIVE_EVALUATION_OWNER_TYPE |
+| Subscription without retention until release | NATIVE_CALL_LIFETIME |
+| Existing listener Invoke substituted for returned release Invoke | NATIVE_CALL_LIFETIME |
+| Foreign call with HostCall omitted from both matching info records | NATIVE_CALL_EFFECTS |
+| Missing demanded native-binding dependency | MISSING_DEPENDENCY |
+| Existing raw header TypeId reused without semantic re-interning | NATIVE_ABI_REINTERNED_CONTENT |
+| State validator declared Managed instead of ForeignCall | RUNTIME_HELPER_SIGNATURE |
+| Real bodyless helper moved to a different static owner | NATIVE_HEADER_DECLARING_TYPE |
+
+The first eleven already refuse on Verifier candidate 1. The last really passes
+that Verifier and writes a canonical/proof: ValidateState MethodId 5 has moved
+from NativeViewHelpers TypeId 10 to NativeProvider TypeId 8, while its exact
+symbol, signature and actual PE remain unchanged. The incorrect accepted input
+is preserved as a counterexample; it is never emitted or executed.
+
+Candidate 2 adds only the missing full semantic join between C03 MethodOwners and
+the exact physical MethodBase.DeclaringType. The new rule compares nominal type,
+module and load-scope identity, not cross-module numeric TypeIds. Fifteen proof
+roles retain exact paths; only NativeVerifier.cs and Verifier.dll change. Their
+previous bytes and the accepted malformed artifacts remain preserved separately.
+The same twelve mutation byte sequences now all exit 4 with semantic rejection,
+no canonical/proof and zero target execution. This repairs admission coherence;
+it is not evidence of a generated program previously returning the wrong value.
+
+### Final affected execution and reader corrections
+
+On the final Verifier, root freshly imports, verifies, emits and executes the
+five legal schedules in both formats; all observations and counts remain correct,
+with 261 execution pins stable. The earlier five fixed-PE publications also
+complete all six stages again: import, admission, emission, same-PE CLR and both
+static formats. All 33 records per lane pass, with 202 managed-body calls per
+generated format and 270 unchanged core/fixture pins. The six positive C03
+artifacts are unchanged across the owner fix; their proofs and recipe identities
+change with the Verifier's actual bytes. Repeating the same definitions adds no
+new input, BCL member or historical-corpus credit.
+
+The independent reader initially stops after successful import and proof because
+its JSON writer leaves npm integrity's plus character literal while public Wire
+uses an uppercase `\u002B` escape. That run has zero generated targets. Its prior
+reader and diagnosis are preserved, and the corrected independent encoder must
+round-trip actual canonical bytes before content hashes are trusted. A later
+read-only review identifies a potential failure-path count omission and imprecise
+stage label in the root driver. All ten saved successful runs already have
+complete counts; the final driver nevertheless records completed execution reports
+before later audit failures and marks absent counts unknown. Neither reader
+correction is classified as a target compiler/runtime failure.
+
+| Completed evidence | SHA-256 |
+| --- | --- |
+| Root replay of the frozen binding definitions | `c7ddc1b3f7b2f2ade2933c6a953bbf4643dc849352a2b11149043d0559783cf3` |
+| Author five-step actual static execution | `e108f30d33aea870ae76c51be1e6776a93e09d6f17e80c6e4bbed75861f2e8fb` |
+| Root five-schedule execution before the owner repair | `71cfe4921b7ed73cd6e7633ebd7c4a0bf11f8d9c1ff32c4146db739ae8f73c3a` |
+| Read-only semantic/descriptor/load review of that execution | `7226f5b35f6999d3661dbddd01a7d7954ac8ef188bb4f016245afdb7dcbeb514` |
+| Actual eleven refusals and one false admission | `5f6ec3b6d003042134d15e13c79ebae1d00432d823d39406f9745ffa07d5404c` |
+| Same twelve controls refused after repair | `e89e6ed2f5395cae2588a0b4f72044c4e91ddb175d4ef4258e51ae2837f7d369` |
+| Final independent five-schedule execution | `a7da0751d41c926098d3e5b1b3cf93ba0ab6e37b4b754a20e676e61764d65629` |
+| Final affected 33-record fixed-PE execution | `2fc814aa1c718cfd74f2dee0d3d0ecdb5bd146854f10398acaef038bafa2ccee` |
+| Final read-only artifact, semantic, recipe and load review | `2bcd857b8606804d039f8289460a6bf77f3fff14e96a56ff945f90af37397413` |
+
+The final independent reader completes 777 read/recompute assertions with zero
+pipeline or target calls. It independently reconstructs eighteen recipes across
+six publications, verifies all six unchanged C03 artifacts and the exact two
+changed proof roles, and checks full entry/field/method/descriptor joins. Final
+target loading has 152 returned-source observations matching disk bytes. Emitter
+loading has 72 returned-source and six CommonJS disk-only observations; the latter
+remain separately classified. The older core's 260 pins and frozen binding's
+406 inputs plus 127 artifacts are also rehashed unchanged.
+
+The author route retains its earlier Verifier identity; it is not relabeled as a
+final-Verifier replay. Final root positive and regression routes provide the new
+gate's actual execution. The generated facade has no registered CLR native
+implementation, so this subscription evidence compares original npm behavior
+with generated C# callbacks, without claiming CLR execution of that facade.
+State properties, arbitrary delegates/captures, callback throws, full EH/native
+exception transport, async, realms, browser and workers remain explicit gates.
+Contracts and BCL-member union remain unchanged; all 75 tasks are planned
+candidates and product implementation remains unauthorized. Continue the
+connected exception/lifetime, generic/reference and Full Stack research after
+publication and document CI.
