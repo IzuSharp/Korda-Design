@@ -282,9 +282,28 @@ bags/dynamic rows. Parameters remain parameters; arbitrary SQL is never rewritte
 by a home-grown parser or list-substitution regex. One ExecutionCommand/ParameterTarget
 seam joins Raw and Fluent to Batch/Grid without a second execution framework.
 
-## Eight fixed public packages
+## Public distribution and internal components
 
-| Package | Contents and dependency contract |
+The ORM product has one public NuGet ID, `Korda.Orm`. A consumer restores that
+exact candidate with an empty cache and can use the selected provider with Auto
+generation and precompilation. Each provider test uses the same distribution.
+The release workflow fingerprints and promotes this one ORM archive on a verified
+main push. Its nuspec must resolve with only that archive and its declared
+third-party dependencies available. All ORM-owned runtime and build assets
+needed by the consumer are supplied within the distribution. Build hosts and
+analyzers keep their private dependencies out of application runtime assets.
+
+The table describes component ownership and internal verification inputs.
+Private local candidates may exercise each component in isolation. Their IDs
+are excluded from public publication and are never required from a consumer's
+NuGet sources. The core assemblies retain their driver-free dependency boundary.
+This distribution rule governs earlier multi-package examples and release
+language throughout the ORM specifications. Public package CI parallelism is
+counted per consumer-installable package. An ORM-only change therefore selects
+at most one public package job, with the affected checks and database profiles
+selected by the existing module graph.
+
+| Component | Contents and dependency contract |
 | --- | --- |
 | Korda.Orm | Pure contracts/types/language/rendering/dialects/neutral schema and pure advanced/nested components; no Dapper or driver |
 | Korda.Orm.Execution | One shared Execution assembly including independently owned Raw/Batch/Grid modules, original Dapper.AOT runtime and pure product dependency; explicit SQL/templates/static factories remain usable |
@@ -295,7 +314,7 @@ seam joins Raw and Fluent to Batch/Grid without a second execution framework.
 | Korda.Orm.Precompile | Independent net11 compiler host, lightweight MSBuild task and buildTransitive assets; no application lib assembly, runtime Roslyn/EF or implicit driver closure |
 | Korda.Orm.Schema | Explicit framework-dependent schema CLI with the declared discovery adapters |
 
-Provider nuspecs have real, exact owned dependencies on Execution, Generators and
+Internal provider candidates have real, exact owned dependencies on Execution, Generators and
 Precompile; Core is transitive through Execution. The build tools have no lib/ref
 or application-runtime assets. Their buildTransitive files are imported once by
 NuGet, rather than a second manual provider Import. Provider props register only
@@ -305,8 +324,7 @@ from runtime assembly references. Tool consumer fixtures may reach their already
 staged exact target archive through a provider dependency, which is verified and
 reused without recursively running another consumer fixture.
 
-These are proposed products, not currently installable release claims. Do not
-silently publish a second copy of Execution under each provider package. Exact
+Ship the shared Execution assembly and the analyzer once in the public archive. Exact
 nupkg consumers, framework/API/XML metadata, licenses and native assets are fixed
 acceptance gates. Optional parser support does not block a release excluding it.
 

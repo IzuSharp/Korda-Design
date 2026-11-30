@@ -323,10 +323,12 @@ available mature test algorithms; do not claim private jOOQ suites or unavailabl
 commercial transformations. Preserve license/NOTICE obligations for source
 translation and actual package/native dependencies; see upstream-policy.
 
-The fixed eight packages are listed in architecture. Each must be independently
-restored from the exact candidate nupkg with an isolated cache and run through its
-appropriate native/host consumer. One Execution DLL is shared by provider products.
-No driver/Dapper/Roslyn dependency leaks into pure Korda.Orm. XML/API/default/
+The sole public ORM archive is `Korda.Orm`. Apply the [distribution
+contract](architecture.md#public-distribution-and-internal-components) to release,
+CI and final-consumer acceptance. Exercise the internal components independently,
+then restore the public archive from an isolated feed containing that sole
+Korda-owned candidate and run the relevant host or Native AOT consumers.
+The pure language assemblies have no driver, Dapper or Roslyn reference. XML/API/default/
 nullability/exception/ownership contracts and compilable examples evolve together.
 
 Future product CI extends the existing module registry and Python selection,

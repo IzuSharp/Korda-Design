@@ -36,7 +36,7 @@ acceptance. Contract version 0.4.0 does not rename the retained SQL rules_versio
 | Command initialization | Small `GetCommand` override disposes if local property assignment/binding fails before factory return; later upstream setters retain their documented preconditions |
 | Timeout | `null` retains driver default by passing -1 to Dapper; explicit 0 is unlimited; positive integers are seconds; negative public input is invalid |
 | Reuse/cache | Explicit templates and per-live-session weak-key prepared compiled plans; no global shape cache, command recycling, speculative preparation or pooled invocation values |
-| Packages | Eight products: pure `Korda.Orm`, shared `Korda.Orm.Execution`, three providers, Generators, Schema and Precompile; provider build assets import the exact private tools automatically; no duplicated Execution DLL or runtime Roslyn |
+| Packages | One consumer package, `Korda.Orm`, bundles the core, Execution, provider and tool components under the [distribution contract](architecture.md#public-distribution-and-internal-components). Auto imports the private build assets once. Execution is shared across providers |
 
 The original Dapper.AOT + controlled explicit `DynamicParameters` route remains a
 verified compatibility route and benchmark control. The default factory consumes
