@@ -59,6 +59,11 @@ and oracle do not require metadata-service or package-network access.
 | R3-C01 | 18 scenarios / 65 inputs, including the unchanged R2-L16 18; three additional ref scenarios / nine inputs; eight operator entry methods / 224 inputs | Main suite: 29 source methods / 453 imported nodes; 44 canonical types / 593 expressions / 76 regions. Ref supplement: five methods / 59 imported nodes. Operator supplement: eight methods / 340 imported nodes / 459 canonical expressions | Public C03 producer, actual declaration materialization, independent compiled verifier and C03-only static consumer: 65/65, 9/9 and 224/224 in each formatting variant and both typed baselines. 112 boundary negatives, three publication/admission controls and six separate build-input controls are rejected; the five original review false acceptances and producer repairs are retained in §§15.1–15.2 |
 | R3-L10 | Twelve nested-cleanup inputs, ten separately controlled builder inputs, eight independent review inputs | 14 / 241; 53 / 1,414; 8 / 190 | Both typed variants pass; original scheduler-race observations and exception-message exclusions remain explicit in §18 |
 | R3-L11 | Six Span/ReadOnlySpan Empty inputs | 2 / 130 | Declared closed generic empty descriptors, null reference, zero slice, ToArray and failing index match .NET; §17.1 separates these controls from the real Encoder dependency failures |
+| R3-L12 | Nine original array/List controls plus 28 × 46 shape/target pairs; 61 existing span inputs | 7 / 463; 5 / 133 | 1,297 + 61 inputs pass both variants with full raw equality; independent source/diff/replay review; one-dimensional non-SZ metadata and interface method bodies remain separate gates (§20) |
+| R3-L13 | Ten TypedReference source/PE groups / 116 inputs; eight PE and nine C# negative controls | Original 16 / 702; extension 34 / 1,035; unchanged Runtime test file 22 / 430; per-group provenance retained | Actual mkrefany/refanyval/refanytype, alias/copy/boxing/metadata paths pass both variants with full raw equality; five unchanged Roslyn programs and seven unchanged Runtime methods execute. Independent review and the Read+Throw repair are recorded in §21; public C03 and varargs remain separate |
+| R3-L14 | 1,537 equality inputs; 12 independent null controls and 12 common-call controls; 16 further independent review controls | Main 27 / 602; null 5 / 65; common-call 4 / 59 | Exact boxed primitive identity, constrained value receiver, field virtual equality/copy/side effects and reference receiver null checks match .NET. The unchanged four official List controls recover (§22) |
+| R3-L15 | 57 positive inputs in thirteen isolated publications; seven actual-PE proof refusals; three independent capability controls | Original source plus preserved emitted-PE mutations; per-publication definitions and node counts retained | Reviewed isolated pinned-reference clearing, null truth/equality and unsigned zero ordering match .NET in both generated variants. The seven stricter-profile refusals are not CLR-invalidity claims; shared composition is pending (§24) |
+| R3-H01 | 44 observation controls; no language feature increment | 14 / 159 | Nullable boxing, boxed runtime type and public inherited field observations match the .NET harness. This repairs the observer, not JSON or language execution (§23) |
 | R3-C02 | Nine generic entry shapes / 36 inputs; 13 constraint/owner inputs; five independent unused-argument controls | Generic source: 25 metadata definitions / 381 nodes; 24 canonical bodies / 60 types / 498 expressions / 41 regions. Constraint source: 18 / 94; independent probe: 10 / 30 | All 54 inputs pass both typed variants and both C03 formatting variants. Original 65 + nine + 224 inputs are recompiled and rerun under the same producer/verifier. Thirty-seven generic controls and 22 constraint/profile controls reject; five independent and three additional frozen false acceptances reject separately (§19) |
 
 Every passing entry above reports zero remaining active EH frames. These counts
@@ -844,3 +849,330 @@ legality, or multi-assembly canonical linking. The separate typed-CFG
 multi-assembly results remain separately classified. Neither the 193 historical
 row strata nor the 24 supplemental row strata are promoted by these additional
 C03 input counts.
+
+
+## 20. Array interface assignment and the collection fast-path boundary
+
+`R3-L12` starts from an actual source-backed List integration failure. The original
+nine-input source tested `is` against generic and nongeneric collection interfaces.
+Six array shapes were incorrectly rejected; the List and null controls already
+passed with the declared BCL provider. The nine source inputs were preserved.
+This is an assignment/runtime-descriptor defect, not a reason to rewrite the BCL
+`source is ICollection<T>` branch.
+
+The shared runtime now uses one array-assignment relation for `isinst`, casts and
+`Type.IsAssignableFrom`. The algorithm follows pinned Runtime `deae2e32`:
+`MethodTable::ArraySupportsBizarreInterface`, `ArrayIsInstanceOf`,
+`TypeDesc::CanCastParam`, and `IsImplicitInterfaceOfSZArray`. A vector exposes the
+five exact generic interfaces `IEnumerable<T>`, `ICollection<T>`, `IList<T>`,
+`IReadOnlyCollection<T>` and `IReadOnlyList<T>`. Multidimensional arrays retain the
+nongeneric interfaces inherited from `System.Array`; rank-two arrays do not gain
+those vector-only generic interfaces. Reference elements use actual assignment
+and variance. The primitive array relation normalizes signed/unsigned integral
+pairs and enum underlying types, while Boolean/byte and Char/UInt16 stay distinct.
+Boxing to Object is not element covariance.
+
+The original nine inputs plus **28 shapes × 46 target types = 1,288 additional
+pairs** ran as actual C# → Roslyn Emit → typed IL importer → ordinary/optimized JS.
+All **1,297 inputs per variant** match the Linux .NET oracle in every recorded
+field, with zero residual EH frames. The cases include null, vectors, rank-two
+arrays, jagged arrays, reference inheritance/interfaces, value types, nullable
+values, enum/integral aliases, floating element types and delegate variance. The
+shared implementation publication is
+`892d09e039d2b01391e5721cb06ff4f7e1ac78dbdf45dc89017901ae6d732323`.
+An independent owner checked the unchanged original source/request bytes, the
+complete runtime diff, the pinned algorithm and the uniqueness of the 1,288
+pairs, then freshly executed .NET and both JS variants with the same outcome.
+
+The existing 61-input string/array span-boundary suite, including its covariant
+array rejection, was recompiled against the same shared runtime and declared BCL
+bindings. Both variants pass; publication
+`f936defd489b4572423b6332a4d6c62859fdd9ac44c0e7c95d8c001f0acf412d`.
+An initial local replay omitted those bindings and reported the missing exact
+`ArgumentException.ParamName` member; that configuration error remains recorded
+and is not a semantic regression or a successful test.
+
+This batch proves the assignment relation for the admitted shapes. It does not
+prove the bodies of all array interface methods. A one-dimensional non-SZ array
+also needs a distinct metadata shape; the current source importer’s rank-one
+vector representation does not establish that boundary. That work remains open.
+These are semantic matrix observations, not 1,297 new language features, and the
+193/24 feature counts do not change for this batch. TypedReference/vararg work was
+separately isolated at this checkpoint. The subsequent reviewed combination with
+TypedReference is recorded in §§21–23; managed varargs are not included.
+
+
+## 21. TypedReference execution, metadata and exact PE boundaries
+
+`R3-L13` adds actual execution of `__makeref`, `__reftype` and `__refvalue`
+through emitted `mkrefany`, `refanytype` and `refanyval`. The runtime carrier holds
+an exact managed type descriptor and a managed location. Copying that carrier
+preserves the alias. Reading with a different exact type throws InvalidCastException;
+matching field, array, generic and ref locations continue to refer to their original
+storage. `TypedReference.ToObject` boxes a snapshot of the referent, with ordinary
+Nullable boxing and raw Single/Double/Half payload preservation.
+
+The source-backed library subset covers MakeTypedReference's actual FieldInfo
+path, boxed and inherited fields, value-type intermediates, readonly-field behavior,
+null/empty/mismatched field checks, GetTargetType, TargetTypeToken and the observed
+hash relationships. SetTypedReference and Equals retain their actual unsupported
+operation exceptions. Default carriers retain their observed distinct null-target,
+token, ToObject and refanyval behavior. Numeric pointer values can be boxed as the
+observed UIntPtr value; a managed arena location is not converted into an invented
+physical process address. Managed function-pointer aliasing and exact convention
+type mismatches have execution controls, without claiming native ABI calls.
+The references are pinned Runtime
+[TypedReference.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/TypedReference.cs)
+and [TypedReference.CoreCLR.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/TypedReference.CoreCLR.cs).
+
+The ten positive groups contain **44 original + 53 extended + seven Runtime +
+five Roslyn + six PE-source controls + one nested-reference PE = 116 inputs**.
+All execute in .NET and both generated variants with identical complete observed
+records and zero remaining EH frames. The entire upstream
+[TypedReferenceTests.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Runtime.Tests/System/TypedReferenceTests.cs)
+file is copied without changes; a separate adapter executes its seven methods.
+The original file has 24 direct assertion call sites. Adapter expansion executes
+26 assertions, with method counts 6/2/3/3/1/8/3. These are not 26 original literal
+assertion sites. The five original source strings from pinned Roslyn
+[ArglistTests.cs](https://github.com/dotnet/roslyn/blob/1324e1d34a0490454837a22370e75bbaeecffb87/src/Compilers/CSharp/Test/Semantic/Semantics/ArglistTests.cs)
+are MakeRefTest01, RefTypeTest01, RefValueTest01, RefValueTest01a and
+RefValueTest04_optimizer. Their actual Main bodies and expected Console strings
+are retained. These TypedReference programs do not exercise managed vararg calls.
+
+### 21.1. The importer distinguishes source, typed-profile and CLR restrictions
+
+Actual emitted type metadata now retains IsByRefLike in source and external type
+headers. The importer rejects boxing a byref-like value and creating arrays of
+byref-like or managed-reference elements; the runtime enforces the same boundary.
+Function-pointer headers are not fabricated into ordinary class headers. These
+facts repaired two previously accepted malformed PE controls and an actual
+function-pointer source mismatch.
+
+Nine unchanged PE mutations are decoded from the original assembly. Eight reject
+with their original structured diagnostics: exact-reference/type mismatches for
+mkrefany, wrong handle operands for refanytype/refanyval, the separate max-stack
+failure, TypedReference boxing/array construction, and the typed-profile initobj
+location mismatch. The nested-TypedReference PE is accepted and executes the same
+result in .NET and both JS variants, although C# source cannot express that nested
+construction. The .NET oracle rejects the boxing and array controls with
+InvalidProgramException and TypeLoadException. It executes the mismatched initobj
+control; that rejection is therefore explicitly a stricter owned typed-profile
+rule, not a claim that every rejected PE is rejected by the CLR JIT.
+
+Nine separate C# negative source sets preserve exact diagnostics. Five are
+unchanged Roslyn source strings; four add byref-like make-reference, TypedReference
+array and generic-argument controls. The original ArglistWithVoidMethod comment's
+CS8361 was not used as the oracle: the pinned compiler and ErrorCode enum yield
+CS8362, and the old expectation discrepancy is retained. Official ILVerify emits
+four capability diagnostics with Code=None stating that TypedReference is not
+supported in its .NET Core verifier path. A process exit of zero in that probe
+is not a successful ILVerify proof; actual .NET execution remains a separate lane.
+
+### 21.2. Independent review found and closed an effect annotation omission
+
+Independent review freshly executed all 116 inputs in both outputs, the four CLR
+controls, all eight PE rejections and all nine source diagnostic sets. It also
+parsed eleven actual DLLs with a separate PEReader, reconstructed all nine mutant
+byte sequences from actual IL offsets, reversed the implementation patch to its
+recorded baseline and checked the pinned source bodies. The private generated
+maps refer to owned-ir.js. Separate PDB origin checks covered 130 node occurrences across publications,
+including repeated source bodies; this is not 130 unique nodes or C# browser
+source-map/breakpoint evidence.
+
+That review found that a mismatching refanyval throws at runtime while its private
+TypedReferenceLocation node declared only Read. The node now declares **Read and
+Throw**. The original MismatchAndDefault input continues to return 101 after its
+InvalidCastException path. Across the ten groups, 51 such nodes gained the effect;
+all twenty generated JS artifacts remain byte-identical across this annotation
+repair. An explicit projection check fails on the old record, passes the repaired
+record and fails again after removing Throw. Independent review verified this
+delta and replayed the wrong-type runtime case. This is a precise node invariant,
+not a complete effect/lifetime verifier or permission for arbitrary code motion.
+
+The reviewed change is now in the shared ordinary typed-CFG compiler. The public
+C03 admitted profile still rejects its unimplemented TypedReference and
+ManagedVarArgPack families. Managed varargs, native varargs, a general lifetime
+proof and physical address interop remain separate obligations. CB-23 now has a
+bounded generated TypedReference association; it is not fully completed.
+
+## 22. Constrained equality and the null receiver boundary
+
+`R3-L14` began with the unchanged Runtime List VerifyList body. Its generic
+constrained Object.Equals call used an unboxed Int32 receiver and a boxed Int32
+argument. The old fallback compared those representations directly, so four
+nonempty Int32 controls failed while the String controls already passed.
+
+The common call path now passes the actual constrained descriptor into the
+fallback. Exact primitive Equals(Object) requires a box of the same primitive
+type; Int32 and Int64 values do not become equal through representation erasure.
+The Object/ValueType fallback boxes an unboxed constrained value receiver while
+retaining Nullable's boxing behavior. Already resolved source overrides remain
+selected first. Default struct equality follows the reflective field path in
+pinned [ValueType.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/ValueType.cs):
+box each field value and invoke its virtual Equals. This preserves a reference
+field's non-reflexive override, nested value overrides, mutations confined to a
+boxed value copy, short-circuit order, side effects and exceptions. This batch
+makes no memcmp, GetHashCode or complete external virtual-dispatch claim.
+
+The original **1,488 inputs** had 188 failures per output. The first repair left
+four nested-field cases failing. Those observations remain available. The final
+1,488 plus 49 type-identity/field-order/copy inputs pass in both outputs, with full
+raw .NET equality and zero frames. The unchanged four official List controls also
+pass under the independently compiled private candidate.
+
+Independent review then added twelve null controls and found six failures per
+output: a constrained reference receiver was a nonnull location containing null,
+so the old check missed the required NullReferenceException. The common call
+boundary now checks the dereferenced receiver for constrained reference, class,
+interface, array and delegate types. Static calls are excluded; Nullable<T>'s
+absent representation remains a value-type case. This is not an Equals-only
+special case. The twelve unchanged controls and twelve further ToString/GetType
+controls pass. Independent review reran all 1,537 + twelve inputs and added sixteen
+interface/array/delegate/string null-call and static-abstract controls, all passing.
+The old accepted candidate, its twelve-input failure publication and exact source
+bytes remain separate from the repaired candidate.
+
+The final shared combination was also used by the source-backed List integration:
+**1,275 inputs per output**, including the four unchanged official failures, pass.
+Its 164 upstream test assertions and fourteen separately expected results remain
+BCL evidence, not additional language features. The List publication is
+`b455a101b12075db95cac5c904ba4d984a549f3279247ab350ac07105ee69793`.
+
+## 23. Observation parity and the reviewed shared combination
+
+`R3-H01` repairs the differential harness. The .NET observer receives boxed
+runtime values from reflection: a present Int32? field is observed as Int32, and
+an absent one as null. The JS observer previously retained the declared nullable
+tag. An actual full-stack batch exposed 36 matching-value records with this tag
+difference. Those inputs and observations were preserved; fourteen separate JSON
+strategy/error-path failures were not relabeled as observation defects.
+
+The observer now unwraps typed boxes, applies Nullable boxing, uses the value's
+actual runtime descriptor and visits public instance fields, including inherited
+ones, matching the CompilerHost reflection rule. Forty-four controls cover nullable
+primitive/user values, floating bit observations, object boxes, arrays, actual
+covariant array types and public base fields. All match .NET completely in both
+outputs. An independent owner verified that this candidate changed only the
+observe function and freshly reran the 44 controls. This repairs measurement; it
+adds no JSON algorithm or language feature count.
+
+The final shared runtime combines the independently reviewed Array relation,
+TypedReference implementation/effects, constrained-call/equality repair and this
+observer. The Array underlying-type fact and TypedReference byref-like fact are
+both retained. Managed-vararg and pinned-clear experimental changes are excluded.
+The shared host is rebuilt from the reviewed source through the no-network,
+no-restore route; its DLL is separately fingerprinted for this build location.
+
+At the recorded checkpoint, the actual common-version regression contains
+**116 TypedReference + 1,537 equality + twelve null + twelve common-call +
+44 observer + 1,297 array + 61 span = 3,079 inputs per output** in sixteen
+publications. Every raw record matches .NET, every output has zero residual
+frames, and all sixteen publications pass their fresh dependency check after the
+runs. Eight PE and nine C# negative controls retain the same diagnostic and
+produce no generated artifact. The 51 refanyval effect projections remain valid.
+This is a named combination regression, not a relabeling of all older experiments
+as executions against the latest runtime.
+
+The shared runtime SHA-256 is
+`500064e2d57b1671274f68ccef30f15101d41a1739ca95f64110aa733475bc83`;
+its lowerer is
+`36b4cb383f738cb90f54293781da4b450d4059f21441078427464a36db00f7a1`.
+The host source is
+`c030ed8814ec264b709997f88dbc4b6f772a32a8bc0dafd30b86966caa76943d`
+and its rebuilt DLL is
+`b5c4f82dedf22e0acbe9d82b83dd9a5452b4cf0e8aa7f4568d23186ea6930ffc`.
+The combined original TypedReference publication is
+`269901c08682f5f125f18bad7d5a4c56ffdb4efa26447de9b8093995b3f0f7f8`;
+the equality publication is
+`c57a2e0508e9ea936401b42359c74ed6701fdea961633a0a534051d48f16b28d`.
+Complete per-group manifests, original failures, independent reviews and
+losslessly archived historical intermediates remain local research material.
+
+
+## 24. Pinned-reference clearing and null address comparisons
+
+**Status: independently reviewed isolated candidate; shared composition is
+pending.** This result does not change the shared `500064e2` checkpoint in §23.
+The candidate changes only the typed importer/emitter, ordinary runtime, memory
+export and control-flow structurer. Managed-vararg and TimeSpan changes are not
+part of this patch.
+
+Real Roslyn emission of the original fixed Span/array source exposed a typed
+import failure: `ldc.i4.0; conv.u; stloc` clears a pinned managed-reference local,
+but the importer treated this solely as an incompatible UIntPtr-to-Int32& store.
+The same cleanup shape also appeared in an unchanged Runtime ArgIterator test's
+fixed-string body. The latter source association is not evidence that vararg
+execution has been implemented in the shared compiler.
+
+The repair tracks a private zero-value fact separately from type identity. A
+literal zero and its admitted native-integer conversion retain that fact; an
+unsupported arithmetic or unary operation loses it. A control-flow merge keeps
+the fact only when every incoming path proves zero, and losing proof causes the
+worklist to revisit successors. Only a proven native zero assigned to a pinned
+managed-reference local selects the explicit pinned-clear operation. The emitter
+then creates the existing typed null-location carrier. Unknown or nonzero native
+integers do not become arbitrary managed references through a relaxed assignment
+rule. The arithmetic-zero control also remains a deliberate proof-profile
+refusal; this implementation does not claim a general constant solver.
+
+An initial null-location repair was insufficient. Independent review retained
+four actual PE counterexamples: a branch on the cleared reference, a converted
+native-zero comparison, equality of two separately created cleared references,
+and a native-integer branch. All twelve input observations per output returned
+one on CLR but zero in the generated code. The carrier was a truthy JS object,
+and equality could incorrectly compare carrier identity. Both ordinary emission
+and structured emission now use the same null-aware truth operation; fixing only
+the ordinary emitter had left the optimized path wrong. Reads and writes through
+the carrier retain NullReferenceException behavior.
+
+A subsequent candidate passed the first 48 inputs but still failed independent
+actual C# conversion controls. After `conv.u8; conv.i`, the null marker had become
+numeric zero; comparing it with an opaque nonzero managed location attempted to
+convert that location object to BigInt. The three original inputs and the
+SyntaxError observations are retained. The final comparison boundary recognizes
+both a null carrier and numeric zero when the other operand is an opaque managed
+address. Equality and unsigned ordering relative to zero are then defined
+without inventing a physical address. Signed ordering against an opaque nonzero
+location raises `KJS.ManagedReferenceOrder`; the independent reviewer executed
+three additional C# controls that reach this precise capability rejection.
+Those three are not counted as positive CLR equivalence.
+
+The completed positive set consists of six original source inputs, six inputs
+for the two proven-zero join/conversion PE variants, nine null-test/read/write
+PE observations, twelve inputs for the four original independent PE failures,
+fifteen actual C# null-pointer/empty-span controls, six independent unsigned-zero
+controls and the final three conversion controls: **57 inputs per output** in
+thirteen publications. Every full raw observation matches a fresh execution of
+the actual .NET PE. The independent replay verifies each publication before
+execution and checks zero active EH frames after every invocation.
+
+Seven unchanged actual PE variants test nonzero, unknown, mixed-join and
+unproven-arithmetic values. The owned typed profile rejects all seven with the
+expected KJSIL0001 diagnostic and no generated artifact. The original CLR runs
+execute those PE bytes, so these results establish a stricter proof boundary,
+not CLR-invalid IL. The original inputs are preserved. A disk-full interruption
+while writing one decode artifact is retained separately as an I/O failure; it
+was not counted as a semantic rejection. The remaining checks resumed in new
+output directories.
+
+The reviewed isolated file hashes are:
+
+- runtime: `e28015b53f8f4d0175ec067a5e7c9fa2d29764818ce3e85f93360db564be4125`;
+- importer/emitter: `bc97af5ac90aa1b4a29949b3cf10fb953b8fe602079707c2d4fdaf62aea2b58d`;
+- memory: `46b02e92a62b19b96ebeae3fc23e4dc59efa2cae807d4a2d73db740f2fc71e25`;
+- structurer: `0543c00bad9f6b9455a9113425cd14e014ce3d6ebee2f27da3f346611cbd71bc`.
+
+The local checkpoint hash is
+`b202bc8eba4ef929e031948ddfad2b63348437ad1fda9a9bb27ccbdb09d997a1`.
+The original-source publication is
+`cfb9063db38f5dbc69429c7a5b0a489f8488dc39113e1857a4f79a28bdf82e93`;
+the final independent conversion publication is
+`7e4e017d00b7336e1feaa23482f4c149d799053491f81bacf8116d52df647bd7`.
+Independent review verifies the four-file patch exactly against its shared
+baseline and preserves both rounds of failed controls.
+
+General physical-address ordering, arbitrary native-integer/byref conversion,
+GC lifetime proof, managed/native varargs and public C03 admission remain
+separate obligations. The historical 193-row strata and 24 supplemental-row
+strata do not change. A later shared-core combination must be rebuilt and
+reviewed before this isolated result is described as shared support.

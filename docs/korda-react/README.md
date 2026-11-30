@@ -27,10 +27,10 @@ ports, manual models and unverified rows keep distinct evidence states.
 
 | Area | New actual evidence and decisions |
 | --- | --- |
-| Language and runtime | [Generated raw-NaN repair, nested cleanup, modern/official source cases and public C03 generic/constraint admission](language-validation-round3.md); 181 generated-associated history rows and 22 supplement associations remain distinct from full-feature acceptance |
-| BCL algorithms | [Decimal/BigInteger, portable collation, public CompareInfo, stateful Encoder/Decoder and Regex matching/capture/split/replacement](bcl-validation-round3.md); 233 exact called keys join 231 selected declaration rows, with [body/data/admission boundaries](bcl-implementation-round3.md) |
+| Language and runtime | [Generated raw-NaN repair, nested cleanup, TypedReference, array/constrained-call semantics and public C03 generic/constraint admission](language-validation-round3.md); 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
+| BCL algorithms | [Decimal/BigInteger, portable collation, public CompareInfo, UTF-8/ASCII Encoder/Decoder span profiles, Regex matching/capture/split/replacement and List bulk/range/predicate algorithms](bcl-validation-round3.md); 281 exact called keys join 277 selected declaration rows, with [body/data/admission boundaries](bcl-implementation-round3.md) |
 | TypeScript and React | [Public C07 production/independent consumption, independently installed native binding packages, closed native factories, callable intersections, exact optional writes, safe React Compiler regions and real streaming/hydration/lifecycle controls](npm-round3-validation.md) |
-| Stateful JSON | [152 original-STJ/generated-.NET/JS/browser comparisons and four actual linked PE inputs](full-stack-validation-round3.md), including compiled factories, effective metadata, reentry and writer ownership |
+| Stateful JSON | [E03: 152 comparisons over four actual PEs; E04: 281 full-record inputs plus a separate cache-capacity input in .NET, both JS variants and Chromium](full-stack-validation-round3.md), with compiled modifiers, mutable metadata, recursive configuration, typed value entries and writer ownership |
 | Local toolchain | [Real MSBuild stages, local NuGet/npm installed consumers, original C# breakpoints, package-qualified Vite maps, caching and atomic publication/recovery](toolchain-validation-round3.md), with an explicit warm late-attach failure and tested reload recovery |
 | Independent review | [Maintained checkpoint reviews](review-round3.md) and the [sixty-row Kotlin evidence join](kotlin-parity.md); both retain unresolved research and actual comparison domains |
 

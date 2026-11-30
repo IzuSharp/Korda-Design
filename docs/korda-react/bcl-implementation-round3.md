@@ -22,6 +22,8 @@ requires the exact public facade, typed dependency closure and all declared test
 | Public Regex match/capture/split | Two constructors, selected instance metadata/IsMatch/Match/Matches/Split entries and Match/Group/Capture/collection objects | Runtime public validation, metadata, collection and Split bodies; the existing portable parser/writer/interpreter; exact public object/virtual-slot and argument-error adapters | BCL-R3-E10 |
 | Public Regex replacement and callback dependencies | Six instance Replace signatures, Match.Result(String); String ToUpper/ToLower and invariant counterparts, Format(String,Object) with string/null argument | Runtime replacement parser/rule/simple-text/segment/evaluator bodies, weak-storage boundary, TextInfo/ICU scalar casing and ValueStringBuilder format grammar | BCL-R3-E11 |
 | Public UTF-8 Encoder and Rune dependencies | Encoding.GetEncoder; Encoder array Count/Bytes/Convert, Reset and fallback properties; Rune DecodeFromUtf16 and TryEncodeToUtf8; String.ToCharArray | Runtime EncoderNLS, Encoding.Internal, UTF8Encoding scalar hooks, original fallback buffer and Rune bodies; managed locations, exact exceptions and real custom callbacks | BCL-R3-E12 |
+| UTF-8/ASCII Encoder and Decoder span profiles | Six public Span Count/GetBytes/GetChars/Convert signatures; ASCII constructor/Encoding.ASCII factory; existing array/state entries under both profiles | Runtime Encoder/Decoder span wrappers composed with NLS state bodies; ASCII fast/fallback paths, scalar narrowing/widening, per-Encoding strategy identity and real custom pair callbacks | BCL-R3-E13 |
+| Public List bulk, predicate and storage state | Three constructors; Add/Insert/AddRange/InsertRange, Clear/RemoveAt/RemoveAll; Find/FindAll/FindLast, six FindIndex/FindLastIndex signatures, Exists/TrueForAll/ForEach; three CopyTo signatures, EnsureCapacity and Count/Capacity/Item accessors | Original List bodies with live typed storage, source growth/validation/version order, exact array collection slots and reference-containing tail clearing; bounded List/null ToList dependency | BCL-R3-E14 |
 | Exact infinity predicates | Double.IsNegativeInfinity(Double), IsPositiveInfinity(Double) | Runtime Double equality bodies with the shared raw-NaN value boundary; exact UInt64 bit construction in the compiled caller | BCL-R3-E02b |
 
 Conversions include their return type in the canonical research method key. Four
@@ -291,10 +293,65 @@ method references and positive counts in both variants. Twenty-nine keys join 28
 selected rows: 16 B21, 11 B06 and one B01. Six keys were already joined by earlier
 publications; E12 adds 15 B21 and seven B06 declaration rows to the cumulative join.
 Its other 14 public dependency keys and one private exception bridge remain outside
-the selected rows. Public span/pointer Encoder overloads, other encodings, arbitrary
+the selected rows. At E12, public span/pointer Encoder overloads, other encodings, arbitrary
 custom Encoding subclasses, full fallback equality/hash/static-singleton APIs and
 native performance remain separate closures. Public Rune coverage is limited to
 these exact signatures and their stated scalar/UTF-16/capacity boundaries.
+
+## UTF-8 and ASCII span/state profiles
+
+E13 extends the E09/E12 source closures using original Runtime
+[`Encoder.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/Encoder.cs),
+[`Decoder.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/Decoder.cs),
+[`EncoderNLS.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/EncoderNLS.cs),
+[`DecoderNLS.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/DecoderNLS.cs)
+and [`ASCIIEncoding.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Text/ASCIIEncoding.cs).
+The exact new span signatures are Encoder.GetByteCount(ReadOnlySpan<Char>,Boolean),
+GetBytes(ReadOnlySpan<Char>,Span<Byte>,Boolean) and Convert with its three out
+arguments, plus the corresponding Decoder byte/char Count/GetChars/Convert
+signatures. The original public wrappers supply nonnegative span lengths and a
+nonnull pinnable reference even for an empty span. Their NLS pointer-state bodies
+are composed directly with typed spans, preserving counters, flush, fallback and
+completion logic while removing those guaranteed pointer-null/negative-length
+checks. The composition does not allocate an intermediate input or output array.
+Public pointer entry points are not admitted by this adaptation.
+
+The ASCII path retains its original semantic fast paths. With a single ASCII
+replacement character, GetByteCountFast counts each UTF-16 code unit, including
+the two halves of a valid surrogate pair. GetBytesWithFallback emits that one
+replacement for each unit; a NUL replacement emits an actual NUL byte. The
+corresponding decoder fast path counts one character per byte for a single BMP
+replacement. These paths cannot be replaced by a generic scalar/Rune fallback
+loop. The original generic fallback path remains for expanding, custom or
+unrepresentable replacements. Scalar prefix/narrow/widen loops replace the
+ASCII vector primitives; they stop at the first non-ASCII unit or destination
+limit. SIMD throughput and allocation parity are outside the evidence.
+
+The Encoding.ASCII getter and ASCIIEncoding constructor create the admitted
+stateful-profile carrier. Original default-fallback bodies select ASCII's shared
+replacement singleton, UTF-8's per-Encoding U+FFFD replacement, or UTF-8's strict
+singleton. A cache keyed by the public Encoding identity supplies the private
+strategy to each fresh Encoder or Decoder; each has its own pending state and
+fallback buffer. Per-converter fallback changes do not alter the shared strategy.
+Four new cross-Decoder identity failures exposed the old decoder adapter's
+per-call Encoding reconstruction; the original failing inputs pass after the
+cache correction. ASCII also makes the compiled custom Encoder's valid-pair
+fallback callback reachable, closing that specific E12 test gap.
+
+The publication registers 83 exact private-manifest keys. Fifty-eight have both
+direct method references and positive calls in both variants; 25 uninvoked keys
+receive no E13 row credit. Forty-eight selected keys join 46 declaration rows:
+37 B21, eight B06 dependencies and one B01 dependency, with each Fallback
+getter/setter pair sharing its property row. After prior-record overlap, E13 adds
+15 B21 rows: the six span entries, two ASCII factory entries and seven existing
+UTF-8 one-shot dependencies now directly invoked in this record. Eight public
+dependencies outside the selected types and two private representation/scalar
+keys remain separate. The seven one-shot Encoding methods are still restricted
+to the UTF-8 receiver; actual ASCII calls explicitly reject with the research
+unsupported-member diagnostic. Their seven rejection controls are separate from
+the 1,122 positive requests. ASCII one-shot conversion, mutable Encoding cloning
+and configuration, UTF-16/UTF-32, custom Encoding subclasses, public pointer
+overloads and the remaining fallback APIs still require their own source closure.
 
 ## Regex public matching, captures and split
 
@@ -405,6 +462,70 @@ five in B06. The three weak-storage keys remain private dependencies. The manife
 also retains E10's 60 registrations; its total of 75 is not a claim that every
 inherited entry was exercised again or that the whole Regex/String type is closed.
 
+## List public bulk, predicate and storage state
+
+E14 compiles 35 original members from
+[`List.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/List.cs),
+including fields, properties, all three constructor bodies and private growth
+dependencies. Thirty-one exact public List method/accessor keys reach those
+generated bodies. A private adapter retains the public List object as its owner;
+six typed primitives read or write that owner's actual storage, size and version.
+Each original field access therefore observes current state. A callback that
+mutates the same List does not run against a shadow state copied back later.
+The adapter also preserves a backing array already captured by ICollection.CopyTo.
+
+The constructor bodies become Initialize overloads on the private adapter, invoked by the exact
+public factories. InsertRange's `this == c` test becomes `Owner == c`, preserving
+public self-insertion identity. ThrowHelper calls retain exception types and
+ParamName while localized messages are outside the profile. Metadata-only
+attributes are removed. The remaining validation, allocation, copy, callback,
+using/disposal, capacity and version-commit order stays in original C# source.
+
+Array recognition comes from the shared nominal assignability implementation.
+That relation has its own array-shape/target tests; it does not provide interface
+operations. E14 separately executes the exact ICollection<T>.Count and CopyTo
+slots for Int32 SZ-array sources. Their typed leaves follow
+[`SZArrayHelper`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/Array.CoreCLR.cs):
+array length and the existing Array.Copy operation. List and compiled custom
+collection receivers follow their actual virtual slots. Array.Clear is limited
+to typed, zero-based SZ arrays and writes managed defaults. The closed-type
+IsReferenceOrContainsReferences leaf recursively inspects instance fields;
+String and structs containing references clear their tails, while Int32 and
+structs without references retain unused values as the original source does.
+The Array.MaxLength leaf uses the pinned `0x7fffffc7` constant. Huge allocation
+success, multidimensional/lower-bound Clear and all array-interface methods are
+not established by these leaves.
+
+Reentry can expose a List state whose logical Count exceeds its current backing
+array length. The original indexer first checks Count, then performs the real
+array access; both boundaries matter. Likewise, FindLast reads the matching
+array slot again after its predicate returns. If that predicate removes an
+Int32 element, the original RemoveAt leaves a stale numeric tail slot that this
+second read may observe. Replacing these bodies with logical-length-only indexing
+or unconditional tail clearing changed actual results and was corrected.
+The original RemoveAll loop preserves partial compaction on callback failure;
+Find/FindAll can observe callback growth, while ForEach checks the original
+version before each callback and on completion.
+
+The test dependency Enumerable.ToList retains the original null check and
+List(IEnumerable<T>) construction from
+[`ToCollection.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq/src/System/Linq/ToCollection.cs).
+An exact private guard admits List/null only, making the omitted specialized
+Iterator branch unreachable. Two actual array/noncollection controls are rejected
+with KJS.UnsupportedMember; this is not general ToList acceptance. The existing
+Where/enumerator/Array.Copy dependencies retain their own implementations and
+recorded provenance.
+
+All 45 private-manifest keys have direct static references and positive invocation
+counts in both variants. Thirty-four selected keys join 32 declaration rows:
+31 List keys share 29 rows, with two Array rows and the scoped Enumerable.ToList
+row. Capacity and Item each combine two accessors. Five public dependencies
+outside the selected types and six private storage bridges remain separate.
+There are 31 new rows after the earlier AddRange overlap. The adapter adds a
+private owner wrapper and typed call boundaries; this evidence does not claim
+native allocation cost or complete List, Queue, Stack, linked, hash, tree,
+persistent or concurrent collection coverage.
+
 ## Selected-surface audit and remaining algorithm work
 
 E07 maps the original public Enumerable calls to renamed compiled bodies from
@@ -440,11 +561,11 @@ join after the shared compiler/helper revisions change.
 | Remaining domain | Concrete closure still required |
 |---|---|
 | B02/B03/B05 numeric types | E06 executes 38 exact BigInteger entries; remaining BigInteger and Int128/UInt128 signatures, remaining generic static-interface dispatch, complete conversions/parsing/formatting and arithmetic source/test closure stay open |
-| B09/B10 collections | Remaining exact List/Dictionary/HashSet/tree operations and interface slots, persistent builders/bulk operations, public frozen factories/alternate lookup, full concurrent families and worker representation policies |
-| B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
+| B09/B10 collections | E14 executes 31 exact List constructor/mutation/predicate/copy/accessor keys with original source and reentry/tail-state assertions; remaining List, Queue/Stack/linked, Dictionary/HashSet/tree operations and interface slots, persistent builders, public frozen factories/alternate lookup, full concurrent families and worker representation policies stay open |
+| B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; E14 adds a List/null-only ToList dependency. General ToList, remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
 | B17/B18 time/globalization | E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open, along with exact time/calendar overloads, parsing/formatting and timezone transitions |
 | B20 Regex | E10/E11 execute selected invariant-culture construction/match/capture/collection/split and instance replacement/Result facades; static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
-| B06/B21 text/Unicode/encoding | E09/E12 cover selected public UTF-8 Decoder/Encoder array/state/fallback routes, E12 adds exact public Rune UTF-16 decode/UTF-8 emission and String copy dependencies, and E11 adds invariant simple casing plus string/null-argument format grammar; other encodings, remaining span/pointer/custom Encoding branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
+| B06/B21 text/Unicode/encoding | E09/E12/E13 cover selected UTF-8/ASCII Decoder/Encoder array/span/state/fallback routes; E12 adds exact public Rune UTF-16 decode/UTF-8 emission and String copy dependencies, and E11 adds invariant simple casing plus string/null-argument format grammar. ASCII one-shot, UTF-16/UTF-32, pointer/custom Encoding, mutable Encoding configuration and remaining fallback branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
 | Other selected families | Their exact members retain existing owners and independent C# binding, managed BCL, JS import and JS/TS export evidence axes |
 
 Compiled renamed source kernels remain useful algorithm evidence even when no

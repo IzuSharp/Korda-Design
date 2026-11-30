@@ -481,11 +481,15 @@ fields/arrays, generic dictionaries, typed boxing and observable ref-unbox store
 Arithmetic/conversion is an explicit boundary with its own quieting, payload,
 rounding and invalid-result policy. Number erasure is permitted only after
 observability analysis; producer transport must retain exact words regardless.
-The isolated Single carrier experiment supplies a concrete 550-input model/oracle
-comparison. It does not retrofit the shared prototype: that prototype still fails
-two signaling-NaN direct-roundtrip cases. JS-NUMERICS must implement the carrier
-and JS-LOCATIONS must preserve it at storage/box/ref boundaries; the generated
-regressions remain mandatory acceptance rather than normalized NaN comparisons.
+At the round-two checkpoint, the isolated Single carrier supplied a 550-input
+model/oracle comparison while the shared prototype still failed two signaling-NaN
+direct-roundtrip cases. R3-L01 subsequently repaired the shared representation and
+ran those same 550 inputs through actual Emit/import/generation, alongside the
+unchanged 48 + eight failure controls and separate Double/Half/conversion groups.
+[The round-three ledger](language-validation-round3.md#3-raw-ieee-values-repair-and-retained-boundaries)
+records the exact algorithms and remaining boundaries. Production JS-NUMERICS and
+JS-LOCATIONS acceptance still requires these generated regressions, including
+exact storage/box/ref bits rather than normalized NaN comparisons.
 
 ## 15. Current implementation work still open
 
@@ -497,5 +501,24 @@ Actual C# breakpoint/value/throw mapping and explicit generated-control attribut
 have separately passed the root-owned toolchain experiment; its ledger owns those
 results. A map of internal generated text alone is still not C# debugging evidence. The new body-root and structuring probes cover only the stated algorithms;
 broader optimization and its invalidation rules require their own correctness tests.
-The [round-two evidence ledger](language-validation-round2.md) is the authority for
-what has actually executed, including boundaries and failures.
+The [round-two evidence ledger](language-validation-round2.md) retains its historical
+observations. The [round-three ledger](language-validation-round3.md) records later
+repairs, independently reviewed combinations and their explicit remaining limits.
+
+
+## 16. Reviewed TypedReference and constrained-call increment
+
+The ordinary static importer now decodes mkrefany/refanyval/refanytype into typed
+location/descriptor operations. It retains actual byref-like metadata, checks
+exact operand categories and rejects forbidden boxing/arrays. A refanyval location
+has Read and Throw effects. The library carrier, MakeTypedReference field traversal
+and ToObject snapshot use the same managed locations and copying rules as ordinary
+fields, refs and boxes; they do not invent native addresses. The reviewed 116-input
+subset and distinct source/PE/ILVerify boundaries are R3-L13, not public C03 support.
+
+The shared call path additionally handles exact primitive Equals(Object), the
+constrained value fallback and virtual field equality on boxed copies. For a
+constrained reference receiver, the dereferenced value must be nonnull before
+instance dispatch. The observer separately follows boxed runtime type and public
+inherited fields. R3-L14/R3-H01 retain the original failures and independent
+counterexamples; the 3,079-input shared combination is documented in ledger §23.

@@ -702,3 +702,46 @@ controls and the unchanged 65-input typed EH/async regression pass both variants
 The independently compiled replacement source also passes its original 63
 controls. These observations are bounded by
 [the recorded nested-cleanup and scheduler cases](language-validation-round3.md#18-nested-cleanup-transfers-and-a-controlled-builder-regression).
+
+
+R3-L12 unifies array assignment for `isinst`, casts and Type.IsAssignableFrom.
+The five SZArray collection interfaces are admitted by their exact BCL identity;
+multidimensional arrays retain the nongeneric Array interfaces. Element assignment
+preserves reference covariance and the CLR primitive/enum array alias relation,
+including the explicit Boolean/byte and Char/UInt16 exclusions. This is distinct
+from boxing and from the implementation of interface methods. The original nine
+List-integration controls and 1,288 shape/type pairs match real .NET execution in
+both generated variants; the existing 61 span-boundary inputs also pass. The
+one-dimensional non-SZ metadata distinction remains an explicit additional gate.
+See [the array evidence](language-validation-round3.md#20-array-interface-assignment-and-the-collection-fast-path-boundary).
+
+
+R3-L13 represents a TypedReference as an exact descriptor plus managed location.
+Carrier copies alias that location; ToObject boxes a value snapshot. A mismatching
+refanyval throws InvalidCastException and its node declares Read and Throw.
+Actual IsByRefLike metadata rejects forbidden boxing and array elements. The
+116-input ordinary typed-CFG subset, exact source/PE negatives, official test
+adaptation and independent effect review are in
+[the TypedReference ledger](language-validation-round3.md#21-typedreference-execution-metadata-and-exact-pe-boundaries).
+Public C03, managed varargs and full lifetime proofs retain separate gates.
+
+R3-L14 preserves exact boxed primitive identity and boxes a constrained value
+receiver only at its selected fallback. Default struct field equality invokes
+virtual Equals on boxed field copies, preserving nested overrides and side
+effects. A constrained reference location containing null throws before instance
+call dispatch; static calls and absent Nullable values remain distinct. The
+independently discovered null controls and unchanged official List source are in
+[the constrained-call ledger](language-validation-round3.md#22-constrained-equality-and-the-null-receiver-boundary).
+R3-H01 changes the observation harness to follow actual boxed runtime type and
+public inherited fields; it is not an additional execution capability.
+
+
+R3-L15 adds a reviewed isolated rule for clearing pinned managed references with
+proven native zero. The zero fact is separate from type identity and is lost at
+unproven control-flow merges. Null locations share a truth predicate across both
+emission forms; null carriers and converted numeric zero have consistent equality
+and unsigned ordering against opaque managed locations. Signed physical-address
+ordering remains an explicit capability rejection. The 57 positive inputs,
+seven stricter-profile PE refusals, preserved independent failures and exact
+candidate hashes are in [the pinned-reference ledger](language-validation-round3.md#24-pinned-reference-clearing-and-null-address-comparisons).
+This candidate has not yet been composed into the shared runtime checkpoint.

@@ -446,3 +446,324 @@ has 359 rows but only 182 distinct paths; the two counts are not interchangeable
 This closes one real installed native-binding package seam. Arbitrary package
 ABI upgrades, other target frameworks and open middleware/generic projection
 retain their own unexecuted gates.
+
+## Continuing review after the fourth checkpoint
+
+### UTF-8 and ASCII Encoder/Decoder span profiles
+
+E13 independent review re-admits the final publication before and after execution,
+then runs the official .NET oracle and both generated variants in isolated review
+outputs. All 1,122 records match field by field, with zero retained frames after
+each request. No message field is removed from this comparison. The reviewed
+provenance is
+`6913c0d85c5c0a12c746c9a620fb5d012d7ccdabc3f27f4fc1688c1aa885c5d1`.
+Actual decoded/bound inputs reproduce 45 types, 285 methods and 7,340 typed nodes;
+the review verifies 34 compiled source hashes, nine artifact hashes, 75 original
+UTF-16 source spans and 21 inherited private-source hashes.
+
+The twelve selected original test/helper bodies retain their code after removing
+test registration attributes and normalizing line endings. Eleven test methods
+execute 111 original assertions. Separately, the reviewer recompiles the unchanged
+original data-generator/expected-helper adapter into a new DLL. Its 1,562 rows
+match the recorded data exactly; all 58 selected original ordinals are retained.
+An independent slice-local ASCII calculation checks every selected replacement
+output, and the reviewer derives strict unknown units/index and buffer canaries
+from those input slices. Together with the eleven original assertion-count
+results, all 243 independent expectations pass in all three lanes. The upstream
+encode helper's `source[i]` classification is preserved rather than silently
+changed to `source[i + index]`; the selected rows agree with the independently
+checked slice rule. This is not evidence for arbitrary unselected offsets or a
+run of the complete upstream EncodingHelpers/Ascii test surface.
+
+Source review checks the ASCII single-unit replacement fast path, its treatment
+of individual UTF-16 surrogate halves, the remaining NLS fallback-buffer path and
+the typed Span wrappers' flush/overflow/consumed/completed state. The Encoding-keyed
+private cache preserves fallback-strategy identity while creating fresh Decoder
+and buffer state. The four original cross-Decoder failures remain inspectable in
+each old variant, and their unchanged expected records agree with the independent
+final replay. Four identity requests do not represent four different policies:
+the two ASCII requests pass different strict arguments, but Make ignores that
+argument for ASCII, so both use its default replacement policy. Strict ASCII
+behavior is separately covered by state/data inputs that explicitly assign an
+exception fallback.
+
+The reviewer traverses actual decoded references and independently collected
+positive invocation traces. Of 83 private-manifest registrations, 58 have direct
+references and positive calls in both variants; 25 remain uninvoked. Forty-eight
+selected exact keys map to 46 declaration rows. No user consumer/test method is
+replaced by a native helper. These are bounded member joins, not whole-type
+acceptance or a fresh aggregate acceptance of older publications.
+
+Seven ASCII one-shot Encoding controls remain outside the positive 1,122-request
+corpus. The reviewer actually executes all seven in official .NET, where they
+succeed, and in both generated variants, where they receive the recorded
+KJS.UnsupportedMember profile refusal with zero frames. Their successful UTF-8
+counterparts are positive inputs; the ASCII refusals are not semantic matches.
+Independent replay summary SHA-256 is
+`053b2ef6902633ade9311292df90bf9bcdb1be30ac70797f16976bfe62c0affc`;
+source/data/member audit is
+`f07b97cd3b512da95d2b2978f8b4caa42fb5b2f88130602a9cfff112279517f0`.
+
+### Isolated TypedReference execution, admission and effect correction
+
+Independent review first admits all ten frozen publications before and after
+execution, reruns their original .NET oracle DLLs and runs both generated
+variants. The corpus is 44 original requests, 53 extended requests, seven Runtime
+test invocations, five separate Roslyn programs, six baseline PE requests and one
+admitted nested-TypedReference PE request: **116 inputs per generated variant**.
+All 232 generated records match the fresh .NET records field by field, with zero
+retained frames. This count is a request inventory across publications, not a
+claim that their source bodies or typed nodes are all distinct. The initial
+reviewed checkpoint is
+`b3f93d0736601ca09befdc4355e310b64523f822d2670dc48b16eaaa4dce0413`.
+
+The reviewer verifies the complete original Runtime TypedReferenceTests source
+byte for byte. Its seven methods contain **24 original assertion call sites**;
+the counting shim expands the actual execution to 26 assertions. The five Roslyn
+programs are decoded exactly from their original verbatim source strings, and
+their actual Main output is checked independently. Separately, nine compile-only
+source programs reject with the recorded Roslyn diagnostics: five selected
+upstream cases and four authored controls. Those compiler refusals do not add
+nine executable parity inputs.
+
+A separate PEReader reconstructs all nine physical PE mutations from the pinned
+base bytes, checking method-body offsets and changed IL. Eight mutants reject
+before producing a new static artifact; the nested-TypedReference mutant is the
+positive request already included in the 116. The reviewer independently reruns
+four CLR controls. Boxing TypedReference throws InvalidProgramException and a
+TypedReference array throws TypeLoadException. The mismatched initobj mutant
+executes in this CLR but is rejected by the stricter importer profile; the nested
+mutant executes and is admitted. Therefore eight importer refusals are not eight
+independently established CLR-invalid programs. ILVerify's four code=None
+diagnostics state that TypedReference is unsupported by that verifier; an exit
+code of zero does not convert them into successful IL verification.
+
+Source inspection verifies 138 TypedReference-node occurrences across the
+publications, including repeated source bodies. Of these, 130 carry C# PDB-origin
+spans selecting the expected makeref/refvalue/reftype source, while eight PE-only
+occurrences have no C# origin. The emitted map files name owned-ir.js, and those
+map files are outside this publication's artifact gate. These PDB origins do not
+establish the TG source-map composition or C# browser-breakpoint evidence. No
+consumer or test body is replaced by a native binding in the reviewed batch.
+
+The review finds one concrete IR defect despite successful execution: the
+refanyval Int64 operation in MismatchAndDefault at IL offset 28 can throw
+InvalidCastException, but its private IR lists only Read. The existing emitter's
+execution remains correct; an effect-sensitive transformation could rely on that
+incorrect annotation. The owner preserves the old publication and fixes the
+isolated lowering rule to emit Read plus Throw.
+
+The follow-up review is a bounded delta, not a second complete 116-input replay.
+It checks all 424 archived pre-fix files against their hashes, confirms that all
+20 generated JS files remain byte-identical, and verifies that the ten bound
+modules differ only in 51 TypedReferenceLocation effect entries. The old
+12-node projection rejects, the new 51-node projection passes, and deleting
+Throw from the actual mismatch node rejects again. All ten new publications
+pass fresh gates before and after the targeted .NET/two-variant replay, which
+returns 101 with zero frames. The owner separately re-emits and reruns the full
+116-input corpus. This projection invariant is not an independent public C03
+consumer or a complete effect/lifetime proof.
+
+The corrected isolated checkpoint is
+`4fb9458bbae76bb822aebd8ad0ddb3c4948388ef297921c6c823ff3e07235195`.
+Independent full replay, source audit and admission reports have SHA-256 values
+`4c49718e2a8a2dea838340d07ba48e3273c4f51102e938173908d83995045a59`,
+`4236a20f00554ae4a5ac2150ff285b4261de71107bdeb6783cd78c3d5df5f507`
+and `af272b00d121ca3601070c1b8f31e21027749f47171dc6bf9640c437c325abf0`.
+The effect-delta and targeted runtime reports are
+`95299adf60bb4c4dc49249a1ca9091871dd62b48005d57068cbb89388e446203`
+and `1513e10e7df0b44a73c1e2e1344144e51473adc090e261b9dcd284ba2cf779c3`.
+The evidence concerns the isolated research compiler. Integrating it into a later
+shared compiler or publication requires its own fresh admission; it does not
+automatically admit varargs, arbitrary pointer escapes, generic TypedReference
+arguments or the separately reviewed E04 metadata lifecycle path.
+
+### Isolated pinned-reference follow-up
+
+The BCL reviewer independently checks the four-file pinned-reference candidate
+described in [language validation §24](language-validation-round3.md#24-pinned-reference-clearing-and-null-address-comparisons).
+All 57 inputs per generated variant match fresh .NET records in full, with zero
+remaining frames after each invocation. Seven actual PE programs execute on CLR
+but reject under the owned proof profile; they are not CLR-invalidity findings.
+Three additional signed-address controls reach the explicit
+KJS.ManagedReferenceOrder capability rejection and are excluded from the positive
+57. The review preserves both rounds of actual null/truth/conversion failures
+and separates the disk-full interruption from semantic results. Its report is
+`76ced554494e70863f77135b355f116ae215bbd52a1619adac536bca7f46947a`.
+This is an independently reviewed isolated candidate. It is not merged into the
+shared `500064e2` runtime used by the E04 publication below; shared composition
+still requires its own rebuild and regression.
+
+### Public List algorithms, callbacks and captured storage
+
+E14 review freshly admits the frozen publication, reruns its original .NET PE
+and independently executes both generated variants. Each variant has 1,275
+records and zero remaining frames. Exactly 1,263 records match every field;
+the other twelve match after removing only their uncaught exception message.
+Their .NET message is `Index was outside the bounds of the array.`, while the
+generated message is `System.IndexOutOfRangeException`; the exception type is
+identical. This is a bounded, named exclusion, not complete message parity.
+Two separate array/noncollection ToList controls succeed in official .NET and
+receive KJS.UnsupportedMember in both generated variants. They are excluded
+from the positive 1,275-request corpus.
+
+Independent source review verifies ten upstream files against the fixed Runtime
+commit and checks all 62 original UTF-16 spans and their normalized token streams.
+Thirty-five selected List members retain their bodies after the disclosed
+constructor-name, ThrowHelper, attribute and self-owner adaptations. The source
+includes fields and private dependencies; 35 is not a count of public declaration
+rows. Sixteen original test/helper members are preserved. Thirteen test methods
+execute fifty invocations through the declared deterministic Int32/String factory.
+The reviewer derives assertion counts from the original statements and the
+count-dependent VerifyList loop: 164 executed original calls, or 166 instrumented
+units when the two exception-type/ParamName checks are counted separately.
+Fourteen tail-slot/ToList expectations are also derived independently and match
+all three execution lanes. The original factory is not credited as ported, and
+the two growth methods remain List<Int32> tests regardless of the enclosing
+generic test instantiation.
+
+The algorithm review checks live owner storage, Count/CopyTo sequencing, captured
+array identity and logical-count versus physical-array bounds. The saved
+`predicate-105` counterexample is particularly discriminating: FindLast invokes
+a predicate which removes the first Int32 element, then rereads its matching
+array slot. The original RemoveAt retains the unused numeric tail, so .NET returns
+6; the old helper returned null. The current compiled source returns 6 unchanged.
+Reference-containing tails instead require clearing. Original RemoveAll partial
+compaction, callback growth and ForEach version checks remain in compiled bodies.
+All 1,164 and 1,269 earlier request objects are unchanged in the final corpus;
+the original test source is byte-identical. The earlier seventeen and four failures
+per variant now match their original expectations on those same inputs, subject
+only to the twelve explicit message exclusions.
+
+All 45 private registrations have actual decoded references and positive calls
+in each independent trace, aggregated across closed generic contexts. Only the
+six exact Storage source keys are replaced by native implementations; the List,
+consumer and test algorithms execute as generated methods. Thirty-four keys in
+the selected public type inventory join 32 declaration rows, with Capacity and
+Item accessor pairs sharing rows. The earlier AddRange overlap leaves 31 new
+rows. The five other public dependencies and six private storage bridges are
+separate. Array leaves, reference-containing-field inspection and the List/null
+ToList guard do not establish arbitrary array shapes, GC layouts or general
+Enumerable.ToList. A documentation phrase calling the research Initialize
+overloads private was corrected to identify their private adapter boundary.
+
+The reviewed publication is
+`b455a101b12075db95cac5c904ba4d984a549f3279247ab350ac07105ee69793`.
+Independent replay and source/member/history audit reports have SHA-256 values
+`a54ce5995a7be041655f9ad3d3b950f404fe6144e0b67a630b9010178fe2ebdb`
+and `edc06f015e4cd04299d81137d718cf43dcd7405018a2a7f3b0b40067ec43f3fa`.
+
+### Effective runtime metadata, resolver results and single-value codecs
+
+The final E04 review binds its conclusion to the actual emitted PE, metadata
+producer, native bindings and generated artifacts. It independently reruns the
+original PE oracle, both Node variants and both Chromium variants: **281 inputs
+per variant in each host**, with complete record equality including exception
+messages, paths and numeric positions. Each host creates and disposes 138 writers
+across its two variants. Every request ends with zero active writers and zero
+remaining frames. The separate capacity control runs once per variant in fresh
+Node processes and browser contexts. It keeps 65 options strongly reachable and
+makes no claim about GC timing; its four generated observations are not included
+in the main 281-request inventory.
+
+The reviewer executes the sealed metadata extractor and PE identity reader again
+against the exact imported PE. Their outputs are byte-identical to the selected
+metadata and identity files. The v17 source review independently checked 26
+original spans, preserving sixteen STJ methods and necessary types, with the
+complete TestResolver file included only once. The initial ten methods execute
+eleven invocations and 88 original assertion calls; the later six execute six
+invocations and 57 calls. These 145 calls are not 145 methods or additional
+request cases. The final v18 delta verifies all nineteen prior C# files, all 279
+prior request objects and their complete original/generated records unchanged.
+It adds one source file and two display controls. This is source continuity plus
+a fresh final replay, not a second complete audit of the same 26 spans.
+
+The complete 142-line Int32D method remains compiled C# after its declared
+byte-to-char span, helper-name and visibility adaptations. Each generated variant
+records 138 calls to that method. The original 23 policy observations, their 32
+transport requests, eighteen lifecycle inputs, separate capacity input and 77
+numeric pairs remain tied to their frozen original .NET evidence.
+
+Metadata admission is based on actual source ownership, not a namespace prefix.
+The earlier selector which treated original tests under System.Text.Json as
+external library bodies remains a recorded failure. Of 406 source records, only
+the six explicit transport/suppression bridge keys may replace source bodies.
+Independent internal-call traces invoke five of those bridges; AttachPath is
+not called in the main corpus. The other 400 retain compiled bodies, without
+claiming that all were positively invoked. The metadata inventory has 102 rows
+for 51 closed types, with 240 accessor, 136 field, sixteen callback and ninety
+constructor occurrences across the two IncludeFields profiles. These are
+metadata occurrences, not counts of distinct operations proved by execution.
+
+The review finds three parsed identity false acceptances even though all sealed
+execution records match: an Int32 property's metadata type can be replaced by
+String while retaining its accessor token, a type/profile row can be duplicated,
+and a row key can disagree with its descriptor. All three original mutated
+metadata objects are frozen without editing. The strengthened validator rejects
+them unchanged and still admits the original artifact. It additionally closes
+member types over the actual defining generic arguments, checks the property's
+closed declaring ancestry and callback interface association, and rejects an
+unknown root. The final eighteen parsed and four physical controls are replayed
+independently. Each physical single-byte change is restored in finally, its
+original hash is checked and the publication is re-admitted before proceeding.
+The original sealed v15 build tools are preserved; the first strengthened gate
+has a separate receipt, and later publications include it in their own inputs.
+
+The cache/configuration review follows the pinned Runtime order. Mutable options
+resolve directly. Readonly options select a bounded weak caching context, using
+the first-used equivalent options as the resolver argument and JsonTypeInfo.Options.
+The native and generated controls distinguish creation order from use order,
+different resolver identities, non-equivalent configurations and a full 64-slot
+tracker. Raw metadata resolution and its first-terminal-publication rule remain
+separate from EnsureConfigured and its retained failure. Inner-success/outer-failure
+executes no outer caller filter; inner-failure/outer-recovery preserves the original
+inner and caller filter traces. The collection controls independently retain
+null/readonly/kind/parent/index validation order, parent ownership after removal,
+enumerator invalidation and recursive child configuration.
+
+Source review identifies a further concrete omission in resolver return admission.
+Six independently authored .NET controls cover mutable/readonly options crossed
+with null, wrong-type and wrong-options resolver results. Each attempts resolution
+twice, repairs the captured result and attempts a third time. Mutable options
+invoke the factory three times and recover on the third call. Readonly null
+retains a successful null entry, invokes the factory once and produces a new
+public NotSupportedException each time. Readonly wrong-type/wrong-options results
+instead replay the same retained InvalidOperationException on all three calls.
+The old generated failures are preserved; the repair places Type/Options
+validation inside candidate capture and public null-result rejection outside
+cache selection. Two subsequent controls cover an absent resolver and a resolver
+whose ToString returns null, preserving Runtime's `<null>` message fallback.
+Their complete source is unchanged from the isolated failure, and the final
+original/generated strings match the isolated .NET exception type and full message.
+
+The exact four-parameter ReadValue/WriteValue bodies execute inside a real outer
+array cursor/writer. They derive effective options from metadata.Options despite
+an intentionally unrelated caller options argument. ReadValue leaves the reader
+at the single value's terminal token; the outer adapter owns initial/trailing reads
+and supplies the array path prefixes. WriteValue neither opens nor disposes the
+caller's writer. Each variant records seven ReadValue and four WriteValue calls.
+The six separate original STJ ref-reader/writer observations match the owned
+entries; the nested conversion failure uses original whole-array STJ to supply
+the outer path. Those original STJ overloads are not invoked in JS. The tested
+call targets are expressible by existing C10 roles and RootOperation services;
+direct fixture calls are not presented as a new execution of a public C10 record
+consumer or a general collection codec.
+
+The final publication is
+`a0b415001542888561c0c4878f899542ebbcb065aa8749826bb984ecace56249`,
+with imported PE
+`d11fee630c0c419f6d37fea56def0d64671f4680d0d7cfa324aac47fc9718bfd`.
+Independent Node, Chromium, admission-control and source-delta report hashes are,
+respectively,
+`dc2d6e52ea68d4346f53d6e7b82976aaf36f67c788e324d39ab013e3bab14354`,
+`03579413716d64c89927ae5113d60321bda6b14c8660cde545fd861ac5fcd12c`,
+`3a3aceb05b578528f284c56e9ea382f56705fa8c850badc0a28b44b279387ca1`
+and `e5b95672525838c81e9b93176d07eb258f71c7fc62e0725af80babbc4034d9ba`.
+The capacity reports and prior complete source audit are joined by the delta
+report. No v16 semantic result is claimed from its separately retained disk-full
+interruption.
+
+This acceptance is limited to the declared metadata, ordinary object/scalar,
+configuration, callback and single-value profiles. It does not admit arbitrary
+converter factories, every metadata member, streaming continuations, concurrent
+workers, general array-path traversal or native allocation/performance behavior.

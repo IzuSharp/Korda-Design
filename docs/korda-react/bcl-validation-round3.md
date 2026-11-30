@@ -694,3 +694,176 @@ resource growth or native
 SIMD/allocation behavior. The source remains O(input + output) with a pending high
 surrogate and the declared fallback buffer; byte-count overflow beyond practical
 allocated fixtures remains a source obligation rather than an exercised huge input.
+
+## BCL-R3-E13: UTF-8 and ASCII Encoder/Decoder span profiles
+
+**Observed:** 1,122 requests in each generated variant, zero differences and zero
+remaining EH frames. All three lanes' records agree field by field, with no
+uncaught error records or excluded message differences. Provenance:
+`6913c0d85c5c0a12c746c9a620fb5d012d7ccdabc3f27f4fc1688c1aa885c5d1`.
+The publication contains 34 source files, 45 types, 285 bound methods and 7,340
+typed nodes. Returned exception categories, original units/index, buffer contents,
+callback traces and subsequent state are compared; localized exception wording
+is not asserted.
+
+| Dataset | Requests | Observations |
+|---|---:|---|
+| Encoder span/state sequences | 342 | UTF-8/ASCII, every selected split, flush, count without committing carry, destination capacities, replacement/strict modes, NUL/expanding/supplementary replacements and retry |
+| Decoder span/state sequences | 362 | UTF-8/ASCII, malformed and incomplete inputs, partial fallback output, count/retry/reset and default-empty spans |
+| Cross-Decoder identity | 4 | Shared Encoding fallback, fresh Decoder/buffer state, UTF-8 strict/replacement and ASCII replacement strategies, per-Decoder replacement/reset, Encoding.UTF8 and ASCII factory identity |
+| Compiled custom Encoder callbacks | 80 | Eight callback modes, five capacities and both encodings; ASCII valid-pair fallback, invalid replacement units, callback exceptions and retained cursor state |
+| Compiled custom Decoder callbacks | 80 | Same profile/capacity matrix with original unknown-byte groups, callback order, pending expansion and reset/failure state |
+| Stack-backed span integration | 4 | Encoder and Decoder share bounded stackalloc byte/char spans, preserve guards, report counts and completion |
+| Original ASCII data adaptations | 232 | 58 original data rows × array/span × replacement/strict; full output, first non-ASCII offset, unknown units and untouched canaries |
+| Original Runtime test methods | 11 | 111 original assertions, including partial conversion and six public Span entry tests |
+| Existing UTF-8 one-shot dependencies | 7 | Exact positive calls to Count/GetBytes/GetCharCount/GetMaxByteCount/GetPreamble/two GetString signatures |
+
+The expected-value audit checks 243 returned results independently in all three
+lanes: 232 ASCII data adaptations and 11 original-test assertion counts. The
+original data generators and expected-byte/string helpers from
+[`ASCIIEncodingEncode.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests/ASCIIEncoding/ASCIIEncodingEncode.cs)
+and [`ASCIIEncodingDecode.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests/ASCIIEncoding/ASCIIEncodingDecode.cs)
+execute unchanged in the pinned .NET data program. Their four groups contain
+518 valid-encode, 144 invalid-encode, 515 valid-decode and 385 invalid-decode rows.
+The bounded selection retains original ordinals: 18, 18, 15 and seven rows
+respectively, covering ASCII endpoints, Latin-1 endpoints, every later invalid
+UTF-16 row, slices and empty data. Character-valued theory rows are transported
+as their one-character strings, then integer UTF-16 units preserve lone surrogates.
+The original expected helpers determine replacement output. Strict exception
+unknown-unit fields are independently derived from the original inputs and the
+original first-non-ASCII offset. This adapts data to Encoder/Decoder entry points;
+it does not claim execution of the original EncodingHelpers or public Ascii APIs.
+
+Original test bodies come from
+[`EncoderSpanTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests/Encoder/EncoderSpanTests.cs),
+[`DecoderSpanTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Text.Encoding.Tests/Decoder/DecoderSpanTests.cs),
+ASCIIEncodingGetEncoder/GetDecoder and EncoderConvert2's three ASCII partial
+methods. A compiled assertion adapter preserves array equality and counts each
+original assertion once. Their 111 assertions comprise 22 Span assertions, two
+factory checks and 87 assertions from the original partial-conversion helper.
+The mixed ASCII/Unicode method consumes three UTF-16 units while writing one
+byte, then drains two pending fallback bytes on a later Convert. Replacing that
+stateful behavior with direct per-call character mapping would fail the original
+expected consumed/written/completed values.
+
+The first 14-request control had four cross-Decoder identity failures in each
+variant. The adapter recreated private Encoding state for every GetDecoder call,
+breaking fallback identity between fresh Decoders from the same Encoding. A
+private cache keyed by the public Encoding object fixes that identity while
+retaining separate Decoder/buffer state. The unchanged control inputs and the
+872-request state/callback batch passed before the final official-test expansion.
+The two ASCII identity requests differ only in an input strict flag that the
+ASCII factory ignores; both use its default replacement strategy, so four
+requests do not mean four different Encoding policies. The separate state/data
+matrices explicitly assign exception fallback to exercise strict ASCII.
+No shared compiler changes were required by E13.
+
+The source audit verifies 34 compiled source hashes, nine publication artifact
+hashes, 75 selected upstream UTF-16 spans (57 algorithm/wrapper, 12 original
+test/helper and six data/expected-helper spans), and 21 inherited E09/E12 source
+hashes. Selected source spans preserve provenance; selection alone does not claim
+that every extracted overload executes. Of 83 registered private-manifest keys,
+58 are directly referenced and positively invoked in both variants. Forty-eight
+selected keys join 46 declaration rows, with 15 new B21 rows after overlap. The
+25 uninvoked keys receive no new credit. Eight public dependencies outside the
+selected types and two private scalar/exception bridges remain separate.
+
+Seven additional actual generated controls call the unadmitted ASCII one-shot
+Encoding entries. Ordinary .NET succeeds; both generated variants explicitly
+reject all seven with KJS.UnsupportedMember and leave zero frames. These are
+profile-diagnostic controls, excluded from the 1,122 semantic matches. The
+[implementation companion](bcl-implementation-round3.md#utf-8-and-ascii-spanstate-profiles)
+records the original ASCII special fast paths, typed Span composition and
+factory/cache boundary. This evidence does not close ASCII one-shot APIs,
+UTF-16/UTF-32, arbitrary Encoding subclasses or cloning/configuration,
+public pointer entries, every fallback API or native performance.
+
+## BCL-R3-E14: public List bulk, predicate and live storage boundaries
+
+**Observed:** 1,275 requests in each generated variant, zero differences in
+returned fields and uncaught exception types, and zero remaining EH frames.
+Twelve requests in each variant have different uncaught localized messages;
+both lanes report IndexOutOfRangeException for those original controls. Message
+text is excluded explicitly. Caught exception categories and ParamName are
+returned by the fixture, and original Throws assertions check exact exception
+types. Provenance:
+`b455a101b12075db95cac5c904ba4d984a549f3279247ab350ac07105ee69793`.
+The publication contains four source files, 35 types, 190 bound methods and 4,298
+typed nodes, using the shared compiler after the reviewed array-assignability,
+constrained-equality and reference-null corrections.
+
+| Dataset | Requests | Observations |
+|---|---:|---|
+| Array/list/self bulk calls | 340 | Empty/nonempty/null sources, insertion boundaries, spare/full capacity, self insertion and original enumerator state |
+| Compiled ICollection callbacks | 168 | Count/CopyTo order, mutation during each callback, negative/large/misreported count, partial writes, failures, captured backing array and filter/finally state |
+| Compiled noncollection enumeration | 56 | Acquisition/MoveNext/Current/Dispose order and exceptions, mutation during enumeration, partial insertion and cleanup |
+| Predicate/action callbacks | 162 | Nine predicate/ForEach routes, callbacks that throw/add/clear/replace/remove, first/third/fifth-call boundaries, partial compaction and version behavior |
+| Search/capacity validation | 240 | FindIndex/FindLastIndex range/null intersections, Capacity and EnsureCapacity ordering |
+| CopyTo validation | 144 | Three exact overloads, source/destination/count/null intersections and partial destination observations |
+| Struct copies and aliased fields | 4 | Copied value fields, shared referenced objects, matching after mutation and self bulk operations |
+| Structured post-reentry state | 12 | Logical Count versus physical array length, original indexer get/set failures and captured storage |
+| Constructor branches | 37 | Array/List/ICollection/enumerator/null sources, callback failures, all three constructor routes and negative/zero/positive capacities |
+| Direct mutation/index boundaries | 48 | Insert/RemoveAt/Item get/set, empty/nonempty lists, invalid indices and enumerator state |
+| Captured unused tail slots | 12 | Int32, String, struct with references and struct without references after RemoveAt/Clear/RemoveAll |
+| Scoped ToList dependency | 2 | List copy and original null-source exception/ParamName |
+| Original Runtime test invocations | 50 | Thirteen original methods through declared Int32/String test instantiations, with 164 executed original assertion calls |
+
+The independent expectation audit checks 64 returned results in all three lanes:
+50 original-test assertion-counter returns and 14 authored tail/dependency returns.
+The original calls total 164; counting type and ParamName separately for the two
+AssertExtensions.Throws invocations yields 166 instrumented assertion units.
+These are distinct from request counts and from element comparisons inside a
+single collection-equality assertion. The 12 tail expectations independently
+require retained numeric/plain-struct values and cleared String/reference-struct
+slots. No matching pair of unexpected exceptions is counted as a passed assertion.
+
+Original tests come from Runtime
+[`List.Generic.Tests.Remove.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/List/List.Generic.Tests.Remove.cs),
+[`List.Generic.Tests.AddRange.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/List/List.Generic.Tests.AddRange.cs),
+[`List.Generic.Tests.InsertRange.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/List/List.Generic.Tests.InsertRange.cs),
+[`List.Generic.Tests.ForEach.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/List/List.Generic.Tests.ForEach.cs),
+[`List.Generic.Tests.Find.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/List/List.Generic.Tests.Find.cs)
+and the shared VerifyList helper. They include all/no-element RemoveAll, null
+predicate/action/source checks, self-add through Where with partial mutation,
+large-count overflow before allocation, ForEach value verification, search
+validation and callback-driven Find/FindAll growth. Test attributes are removed;
+the original bodies, assertions, nested large-count collection and VerifyList
+remain intact. The upstream factory is an explicit deterministic fixture adapter
+using Int32/String values and counts 0, 1 and 6. The two growth tests construct
+List<Int32> inside their original bodies regardless of test-class instantiation;
+their repeated requests do not establish a second element-type profile.
+
+The earlier nine-request interface control exposed six array-recognition failures.
+The shared array relation was corrected and independently checked across its own
+shape/target matrix; E14 supplies separate Count/CopyTo execution evidence.
+The first 1,164-request List expansion then retained 17 failures per variant.
+Twelve came from a logical-length-only indexer returning an absent JS array slot
+after a CopyTo callback made Count exceed capacity. One came from RemoveAt clearing
+an Int32 tail that the original FindLast rereads after its callback. Original
+indexer/RemoveAt bodies corrected those thirteen. The 1,269-request storage batch
+then retained only four official VerifyList failures: constrained Int32.Equals
+received an unboxed receiver and boxed argument. The shared equality correction
+preserves exact boxed types and field virtual Equals calls; an independent null
+receiver counterexample additionally required the common constrained-call null
+check, while retaining Nullable null behavior. The original test body and all
+1,164/1,269 prior request objects remain unchanged in the final expansion.
+
+The source audit verifies four compiled source hashes, nine artifact hashes and
+62 selected upstream UTF-16 spans: 45 algorithm/leaf spans and 17 original
+test/helper/ToList spans. Thirty-five original List members and sixteen original
+test/helper members are included; selection alone does not claim execution of
+every extracted overload. All 45 private-manifest keys have direct static
+references and positive counts in both variants. Thirty-four selected keys join
+32 rows: 29 List, two Array and one scoped ToList row. After the previous AddRange
+overlap, E14 adds 31 new rows. Five public dependencies outside the selected
+types and six private storage bridges stay separate.
+
+Two additional actual generated controls call ToList with an array or a compiled
+noncollection enumerable. Ordinary .NET returns the expected values; both
+generated variants explicitly reject these unadmitted receiver profiles with
+KJS.UnsupportedMember and zero frames. They are excluded from the 1,275 semantic
+matches. The [implementation companion](bcl-implementation-round3.md#list-public-bulk-predicate-and-storage-state)
+records the source/owner bridge, self identity, storage and typed-leaf boundaries.
+Remaining List overloads and interfaces, array rank/lower-bound/covariance cases,
+general ToList, other container families, enormous allocations and native costs
+are not accepted by this batch.

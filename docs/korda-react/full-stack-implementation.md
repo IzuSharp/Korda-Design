@@ -610,3 +610,164 @@ original STJ, generated .NET, both JS variants and real Chromium. It specificall
 settles independently compiled configured-service/callback/generic-accessor and
 writer-lifetime behavior for the admitted profiles; it is not a claim that every
 serializer policy or native implementation has already been validated.
+
+### 13.3 Mutable metadata, configuration and equivalent options
+
+FS-R3-E04 extends the service lane to actual compiled DefaultJsonTypeInfoResolver
+modifiers, JsonPropertyInfo edits and JsonTypeInfo callbacks. The default metadata
+extractor reads the same emitted PE subsequently imported by the JS compiler. It
+records PE content/MVID, exact property/field/accessor tokens, constructed defining
+types, default ignore/number policies, constructor and callback targets. Runtime
+modifiers execute their ordinary compiled bodies against a newly materialized
+mutable metadata object; the build does not execute them or serialize their
+captured cells. The pinned source paths and original test methods are mapped in
+[full-stack-sources.md](full-stack-sources.md#e04-effective-runtime-metadata-original-tests-and-adapted-algorithms).
+
+Keep three distinct objects and states:
+
+| Object | Required state and ownership |
+| --- | --- |
+| Serializer options | Admitted configuration fields, resolver identity, readonly flag and a strong reference to its selected caching context |
+| Caching context | First selected options instance, exact closed-type to terminal entry map, and weak registration in the bounded context tracker |
+| Effective JsonTypeInfo | Exact closed type, owning options, mutable property list and delegates, readonly flag, configuration state and retained configuration failure |
+
+The Runtime context tracker has **64 weak slots**. Search all live contexts using
+the conservative options equality relation; remember the first empty/dead slot.
+Reuse an equal context, otherwise register a new one in that slot. If all slots
+remain live, return a new untracked context. Each participating options instance
+strongly retains its selected context, and the context retains the first options
+actually used to resolve metadata. Creation order alone does not select it. The
+factory argument and returned JsonTypeInfo.Options are that canonical first-used
+instance, including when another equivalent options instance requests the type.
+Do not substitute an unbounded strong map or a map keyed only by options identity.
+
+The full pinned equality relation covers naming policies, reader/reference/encoder
+policies, ignore/number/object-creation/unknown/unmapped behavior, buffer/depth and
+newline settings, metadata/trailing/nullable/required flags, readonly-member and
+field settings, case/indent settings, resolver identity, duplicate-property and
+closed-polymorphism settings, and ordered converter/type-classifier identities.
+Null and empty lists compare equally. Hashing is only a prefilter, never equality.
+The executed E04 facade exposes resolver, IncludeFields, case sensitivity, number,
+default-ignore and unmapped-member settings; other setters are unadmitted rather
+than silently omitted from equality. The finite JS implementation uses the same
+64-slot scan with WeakRef and a separate tracker for each managed runtime. Its
+capacity control keeps 65 options strongly reachable; it makes no GC timing claim.
+
+Mutable options bypass the shared cache. Readonly resolution uses section 13.1's
+first-terminal-publication rule, capturing managed exceptions before caller
+filters run. After selecting a successful raw metadata entry, configure it through
+a **separate** state machine: Unconfigured -> Configuring -> Configured. Mark the
+metadata readonly before configuration. A recursive request for Configuring
+metadata returns the same object; it must not repeat initialization or publish a
+second placeholder. Capture a configuration failure on that metadata object and
+rethrow the same logical exception on later requests. Repairing an external
+modifier variable does not unfreeze or retry a failed object. Equivalent options
+share that failure; a different configuration can resolve a new object.
+
+GetTypeInfoNoCaching validates a nonnull resolver result before publishing the
+candidate: its closed Type must match the request and its Options must be the
+context's canonical options argument. These failures therefore participate in
+captured terminal-entry publication. A null resolver result is instead a valid
+cached null entry. Public GetTypeInfo requires a nonnull result after selecting
+that entry and creates a new NotSupportedException for each call; it must not
+convert the stored null into one cached exception. Mutable resolution invokes the
+resolver again on each request and can observe a repaired captured return policy.
+Readonly resolution retains either the original null or the original captured
+type/options mismatch; repairing the external variable does not retry the factory.
+For the public missing-metadata error, invoke the resolver's actual virtual
+ToString when a resolver exists, then use the resource argument `<null>` if that
+result or the resolver itself is null. Preserve the complete message and fresh
+public exception identity independently of the cached null entry.
+
+Configuration resolves child metadata before serialization callbacks, getters or
+predicates run. It validates effective names under ordinal or ordinal-ignore-case
+comparison, required setters and applicable number handling, resolves nullable
+children, computes default suppression, and stably orders the public property
+list. Mutual recursive metadata is supported independently of cyclic runtime
+object values. A modifier which explicitly installs ShouldSerialize clears the
+inherited ignore-default suppression flag; global default suppression is inferred
+only where the attribute/predicate rules permit it. Preserve property -> enclosing
+type -> value type -> options number-policy precedence. An ignored property does
+not acquire an otherwise unnecessary child codec or getter invocation.
+
+### 13.4 Configuration collections and public mutation order
+
+Use the pinned ConfigurationList<T> and JsonPropertyInfoList algorithms. For Add,
+Insert and indexer assignment, reject a null item/value **before** checking the
+owner's mutability; then validate owner kind, property-parent identity, and finally
+the List index. Indexer reads check bounds even when the owner is frozen. Remove
+and Clear check the owner before changing the list. A scalar metadata Properties
+list reports readonly and rejects mutation because its kind is not Object, even
+when the JsonTypeInfo itself remains mutable. Preserve exact exception type,
+parameter name, source message and list contents after failure.
+
+Creating a JsonPropertyInfo binds it to its originating type. Adding it to a
+different type fails, and removal does not release that parent identity. Renaming
+the removed property still obeys its original parent's readonly state. Generic
+JsonTypeInfo<T>.CreateObject and CreateJsonTypeInfo<T> use the actual closed T;
+creating blank metadata clears default properties/callbacks and does not invoke
+the resolver. Default resolver null validation precedes freezing; the resolver is
+frozen before metadata creation and modifier invocation. The implicit default
+resolver is a singleton within the managed runtime. An options copy copies
+configuration, not readonly state or an already selected caching context.
+
+The list's structural version is retained by enumerators. MoveNext/Reset after
+mutation reject; generic Current retains the source-defined current/default
+value and nongeneric Current has its separate start/end check. Delegate-valued
+modifier collection equality uses managed delegate equality. Do not put the
+mutability guard before read-only operations such as Count, IsReadOnly, Contains
+or GetEnumerator: the original empty/nonempty frozen-list tests catch that error.
+
+### 13.5 C10 value entries and root ownership
+
+The existing C10 declaration unit can express the E04 codec without adding a
+parallel metadata protocol. Bind exact compiled generic entries as follows:
+
+| Entry parameter | Existing WireCallArgument role |
+| --- | --- |
+| ReadValue<T>: ref Utf8JsonReader | JsonReader, Ref |
+| ReadValue<T>: JsonSerializerOptions | SerializerOptions |
+| ReadValue<T>: JsonTypeInfo<T> | RetainedService for the closed metadata registration |
+| ReadValue<T>: RootReadScope | RetainedService for this root's read scope |
+| WriteValue<T>: Utf8JsonWriter | JsonWriter |
+| WriteValue<T>: T | MemberValue |
+| WriteValue<T>: JsonSerializerOptions | SerializerOptions |
+| WriteValue<T>: JsonTypeInfo<T> | RetainedService for the same closed metadata registration |
+
+The metadata registration can use RootOperation/DoNotCache/ExclusiveRegistration:
+its closed-T compiled factory calls the versioned options provider, which already
+owns context sharing and configuration. MetadataType remains null for this
+activation; T is an exact factory method argument. RootOperation constrains
+activation and lookup scope, not freshness of the returned object. This does not
+install a second EffectiveTypeContract cache around the provider. The separate
+root-scope factory needs no reader argument; the root entry binds its source/path
+state before value calls. Several nested values reuse the same root scope.
+
+SerializerOptions retains its declared caller-argument meaning. The compiled
+value wrapper explicitly obtains effective options from metadata.Options before
+looking up children or applying policy; it must not quietly reinterpret the C10
+argument role. This preserves the canonical first-used instance and prevents an
+unrelated caller options argument from overriding selected metadata behavior.
+Use CodecOwnsValueShape and CodecOwnsCallbacks, with InvokeCodec null policy for
+the admitted entry and None read-ahead for its final-input profile. CodecRead owns
+one value only: leave the ref reader on that value's terminal token. Initial and
+trailing reads, outer exception/path scope, reader leases and writer disposal
+remain with the root adapter. A string-root Deserialize method is not a valid
+nested CodecRequirement.Read target.
+
+E04 executes two values inside a real array cursor/writer, including nulls,
+quoted integer policy, callback order, cursor position and a nested conversion
+failure. An independent original STJ ref-reader/writer comparison covers the
+value boundary; the nested failure uses original outer-array STJ to supply the
+array path. This does not claim a generated general collection codec. The same
+admission must reject an ambiguous codec selection when several registrations
+share ValueType and no use-site CodecId disambiguates the request.
+
+For integer strings, compile the pinned Utf8Parser.TryParseInt32D algorithm with
+its overflow/sign/full-consumption checks, adapting its ASCII byte input to the
+already decoded character span. Do not replace it with permissive Number/parseInt.
+Conversion errors retain the actual incoming property spelling, Runtime's quoted
+path escaping, and UTF-8 line/byte position. These source-backed algorithms cover
+the declared Int32/nullable, Boolean/string and ordinary object profile; arbitrary
+converter registrations, calendars, streaming continuation and dynamically
+changing Code First schemas retain their own admission and execution obligations.

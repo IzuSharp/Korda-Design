@@ -339,3 +339,230 @@ As in TG-R3-05, the current executable joins
 typed CFGs into one static JS module. General C03 multi-module acceptance,
 independent ESM chunk publication, arbitrary provider dependency discovery and
 concurrent metadata initialization remain separate tests, not claims of E03.
+
+## 8. FS-R3-E04: compiled modifiers and effective runtime metadata
+
+The final frozen corpus contains **281 main inputs**, plus one cache-capacity
+input executed separately in a fresh process for each emitted variant. The
+ordinary and optimized static JS modules match every original .NET observation
+with a complete raw comparison, including caught exception messages, ParamName,
+path, line/byte positions, callback traces and identity flags. The same modules
+also pass in actual Linux Chromium 158.0.8127.0 without Node Buffer. Every request
+ends with zero retained EH frames and zero active writers. Across the two main
+variants, Node and independently Chromium each record 138 writer creations and
+138 disposals. Those lifecycle counts are not separate language features.
+
+| Main corpus | Inputs | Actual observation and independent basis |
+| --- | --- | --- |
+| Captured modifiers and generic DTOs | 24 | Eight modifier scenarios and four nested-generic scenarios, each through original STJ and the owned compiled codec on .NET; actual getters/setters, factory, callbacks, mutable captures and errors |
+| First original Runtime selection | 11 | Ten unchanged original test methods, one bool theory twice; 88 assertion calls across 74 original sites |
+| Independent metadata/policy controls | 32 | Fourteen metadata controls plus nine paired numeric controls; match the reviewer's 23 frozen original STJ observations, including both numeric lanes |
+| Numeric/path controls | 154 | 77 original/owned pairs: quoted and raw Int32/nullable values, property names, case matching, nested and UTF-8 positions, and effective number policies |
+| Independent lifecycle controls | 18 | Six additional original Runtime methods with 57 assertion calls; mutable/frozen/scalar lists, parent identity, failure caching, recursive configuration, filter reentry, options identity and enumerator mutation |
+| Typed single-value codec entries | 6 | Original .NET ref-reader/writer or outer-array comparison; two values share the outer cursor/writer and root scope; generated execution uses the owned value entry |
+| Metadata API mutation controls | 28 | Fourteen operations on mutable and frozen owners, with full error/parameter/current-value comparison |
+| Resolver-result admission | 6 | Null, foreign-type and foreign-options returns under mutable/readonly options, two failures followed by a repaired captured return policy; match independent frozen original .NET observations |
+| Missing-metadata resolver display | 2 | An absent resolver and an actual compiled resolver whose virtual ToString returns null; both retain the original `<null>` resource argument and complete error message |
+
+The two original-test selections total **16 original methods, 17 invocations and
+145 assertion calls**, not 145 additional main inputs. All selected source bodies,
+their JSON attributes and the original TestResolver dependency remain intact;
+only registration/container/assertion-shim adaptations are documented. The source
+map in [full-stack-sources.md](full-stack-sources.md#e04-effective-runtime-metadata-original-tests-and-adapted-algorithms)
+identifies each method and the 142-line original integer parser adaptation.
+
+### 8.1 Exact runtime-metadata admission
+
+The official C# compiler emits the test/DTO/codec PE once. The default metadata
+extractor and independent PEReader identity extractor consume those exact bytes;
+the experimental compiler then imports that same PE, rather than recompiling
+source and assuming token/MVID equality. It materializes the initial metadata and
+executes modifiers at runtime through ordinary compiled C# calls. No oracle output
+or build-time closure snapshot is an emitter input.
+
+The final metadata contains 102 rows, representing both IncludeFields settings for
+51 roots. Its identity audit checks 240 accessor, 136 field, 16 callback and 90
+constructor occurrences across those rows; these are not distinct accepted BCL
+members. All property-to-accessor associations and field tokens match the actual
+PE. The decoded input contains 406 source-method records. Only five explicit
+GraphNative bridges and PlanPolicies.SuppressDefault may select native helpers;
+the other 400 source-method records are not replaced. This ownership audit does
+not claim all 400 bodies were reached by a positive test.
+
+Eighteen parsed metadata/binding mutations reject wrong PE hash, MVID, method token
+mapping, property accessor/owner/module, field token, callback module, replacement
+of an owned test body and duplicate registration. Added controls reject mismatched
+property/field types, duplicate type/profile rows, inconsistent row/type keys, a
+malformed type descriptor, unknown root, incorrect closed generic owner and a
+foreign callback owner. Four additional **physical file
+mutations** alter metadata, token mapping, owned source and the imported PE in
+turn; fresh admission rejects each. Restore and rehash each original before the
+next replay. Parsed-object controls and physical tampering remain distinct.
+
+Final compiler provenance is
+`a0b415001542888561c0c4878f899542ebbcb065aa8749826bb984ecace56249`;
+the actual defining/imported PE is
+`d11fee630c0c419f6d37fea56def0d64671f4680d0d7cfa324aac47fc9718bfd`.
+The custom build-input seal is
+`65bb4fa5fd9813ef6744ccb3a3e1ffebb6dbd1fa582c8c8d269805a4c5d61beb`,
+and the actual browser bundle is
+`bc6a5902d78d148d342ce3a00f705657c9ffa4d48c9f7c50d2f224c6eb2a7bc5`.
+The reviewed typed-metadata validator is
+`67d2bae8b41e0d2169c84bc093329675b11cdb0c689b597ebf8fbf8eaa0f95f9`.
+These identities bind this frozen experiment, not every later compiler change.
+
+### 8.2 Reconstructible semantic controls
+
+The captured-modifier fixture renames properties, orders them stably, wraps actual
+getters/setters with a mutable delta and trace, removes one property, or adds an
+extra property with compiled accessors. It installs a compiled object factory
+and all four serialization callbacks. Mutating a captured delta after metadata
+resolution remains observable; changing an external registration does not replace
+the retained delegate. Exercise a conditional predicate, an attempted late rename,
+a throwing getter and a missing required property. The generic fixture closes
+Envelope<Envelope<Int32?>> over an inherited generic property, with nonnull/null
+values, case-insensitive incoming names and an unknown-member rejection.
+
+Reconstruct the independent policy controls for WhenWritingNull on nonnullable
+defaults, JsonIgnore Never versus a global default, an assigned then cleared
+ShouldSerialize, custom properties under global defaults, and clearing an
+attribute-derived predicate. Observe the public property order before/after
+configuration, exact and case-insensitive duplicate names, required-without-setter,
+scalar callback assignment, and child configuration failure before callbacks.
+Exercise inner-success/outer-failure and inner-failure/outer-recovery metadata
+resolution. Nine numeric controls include nullable/root WriteAsString, declaring
+type NumberHandling and quoted whitespace, plus sign, leading zero, overflow,
+decimal point and negative integer text. The frozen 32-record original-STJ
+comparison is byte-identical at
+`b8e961d572beb59658486635e15929154a42e18f63437597fdbc3a32db71172f`.
+
+The expanded numeric corpus tests 22 quoted tokens for Int32 and nullable Int32,
+seven raw tokens for both types, 13 object property names and the additional
+case/nesting/position/policy controls. Names include a dot, space, quote, backslash,
+brackets, slash, dollar, tab, U+2028, empty string, accented text and a surrogate
+pair. Compare the actual incoming case variant in an error path, and both LF and
+CRLF UTF-8 positions. Require complete integer-text consumption; reject whitespace,
+fractional text and overflow according to the pinned parser. All 77 native
+original/owned pairs agree before checking both generated variants.
+
+Lifecycle resolution starts with the two equivalent-options orders and a distinct
+resolver control before a capacity test can fill the tracker. Assert shared
+metadata and first-used factory/Options identity for equivalent readonly options;
+the changed case setting and distinct resolver select different contexts. The
+separate saturation input keeps 65 readonly options and distinct resolvers
+strongly reachable, then resolves an equivalent pair: the exhausted 64-slot
+tracker yields independent contexts. Run this one input in a fresh process/page
+for each JS variant, and compare with the reviewer's separately frozen .NET
+capacity observation. No test depends on when a weak target is collected.
+
+For each of mutable object, readonly object and mutable scalar metadata, execute
+12 list operations: two invalid reads; null Add/Insert/two indexer assignments;
+invalid RemoveAt/Insert/set; foreign Add/set; and Clear. Check exception priority,
+parameter names, readonly flags and unchanged count after failure. After removal,
+a property retains its original parent for both re-add validation and later
+rename/freeze. Verify cached duplicate-name configuration failures retain exception
+identity across equivalent options; changed configuration can build a new object.
+Mutually recursive A/B metadata resolves each type once and serializes finite
+values. A modifier-list reentry control checks filter counts and exact finally
+order; a list enumerator invalidates after Add.
+
+The 28 API controls vary NumberHandling -1/7/8/null as applicable across options,
+JsonTypeInfo and JsonPropertyInfo; also test global Always ignore and null/empty
+property names, each on mutable and frozen owners. Preserve the observed difference:
+options and JsonTypeInfo validate number flags immediately; the original property
+setter accepts those values at this stage. Freeze checks precede its ordinary
+setter value checks. This corpus must not be rewritten to make all three APIs
+share one guessed validator.
+
+The six resolver-result inputs execute three GetTypeInfo calls apiece. Return null,
+a contract for ResolverReturnOther instead of ResolverReturnNumber, or the right
+type owned by foreign options. Repair the captured return policy before call
+three. Mutable options call the factory three times, create separate first/second
+errors and succeed on the repaired third request. Readonly options call it once:
+null remains a cached null entry but creates three distinct public
+NotSupportedException objects; a foreign type or options captures and replays
+one InvalidOperationException. Compare complete messages, all pairwise exception
+identity flags, per-call counts and actual Type/Options identity, without routing
+the result object through the serializer under test.
+
+Two further controls obtain metadata with no resolver, or with a compiled resolver
+that returns null and whose virtual ToString also returns null. Compare the full
+NotSupportedException message. The missing-metadata resource uses `<null>` for
+either missing display value; an empty string is observably wrong. The owned
+runtime must execute the actual virtual call before applying that fallback.
+
+### 8.3 Typed value boundary and C10 integration
+
+Compile ReadValue<T>(ref Utf8JsonReader, JsonSerializerOptions, JsonTypeInfo<T>,
+RootReadScope) and WriteValue<T>(Utf8JsonWriter, T, JsonSerializerOptions,
+JsonTypeInfo<T>) as ordinary methods. Select metadata under equivalent options,
+then intentionally pass an unrelated caller options argument. The wrapper derives
+effective policy from metadata.Options; the string-number policy therefore
+survives. C10 retains its existing argument meanings and expresses the two
+qualified services without a new record or duplicate effective-contract cache.
+
+Read two object values, null then an object, and two default-valued objects inside
+an already-open array. Compare terminal tokens, consumed byte positions, final
+array token, trailing read and exact callback order with original .NET value
+overloads. Write object/object and null/object through one outer writer and
+dispose that writer once at the root. For a malformed inner integer, compare
+the rooted `$[0].Value` error and byte position with original whole-array STJ;
+a standalone ref-reader serializer would create a new value-root path instead.
+The six original .NET controls and owned .NET entries agree completely; only
+the owned-entry branch is counted as generated execution. Unadmitted native STJ
+ref-reader/writer overloads reject explicitly, rather than being credited as
+separate compiled original methods.
+
+### 8.4 Preserved failures and corrections
+
+The first emitted attempt lacked the decoded method-token map. Re-emitting source
+for the metadata consumer then produced a different PE; the identity gate rejected
+it. Importing the same already-emitted bytes fixed that error. A broad namespace
+binding accidentally selected original test bodies as helpers; the corrected
+source-owner gate admits only the six named bridges. Neither failed attempt is
+counted as successful user-body execution.
+
+The first independent 67-input run had 27 differences among 66 completed requests
+and a reentrant-resolution timeout in each JS variant. The bounded rerun preserved
+the timeout and all raw outcomes. Capture the logical managed exception in the
+factory's own managed scope, retain first publication, and keep configuration
+separate; do not retain a stale exception-dispatch token from a previous frame.
+The corrected 67-input run passed in full. The later 221-input corpus exposed
+36 nullable observation-label differences and 14 real JSON policy/path differences.
+The independent observer-only repair fixes reporting; parser, path, null error and
+invalid-property-policy corrections fix serializer behavior. These are distinct
+causes and coverage axes.
+
+With the combined compiler baseline, those 221 inputs passed before lifecycle
+work. The first 239-input run still had 15 lifecycle differences, repaired by the
+weak-context selection, list validation/ownership, generic metadata API and
+enumerator algorithms above. The isolated 28-input public mutation corpus then
+exposed six further false accepts; retain those failures and the exact repaired
+inputs. The independent resolver-result controls then expose all six missing
+null/type/options checks. The repaired 34-input isolated API corpus incorporates
+the unchanged controls. Two additional resolver-display controls initially fail
+because an empty string replaced the original `<null>` resource argument. The
+repaired isolated 36-input corpus and final 281-input publication preserve and
+pass both controls, with complete raw messages in Node and Chromium.
+
+This establishes the described final-input object/Int32/nullable/string/Boolean,
+metadata and single-value entry profile. It does not establish arbitrary converter
+factories, every public metadata member, streaming continuation, general collection
+codecs, concurrent Worker initialization, unrestricted Code First shape mutation
+or the entire System.Text.Json implementation. E03's actual cross-assembly lane
+and C10's separately compiled declaration/producer-consumer checks remain separate
+evidence; E04 does not retroactively broaden their scope.
+
+Independent review initially reproduced three parsed false accepts in the
+otherwise sealed 273-input publication: change Sample.Number metadata to String
+while retaining its Int32 getter, duplicate the Int32/IncludeFields=false row, or
+change a row key without changing its type descriptor. The physical artifact hash
+gate already rejected actual file changes; that fact did not establish semantic
+validation of those parsed objects. Preserve the exact three original metadata
+objects and replay them against their original PE context. The strengthened gate
+now rejects each, verifies key/descriptor/profile uniqueness, closes defining
+generic types for getter/setter/field comparisons, and validates declaring
+ancestors and callback interface targets. The final publication passes that
+stronger gate with its unchanged execution semantics. A transient disk-write
+failure during the final integration produced no semantic verdict and is not
+counted as either a successful run or a meaningful rejection control.

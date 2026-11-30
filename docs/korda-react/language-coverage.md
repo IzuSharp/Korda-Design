@@ -69,8 +69,10 @@ generator feature rows whose emitted outputs execute; it does not mean the
 generator drivers execute in JS. Six rows move from the prior 175/16 split only
 after joining their specific existing/new runtime source branches. The ten
 remaining compiler-only rows are CS-015/017/049/050/061/079/084/096/106/115.
-The 24 supplements separately have 22 generated-subset associations and two
-projection-only associations (CB-23/24), with zero blank rows. These counts are
+The 24 supplements separately have 23 generated-subset associations and one
+projection-only association (CB-24), with zero blank rows. CB-23 gains only the
+reviewed TypedReference subset in R3-L13; managed/native varargs and public C03
+TypedReference execution remain separate open obligations. These counts are
 an evidence partition, not completion counts. R3-CB01 resolves to the round-three
 ledger; a target-reference capability test is distinct from old-runtime execution.
 
@@ -476,7 +478,7 @@ join as the historical entries.
 | CB-20 | Attributes/targets/conditional attributes, generic attributes, nullable/ref-safety metadata and conditional calls; `standard/attributes.md`, Roslyn bound symbols | F01/F16/F18; JS-FRONTEND/JS-DYNAMIC | Conditional omission removes argument effects correctly; reflected metadata roots keep selected attributes and constructor data | R3-L02: real Conditional call omission; reflected attribute branches remain pending; R3-CT01: bound generic/local/backing-field attribute metadata, not reflected materialization |
 | CB-21 | Lock/Monitor, System.Threading.Lock, Interlocked/Volatile and memory-order guarantees for supported storage; standard statements/classes + Runtime B16 | F20; JS-LOCATIONS/JS-IO-HOST | Reentrant same-agent lock; worker shared-buffer atomic test; main-thread blocking diagnostic is specific and documented | R2-L12: same-agent Monitor and event reference CAS; workers unverified |
 | CB-22 | C# 15 non-virtual static interface members when targeting older runtimes; [official C# 15 notes](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-15#non-virtual-static-interface-members-on-older-runtimes) | F04/F18; JS-FRONTEND/JS-DECLARATIONS | Static interface helper binds under appropriate references; default/static-abstract runtime requirements are not accidentally erased | R3-CB01: actual netstandard 2.0 references distinguish C# 14/15 and runtime capability gates; four emitted libraries execute 10 inputs through imported PE/JS against current .NET, not an old-runtime execution claim |
-| CB-23 | Compiler-supported TypedReference/`__makeref`/`__reftype`/`__refvalue`/`__arglist` extension forms; DN-R `CSharpOperationFactory.cs` BoundKind cases | F06/F17/F20; JS-FRONTEND/JS-LOCATIONS | Explicitly inventory nonstandard compiler extensions; typed reference = location + type descriptor; managed varargs pack includes types, native varargs needs ABI adapter | SV-07: public operation projection only; generated typed-ref pending |
+| CB-23 | Compiler-supported TypedReference/`__makeref`/`__reftype`/`__refvalue`/`__arglist` extension forms; DN-R `CSharpOperationFactory.cs` BoundKind cases | F06/F17/F20; JS-FRONTEND/JS-LOCATIONS | Explicitly inventory nonstandard compiler extensions; typed reference = location + type descriptor; managed varargs pack includes types, native varargs needs ABI adapter | SV-07: public operation projection; R3-L13: actual TypedReference source/PE execution, 116 inputs per output plus eight PE/nine source negatives; managed/native varargs and public C03 remain open |
 | CB-24 | Unsupported-operation projection is not unsupported language: stackalloc/pointer/TypedReference nodes can have OperationKind.None; DN-R `CSharpOperationFactory.cs` | F01/F20; JS-FRONTEND | Whitelisted syntax plus SemanticModel adapter recovers type/children/origin; an unrecognized None node fails with source diagnostics, never silent omission | SV-07: projection only; static-IL route does not accept source-operation adapter |
 
 CB-23 is recorded as a compiler extension, separately from standardized stable

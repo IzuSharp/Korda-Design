@@ -27,6 +27,11 @@ the future Korda product have passed. Local execution is recorded separately.
 | FS-S17 | Runtime v11.0.0, same FS-S04 immutable pin | `Serialization/{PreserveReferenceResolver,ReferenceResolver}.cs`: constructors, `GetReference`, `AddReference`, `ResolveReference`; CoreLib `System/Collections/Generic/ReferenceEqualityComparer.cs`: `Equals`, `GetHashCode` | Port actual resolver/comparer bodies; bind identity hash independently of virtual value hashing and reuse the source-derived dictionary insertion. FS-R2-E11 compares the actual internal Runtime resolver, ported .NET and generated JS over 24 inputs; JSON metadata traversal remains a separate algorithm |
 | FS-S18 | Runtime v11.0.0, same FS-S04 immutable pin | `Serialization/JsonSerializer.Read.HandleMetadata.cs::TryReadMetadata`; `Metadata/PolymorphicTypeResolver.cs::TryGetDerivedJsonTypeInfo`, nearest-ancestor calculation; object/collection converter read/write metadata paths; `JsonConverterOfT.cs` null/converter policy | Preserve separate metadata/polymorphic/reference plans, exact runtime hierarchy and callback/creation order. FS-R2-E12 compiles real DTO/classifier/converter bodies and generated graph codecs; stateless converter evidence does not establish arbitrary configured services |
 | FS-S19 | Runtime v11.0.0, same FS-S04 immutable pin | `Serialization/StreamReadBufferState.cs::ReadAsync`, `Advance`, `GetReader`; `JsonSerializer.Read.HandleMetadata.cs` non-final classifier/read-ahead guards; `Reader/Utf8JsonReader.cs::Skip`, `TrySkip`; `ThrowHelper.cs` marked scalar exceptions and `JsonConverterOfT.ReadCore.cs` wrapping | Explicit input-block/capacity provider contract, independent reader copies, full supplied window/current-block offsets and real final flag; final-only Skip remains distinct from partial-capable TrySkip. FS-R2-E13 compares actual .NET, Node and Linux browser outcomes across two capacities and three classifier bodies |
+| FS-S20 | Runtime v11.0.0, same FS-S04 immutable pin | [JsonSerializerOptions.cs][e04-options]: `GetTypeInfoNoCaching`; [JsonSerializerOptions.Caching.cs][e04-cache]: `GetTypeInfoInternal`, `CachingContext.CreateCacheEntry`, `GetOrAddCacheEntry`, `TrackedCachingContexts.GetOrCreate`, `TryGetContext`, `EqualityComparer.Equals`; [JsonTypeInfo.cs][e04-type-info]: `EnsureConfigured`, `Configure`, `ConfigureProperties` | E04 separates resolution/publication from configuration and its cached exception. The owned runtime adapts these algorithms; the full Runtime cache/configuration bodies are not compiled unchanged. The declared 64 weak-slot, first-context options and collection lifecycle controls have independent native and generated execution; current publication admission remains the validation record's responsibility |
+| FS-S21 | Same Runtime pin | [ConfigurationList.cs][e04-list]; [DefaultJsonTypeInfoResolver.cs][e04-default-resolver]: `GetTypeInfo`, `ModifierCollection`; [JsonTypeInfo.cs][e04-type-info]: `JsonPropertyInfoList`, `SortProperties`; [JsonPropertyInfo.cs][e04-property-info]: `EnsureChildOf`, `ShouldSerialize`, `DetermineIgnoreCondition`, `DetermineSerializationCapabilities` | Preserve null/readonly/parent/index validation order, stable equal-Order behavior, modifier freezing and metadata ownership. Source algorithms guide the owned leaf implementation; an ordinary JS array is not the list contract |
+| FS-S22 | Same Runtime pin | [ObjectDefaultConverter.cs][e04-object-converter]: `OnTryRead`, `OnTryWrite`; [JsonPropertyInfoOfT.cs][e04-property-of-t]: `GetMemberAndWriteJson`, `ReadJsonAndSetMember`, `DetermineIgnoreCondition`; [JsonTypeInfoResolverWithAddedModifiers.cs][e04-added-modifiers]: `GetTypeInfo` | E04 compiles its owned C# codec and actual modifier/accessor/creator/callback bodies. The traversal and effective-policy algorithms are rewritten for the closed profile; they are not unchanged original converter bodies or the complete serializer |
+| FS-S23 | Same Runtime pin | [Utf8Parser.Integer.Signed.D.cs][e04-int32d]: `TryParseInt32D`; [Int32Converter.cs][e04-int32-converter]: `ReadNumberWithCustomHandling`; `Utf8JsonReader.TryGet.cs`: `GetInt32`, `GetInt32WithQuotes`, `TryGetInt32Core` | A complete 142-line selected Int32D method span is compiled with explicit byte-span-to-char-span and helper-name adaptations. Require full consumption after JSON unescaping. This preserves the selected signed decimal algorithm, not arbitrary NumberStyles, floating, UTF-8 or numeric parsing |
+| FS-S24 | Same Runtime pin | [JsonReaderHelper.cs][e04-reader-helper]: `ContainsSpecialCharacters`, `AppendEscapedPropertyName`; [ReadStack.cs][e04-read-stack]: `JsonPath`; [ThrowHelper.Serialization.cs][e04-throw-helper]: `ReThrowWithPath`, `AddJsonExceptionInformation`; `JsonConverterOfT.ReadCore.cs` | E04 rewrites the object-property path segment algorithm and adapts numeric conversion errors to the string-input reader's consumed-byte position. It does not compile the full ReadStack, continuation/array path traversal or all exception-wrapping bodies unchanged |
 
 The .NET release baseline was checked against official release metadata and SDK
 11.0.100 was checksum-verified. ASP.NET's `releases/latest` endpoint returned the
@@ -120,6 +125,170 @@ does not solve source-shared C# business logic or exact numeric codecs.
 when a module was invalidated later. Maps form a chain and are composed, not
 replaced with the last generated JS position. Korda's compiler cache and Vite's
 module cache must have different ownership and explicit invalidation messages.
+
+## E04: effective runtime metadata, original tests and adapted algorithms
+
+Every Runtime source below uses commit
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, with MIT notices retained in the
+scratch ports. E04 distinguishes three executable sources: unchanged selected
+upstream test methods and required user types; an owned C# codec compiled through
+the actual PE/import/emission route; and exact admitted metadata/reader/writer
+leaves whose implementation adapts Runtime algorithms. Inspecting or adapting a
+Runtime implementation method is not evidence that its complete original body
+ran. Current execution and publication admission belong to
+[full-stack-validation-round3.md](full-stack-validation-round3.md).
+
+### Sixteen original STJ test methods
+
+The first ten methods retain their complete bodies, public JsonSerializer and
+metadata calls, required nested type bodies and JsonConstructor/JsonPropertyOrder/
+JsonIgnore attributes. Only test-registration attributes, source-file composition,
+using directives and the counting Assert harness are adapted. The original
+boolean theory runs in both declared modes. These ten methods execute eleven
+invocations and 88 original assertion calls in official .NET and both generated
+variants. Their complete method bodies and retained types were rechecked against
+the fixed source pin in the combined E04 publication.
+
+The six later methods also retain complete bodies. They use a renamed
+`LifecycleOriginalTests` container and a separate Assert alias to avoid duplicate
+definitions when combined with the earlier port. Their original nested
+`SomeClass` and `RecursiveType` bodies are preserved. The complete TestResolver
+source is byte-identical in both ports and is included only once. These six
+methods execute six invocations and 57 original assertion calls in official .NET
+and both generated variants. The independent frozen-PE, Node and Chromium replay
+therefore covers sixteen original methods, seventeen invocations and 145 executed
+assertion calls. The original test/helper spans and the counting harness are
+checked separately; request counts and harness checks are not additional methods.
+
+| Group | Complete original method | Immutable source | Actual selected assertion count |
+| --- | --- | --- | --- |
+| Initial ten | `AddPrefixToEveryPropertyOfClass` | [TypeInfoResolverFunctionalTests.cs][e04-test-functional] | 4 |
+| Initial ten | `AppendCharacterWhenSerializingField` | [TypeInfoResolverFunctionalTests.cs][e04-test-functional] | 5 |
+| Initial ten | `PropertyOrderIsRespected` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 12 |
+| Initial ten | `AddingShouldSerializeToPropertyIsRespected` | [DefaultJsonTypeInfoResolverTests.JsonPropertyInfo.cs][e04-test-property-info] | 8 |
+| Initial ten | `RemovingOrChangingShouldSerializeFromPropertyWithIgnoreConditionIsRespected` | [DefaultJsonTypeInfoResolverTests.JsonPropertyInfo.cs][e04-test-property-info] | 9 for true; 15 for false |
+| Initial ten | `JsonConstructorAttributeIsOverriddenWhenCreateObjectIsSet` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 4 |
+| Initial ten | `JsonConstructorAttributeIsOverriddenAndPropertiesAreSetWhenCreateObjectIsSet` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 5 |
+| Initial ten | `ClassWithCallBacks_CanCustomizeCallbacks` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 5 |
+| Initial ten | `Test_MyClass` | [OnSerializeTests.cs][e04-test-callbacks] | 17, including assertions reached in its original callback helpers |
+| Initial ten | `WithAddedModifier_CanChainMultipleModifiers` | [JsonTypeInfoResolverTests.cs][e04-test-added-modifiers] | 4 |
+| Later six | `ModifiersAreMutableAndInterfaceIsImplementedCorrectly` | [DefaultJsonTypeInfoResolverTests.cs][e04-test-resolver] | 28 |
+| Later six | `EmptyModifiersAreImmutableAfterFirstUsage` | [DefaultJsonTypeInfoResolverTests.cs][e04-test-resolver] | 6 |
+| Later six | `NonEmptyModifiersAreImmutableAfterFirstUsage` | [DefaultJsonTypeInfoResolverTests.cs][e04-test-resolver] | 8 |
+| Later six | `AddingNullModifierThrows` | [DefaultJsonTypeInfoResolverTests.cs][e04-test-resolver] | 2 |
+| Later six | `AddingNullJsonPropertyInfoIsNotPossible` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 7 |
+| Later six | `RecursiveTypeWithResolverResolvingOnlyThatType` | [DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs][e04-test-type-info] | 6 |
+
+The later lifecycle batch additionally has thirteen authored controls, including
+three 12-operation collection matrices, mutual type configuration, exception
+identity and C# filter traces, equivalent-options ownership and a separate
+65-retained-options capacity case. These are not additional upstream methods.
+Shared metadata in a fresh process retains the first-used options as both
+`JsonTypeInfo.Options` and the actual resolver argument. A different resolver,
+non-equivalent options, or a full weak-context table can produce a separate
+context. The saturation input runs separately in fresh hosts and is excluded
+from the combined main request count. No observation promises when weak targets
+are collected. Current helper, PE and provider admission is recorded separately
+in [the E04 validation record](full-stack-validation-round3.md#8-fs-r3-e04-compiled-modifiers-and-effective-runtime-metadata).
+
+Source ownership is checked by the actual decoded managed method keys. An earlier
+namespace selector incorrectly selected original tests in the
+`System.Text.Json.*` namespace; its failure remains preserved. Only the five
+explicit GraphNative transport bridges and the owned
+`PlanPolicies.SuppressDefault` bridge may replace source bodies in that E04
+profile. Original tests, DTOs, modifiers, the codec and the numeric parser remain
+compiled source. The .NET suppression bridge reads the pinned internal effective
+property flag; the generated leaf supplies its owned counterpart. It is not an
+unchanged public Runtime API or a general reflection implementation.
+
+### Runtime algorithms and necessary adaptations
+
+Resolution and configuration are separate state machines. Before cache
+publication, GetTypeInfoNoCaching validates the resolver's non-null result against
+the requested closed type and the canonical options argument. The cache factory
+captures a real managed exception before caller filters run and publishes the
+first completed entry, including an inner reentrant success or failure. A null
+resolver result is a successful null terminal entry; public GetTypeInfo rejects
+that result after cache selection. Repeated public null-result failures therefore
+need not share the exception identity of a cached resolver or validation failure.
+Six authored controls preserve this distinction across mutable/readonly options
+and null/foreign-type/foreign-options results, including a repaired third attempt.
+They retain their original source and complete independent .NET observations.
+Two further controls exercise an absent resolver and a resolver whose ToString
+returns null. The selected [ThrowHelper][e04-throw-helper] branch uses
+`resolver?.ToString() ?? "<null>"`; the owned helper preserves that fallback and
+the complete NoMetadataForType message. These are selected error-path adaptations,
+not unchanged execution of the whole ThrowHelper or resource subsystem.
+
+`EnsureConfigured` subsequently freezes options/type metadata, handles recursive
+configuration and caches its own exception dispatch. Effective property setup
+resolves child contracts, validates name collisions and required setters, applies
+default suppression and stable ordering. The adapted metadata leaf must preserve
+these phases. A single `resolved` flag or unconditional `ShouldSerialize` call
+cannot substitute for them. [FS-S20][e04-cache], [FS-S21][e04-type-info] and
+[JsonPropertyInfo][e04-property-info] are the inspected implementation sources.
+
+The owned codec's `Ordered`, `Write` and `Read` methods are authored C# algorithms.
+They call the actual managed getters, setters, predicates, creators and callbacks.
+Stable insertion sorting implements the selected equal-Order policy; it is not
+the original StableSortByKey body. The default-object read schedule invokes
+OnDeserialized before the final required-property check, as established by an
+independent native counterexample and the pinned object converter. Parameterized
+creation, streaming continuations and unrelated converter families retain their
+own plans and acceptance gates. [ObjectDefaultConverter][e04-object-converter]
+and [JsonPropertyInfoOfT][e04-property-of-t] supply the policy being adapted.
+
+The Int32 quoted-number correction copies the complete selected 142-line
+`Utf8Parser.TryParseInt32D` span. Its original body SHA-256 is
+`44b7ae1431f99460386706052ada56c9792994fb5fe6ab3161de25bd2c494d50`.
+The changes are explicit: private becomes internal, ReadOnlySpan<byte> becomes
+ReadOnlySpan<char> over an already JSON-unescaped managed string, the qualified
+IsDigit helper becomes an identical local ASCII predicate, and an owned class/
+namespace wrapper is added. The sign, leading-zero, digit, overflow and consumed-
+length branches are retained. The codec requires consumed length to equal the
+unescaped string length, so the parser's valid-prefix behavior cannot silently
+accept trailing whitespace or text. The selected branch is compiled C# source;
+it is not delegated to JS parseInt or a culture-sensitive integer parser.
+[The fixed original method][e04-int32d] and [Int32Converter][e04-int32-converter]
+define the relevant source boundary.
+
+For numeric conversion errors, the current string-input adapter passes the
+declared metadata type, current path and reader BytesConsumed into its owned
+error constructor. It counts UTF-8 byte widths through the consumed token end,
+including four bytes for a valid surrogate pair and newline resets, and exposes
+Path, LineNumber and BytePositionInLine separately from the message. This is an
+adaptation of the fields used by [ThrowHelper][e04-throw-helper], not a claim to
+port the entire reader state, incremental stream offset calculation or all error
+categories. Object-property path segments use the exact special-character set
+from [JsonReaderHelper][e04-reader-helper], choosing dot or single-quoted bracket
+notation and escaping apostrophes and backslashes. The builder implementation
+is rewritten using managed strings. Array indices, continuation frame traversal
+and arbitrary converter/constructor paths from [ReadStack.JsonPath][e04-read-stack]
+are outside this particular mapping. The single-value array fixture supplies its
+`$[0]` and `$[1]` prefixes from the outer root scope; that does not implement the
+general array-stack algorithm. The full method and exception fields must
+remain in comparisons; matching only a path suffix is insufficient.
+
+[e04-options]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/JsonSerializerOptions.cs
+[e04-cache]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/JsonSerializerOptions.Caching.cs
+[e04-type-info]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/JsonTypeInfo.cs
+[e04-list]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/ConfigurationList.cs
+[e04-default-resolver]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/DefaultJsonTypeInfoResolver.cs
+[e04-property-info]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/JsonPropertyInfo.cs
+[e04-object-converter]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Converters/Object/ObjectDefaultConverter.cs
+[e04-property-of-t]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/JsonPropertyInfoOfT.cs
+[e04-added-modifiers]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Metadata/JsonTypeInfoResolverWithAddedModifiers.cs
+[e04-int32d]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Buffers/Text/Utf8Parser/Utf8Parser.Integer.Signed.D.cs
+[e04-int32-converter]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/Converters/Value/Int32Converter.cs
+[e04-reader-helper]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Reader/JsonReaderHelper.cs
+[e04-read-stack]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/Serialization/ReadStack.cs
+[e04-throw-helper]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/src/System/Text/Json/ThrowHelper.Serialization.cs
+[e04-test-functional]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/TypeInfoResolverFunctionalTests.cs
+[e04-test-type-info]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/DefaultJsonTypeInfoResolverTests.JsonTypeInfo.cs
+[e04-test-property-info]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/DefaultJsonTypeInfoResolverTests.JsonPropertyInfo.cs
+[e04-test-callbacks]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/OnSerializeTests.cs
+[e04-test-added-modifiers]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/JsonTypeInfoResolverTests.cs
+[e04-test-resolver]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/DefaultJsonTypeInfoResolverTests.cs
 
 ## Licenses and maintenance
 
