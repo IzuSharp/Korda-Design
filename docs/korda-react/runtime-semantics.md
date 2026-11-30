@@ -744,4 +744,25 @@ and unsigned ordering against opaque managed locations. Signed physical-address
 ordering remains an explicit capability rejection. The 57 positive inputs,
 seven stricter-profile PE refusals, preserved independent failures and exact
 candidate hashes are in [the pinned-reference ledger](language-validation-round3.md#24-pinned-reference-clearing-and-null-address-comparisons).
-This candidate has not yet been composed into the shared runtime checkpoint.
+The isolated hashes are retained as historical evidence; the completed shared
+combination and its original negative controls are recorded in §25 of that ledger.
+
+
+R3-L16 interprets integral comparison stack bits according to the selected CLI
+opcode. Expression comparisons additionally use the declared operand category:
+Nullable<T> selects T for nonnull comparisons and retains the lifted null/result
+rules. A typed field-location read consults the selected type policy. Field tokens
+retain their caller generic context, while FieldInfo resolves the Runtime's shared
+instance owner or exact static owner and validates concrete read targets.
+
+Expression.Constant retains its original Value identity. Default Compile captures
+embeddable primitive constants for that compilation; bound struct values follow
+Runtime's access counting and invocation-entry cache rules. Counts are by object
+identity and type across access edges, with separate nested-lambda scopes and the
+literal Invoke inline rule. The selected interpretation-mode constants remain a
+separate source-defined branch. These library semantics do not change the static
+emission of ordinary source method bodies. The independent failures, 2,543-input
+candidate, exact source authorities and 5,679-input shared composition are in
+[the comparison/metadata/expression ledger](language-validation-round3.md#25-stack-comparisons-field-context-and-expression-constant-timing).
+The ordinary runtime's stable shared hash is `d3ac68d1`; broader factory, metadata,
+C03, lifetime and native-address behavior requires its own evidence.

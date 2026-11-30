@@ -155,6 +155,12 @@ Store DateTime ticks as an exact integer plus kind state; DateOnly is an exact d
 
 TimeOnly addition uses signed quotient/remainder, normalizes the remainder into one day and returns the wrapped-day count. TimeSpan add/subtract/negate check signed 64-bit bounds. `FromSeconds(double)` truncates the scaled ticks under the selected Runtime method, whereas multiplication rounds to the nearest tick with ties to even before the overflow check. These are distinct operations and cannot share an indiscriminate `Math.round` helper.
 
+[Round-three E15](bcl-implementation-round3.md#timespan-arithmetic-and-original-dependency-bodies)
+adds original compiled TimeSpan arithmetic bodies behind 66 exact public entries,
+with scalar BigMul, private two-word Int128, Int64 and Math source dependencies.
+Its exact MethodRef, virtual-slot and static-field evidence remains separate;
+parsing/formatting and the other time/calendar types retain their own closures.
+
 Calendar arithmetic is O(1) integer work with bounded storage. Culture formatting/parsing, alternate calendars, local ambiguous/invalid times, DateTimeOffset conversion, timezone data, clock providers and leap-second host paths remain separate dependencies under JS-TIME-GLOBALIZATION. The tested UTC/unspecified scalar routes do not establish those host/data semantics.
 
 ## 12. Foundation decisions and remaining coverage

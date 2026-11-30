@@ -522,3 +522,42 @@ constrained reference receiver, the dereferenced value must be nonnull before
 instance dispatch. The observer separately follows boxed runtime type and public
 inherited fields. R3-L14/R3-H01 retain the original failures and independent
 counterexamples; the 3,079-input shared combination is documented in ledger §23.
+
+
+## 17. Shared stack, field and expression-boundary increment
+
+The next reviewed shared checkpoint combines proven-zero pinned-reference clearing
+with opcode-selected i4/i8 comparisons. Both static emission forms use the same
+null-aware truth rule; opaque address comparisons against zero retain the reviewed
+unsigned semantics and explicit signed-address capability boundary. The comparison
+helper normalizes integral stack bits without truncating floating operands.
+Nullable expression comparisons resolve their underlying type and lifted null
+semantics before selecting that helper.
+
+Field ldtoken materialization freezes the caller's resolved generic context.
+Exact FieldInfo/GetFieldFromHandle and Expression.Field paths consume typed owner
+metadata, including Runtime's System.__Canon form for shared instance fields,
+exact static fields and target checks. Field-location reads use the selected
+field policy. TypeHandle roundtrips and default-handle-to-null behavior are tested
+independently of managed-vararg execution.
+
+The bounded expression-library plan preserves original boxed Constant.Value,
+per-Compile primitive capture and Runtime's per-invocation BoundConstants cache.
+Every access edge contributes to the reference count; box identity and declared
+type select a cache group. Nested lambdas own their entry caches, while a directly
+invoked literal lambda contributes to its caller's scope. These rules were repaired
+against retained independent counterexamples and actual source execution, including
+interpretation-mode and mutable-box timing controls. They do not complete the
+unimplemented expression factories, EH/loops/provider translation or every
+reflection/handle branch.
+
+R3-L15/R3-L16 now share ordinary runtime `d3ac68d1`. Forty-four positive publications
+recompile 5,679 requests per output: both variants match actual .NET raw results,
+with zero EH frames after each invocation. Fifteen original PE and nine C# source
+negatives retain exact diagnostics; three signed-address capability observations
+are kept separate from positive equivalence. All forty-five executable publications
+pass freshness checks. The original 51 refanyval Read+Throw annotations remain.
+[Ledger §25](language-validation-round3.md#25-stack-comparisons-field-context-and-expression-constant-timing)
+records full hashes, source authorities, the independent 2,543-input candidate
+review and the shared combination. No managed-vararg delta or new public C03
+admission is included, and production task authorization does not change.

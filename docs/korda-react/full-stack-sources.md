@@ -290,6 +290,34 @@ remain in comparisons; matching only a path suffix is insufficient.
 [e04-test-added-modifiers]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/JsonTypeInfoResolverTests.cs
 [e04-test-resolver]: https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Text.Json/tests/System.Text.Json.Tests/Serialization/MetadataTests/DefaultJsonTypeInfoResolverTests.cs
 
+## E05 public-record consumer source lineage
+
+E05 reuses the E04 OwnedCodec, Graph transport wrapper and adapted integer parser
+without changing their source bytes. Its value fixture preserves the six E04
+read/write scenarios and routes the owned calls through a typed C10 operation
+carrier. The added authored C# defines the actual Metadata<T>, Scope and
+ForwardScope factories, their observable counters/failures, the real carrier
+fields/getters and three retry scenarios. These are compiled research source
+bodies, not newly ported Runtime members or additional upstream test methods.
+
+The .NET producer references the unchanged compiled public WireContracts unit.
+It reads the actual emitted assembly's closed types/methods and instantiates those
+records directly. A separate System.Reflection.Metadata/PEReader program checks
+the defining module/assembly tables, MVIDs, type/method tokens and IL bytes without
+loading or executing the target assembly. The JS consumer/admission implementation
+is independently authored from the public C10 contract; it binds the retained
+services and actual generated bodies. It is not claimed as an upstream Runtime
+source port or a general IL interpreter.
+
+The mature algorithm/fixture mappings remain those listed for E04 above. E05 adds
+no new upstream-span or public BCL-member credit. Its independent original CLR
+caller, live-field and changed-callee controls are described in
+[full-stack-validation-round3 §9](full-stack-validation-round3.md#9-fs-r3-e05-public-c10-records-bind-actual-compiled-value-entries).
+The exact closure, row/native identity checks, Unicode hash algorithm and remaining
+profile boundaries are in full-stack-implementation §§13.6–13.7. Source, binary,
+tool and observed-result hashes identify each local publication; none of those
+temporary implementations or raw records is stored in this documentation repository.
+
 ## Licenses and maintenance
 
 The inspected ASP.NET, .NET Runtime, Kiota, NSwag, Vite and node-jsonc-parser files carry MIT licensing;

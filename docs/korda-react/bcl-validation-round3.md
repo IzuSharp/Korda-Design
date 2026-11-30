@@ -867,3 +867,105 @@ records the source/owner bridge, self identity, storage and typed-leaf boundarie
 Remaining List overloads and interfaces, array rank/lower-bound/covariance cases,
 general ToList, other container families, enormous allocations and native costs
 are not accepted by this batch.
+
+## BCL-R3-E15: original TimeSpan arithmetic and numeric dependencies
+
+**Observed, within the fixture result records:** 1,729 requests, comprising 1,727
+distinct type/method/argument inputs, pass in each generated variant. All native
+and generated records agree field by field, and every invocation leaves zero EH
+frames. Provenance:
+`af09db3d47cea51fb216a6b385c97178f2cd10f261c75e46efdcd43ca2d2daa0`.
+The publication contains nine source files, 37 types, 304 bound methods and 4,966
+typed nodes. This first publication uses the frozen, independently reviewed
+comparison/field/constant compiler candidate. The shared compiler replay below
+has its own compilation and publication identity.
+
+The observation domain includes exact ticks, component values, Double bit
+patterns, comparison/equality/hash results and the original assertion counters.
+Authored failure wrappers encode exception category and the ParamName classes
+null/factor/divisor/other; original AssertExtensions calls check their exact
+expected ParamName. These fixtures do not observe localized Exception.Message.
+Complete agreement of their raw result records therefore supplies no exception
+message compatibility claim.
+
+| Dataset | Requests | Compared observations |
+|---|---:|---|
+| Components, totals and static/default values | 45 | Signed tick decomposition, hash, exact Double bits, TotalMilliseconds bounds and MinValue/MaxValue/Zero/default values |
+| Constructors and unary/binary arithmetic | 328 | Five constructor routes, addition/subtraction, unary signs, Negate/Duration, tick endpoints and overflow |
+| Comparisons, object inputs and ratios | 118 | Typed/static/operators, null/wrong-type/boxed inputs, IComparable slot and Double TimeSpan ratios |
+| Integer and floating factories | 224 | Unit-specific range and NaN rules, fractional tick conversion, signed endpoints and integer boundaries |
+| Multiply/divide | 585 | Both multiplication operand orders, named methods, rounding, signed zero, NaN/infinity and factor/divisor ParamName |
+| Original numeric dependency bodies | 55 | 33 Round(Double) bit observations and 22 Abs(Int64) value/overflow observations |
+| Original Runtime tests and data | 374 | 32 original fact requests, 226 integer-factory requests and 116 arithmetic theory-data requests |
+
+The 374 official requests execute **665 original assertion calls** and 698
+instrumented checks. Their three groups contribute 140/173, 269/269 and 256/256
+respectively. The extra checks are the assertion adapter's category/parameter
+checks, not extra original assertions. The 342 parameterized data expectations
+are independently checked against their returned counters. The original test
+and helper bodies come from pinned
+[`TimeSpanTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Runtime.Tests/System/TimeSpanTests.cs):
+76 included test/helper bodies, six test constants and 15 original yield data
+methods executed by the native data extractor. Test metadata attributes are
+removed from the compiled adaptation; original assertions and source statements
+remain. Int64 and Double inputs use paired Int32 bit transport. Boxed
+TimeSpan/null/string theory values retain their original kinds.
+
+Original integer data includes opposite-sign components whose widened
+intermediate values cancel into range, oversized intermediate products, exact
+microsecond limits and min/max approximations. The original
+FromMilliseconds_Int_ShouldCreate body also constructs three captured-field
+expression trees. Those statements remain intact. They exercise expression
+construction; the test does not compile or invoke the represented lambdas.
+Actual compiled expression behavior has its separate language experiments.
+
+The initial 82-request batch exposed 29 differences, including signed stack
+comparison, static-field address policy and missing numeric dependency bodies.
+The later 1,613-request batch retained nine original expression-construction
+failures. The compiler corrections preserve signed/unsigned CLI comparisons,
+exact field-policy access, caller generic context in field handles and the
+original captured-field expression construction. Independent controls also
+found and corrected nullable comparison, approximate canonical field-owner and
+constant snapshot/cache timing defects before this full run. Original controls
+and failed artifacts remain retained. A first 1,729-request invocation omitted
+the inherited BCL bindings and failed two interpolated diagnostic-message
+dependencies; restoring the original two-binding configuration resolved that
+runner error without changing the source or expected observations.
+
+The later shared-composition replay has provenance
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`
+and runtime SHA
+`d3ac68d1bfbf374d8a312bb5bac83232969f6798eed04dfaf47b87355e0a3e1f`.
+It freshly compiles the same nine source files with the original two binding
+manifests, then executes the same 1,729 requests against the newly emitted .NET
+PE and both generated variants. All complete fixture records agree, each
+invocation leaves zero frames, and the source hashes, binding hashes, request
+bytes, 71 admitted binding call counts and three field call counts are unchanged.
+The fresh publication gate passes after lossless compression of intermediate
+AST/maps that are outside the nine sealed artifact files. The original private
+publication, binding-omission failure and reports remain separate and preserved.
+This is a second compiler-composition gate for the same inputs and member set;
+it adds no distinct cases, original assertions or declaration rows.
+
+The source audit verifies six upstream files and 314 selected UTF-16 spans. The
+included algorithm/dependency count is 130 original members: 112 TimeSpan and 18
+numeric dependencies. All 71 private-manifest keys have positive calls in both
+variants. **69 direct keys join 69 declaration rows**: 64 B17 TimeSpan, two B02
+Int64, two B03 Math and one existing B01 argument-exception constructor. The
+previous exception-row overlap leaves 68 new rows. The cumulative round-three
+join becomes 349 exact keys sharing 345 rows.
+
+TimeSpan.Equals(Object) and GetHashCode are reached through exact Object virtual
+slots, with 252 and 68 calls per variant. They remain outside the direct MethodRef
+row total. Zero, MinValue and MaxValue have real field references and 12, 17 and
+17 exact type-policy reads per variant; those field observations are likewise
+separate. The inherited interpolation helper supplies original test-message
+construction and is not new numeric-formatting evidence.
+
+The [implementation companion](bcl-implementation-round3.md#timespan-arithmetic-and-original-dependency-bodies)
+records the original two-word Int128 and scalar BigMul closure, rounding bodies,
+typed tick carrier and source/license adaptations. Arithmetic uses bounded
+fixed-width operations; no native allocation or timing equivalence is claimed.
+Remaining TimeSpan parsing/formatting/provider/span/UTF-8 APIs and interfaces,
+general public Int128, DateTime/DateOnly/TimeOnly/DateTimeOffset, calendars and
+timezone behavior remain separate required work.

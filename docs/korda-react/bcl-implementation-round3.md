@@ -24,6 +24,7 @@ requires the exact public facade, typed dependency closure and all declared test
 | Public UTF-8 Encoder and Rune dependencies | Encoding.GetEncoder; Encoder array Count/Bytes/Convert, Reset and fallback properties; Rune DecodeFromUtf16 and TryEncodeToUtf8; String.ToCharArray | Runtime EncoderNLS, Encoding.Internal, UTF8Encoding scalar hooks, original fallback buffer and Rune bodies; managed locations, exact exceptions and real custom callbacks | BCL-R3-E12 |
 | UTF-8/ASCII Encoder and Decoder span profiles | Six public Span Count/GetBytes/GetChars/Convert signatures; ASCII constructor/Encoding.ASCII factory; existing array/state entries under both profiles | Runtime Encoder/Decoder span wrappers composed with NLS state bodies; ASCII fast/fallback paths, scalar narrowing/widening, per-Encoding strategy identity and real custom pair callbacks | BCL-R3-E13 |
 | Public List bulk, predicate and storage state | Three constructors; Add/Insert/AddRange/InsertRange, Clear/RemoveAt/RemoveAll; Find/FindAll/FindLast, six FindIndex/FindLastIndex signatures, Exists/TrueForAll/ForEach; three CopyTo signatures, EnsureCapacity and Count/Capacity/Item accessors | Original List bodies with live typed storage, source growth/validation/version order, exact array collection slots and reference-containing tail clearing; bounded List/null ToList dependency | BCL-R3-E14 |
+| Public TimeSpan arithmetic | Five constructors, components/totals, integer/floating factories, comparison/equality/hash, arithmetic and operators; 66 exact TimeSpan entries | Original TimeSpan bodies, scalar BigMul and private Int128 word arithmetic, original Int64 comparison/hash and Math rounding/absolute-value dependencies; exact typed value/field/virtual-slot boundary | BCL-R3-E15 |
 | Exact infinity predicates | Double.IsNegativeInfinity(Double), IsPositiveInfinity(Double) | Runtime Double equality bodies with the shared raw-NaN value boundary; exact UInt64 bit construction in the compiled caller | BCL-R3-E02b |
 
 Conversions include their return type in the canonical research method key. Four
@@ -526,6 +527,127 @@ private owner wrapper and typed call boundaries; this evidence does not claim
 native allocation cost or complete List, Queue, Stack, linked, hash, tree,
 persistent or concurrent collection coverage.
 
+## TimeSpan arithmetic and original dependency bodies
+
+E15 compiles 112 selected original members from
+[`TimeSpan.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/TimeSpan.cs).
+The selection includes the readonly tick field, original constants and three
+static values, five constructor bodies, component and total properties, integer
+and floating factories, comparison/equality/hash, arithmetic and operators.
+Sixty-six public method/accessor bindings call the renamed generated bodies.
+The public carrier stores the exact Int64 tick value, while typed adapters copy
+between public and private values. The original private type initializer supplies
+Zero, MinValue and MaxValue through the exact type policy; each public read reaches
+that initialized field value.
+
+The multi-component integer factories keep their widened intermediate arithmetic.
+Eight original private Int128 members implement the two-word value, signed/unsigned
+word comparisons, carry addition and conversions. Three original scalar Math.BigMul
+bodies supply signed 64-by-64 products through their unsigned 32-bit partial
+products and sign correction. Opposite-sign components can cancel before the
+final range check without overflowing an Int64 intermediate. These dependencies
+do not admit the general public Int128 API or hardware intrinsic paths.
+
+Floating factories retain the original multiply-to-ticks, NaN and range handling,
+including the rounded Double representation of the maximum tick limit. Multiply
+and Divide retain their source rounding and named factor/divisor exception rules;
+TimeSpan ratios return Double and can produce infinities or NaN. Four original
+Math bodies close Round(Double), Abs(Double), Abs(Int64) and the scalar CopySign
+dependency, with the original Double sign-mask constant. Round preserves its AMD
+AOCL BSD-3-Clause attribution in addition to the Runtime source notices.
+Two original Int64 methods close comparison and hash behavior. These dependencies
+execute as generated C# source bodies.
+
+ThrowHelper calls are adapted to managed exceptions with the original categories
+and relevant ParamName. Localized exception wording is outside the observation
+profile. The authored fixtures return tick values, exact floating bit patterns,
+comparison/equality/hash results and encoded exception category/ParamName; the
+original tests keep their original assertions. A full raw-record comparison means
+all fields in those fixture results agree, not that unobserved original exception
+messages agree.
+
+The source audit records six pinned upstream files and 314 selected UTF-16 spans.
+The included algorithm/dependency total is 130 original members: 112 TimeSpan and
+18 numeric dependency members. Test inclusion is recorded separately: 76 original
+test/helper bodies, six original test constants and 15 original native-only yield
+data methods. The data transports Int64 and Double bit patterns through paired
+Int32 inputs and preserves the original boxed TimeSpan/null/string data kinds.
+Original bodies that only construct expression trees remain construction evidence;
+their presence does not imply execution of the represented lambda.
+
+### Exact TimeSpan signature, body and fixture map
+
+Every code entry in the first column has declaring prefix `System.TimeSpan::`.
+Parameter aliases are exact C# aliases: `int` = `System.Int32`, `long` =
+`System.Int64`, `double` = `System.Double`, `object` = `System.Object`, and
+`TimeSpan` = `System.TimeSpan`. Getters and operators retain their actual method
+names; optional parameters do not introduce additional signatures. The table
+partitions all 66 manifest keys exactly once. The same-named original bodies run
+in `ResearchTime.TimeSpan`; original numeric leaves are renamed to
+`IntegerPrimitives`, `NumericMath` and `WideMath` as described above.
+
+The dependency bodies come from the pinned
+[`Int64.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Int64.cs),
+[`Int128.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Int128.cs)
+and [`Math.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Math.cs).
+Original test names refer to the included bodies in
+[`TimeSpanTests.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Runtime/tests/System.Runtime.Tests/System/TimeSpanTests.cs).
+Other fixture names are actual `TimeSpanCases` entry methods. Parenthesized fixture
+counts are complete request groups and may recur across rows; they must not be
+summed into a larger request or per-signature count. The 226 original integer
+requests include both single-unit and multi-component factory tests.
+
+| Exact public keys (count) | Private original body and algorithm steps | Key dependencies | Actual fixture groups |
+|---|---|---|---|
+| `.ctor(long)`; `FromTicks(long)` (2) | Same constructor and FromTicks wrapper. Store the complete signed Int64 tick value; FromTicks calls that constructor without scaling or rounding. | Readonly _ticks, typed value/receiver copies | Parts (22), FromInteger (62, shared with integer factories); original Ctor_Long and FromTicks |
+| `.ctor(int,int,int)` (1) | Constructor → TimeToTicks(int,int,int). Form total seconds in Int64, check the source min/max-second limits, then multiply to ticks. | SecondsPerHour/Minute and MinSeconds/MaxSeconds; ArgumentOutOfRangeException | Constructors (44, shared across four component constructors); original Ctor_Int_Int_Int and its Invalid fact |
+| `.ctor(int,int,int,int)`; `.ctor(int,int,int,int,int)`; `.ctor(int,int,int,int,int,int)` (3) | Four- and five-component constructors forward to the six-component constructor. Use the original Int64 scaled component sum in microseconds, check its range, and multiply by ten. This is the original constructor arithmetic, separate from the widened integer factories below. | MicrosecondsPer* constants, MinMicroseconds/MaxMicroseconds; ArgumentOutOfRangeException | Constructors (44, shared); original five-/six-component constructor facts and Invalid facts |
+| `get_Ticks()`; `get_Days()`; `get_Hours()`; `get_Minutes()`; `get_Seconds()`; `get_Milliseconds()`; `get_Microseconds()`; `get_Nanoseconds()` (8) | The eight original property getters. Read ticks or divide/remainder in signed Int64 before the Int32 conversion; Nanoseconds scales the remaining tick fraction by 100. Negative components retain truncation toward zero. | Original unit constants; signed division/remainder and narrowing | Parts (22), Fields (1); original constructor and static-field assertions |
+| `get_TotalDays()`; `get_TotalHours()`; `get_TotalMinutes()`; `get_TotalSeconds()`; `get_TotalMicroseconds()`; `get_TotalNanoseconds()` (6) | The six original total-property getters. Convert ticks to Double, then divide by the unit scale, or multiply by 100 for nanoseconds. Preserve the source operation order and exact observed result bits. | Int64→Double conversion and IEEE arithmetic | Totals (22); original TotalSeconds_ExactRepresentation |
+| `get_TotalMilliseconds()` (1) | Original TotalMilliseconds getter. Divide converted ticks by TicksPerMillisecond, then clamp to the original integer MinMilliseconds/MaxMilliseconds limits. | Double comparisons and original millisecond bounds | Totals (22); original TotalMilliseconds_Invalid |
+| `FromDays(int)`; `FromHours(int)`; `FromMinutes(long)`; `FromSeconds(long)`; `FromMilliseconds(long)`; `FromMicroseconds(long)` (6) | Same public wrappers → FromUnits(long,long,long,long) → FromTicks. Reject the unit argument outside the unit-specific bounds before multiplying it by ticksPerUnit. | Original unit/bound constants and signed Int64 comparison; ArgumentOutOfRangeException | FromInteger (62, shared); original *_Int_Single_ShouldCreate/ShouldOverflow and integer precision/range tests |
+| `FromDays(int,int,long,long,long,long)`; `FromHours(int,long,long,long,long)`; `FromMinutes(long,long,long,long)`; `FromSeconds(long,long,long)`; `FromMilliseconds(long,long)` (5) | Same public bodies → FromMicroseconds(Int128) → FromTicks. Accumulate exact signed scaled products as Int128; compare the completed microsecond sum with the TimeSpan bounds, then narrow and scale. Opposite-sign terms may cancel before the final check. | Three scalar WideMath.BigMul bodies; private Int128 constructor, long conversions, carry addition and signed-upper/unsigned-lower ordering | Original 226 integer requests across 27 selected methods, including cancellation, intermediate overflow, min/max approximation and precision; the relevant constructors/factories are kept distinct |
+| `FromDays(double)`; `FromHours(double)`; `FromMinutes(double)`; `FromSeconds(double)`; `FromMilliseconds(double)`; `FromMicroseconds(double)` (6) | Same public wrappers → Interval(double,double) → IntervalFromDoubleTicks(double). Reject a NaN input, multiply to ticks, reject an out-of-range or NaN result, preserve the rounded-Double MaxTicks equality branch, then truncate to Int64. | Double.IsNaN, IEEE multiply/comparison/conversion, original MaxValue; ArgumentException/OverflowException | FromFloat (162); original FromMinMaxValue_DoesNotThrow, FromDays/Hours/Minutes/Seconds/FromMilliseconds_Netcore theories and Invalid facts |
+| `Add(TimeSpan)`; `op_Addition(TimeSpan,TimeSpan)`; `Subtract(TimeSpan)`; `op_Subtraction(TimeSpan,TimeSpan)` (4) | Add/Subtract wrappers → respective original binary operators. Compute the wrapped Int64 sum/difference, compare operand/result sign bits, and throw on the original same-sign addition or opposite-sign subtraction overflow condition. | Int64 wrap and arithmetic right shift; constructor and OverflowException | Binary (196); original Add/Subtract theories and Invalid facts |
+| `Negate()`; `op_UnaryNegation(TimeSpan)` (2) | Negate wrapper → original unary-negation operator. Reject MinTicks before negating and constructing the result. | Exact Int64 minimum; OverflowException | Unary (88, shared); original Negate and Negate_Invalid |
+| `Duration()` (1) | Original Duration body. Reject MinTicks; keep nonnegative ticks and negate negative ticks. | Signed tick comparison and constructor; OverflowException | Unary (88, shared); original Duration and Duration_Invalid |
+| `op_UnaryPlus(TimeSpan)` (1) | Original unary-plus body. Return the value unchanged under the managed value-copy rule. | TimeSpan value policy | Unary (88, shared) |
+| `Compare(TimeSpan,TimeSpan)`; `CompareTo(TimeSpan)`; `CompareTo(object)` (3) | Compare/typed CompareTo → original Int64.CompareTo; object CompareTo retains its own guards. Compare with two signed relational tests, not subtraction; object null returns 1, a boxed TimeSpan follows typed comparison, and a different type throws ArgumentException. | IntegerPrimitives.Compare; exact boxing/type tests; IComparable virtual-slot mapping | Compare (49), ObjectCompare (20); original CompareTo_ObjectNotTimeSpan_ThrowsArgumentException |
+| `Equals(object)`; `Equals(TimeSpan)`; `Equals(TimeSpan,TimeSpan)`; `op_Equality(TimeSpan,TimeSpan)`; `op_Inequality(TimeSpan,TimeSpan)` (5) | Original object/typed/static Equals wrappers → original tick equality; inequality compares ticks directly. Object equality requires an actual boxed TimeSpan; null and other boxed/reference types return false. Typed equality compares all 64 tick bits. | Exact value boxing/type checks; Object.Equals virtual-slot mapping for Equals(object) | Compare (49), ObjectCompare (20); original EqualsTest, including non-TimeSpan/null values |
+| `op_LessThan(TimeSpan,TimeSpan)`; `op_LessThanOrEqual(TimeSpan,TimeSpan)`; `op_GreaterThan(TimeSpan,TimeSpan)`; `op_GreaterThanOrEqual(TimeSpan,TimeSpan)` (4) | Four original operator bodies. Apply the declared signed Int64 relation directly to tick values. | CLI signed comparison at the typed compiler boundary | Compare (49), including extreme negative/positive pairs |
+| `GetHashCode()` (1) | Original TimeSpan.GetHashCode → original Int64.GetHashCode. XOR the low Int32 with the arithmetic-shifted high Int32 of the tick value. | IntegerPrimitives.Hash; unchecked narrowing and Object.GetHashCode slot | Parts (22); original EqualsTest equality/hash assertions; independently counted virtual-slot calls |
+| `Multiply(double)`; `op_Multiply(TimeSpan,double)`; `op_Multiply(double,TimeSpan)` (3) | Named/reversed wrappers → original TimeSpan×Double operator → IntervalFromDoubleTicks. Reject NaN factor with ParamName=factor; multiply ticks, apply original round-to-even Math.Round, then enforce the common tick-range rule. | NumericMath.Round, Abs(Double), CopySign and Double sign mask; IEEE bit helpers; ArgumentException(String,String) | Scale (585, shared with division), Round (33); original Multiplication/NamedMultiplication, OverflowingMultiplication/NaNMultiplication and named facts |
+| `Divide(double)`; `op_Division(TimeSpan,double)` (2) | Named wrapper → original TimeSpan/Double operator → IntervalFromDoubleTicks. Reject NaN divisor with ParamName=divisor; divide ticks, round to nearest even, then reject nonrepresentable results. Zero divisors follow the resulting infinity/NaN range failure. | Same original rounding dependency and IEEE division; ArgumentException(String,String), OverflowException | Scale (585, shared); original DivideByZero/NaNDivision and named equivalents |
+| `Divide(TimeSpan)`; `op_Division(TimeSpan,TimeSpan)` (2) | Named wrapper → original TimeSpan/TimeSpan operator. Convert the denominator ticks to Double and perform floating division; the result is Double, including zero-denominator infinity/NaN. | Int64→Double conversion, IEEE divide and exact Double bit observation | Ratio (49) |
+
+The three static field entries are separate from these 66 method keys:
+`System.TimeSpan::Zero`, `System.TimeSpan::MinValue` and
+`System.TimeSpan::MaxValue` read the original private type initializer's values
+through the exact field policy. `Fields` and the original `Zero`, `MinValue`,
+`MaxValue` and boundary tests exercise those routes. `Math.Abs(Int64)` also runs
+its original overflow-checking body in the 22 `AbsLong` requests and original
+assertion dependencies; it is a separate numeric row, not a TimeSpan method.
+
+All 71 private-manifest keys have positive calls in both variants: 66 TimeSpan,
+two Int64, two Math and one argument-exception constructor. Sixty-nine direct
+MethodRef keys join 69 rows; TimeSpan.Equals(Object) and GetHashCode have their
+separate exact virtual-slot evidence. The three static fields retain separate
+field-reference and invocation evidence. The inherited interpolation helper
+executes the original tests' diagnostic message construction and receives no new
+TimeSpan or numeric-formatting row credit. No whole-type or whole-family closure
+is inferred from these results.
+
+The independently reviewed private compiler run and the later shared-composition
+run use the same nine source files, two binding manifests and 1,729 requests.
+Both execute the closure above with identical fixture records and admitted
+binding/field call counts. Their separate publication identities are recorded in
+[E15 validation](bcl-validation-round3.md#bcl-r3-e15-original-timespan-arithmetic-and-numeric-dependencies);
+the shared replay does not add members or replace the preserved original failures.
+
+Exact original TimeSpan parsing, formatting, provider/span/UTF-8 APIs and remaining
+interface members stay open, as do DateTime, DateOnly, TimeOnly, DateTimeOffset,
+calendar and timezone behavior.
+
 ## Selected-surface audit and remaining algorithm work
 
 E07 maps the original public Enumerable calls to renamed compiled bodies from
@@ -563,7 +685,7 @@ join after the shared compiler/helper revisions change.
 | B02/B03/B05 numeric types | E06 executes 38 exact BigInteger entries; remaining BigInteger and Int128/UInt128 signatures, remaining generic static-interface dispatch, complete conversions/parsing/formatting and arithmetic source/test closure stay open |
 | B09/B10 collections | E14 executes 31 exact List constructor/mutation/predicate/copy/accessor keys with original source and reentry/tail-state assertions; remaining List, Queue/Stack/linked, Dictionary/HashSet/tree operations and interface slots, persistent builders, public frozen factories/alternate lookup, full concurrent families and worker representation policies stay open |
 | B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; E14 adds a List/null-only ToList dependency. General ToList, remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
-| B17/B18 time/globalization | E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open, along with exact time/calendar overloads, parsing/formatting and timezone transitions |
+| B17/B18 time/globalization | E15 executes 66 exact TimeSpan entries with original arithmetic/dependency bodies, 64 direct TimeSpan row joins and separate virtual-slot/field evidence; parsing/formatting/provider/span and remaining interfaces, DateTime/DateOnly/TimeOnly/DateTimeOffset/calendar/timezone behavior stay open. E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open |
 | B20 Regex | E10/E11 execute selected invariant-culture construction/match/capture/collection/split and instance replacement/Result facades; static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
 | B06/B21 text/Unicode/encoding | E09/E12/E13 cover selected UTF-8/ASCII Decoder/Encoder array/span/state/fallback routes; E12 adds exact public Rune UTF-16 decode/UTF-8 emission and String copy dependencies, and E11 adds invariant simple casing plus string/null-argument format grammar. ASCII one-shot, UTF-16/UTF-32, pointer/custom Encoding, mutable Encoding configuration and remaining fallback branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
 | Other selected families | Their exact members retain existing owners and independent C# binding, managed BCL, JS import and JS/TS export evidence axes |

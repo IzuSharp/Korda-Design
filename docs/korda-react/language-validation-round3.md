@@ -62,7 +62,8 @@ and oracle do not require metadata-service or package-network access.
 | R3-L12 | Nine original array/List controls plus 28 × 46 shape/target pairs; 61 existing span inputs | 7 / 463; 5 / 133 | 1,297 + 61 inputs pass both variants with full raw equality; independent source/diff/replay review; one-dimensional non-SZ metadata and interface method bodies remain separate gates (§20) |
 | R3-L13 | Ten TypedReference source/PE groups / 116 inputs; eight PE and nine C# negative controls | Original 16 / 702; extension 34 / 1,035; unchanged Runtime test file 22 / 430; per-group provenance retained | Actual mkrefany/refanyval/refanytype, alias/copy/boxing/metadata paths pass both variants with full raw equality; five unchanged Roslyn programs and seven unchanged Runtime methods execute. Independent review and the Read+Throw repair are recorded in §21; public C03 and varargs remain separate |
 | R3-L14 | 1,537 equality inputs; 12 independent null controls and 12 common-call controls; 16 further independent review controls | Main 27 / 602; null 5 / 65; common-call 4 / 59 | Exact boxed primitive identity, constrained value receiver, field virtual equality/copy/side effects and reference receiver null checks match .NET. The unchanged four official List controls recover (§22) |
-| R3-L15 | 57 positive inputs in thirteen isolated publications; seven actual-PE proof refusals; three independent capability controls | Original source plus preserved emitted-PE mutations; per-publication definitions and node counts retained | Reviewed isolated pinned-reference clearing, null truth/equality and unsigned zero ordering match .NET in both generated variants. The seven stricter-profile refusals are not CLR-invalidity claims; shared composition is pending (§24) |
+| R3-L15 | 57 positive inputs in thirteen isolated publications; seven actual-PE proof refusals; three independent capability controls | Original source plus preserved emitted-PE mutations; per-publication definitions and node counts retained | Reviewed isolated pinned-reference clearing, null truth/equality and unsigned zero ordering match .NET in both generated variants. The seven stricter-profile refusals are not CLR-invalidity claims; the original isolated review is in §24 and the completed shared combination is in §25 |
+| R3-L16 | Fifteen source groups / 2,543 requests, 2,522 distinct method/argument inputs | Per-publication method/node inventories retained; thirteen pinned Runtime source authorities identify the selected rules | Opcode-selected integral comparison, lifted nullable expression comparisons, field policy reads, TypeHandle/FieldInfo context and expression constant timing pass both typed variants. Independent review retained and repaired the v2/v6/v7 counterexamples. The shared combination executes 5,679 requests per output, with exact original negative controls (§25) |
 | R3-H01 | 44 observation controls; no language feature increment | 14 / 159 | Nullable boxing, boxed runtime type and public inherited field observations match the .NET harness. This repairs the observer, not JSON or language execution (§23) |
 | R3-C02 | Nine generic entry shapes / 36 inputs; 13 constraint/owner inputs; five independent unused-argument controls | Generic source: 25 metadata definitions / 381 nodes; 24 canonical bodies / 60 types / 498 expressions / 41 regions. Constraint source: 18 / 94; independent probe: 10 / 30 | All 54 inputs pass both typed variants and both C03 formatting variants. Original 65 + nine + 224 inputs are recompiled and rerun under the same producer/verifier. Thirty-seven generic controls and 22 constraint/profile controls reject; five independent and three additional frozen false acceptances reject separately (§19) |
 
@@ -1091,8 +1092,10 @@ losslessly archived historical intermediates remain local research material.
 
 ## 24. Pinned-reference clearing and null address comparisons
 
-**Status: independently reviewed isolated candidate; shared composition is
-pending.** This result does not change the shared `500064e2` checkpoint in §23.
+**Original status: independently reviewed isolated candidate.** The isolated
+observations below retain their original hashes. The subsequent shared combination
+with the comparison/metadata/expression repair is complete in §25; §23 retains
+the earlier `500064e2` checkpoint.
 The candidate changes only the typed importer/emitter, ordinary runtime, memory
 export and control-flow structurer. Managed-vararg and TimeSpan changes are not
 part of this patch.
@@ -1174,5 +1177,213 @@ baseline and preserves both rounds of failed controls.
 General physical-address ordering, arbitrary native-integer/byref conversion,
 GC lifetime proof, managed/native varargs and public C03 admission remain
 separate obligations. The historical 193-row strata and 24 supplemental-row
-strata do not change. A later shared-core combination must be rebuilt and
-reviewed before this isolated result is described as shared support.
+strata do not change. The later shared-core combination, its actual reruns and
+its remaining scope are recorded in §25.
+
+
+## 25. Stack comparisons, field context and expression constant timing
+
+**Status: independently reviewed bounded mechanisms, subsequently combined and
+executed in the shared experimental compiler.** The final shared checkpoint is
+`d3ac68d1` for the ordinary runtime. The 193-row and 24-row classifications do not
+change: these observations strengthen existing associations. They do not count
+input permutations as additional language features or make the production tasks
+complete. Public C03 admission retains its own verifier and execution scope.
+
+### 25.1. Signed stack interpretation and lifted comparisons
+
+Actual source bodies exposed two different representation boundaries. The
+original Int128 comparison loads UInt64 fields and performs a signed `clt` after
+a source cast that requires no emitted `conv.i8`. CLI i4/i8 comparison interprets
+the stack bits according to the selected opcode. Using the current JS signedness
+of a Number or BigInt produced wrong results. The shared helper now normalizes
+both integral operands to the opcode's signed or unsigned width before comparing.
+Single, Double and Half comparisons retain their floating category and unordered
+rules.
+
+The original 121 requests contain 100 distinct method/argument bit patterns;
+`-1` and UInt64.MaxValue become identical inputs in part of the high/low-word
+encoding. They remain 121 requests with the original bytes. A separate six-input
+TimeSpan control showed that `ldsflda` called the raw field getter without the
+selected type policy, while `ldsfld` used that policy. Typed field-location reads
+now consult the same selected policy. This is evidence for those reads, not a
+complete port of every native field-storage policy.
+
+Expression factories require an additional distinction. Their typed unsigned
+comparisons select unsigned operations, while NotEqual preserves unordered NaN
+behavior. The first repair passed the direct stack controls but introduced
+27 new differences in an independent 66-input nullable expression control:
+fractions were truncated as i4 values and UInt64 nullable comparisons used a
+signed interpretation. The baseline had nine existing differences; the candidate
+had 36. The corrected evaluator chooses the nullable operand's underlying type,
+applies the lifted null rules and retains the IsLifted/IsLiftedToNull/result-Type
+observations. An actual 1,800-input matrix covers six primitive types, six
+comparison operators, two lift-to-null modes and 25 input pairs. User-defined
+lifted operators and other factory families are not inferred from this matrix.
+The source authority is the pinned Runtime
+[LambdaCompiler.Binary.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Compiler/LambdaCompiler.Binary.cs).
+
+### 25.2. Field handles carry exact or approximate owner context
+
+The original TimeSpan test body contains captured-field Expression<Action>
+construction. It exposed the exact FieldInfo.GetFieldFromHandle and
+Expression.Field(Expression, FieldInfo) dependencies. A later actual generic
+capture exposed a context error: an unresolved caller type parameter reached a
+nongeneric reflection helper. Field `ldtoken` now records the caller's resolved
+declaring type and field type. The reflection helper consumes that context.
+Twenty ordinary TypeHandle controls additionally check actual declared types,
+arrays, pointers, byref-like descriptors and default RuntimeTypeHandle-to-null.
+Those twenty observations execute no managed-vararg calling convention.
+
+Independent review then retained seven new field controls. Six failed in the
+candidate: three default-handle contexts silently used the original closed
+owner, and three boxed-struct constants read a stale snapshot. The default-owner
+cases are now positive CLR comparisons, with no capability refusal substituted
+for their expected result.
+
+Runtime uses an approximate shared owner for an instance field. For example,
+FieldInfo.GetFieldFromHandle(handle, default) can return a field declared on
+Box<System.__Canon>, and the substituted T field has type System.__Canon.
+Generic value-type arguments retain their definitions and recursively canonicalize
+their own arguments. A non-generic Int32 field on the same owner remains Int32.
+Static fields retain their exact constructed owner. Explicit owner handles can
+rebind compatible shared instance fields; incompatible owners and static-owner
+changes retain ArgumentException. GetValue checks the returned declaring type:
+a concrete Box<string> is not an instance of Box<System.__Canon>. A null instance
+target retains TargetException, and a mismatched nonnull target retains
+ArgumentException. Expression.Field construction checks its receiver type as well.
+These rules use nominal descriptors without inventing a physical handle value.
+Here System.__Canon describes CLR generic sharing; public C03 artifacts retain
+their separate meaning and admission rules.
+
+A 72-input actual source matrix checks six argument shapes, three field shapes
+and four handle contexts, including GetValue and expression execution after
+resolution. The pinned authorities are
+[field.h](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/field.h),
+[generics.cpp](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/generics.cpp),
+[RuntimeType.GetFieldInfo](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/RuntimeType.CoreCLR.cs)
+and [FieldAccessor.VerifyTarget](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Reflection/FieldAccessor.cs).
+This does not establish every native-handle API, arbitrary metadata-token
+interchange or every reflection access/attribute/invocation branch.
+
+### 25.3. Constant construction, compilation and invocation are distinct
+
+Expression.Constant retains the original Value object. Immediately unboxing at
+construction loses subsequent changes to that box. Independent actual Int32 and
+Double controls demonstrate the default Compile timing: mutate the box before
+Compile, compile one delegate, mutate again, compile the same expression again,
+then mutate once more. Each compiled primitive delegate retains the value read
+for its own compilation. An explicitly object-typed constant preserves the box's
+identity.
+
+Custom struct constants use bound objects. For ordinary uncached reads, unboxing
+observes the current box when the expression executes. Preserving that identity
+repairs the original three Point controls, where an interface method modifies
+the box after the getter has been compiled. The implementation also preserves
+nested-lambda compilation timing and the selected Compile(true) constant behavior.
+A 44-input source set exercises primitive, object, nullable, enum and nested
+lambda observations in both modes. The embedding decision follows
+[ILGen.TryEmitConstant](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Compiler/ILGen.cs);
+the interpreter observations follow
+[InstructionList.EmitLoad](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Interpreter/InstructionList.cs).
+
+A further independent twelve-input source set found four differences after those
+repairs. Runtime BoundConstants counts references by original object identity
+and declared type. More than two uses cause an unbox snapshot at each lambda's
+invocation entry. Reusing a node still contributes multiple access edges; distinct
+nodes referencing the same box/type share the count. The corrected plan therefore
+counts edges within each compiled lambda, then caches eligible values at invocation
+entry. A nested lambda has its own cache. A directly invoked literal lambda is
+inlined into the caller's constant scope. Twenty-four additional inputs place a
+box mutation in the invocation argument, distinguishing the outer entry from the
+inner entry and checking both compilation modes. All original twelve controls
+remain unchanged. The authoritative mechanisms are
+[BoundConstants](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Compiler/BoundConstants.cs)
+and [VariableBinder](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq.Expressions/src/System/Linq/Expressions/Compiler/VariableBinder.cs).
+
+This remains a bounded library evaluator for admitted expression data. Ordinary
+C# method bodies are emitted as static JS. Factory validation, other node families,
+loops/EH/provider translation, full exception-message coverage and general
+reflection identity retain their own obligations.
+
+### 25.4. Exact evidence and shared composition
+
+The final isolated candidate has fifteen publications:
+
+| Control group | Requests per output | Observation |
+| --- | --- | --- |
+| Original CLI comparisons and field-location reads | 121 + 6 | Opcode width/signedness and selected static-field policy |
+| Unsigned/floating/enum/reference guards | 186 + 144 | Original arithmetic categories and unordered comparisons |
+| Independent and Cartesian lifted comparisons | 66 + 1,800 | Underlying type, null rules and factory metadata |
+| TypeHandle, field metadata and captured fields | 20 + 29 + 6 | Exact token context, field factory behavior and live capture |
+| Original independent field and primitive-timing controls | 7 + 6 | All retained v6 failures repaired |
+| Approximate/exact owner matrix | 72 | Instance/static distinction, rebinding and target validation |
+| Constant modes | 44 | Box identity and construction/compilation/invocation timing |
+| Independent bound-cache and lambda-scope controls | 12 + 24 | Retained v7 failures, edge counting and entry cache scopes |
+| **Total** | **2,543** | **2,522 distinct method/argument inputs; two emitted variants** |
+
+The independent reviewer reran actual .NET PEs and both generated variants,
+checked every raw observation and zero EH frames after every invocation, verified
+fifteen fresh publications and inspected the four-file patch plus nineteen
+unchanged core/host files. The isolated checkpoint hash is
+`c1578a8e282602191b6aecc6b47a3b5f147c2c45574efeea7f4cb7dce297c9b3`.
+The BCL owner's actual 1,729-input TimeSpan source experiment subsequently passed
+on that isolated candidate; its own ledger owns the exact source/member/assertion
+counts. A first attempt omitted a pre-existing binding file and retained two
+unsupported-member failures. Restoring the original binding configuration repaired
+that runner error without changing source or expected results. The isolated
+TimeSpan publication is not relabeled as a later shared publication. The BCL owner
+then performed a separate 1,729-input shared-runtime rerun with full raw equality
+and zero frames per invocation, under publication
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`.
+That BCL rerun is outside the 5,679-input combination count below.
+
+The final six-file shared combination preserves the pinned-zero analysis,
+null-aware truth/conversion/comparison operations, opcode-width normalization,
+field context and expression plan rules. The two overlapping runtime changes
+were combined explicitly: the opaque-address/zero branch runs before the integral
+comparison body, and both the fieldHandle and null-reference/truth exports remain
+present. The importer combines the reviewed field-token context with pinned-clear
+facts. Memory and structuring retain the reviewed pinning versions. All other
+core and host bytes match the 55-file pre-merge archive.
+
+The new shared run recompiles **3,079 existing baseline requests + 57 pinned
+requests + 2,543 comparison/metadata/expression requests = 5,679 requests per
+output** in forty-four positive publications. Both emitted variants match the
+actual .NET raw observations, including the fields recorded by each fixture and
+exception messages when exposed to the harness. Every invocation leaves zero EH
+frames. The eight original TypedReference PE controls, seven pinning proof-profile
+PE controls and nine C# source negatives retain their exact diagnostics and
+produce no JS artifact. The three original signed-address controls separately
+return one on CLR and raise KJS.ManagedReferenceOrder on both generated variants;
+they are preserved capability refusals and are not positive-equivalence inputs.
+All forty-five executable publications pass the final freshness check. The 51
+refanyval location occurrences still declare Read and Throw.
+
+Preserved input hashes refer to unchanged C# sources and the pre-existing PE
+fixtures imported with --import-pe. Source fixtures are emitted afresh for each
+publication; cross-build equality of emitted DLL bytes is not asserted. Within
+each publication, the .NET execution and JS generation consume the same emitted
+or imported PE. The source/oracle/IR identity gate therefore remains local to
+that publication.
+
+The shared file hashes are:
+
+- runtime: `d3ac68d1bfbf374d8a312bb5bac83232969f6798eed04dfaf47b87355e0a3e1f`;
+- importer/emitter: `1bbaf5132e22984f1fc1070d369a2e9c41cc612efc9284eb5f103ddd2aaf880a`;
+- memory: `46b02e92a62b19b96ebeae3fc23e4dc59efa2cae807d4a2d73db740f2fc71e25`;
+- structuring: `0543c00bad9f6b9455a9113425cd14e014ce3d6ebee2f27da3f346611cbd71bc`;
+- metadata: `ef21ba430ebb68a43cca43bec6c98a48864dc0a54fe525dcad96d819281e932d`;
+- expressions: `60ed40e289a176b6fceb44e884d53687765fc7a7cfd6dec9283f1a2004a55811`.
+
+The shared checkpoint hash is
+`d602c55a114b66bbc570ade0e82cfc61829216218ef66e883e390ed8bc9bf189`.
+The pre-merge archive manifest is
+`ff45d0cfc0a17004e2d2a2960612629d5c0cf6e70affe852b52d818291d8d20e`.
+The runner paused once before a new compile at its free-space threshold; no
+compile or semantic failure was counted. Lossless archival of untracked historical
+AST intermediates released space, and only the two unstarted groups resumed.
+Original sources, PEs, observed results and retained review failures were preserved.
+These counts are regression requests, not feature counts or independent algorithm
+implementations. Managed varargs, full lifetime proof, physical address semantics
+and broader C03/expression/reflection admission remain separately tracked.

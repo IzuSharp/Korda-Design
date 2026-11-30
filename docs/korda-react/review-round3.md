@@ -811,3 +811,147 @@ source/algorithm/document boundaries, producing review
 No compiler contract, selected BCL member count, task status or product authority
 changes. Other host revisions, Node Inspector and ongoing asynchronous workloads
 retain their distinct research and implementation gates.
+
+## Seventh checkpoint: TimeSpan source bodies and exact member joins
+
+Independent E15 review reads all six original files directly from the fixed
+Runtime Git commit and checks their complete file hashes and 314 selected UTF-16
+spans. It reruns the actual source extractor for each of the six specifications;
+the selected outputs are byte-identical. The extractor removes leading trivia
+and normalizes syntax while retaining trailing trivia, so a normalized member
+must not be falsely rejected by comparing it with a raw span that excludes its
+trailing comments. Nine expanded C# input files and the unchanged first 1,613
+requests are checked separately.
+
+The reviewer independently runs the original emitted PE and both actual static
+JS modules on all 1,729 requests. Every complete fixture result agrees and every
+invocation releases its EH frames. This comparison includes the fixture's encoded
+exception category and ParamName, but not unobserved localized exception text.
+The source tests that construct an expression tree do not claim lambda execution.
+These results use the independently reviewed private language v8 candidate;
+they do not by themselves establish a later shared-core rebuild. A separate
+publication on the composed shared core subsequently passes the unchanged 1,729
+requests. The coordinator independently executes that new PE and both static
+modules, again with complete fixture equality, zero per-case EH frames and three
+fresh publication checks. Its source/binding inputs and exact member/slot/field
+records match the private final candidate. This second execution has review hash
+`5110d5a206fd434613f250bd54e0969fbefb5bae46f97a2cd18bb7864fcc5a17`;
+the new compiler publication is
+`c43441bebdbcfc3375a5b47aa8bc95b7bb0b67903d2cd129f27a840d56c35bd0`.
+It establishes dependent integration without adding duplicate input/member credit.
+
+The member review reads the actual invocation records from both replays. All
+71 registered keys have the recorded positive counts. The 69 directly called
+keys join exactly the 69 changed declaration rows, preserving each row's original
+signature, DocIds, implementation strategy and acceptance columns. One
+ArgumentException constructor was already joined, leaving 68 new rows. Two
+TimeSpan virtual-slot-only keys and three static fields retain separate evidence.
+The maintained 20-group algorithm table contains exactly the 66 distinct TimeSpan
+signatures, with original bodies, dependency steps and actual fixture groups;
+shared request groups are not multiplied into per-signature coverage.
+
+The source, execution, member and signature-map reviews are respectively
+`c0eb15a930965551b628ea14dda0a5d2843ea1b223583aa63c43866d86cd4662`,
+`3af9b9579574883342ac9aab45d4ebdf47a845e5e6a050ad9a8abfdfef9c42e2`,
+`cf2a0324d7aa136d5b68caea8cef5d01e360877e7f2f3615faf538c503c39b48`
+and `3ab4ba04409a36544254228da2ed5aae3571db0a91c13a90edcefde622de9dc6`.
+The cumulative exact join is 349 keys / 345 selected rows. The full target
+remains 206 types, 11,076 declarations and 1,544 accessors; the unjoined remainder
+is unfinished research, not an unsupported-platform classification.
+
+### Shared comparison, field and constant-cache combination
+
+The prior pinning review and independent v8 comparison/metadata/expression review
+retain their original failures and exact inputs. The latter replays fifteen
+publications with 2,543 requests per variant, including the independent field,
+primitive-capture and bound-constant-cache counterexamples. The reviewed patch is
+limited to four files against its stated baseline; nineteen other core/host files
+remain unchanged. Its independent review is
+`d4afc3e3a4004c3f2875c82d434d085b4407b78bc2269b049faf57c7792cd73e`.
+
+Shared composition resolves the overlapping comparison and API-export hunks
+explicitly, retaining the pinning null/address rules before the opcode-selected
+integral comparison. The original shared baseline, pinning positives and v8 groups
+then execute as 44 publications / 5,679 requests per variant. Fifteen PE and nine
+C# negatives retain their original diagnostic outcomes; three signed-address
+capability controls remain outside positive equivalence.
+
+The coordinator independently joins all 10 checkpoint-report hashes and six
+current core hashes, reads each original and generated result/frame record, and
+rechecks all 45 current publication gates. The 11,358 generated observations equal
+their corresponding original records, and every per-case frame count is zero.
+This is an independent record/seal audit, not a claim that the coordinator executed
+all 44 groups a second time. Its hash is
+`7d5b28ce839c0e85c9745f3556fc94553cd38cca1b775e69dfe6e791697323cd`.
+Dependent BCL and Full Stack publications retain their own rebuild/replay gates;
+the combination does not relabel old outputs as fresh.
+
+### E04 dependent rebuild and PE identity review
+
+The unchanged E04 source and input corpus is emitted again on the composed core.
+Independent review executes all 281 main records in .NET, both Node variants and
+both actual Chromium variants, plus the separately isolated capacity input and
+six .NET-only original value-entry controls. Every complete record and per-request ownership
+check agrees. The twenty source files, three request files, bindings and helper
+bytes remain unchanged; all 496 internal invocation rows retain their counts.
+
+The reviewer independently rebuilds the metadata and identity inputs and obtains
+the stage's exact bytes. It also identifies all PE differences rather than assuming
+that rebuilding the same source yields the same module. Five timestamp/MVID/debug
+fields totaling 72 bytes account for the complete DLL difference. The 406 method
+IL/signature/EH/local records and 1,749 sequence points agree; source-document paths
+identify their different stages. The Host does not request deterministic Emit.
+Admission still requires each stage's metadata and importer to consume its own
+exact PE. Eighteen parsed rejections are independently rerun; the four physical
+controls are rerun by the coordinator and their restored hashes checked by review.
+
+The independent delta report is
+`d787623def342de81a42ce55f139ecbdf9856fe7e62ad85a6d1ea0ae0892aa2e`.
+The coordinator joins its seven referenced reports, checks the unchanged original
+records and inputs, and independently verifies the five precise byte masks in
+review `dce7dc83cbd45f8e8ff355592c2972bc0317e9378bbc546bec54713a136f64f0`.
+The new publication and its unchanged scope are recorded in
+[full-stack-validation-round3 §8.5](full-stack-validation-round3.md#85-rebuild-on-the-composed-shared-compiler).
+
+### E05 public-record consumer and preserved semantic counterexamples
+
+The independently authored C10 consumer now receives actual roundtripped public
+records and binds the generated codec/factory bodies. Independent execution of
+the final v5 publication compares both nine-input native branches, both Node
+variants and both actual Chromium variants. The 47 source-method records are an
+artifact inventory; seven closed type rows and five indexed targets include four
+main targets and the separately exercised ForwardScope dependency target. Each
+main variant records 95 consumer events, two writer creations/disposals, and zero
+per-request managed frames or active writers.
+
+All eight original caller controls and six field/manual-carrier controls replay
+against both variants. The fixed implementation invokes the real managed metadata
+cast before I/O and uses the carrier's current fields. The review retains the
+earlier seven caller failures and the three original null-row TypeErrors. Those
+unchanged null JSON files run with the new consumer and both original runtime
+contexts; eight additional current-stage structural controls also reject before
+managed execution. The original 37 parsed controls, unrehashed-content rejection
+and explicit selection control remain separate.
+
+Identity, actual-provider omission, complete multicast-factory fingerprints,
+same-type dependency identity, five Unicode roundtrips, safe-integer transport and
+changed-callee invalidation were executed on v4 and inherited by unchanged v5
+mechanisms. The final review checks the exact source/tool deltas and native
+47-method IL/signature/EH, metadata and PDB/source-checksum agreement. Parsed
+semantic mutations use the sealed gate with parameterized objects and successful
+physical gates before/after; they are not physical mutations or newly compiled
+publications. The changed-callee test reuses a real preserved mutant PE to execute
+the native producer and prove fingerprint invalidation, without claiming a new
+generated-mutant run.
+
+Independent review is
+`f717d1557004a9771b57ae8219d0cf307f0ac93919eaca72aba3112b96b9a353`.
+The coordinator verifies all seventeen referenced reports, ten identical stage
+files, ten unchanged tools and two exact tool deltas, then reruns both full
+publication gates. Its record/seal audit is
+`ef1d4c8a245e5c980204cbc2f36504f9386ff9825b838d9533dfa24408752152`.
+These conclusions admit the specified static-call/root-operation/single-value
+profile. Arbitrary polymorphic hashing, instance receivers, other lifetimes,
+cross-module consumers and concurrent initialization remain active research;
+none is ruled out as a platform restriction. The declaration candidate remains
+0.3.0 with 806 public types and unchanged independent wire schema versions.

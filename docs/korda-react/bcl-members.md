@@ -91,21 +91,23 @@ The round-two BCL research registry contains **207 exact member keys**, includin
 Only suites whose validation lineage, published artifact hashes and recorded provider hashes agree contribute a publication's S/O joins. A changed provider requires a new publication and rerun before a current aggregate can be claimed. The round-two join includes passing language/BCL compiler suites, the actual source-port reference resolver and generated graph lane, and separately validated Full Stack sync/HTTP/writer artifacts. Private renamed algorithm types are not relabeled as their original public types. The graph member trace is the recorded direct generated invocation lane, not an inferred HTTP/browser call count. Full Stack uses its successful domain reports plus browser-provenance artifact hashes; its exact call traces remain Node observations, not an inferred browser call count. Other independently reported npm/React suites retain their own ledger rather than being silently included in these counts.
 
 The [round-three ledger](bcl-validation-round3.md) adds exact `R3` markers to
-**277 declaration rows**, joined from 281 exact keys: one B01 argument-exception
-row, two B02 rows, two B03 Double rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
+**345 declaration rows**, joined from 349 exact keys: one B01 argument-exception
+row, four B02 rows, four B03 Double/Math rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
 17 B06 String/Char/Rune rows, four B07 Array rows, 30 B09 List rows, 19 B11 Enumerable
-rows, 32 B18 CompareInfo rows, 58 B20 Regex/capture/collection rows and 44 B21
+rows, 64 B17 TimeSpan rows, 32 B18 CompareInfo rows, 58 B20 Regex/capture/collection rows and 44 B21
 Encoding/Decoder/Encoder/fallback rows. These join E01, E02b, E03b, E06, E07, E08,
-E09, E10, E11, E12, E13 and E14. Decoder.Fallback, Encoder.Fallback, List.Capacity
+E09, E10, E11, E12, E13, E14 and E15. Decoder.Fallback, Encoder.Fallback, List.Capacity
 and List.Item each join their getter and setter to one property row. Original
 signatures, accessor links and conversion return discriminators remain intact.
 Thirty distinct public dependency keys outside the selected 206 types and
 fourteen private decode/representation/throw/weak-storage/list-storage keys remain
 separate from these rows. E10 additionally invokes Regex.ToString
 and Capture.ToString through exact Object.ToString virtual-slot policies; their two
-slot-only keys are not added to this direct-method-reference row count.
+slot-only keys are not added to this direct-method-reference row count. E15 also
+records TimeSpan.Equals(Object) and GetHashCode through exact Object virtual slots,
+plus three static-field references/type-policy reads, outside that MethodRef total.
 
-The 277 rows are not added arithmetically to the older 336-row count, which may
+The 345 rows are not added arithmetically to the older 336-row count, which may
 overlap and has different provider revisions. E08 joins the specified public
 CompareInfo facade while preserving E04/E05's separate portable algorithm evidence;
 E09/E12 join selected public UTF-8 Decoder/Encoder state routes and E12 adds exact
@@ -113,7 +115,10 @@ Rune/text dependencies. E13 adds six public Span routes, an ASCII stateful facto
 profile and seven directly invoked UTF-8 one-shot dependencies; ASCII one-shot
 entries remain explicitly rejected. E14 joins 31 public List keys plus two Array
 dependencies and List/null-only ToList; all 45 private-manifest keys have positive
-direct references and calls, with 34 selected keys sharing 32 rows. E10/E11 join invariant Regex match/capture/collection/split/
+direct references and calls, with 34 selected keys sharing 32 rows. E15 adds 68
+rows after the existing exception-row overlap: 64 TimeSpan, two Int64 and two
+Math dependencies. Its 71 private-manifest keys are positively invoked, with 69
+direct row joins and two separately observed virtual slots. E10/E11 join invariant Regex match/capture/collection/split/
 replacement/Result routes and scoped String dependencies. E02b contributes two
 Double infinity predicates reached by a real consumer. These bounded profiles do
 not establish whole-type coverage. Most of the 11,076 selected declarations still

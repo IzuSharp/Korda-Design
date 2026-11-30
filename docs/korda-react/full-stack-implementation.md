@@ -771,3 +771,112 @@ path escaping, and UTF-8 line/byte position. These source-backed algorithms cove
 the declared Int32/nullable, Boolean/string and ordinary object profile; arbitrary
 converter registrations, calendars, streaming continuation and dynamically
 changing Code First schemas retain their own admission and execution obligations.
+
+### 13.6 Executable public-record admission and retained argument identity
+
+The connected C10 experiment constructs real WireContractBundle, CodecRequirement,
+WireServiceBindingPlan and closed WireMethodReference records against the existing
+0.3.0 Contracts assembly. A separately implemented consumer resolves those
+transported records to the ordinary compiled factory and ReadValue/WriteValue
+bodies. The record producer must not substitute descriptions of a method for its
+actual emitted identity, and the consumer must not reconstruct the codec in JS.
+
+Perform admission in the following order, before service or user-body effects:
+
+1. Verify the complete publication/input closure and the declared transport hash
+   scheme. Validate required arrays and individual record rows before dereferencing
+   them; a null codec, type-index row or method-index row is a structured admission
+   diagnostic, not a host TypeError.
+2. Join the producer index to independently read PE tables. Match logical assembly
+   identity and actual module ScopeName, then MVID/module bytes, type token/name,
+   method token/declaring owner/name and raw method IL. A file's basename is not its
+   ModuleDefinition.Name. Rehashing internally consistent assertions cannot replace
+   the native join. Every selected external framework type uses its defining module.
+3. Close declaring and method arguments and validate the actual result/parameter
+   types, parameter order, ref modes, dispatch and receiver policy. RetainedService
+   has its exact WireServiceReference; other roles cannot silently carry one.
+   Validate every factory in a multicast invocation list and its intermediate
+   result type, even though only the final result is published.
+4. Resolve services by qualified RegistrationId and complete retained reference.
+   Build and reject dependency cycles before activation. Two registrations of the
+   same managed type are valid when their identities and dependencies differ.
+   Bind a selected call's retained arguments by that call's parameter ordinal and
+   exact reference. A global search for the single service of a type loses valid
+   identity when another same-type dependency exists.
+5. Within a RootOperation, invoke factory calls in declaration order, resolve their
+   retained dependencies, and publish a successful final value once. Preserve
+   DoNotCache on failure and abandon that failed operation's retained values;
+   subsequent root attempts run their factories again. A metadata factory can
+   return the options provider's already shared JsonTypeInfo while the root-scope
+   factory returns a distinct object. Neither behavior changes the lifetime rule.
+6. Preserve the concrete managed caller carrier and its actual fields. The compiled
+   GetScope/GetMetadata methods retain ordinary null checks and generic casts.
+   Before reading or writing a value, use the current metadata/scope field values
+   and perform the exact typed metadata cast. The cast failure precedes cursor or
+   writer effects. A manually initialized carrier with valid fields follows the
+   same semantics; replacing a field cannot leave a stale hidden service value in
+   use. The single-value entry never reactivates factories while binding these
+   already supplied values.
+
+The research adapter replaces only the three declared C10 caller entry bridges
+Begin/Read/Write; the two getters and all codec/factory bodies are ordinary compiled
+C#. The existing six E04 transport/policy bridges retain their separate ownership.
+This admitted profile uses static call targets and root-operation services. It
+does not demonstrate every instance receiver, effective-contract activation,
+cross-module target or alternate codec policy already expressible by C10.
+
+### 13.7 Implementation closure and canonical transport hashing
+
+An entry method's IL hash is insufficient for a codec implementation fingerprint.
+Changing a reachable Write helper while leaving ReadValue/WriteValue IL unchanged
+must invalidate the codec. Retain the independently reproduced changed-callee
+control as a required regression.
+
+The executed conservative closure includes the entire defining PE, actual selected
+transitive runtime/helper/provider modules, bindings and effective metadata,
+Contracts and producer/identity-tool binaries, and compiler/host implementation
+bytes. Join the declared closure with the actual compiler publication's module
+dependencies, binding inputs and implementation files; merely checking every
+declared row allows an omitted provider to disappear undetected. The only explicit
+cycle exclusions are the produced wire bundle and its binding index. Validation
+tools and their imports have a separate complete build-input seal.
+
+For this profile, service Implementation hashes the domain
+`C10-Service-Implementation/2`, newline, closure hash, newline and the canonical
+array of every factory method-index entry in invocation order. Codec.Content
+uses `C10-Codec-Implementation/1`, newline, closure hash, newline and the canonical
+read entry followed by the canonical write entry. The outer bundle hash includes
+all service plans and references, role bindings, policies and configuration values,
+with its own ContentHash field empty. These hashes describe immutable executable
+inputs and plans; they do not serialize live captured fields or deduplicate live
+service instances by content equality.
+
+The versioned hash serialization is `c10-canonical-json-utf16-ascii/1`:
+
+- Sort object keys by ordinal UTF-16 code units and preserve array order. Any
+  newly admitted polymorphic transport must also include its declared variant
+  discriminator in the hashed representation; the current static-call profile
+  has no nonnull polymorphic receiver and does not establish that extension.
+- Quote strings with exact quote/backslash escaping; use the five standard
+  control escapes for backspace, tab, LF, form feed and CR. Encode every other
+  code unit below 32 or at least 127 as four lowercase hexadecimal digits after
+  `\u`. Encode both units of a supplementary pair separately.
+- Write null and booleans as their JSON literals. This record profile uses exact
+  safe integers, written in invariant decimal; reject nonintegral, nonfinite or
+  out-of-range numeric transport values. Wide/floating managed constants retain
+  their separately typed bit/string representations rather than entering a JSON
+  Number. Encode the canonical text as UTF-8 before SHA-256.
+
+Do not assume System.Text.Json and JSON.stringify choose the same escaping for
+valid Unicode. ASCII, accented text, U+2028, a supplementary character and U+0085
+are distinct transport controls. WireUtf16Text remains the representation for
+arbitrary wire-name code units; this finite static-call experiment does not prove
+all polymorphic record variants' transport behavior.
+
+Whole-PE closure is deliberately conservative: unrelated method or build-identity
+changes can invalidate it. The research Host's nondeterministic build identities
+therefore do not establish minimal or reproducible cross-build cache keys. A finer
+production closure must retain the same changed-callee and provider-omission
+rejections while using the shared linker's stable logical identities and separately
+versioned diagnostic/source artifacts. The tested conservative route determines
+correct invalidation before that optimization; it is not a performance result.

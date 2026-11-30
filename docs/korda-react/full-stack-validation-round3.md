@@ -399,7 +399,7 @@ mutations** alter metadata, token mapping, owned source and the imported PE in
 turn; fresh admission rejects each. Restore and rehash each original before the
 next replay. Parsed-object controls and physical tampering remain distinct.
 
-Final compiler provenance is
+The checkpoint-five frozen compiler provenance is
 `a0b415001542888561c0c4878f899542ebbcb065aa8749826bb984ecace56249`;
 the actual defining/imported PE is
 `d11fee630c0c419f6d37fea56def0d64671f4680d0d7cfa324aac47fc9718bfd`.
@@ -566,3 +566,212 @@ ancestors and callback interface targets. The final publication passes that
 stronger gate with its unchanged execution semantics. A transient disk-write
 failure during the final integration produced no semantic verdict and is not
 counted as either a successful run or a meaningful rejection control.
+
+### 8.5 Rebuild on the composed shared compiler
+
+After the reviewed pinning/comparison/field/expression combination, E04 is emitted
+and executed again on shared runtime `d3ac68d1` and lowering `1bbaf513`. Its 20
+source files, all three request files, selected providers/bindings and browser
+entry remain byte-identical to the prior frozen publication. The new stage again
+extracts metadata and imports the same already-emitted PE; no cross-build token
+or MVID equality is assumed.
+
+The coordinator and independent reviewer each execute .NET's 281 main inputs,
+the separate capacity input and six original value-entry controls. Both Node
+variants and both Chromium variants match every complete original main record.
+Each variant's capacity control uses a fresh process or browser context. Every
+request releases its managed frames and writers; each main host again records
+138 creations and disposals. All 496 internal invocation rows and counts are
+unchanged, including 287 positively executed generated source keys, seven
+ReadValue calls and four WriteValue calls per variant. Positive body counts do
+not increase the existing source-test or BCL-member totals.
+
+The reviewer reruns both metadata/identity extractors and obtains byte-identical
+stage inputs. It independently rejects all eighteen parsed mutations. The
+coordinator reruns the four physical mutation/restoration controls; the reviewer
+checks their retained outcomes and the four restored files' current hashes,
+without claiming a second physical mutation run.
+
+The two 67,584-byte PEs differ in exactly five identified areas totaling 72 bytes:
+COFF timestamp, MVID, CodeView stamp/GUID and PDB checksum. All 406 methods have
+identical IL, signatures, EH and local headers; metadata is otherwise identical.
+The 406 PDB method records and 1,749 sequence points agree. Twenty source-document
+checksums agree while their absolute stage paths differ. The research Host does
+not request deterministic compilation, so changed build identities are not a
+failure of an asserted deterministic Emit mode. This comparison does not ignore
+identity during admission: each new extractor and importer consumes its own exact
+PE/MVID.
+
+The new compiler publication is
+`0c0dc7d385b9aa67a0cbe5b8fe13225d78a9b81fdbde0e73cbd77bda3ae40434`,
+its defining/imported PE is
+`372daa03872ad58eae14714aa54a17edac66e09724a2df58f951911f5dda037a`,
+and its build-input seal is
+`a16de138d4b52cd12d8a4de4313d5de0cb8b207d66ba0ed4349c7f39af02d32a`.
+The actual browser bundle is
+`4b6f3115005246121deeea619ed3efb10524a7510c42098c0c5b29dea14f42b5`.
+Independent delta review is
+`d787623def342de81a42ce55f139ecbdf9856fe7e62ad85a6d1ea0ae0892aa2e`;
+the byte-level PE comparison is
+`568864ecfc8e91a939ad88833f5aa9e0b6cc26926910bf29c3e02a61ba3a260f`.
+This rebuild retains E04's existing semantic bounds and original source-span
+counts. Public C10 record consumption has its own experiment below.
+
+## 9. FS-R3-E05: public C10 records bind actual compiled value entries
+
+This experiment closes the distinction left explicit in E04: the .NET producer
+constructs and transports actual public C10 records, and an independently
+implemented consumer binds those records to the emitted codec and factory bodies.
+Contracts.dll remains the existing declaration candidate 0.3.0 / wire schema 0.3,
+with SHA-256
+`03d2d53efc06cdb06dda25ce66b4d60abf18632e36132132cfb638c1f2ff3e5f`.
+The producer serializes and deserializes WireContractBundle through that assembly
+and checks its actual roundtrip before the JS consumer receives the bytes.
+
+Five unchanged C# input files contain 47 source-method records. Three declared
+C10 caller bridges perform Begin/Read/Write binding; GetScope/GetMetadata remain
+ordinary compiled C# methods. The six E04 transport/policy bridges remain separate.
+Codec and factory bodies are never replaced with JS implementations. The binding
+index identifies seven closed type rows and five real method definitions. Four
+method targets are reached by the main corpus; ForwardScope has separate positive
+dependency controls, so five indexed methods are not counted as five main targets.
+
+### 9.1 Main source execution and lifecycle controls
+
+The nine main inputs consist of E04's six original value-entry comparisons and
+three root-factory retry cases. The first six compare original STJ with the owned
+entry on .NET before the generated paths are run. The three lifecycle inputs use
+zero, one or two initial scope-factory failures over three root attempts. Record
+attempts, failures, both factory call counts, remaining failures, successful
+metadata identity, distinct per-root scopes, repeated same-root scope identity
+and the ordered success/failure trace.
+
+The final ordinary and optimized JS modules reproduce all nine complete native
+records in Node and actual Chromium 158.0.8127.0. Each invocation leaves zero
+managed frames and active writers. Each variant creates and disposes two writers;
+the consumer records 95 activation/call/publication events per variant. Events and
+repeated inputs are diagnostic observations, not additional language or codec
+features. The browser has no Node Buffer. The C10 consumer binds exact closed
+ReadValue/WriteValue references and passes the retained metadata/scope arguments;
+it does not read expected results as implementation input.
+
+### 9.2 Preserved caller and carrier counterexamples
+
+An independently compiled original CLR caller supplies eight controls: a matching
+null read; mismatched generic Read, Write and GetMetadata; and null-operation
+GetScope, GetMetadata, Read and Write. The earlier candidate passed the matching
+read but failed all seven negatives. It returned null or wrote `[null]` when the
+original throws InvalidCastException, and leaked ordinary JS Error/TypeError for
+the remaining generic/null cases. The original wrong-type write leaves an empty
+outer array. The repair runs the real generated metadata cast before reader or
+writer effects and preserves ordinary managed field/getter behavior.
+
+Six further original CLR controls mutate the carrier itself. Replacing Scope
+changes the bad-number path to `$[7].Value`; replacing same-T Metadata with strict
+options rejects a quoted integer. A manually constructed carrier with valid fields
+reads null. Null Scope, null Metadata and a default constructed carrier each fail
+with NullReferenceException. The repaired generated path consumes the current
+fields for each value call, including manual carriers, instead of a hidden stale
+activation snapshot. These controls compare the fields actually recorded by their
+native callers, including exception category and I/O effects; they do not assert
+unrecorded full exception-message equality.
+
+### 9.3 Native identity, dependency and transport admission
+
+An independent PEReader proof reads assembly/module identities, MVIDs, selected
+type definitions and raw method IL from the actual defining and framework PEs.
+Keep this separate from the producer's reflection index. The original candidate
+falsely admitted a substituted type token, a zero ReadValue IL hash and a
+consistently renamed logical assembly while the real PE was unchanged. Those
+internally rehashed index assertions now fail their native joins. A self-consistent
+JSON hash is not evidence that a claimed method/type exists in the PE.
+
+The original changed-callee control alters only the quoted-integer branch of the
+reachable Write helper: actual native outputs change from 3/-2 to 4/-1, while
+the entry-method IL remains unchanged. The old producer emitted an identical
+bundle. The repaired closure covers the entire defining PE and actual transitive
+helpers/providers/compiler inputs. A separate parsed control removes an actual
+metadata provider, then recomputes the declared closure and every affected index,
+service, codec and bundle hash. Admission still rejects it because the compiler's
+actual dependency table contains the omitted provider.
+
+Service identity has its own positive controls. Add a base-scope registration and
+let the selected read-scope factory call the actual ForwardScope(base). Metadata,
+Scope and ForwardScope run in order; the forwarded instance is retained even
+though both services have the same managed type. A legal two-call Scope factory
+runs twice, produces distinct objects and publishes the last result. The old
+single-call fingerprint and a change confined to the second call reject under
+the complete invocation-list fingerprint. Selected-call argument identities replace
+the earlier ambiguous global lookup by service type.
+
+Five actual producer/public-record roundtrips use ASCII, accented text, U+2028,
+a supplementary character and U+0085 in ContractId. The earlier JS hash disagreed
+with native serialization for the last three valid strings. The versioned
+ordinal-key/ASCII-escaped UTF-16 canonical writer gives both implementations an
+explicit common hash representation, separately from display/transport escaping.
+The numeric transport profile admits safe integers only. This does not establish
+all polymorphic C10 variants or arbitrary managed floating/wide numeric values as
+plain JSON numbers.
+
+The 37 original parsed controls remain separate from those added reviews. They
+cover required service tables, registration/reference identity, activation and
+failure/publication policy, closed types and methods, exact argument/ref roles,
+reader/writer ownership, ambiguous codec selection and an actual compatible
+factory cycle. Each rejects before managed calls. An unrehashed content mutation
+rejects separately; both explicit codec IDs still select after a valid duplicate
+ValueType control. The later review retains three original null Codec/type-index/
+method-index rows that leaked TypeError. The final parser rejects those unchanged
+JSON inputs with C10R024/C10R007/C10R008, without executing a managed body.
+Eight additional current-stage controls per variant reject a null index, missing
+Types table, null Methods table, null type key, null method reference, null
+parameter row, wrong parameter position and null codec. The last repeats the
+codec-row defect against the new stage; these controls are not eight new features.
+
+### 9.4 Final frozen publication and remaining scope
+
+The final publication uses the composed shared runtime and has compiler provenance
+`d2c55bab7c032cc063eb080525c41c8c5583e50876e74105920874af3656c46c`,
+defining/imported PE
+`8397dc11bba8e55d71054cc66405cbecb0cfac1cb5f5837dd1f11af007d773a5`
+and actual browser bundle
+`325ed8c6e4001295e71ee7b05fc58e8817d908492c5c6d808314948ffc9e9185`.
+Fourteen validation-tool inputs, including the gate's consumer and imported E04
+validator, are sealed alongside the executable dependency closure. Earlier failed
+candidates, the original caller/field/identity/callee/Unicode controls and the
+intermediate passing subsets are preserved as their own evidence.
+
+Independent review executes the identity, provider-omission, multicast, same-type
+dependency, changed-callee and five native Unicode controls on v4. The final v5
+changes only structural index/codec admission and parameter-position validation.
+The reviewer checks those code deltas, actual 47-method IL/signature/EH agreement,
+metadata apart from MVID, 47 PDB method records and five source checksums. It reruns
+both native nine-input branches, both Node/Chromium variants, all eight caller and
+six carrier controls per variant, the 37 original parsed controls and the eight
+new structural controls. The three frozen v4 null-input files also run unchanged
+with the new consumer against both original v4 runtime contexts. The unchanged
+v4 closure/Unicode mechanisms retain their v4 execution evidence; they are not
+misreported as a second v5 campaign.
+
+The parsed semantic controls execute the exact sealed gate's semantic suffix with
+the specified substituted objects, with the complete physical publication gate
+passing before and after. They are not separate compiled publications or physical
+file-mutation runs. The changed-callee check reuses the preserved actual mutant PE
+and executes the repaired native producer to establish fingerprint invalidation;
+it does not claim a new generated-mutant execution.
+
+The final independent review is
+`f717d1557004a9771b57ae8219d0cf307f0ac93919eaca72aba3112b96b9a353`.
+The coordinator verifies its seventeen referenced reports, ten identical stage
+files, ten unchanged root tools and the exact two changed tools, and reruns both
+v4 and v5 full publication gates. That separate record/seal audit is
+`ef1d4c8a245e5c980204cbc2f36504f9386ff9825b838d9533dfa24408752152`.
+It does not claim a second coordinator execution of every independent control.
+
+This proves the stated static-call, final-input, single-value and root-operation
+profile over real public records and generated bodies. It does not implement
+every C10 receiver/lifetime variant, general collection/converter shape, streaming
+continuation, cross-module consumer or concurrent Worker initialization. The
+declaration unit and its 116 synthetic protocol checks retain their separate
+scope. The implementation algorithm, current-field semantics and versioned
+closure/hash rules are in
+[full-stack-implementation §§13.6–13.7](full-stack-implementation.md#136-executable-public-record-admission-and-retained-argument-identity).
