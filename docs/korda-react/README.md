@@ -201,6 +201,20 @@ callback, async/browser/worker or full-package acceptance follows. The older
 twenty-one object controls remain unexecuted, BCL credit is unchanged, and
 generated exception/lifetime, generic/reference and Full Stack work continues.
 
+The eleventh reviewed increment executes [managed callback arithmetic faults
+through that same frozen native boundary](runtime-native-callback-faults-round4.md).
+Four new schedules pass 36 top-level records and 37 elementary actions per static
+format, with 25 managed roots plus nine callback bodies, five actual managed
+errors, six original subscribe/off calls each, and balanced foreign-segment
+cleanup. A same-PE CLR reference supplies arithmetic effects and complete error
+descriptors; original npm references separately supply dispatch/release behavior.
+Repeated failure, recovery without re-registration, sibling survival and an
+actual generated release inside host finally all pass. Eight observable update
+group endpoints are distinguished from nine callback executions. Host catch-to-
+catch identity does not establish internal error-creation identity or managed EH.
+The compiler/provider/contract bytes and recipe are unchanged; broader native
+failures, managed EH, generic/reference and Full Stack work continue.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

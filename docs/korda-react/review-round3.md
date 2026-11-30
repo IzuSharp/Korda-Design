@@ -2652,3 +2652,61 @@ Contracts and BCL-member union remain unchanged; all 75 tasks are planned
 candidates and product implementation remains unauthorized. Continue the
 connected exception/lifetime, generic/reference and Full Stack research after
 publication and document CI.
+
+
+## Eleventh clean-environment increment: actual callback faults on the frozen core
+
+[The complete callback-fault record](runtime-native-callback-faults-round4.md)
+adds four new definitions without changing the final typed-subscription compiler,
+runtime, provider or declarations. One new fixture is compiled once; actual
+ObserveA signed div at IL offset 37 joins public C03 Divide NodeId 72 and its
+fixed PE origin. All three new pipeline stages and eight generated processes
+complete successfully. These results extend the finite execution evidence; they
+do not replay or transfer the older compiler's larger feature corpus.
+
+Each ordinary/compact format executes 36 top-level records / 37 elementary actions,
+25 roots plus nine callback bodies, five managed arithmetic faults, six original
+subscribe calls and six original off calls. All nine ForeignEntry and 48
+ForeignCall segments leave correctly. Root comparison checks actual body/context,
+helper/native/callback counts, each handle's own root/release identity and every
+saved field/ownership observation. The 245 host static reads per format include
+catch/finally observations and are not counted as managed-body calls.
+
+Original-package reference callbacks and sentinels remain a separate lane from
+same-PE CLR nominal callbacks and the generated actual C# callbacks. Five full
+error descriptors match CLR in this environment. Nine CLR callback rows map to
+eight observable generated update-group endpoints: F04's B-only intermediate
+fields are not independently observed between B and A. Host catch-to-catch
+reference equality, including the real generated ReleaseA in F04's finally, is
+observed; internal i32Divide creation identity, managed EH and cross-runtime
+reference equality are not claimed.
+
+The baseline's 926-assertion independent review and root's 2202-assertion generated
+comparison perform zero target executions. Their receipt identities are
+`d340d66ed5d118d543790405a27b0cbf4f849eade8f6db91dfa1989ece1fd4e9` and
+`9754d3e5a5ff2a86a603f61af2712f33f7e6e8ed78170371f37370b5fd9b5ee8`. Actual baseline, pipeline and target
+stages retain separate receipts. The pre-execution release-depth correction from
+1 to 2 is preserved as a preparation accounting correction; fixture/cases and
+all actual target expectations are unchanged. The generated runner's prepared
+stack wording is bounded by its actual descriptor output, without a general
+message or stack comparison claim.
+
+Two additional independent read-only reviews pass: the source/artifact reader
+performs 8101 checks across 589 unchanged inputs, and the generated-outcome reader
+performs 7717 assertions across 605 unchanged read assets. Their receipts are
+`64d5ac8b142153674448bfd5631fc0bea047148bc4b7c26c93d7f86383c00fdb` and
+`e2e557ba9d82166cc28970b5f3c20006a8a19b1b5a9016adcf248a2e7c2d5ce4`.
+The former joins physical PE bytes directly to the public division origin; the
+latter reconstructs and compares every event in each 131-event format sequence,
+including independent helper-order templates. All perform zero new target calls.
+Reviewer corrections to Babel transformation assumptions, the Body hash-domain
+name and a whitespace-sensitive prose check remain reviewer-only corrections.
+They do not rewrite an executed target failure into a pass.
+
+No shared-core changes require another affected replay here. The previous 33
+fixed-PE records, twelve native refusals and larger historical corpora retain
+their own evidence; the older twenty-one object controls remain unexecuted.
+BCL credit, all 75 planned-candidate states and implementation authorization are
+unchanged. Continue native/conversion failure attribution, precise generic and
+reference behavior, generated Full Stack transport and the remaining register
+after this publication and document CI.
