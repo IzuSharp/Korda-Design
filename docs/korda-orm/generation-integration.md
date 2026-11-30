@@ -244,6 +244,26 @@ physical generation and the analyzer share source-level neutral models/emission,
 not a cross-target reference to the analyzer DLL. The tool references the real
 net11 SchemaModel; the analyzer links its portable source subset.
 
+When a schema requests mappings, the declaring assembly of each generated DTO
+is the target application's compilation assembly. Two assemblies can generate
+the same schema and CLR spelling with different portable CLR identities and
+therefore different CompiledRow constants. The snapshot alone cannot determine
+either the defining assembly or the identities of custom member carriers.
+
+Keep the declaration-only emitter available with the snapshot alone. For mapping
+emission the host supplies a neutral mapping context built from the target C#
+compilation, including the full defining identity and resolved member identities.
+Bind schema declarations in memory using the same source text and effective
+references as the target before projecting portable identities. Share the plan,
+identity calculation, registrar and row-factory writers across hosts. Neither the
+schema format nor the mapping hash includes filesystem paths. A standalone
+physical generate command accepts an optional `--mapping-compilation <csc.rsp>`
+with the target's C# options, sources and reference assemblies. Read only the
+compiler inputs needed for symbol binding. Do not run analyzers, generators,
+MSBuild targets or user code. For a mapping request a missing or unusable target
+compilation is a generation error before any output is replaced. Declarations
+and rows with mappings disabled require no compilation input.
+
 Generated type construction preserves the input snapshot contract. Built-in
 scalars use SqlTypes.Define<T>(descriptor); its closed default table includes
 byte[] copying. An explicit binding uses the public
