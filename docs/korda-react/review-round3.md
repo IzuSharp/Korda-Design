@@ -1903,3 +1903,173 @@ with implementation authorization false. The next connected work includes actual
 managed class construction/fields and precise instance/interface calls, wider
 managed references, alias-occurrence serializer state and the complete remaining
 capability register. This reviewed publication does not close that register.
+
+## Sixth clean-environment increment: managed objects and serialization occurrences
+
+This increment keeps the official-Emit, static-IL, public-C03, static-JavaScript
+route and the 807-type Contracts assembly. The managed-object candidate is
+frozen under seal
+`38a5cafb0d416bcd3ed649bbed878b8bcca1a87ea73f3726e18c6bbce03f905b`
+and recipe `r4-c03-emitter/5-managed-objects`. All seventeen core/helper assets
+remain unchanged through the independent execution and necessary affected
+replays. Detailed algorithms, case definitions and finite limits are in
+[runtime-managed-objects-round4.md](runtime-managed-objects-round4.md) and
+[bcl-managed-reference-round4.md](bcl-managed-reference-round4.md).
+
+### Original bodies and independent positive execution
+
+The preceding array core actually refuses the first original Tuple root at
+`newobj`, before canonical output. The new candidate imports the original Object
+constructor, Tuple constructor and Item1/Item2 bodies. A separate reviewer freshly
+executes the fixed two-root/eight-input publication in native .NET and both JS
+formats. All records agree. The actual call counts per generated format are
+Object constructor 8, Tuple constructor 8, Item1 11 and Item2 8. Two authored roots
+plus those four original bodies make six MethodDefs and 135 expressions.
+
+The reviewer rereads 11,076 formal declaration rows and rechecks the forty prior
+accounting pins. Reference signatures, implementation PE/MVID/MethodDef/raw body,
+new HasThis identities and actual calls join exactly for all four selected
+members. None occurs in the earlier 460-key ledger or the later 64-key increment.
+The new formal ledger therefore adds four exact method keys and four declaration
+rows: the cross-publication union is **528 keys / 523 rows**. Object's earlier
+source/model annotations do not establish an earlier original-body execution.
+The union retains the individual historical compiler identities and is not a
+claim that every old member has been replayed on this candidate.
+
+The coordinator independently authors the class/call fixtures and their expected
+observations, then executes fresh import, separate verification, static emission
+and an independently compiled reflection oracle on the frozen candidate. The
+four publications contain 84 object/field records, 36 `callvirt` records,
+36 direct-`call` records and 23 constructor-failure records: **179 per lane**.
+Native, ordinary JS and compact JS records agree byte for byte. Each canonical
+hash also agrees with the owner's independently produced final publication.
+The two call fixtures differ in precisely five opcode bytes; method tokens and
+all other PE bytes remain fixed.
+
+Those cases verify constructor argument and body order, strict initialization,
+alias identity, separate instances, array referents, copied value fields,
+inherited fields, default storage and exact non-generic null-call behavior.
+The failure fixture publishes `this` before division: an exception leaves the
+already-written readonly field and the zero default of the later field visible.
+A subsequent fresh construction succeeds without treating the prior instance
+failure as a cached type-initialization failure. The separate metadata reviewer
+confirms the actual instructions and InitOnly/BeforeFieldInit flags without
+executing these roots again.
+
+### Actual inference repair and precisely limited admission review
+
+An owner-authored nine-record generic-inheritance/value fixture preserves an
+actual earlier mismatch: three native bitmasks are 15 while generated output is
+9. Arithmetic emission uses Int32, but incoming stack inference keeps a Boolean
+and a CFG spill normalizes away the higher bits. The repaired importer promotes
+small integer arithmetic and propagates changed join types to a fixed point.
+Boolean field storage stays Boolean. Fresh final execution of the same nine
+inputs agrees in all three lanes. These nine owner inputs are separate from the
+coordinator's 179 independently authored records.
+
+The owner executes 29 public-C03 controls and records 26 Runtime observations
+in each JS format, yielding 52 Runtime observations in total. The final receiver-descriptor guard
+also repairs a diagnostic that previously failed too early during key parsing.
+The coordinator performs twelve read-only source inspections of the new
+identity, receiver, constructor, readonly, field-slot, initialization, lifetime
+and numeric-inference paths. This inspection adds zero target executions.
+
+The separately prepared 21-case independent managed-reference admission set
+remains **unexecuted**. Its helper compilation, development snapshot and expected
+diagnostics are preparation, with no independent rejection credit. The 29/52
+owner results and the successful independent positive executions do not close
+this remaining admission gate. Source inspection also finds that the importer's
+generic-null check applies only to statically recognized null stack values;
+typed locals, parameters and method results are outside that check. There is no
+executed generic null-this conclusion or proof that its complete dynamic domain
+is refused. The selected CLI rules and this limit are explicit in the runtime
+record. Interface dispatch, general constructor CFG/EH and wider managed-reference
+lifetimes remain separate work.
+
+### Affected integration on the same frozen candidate
+
+The original 64 BCL methods receive a fresh independent 3,210-input replay;
+both native/generated results and independent arithmetic expectations agree.
+The prior exact member identities/calls remain unchanged and add no member
+credit. The coordinator reruns the three original array/cache publications
+(50 records, 27 actually called physical definitions, 668 checks), plus the
+five array/address/String/closed-entry publications (99 records). All retain
+their original PE/input identities and match in the three execution lanes.
+
+The value/default/closure replay covers 130 records, the existing 22 semantic
+controls and both missing-provider rollback routes. The numeric replay covers
+138 records, comprising 100 values and 38 errors, plus the existing sixteen
+effect-removal refusals. The owner separately reruns ten source records,
+26 C03/publication controls, six malformed PE inputs, one valid-CLR EH profile
+gap and eight registration/rollback controls. Their results retain those distinct
+classifications. Historical collection and broad language/layout campaigns are
+inherited without a blanket replay claim.
+
+The fresh toolchain publications pass four ordinary/compact native routes,
+four generation controls, 22 existing refusals, four cycle routes and eight real
+workers. The coordinator executes the existing independently authored seventeen
+admission/rollback assertions and eight baseline routes. The writer changes only
+two expected recipe literals; the loader stays byte-identical. The concrete
+browser executable/download block, historical host controls and wider
+debugger/package acceptance remain explicit.
+
+A separate read-only toolchain review checks the current artifacts and the
+writer's two-literal change. It also narrows the worker wording in the current
+and affected historical summaries: the peer Runtime is explicitly invalidated,
+the other worker is observed still returning 14 and counter 103, and thread
+termination follows as cleanup. No observation establishes a later call after
+the peer thread has been terminated. Two scenarios in two formats make four
+combinations. This correction changes no recorded worker result or execution
+count and makes no new historical driver-byte identity claim.
+
+### Occurrence policy and independently found ancestor defect
+
+FS-R4-E04 in [the Full Stack record](full-stack-validation-round4.md) uses two
+ordered properties that return the same receiver. Receiver-only state reuses the
+first selection incorrectly at the second occurrence. The selected policy binds
+state to the active serialization operation and occurrence; its explicit
+first-selection semantics suppress later getter/predicate effects within that
+occurrence. The original provider's resumed-false case still completes with
+malformed JSON. Its duplicate callback and both actual disposals remain recorded.
+
+Seven scenarios in three modes make 21 outer groups and **33 actual native
+serialization calls**, including failure retries and nested calls. The owner and
+coordinator independently execute the corpus with 1,337 assertions per run.
+The coordinator also authors ten boundary definitions that make fourteen Start
+attempts per revision. A three-deep A-to-B-to-A reentry exposes the original
+guard's immediate-parent-only check: the active ancestor root is admitted again.
+An immutable active-parent chain repairs that observed gap. The same independent
+reviewer PE now makes eight native calls and six early entry refusals, with
+70 checks passing; the original revision made nine native calls and five early
+refusals. Three frozen-metadata writes and one invalid factory mode are separate
+from the fourteen Start attempts.
+
+The coordinator reexecutes the corrected 33-call corpus. All thirty outer/retry
+terminal records, three nested records and completed event sequences agree with
+both the corrected author run and the pre-repair baseline. Eight intermediate
+gate snapshots differ in each comparison and are not described as byte-identical
+observations. All newly added parent-retention fields are checked clear before
+normalizing them for comparison. Those checks add no serialization calls.
+Original failures, exact source exception identity, committed prefixes, retained
+converter state and scope restoration remain explicit. No generated serializer,
+HTTP, browser or general graph acceptance is inferred.
+
+| Current execution or inspection receipt | SHA-256 |
+| --- | --- |
+| Independent original Tuple execution | `c2d8e717f2b3008cce5359be5a61eb8dcb920cbf5b410a8653779a1589f0ed12` |
+| Independent four-member accounting join | `b9b406d935058e6f91e9371e7581d20d5294011a450e0f4c87688876c925b1f8` |
+| Coordinator independent 179-record execution | `4ea39afd10197f98f53730371d81ad5cebb02a3a443b7d365026d407289934ec` |
+| Coordinator read-only twelve-item source inspection | `f31b8ad77ea70f7a8f905f9c7db0b09daf21a5e0659cae70ca5f45ee529f0cc9` |
+| Independent 64-body BCL replay / seventeen-asset seal join | `047c9a751208a86311b669bcb25d7c5b14ddd429ee3a531be392454ad7a00dc8` / `2e06581ca94036ba21113d43bbff008f1e420fef2a05393a402bedf4f0723617` |
+| Array/cache fifty-record / other array ninety-nine-record replay | `96776f66f52bc0a1a4e1f3c2e489a6be25fd465889cf495e2c981dc4a1c3d44d` / `a460344770f5620ea86d44554b800d943b690573b276aba25c2a669f17f1a5e4` |
+| Value / numeric affected replay | `599932d72724efb26b045d603aaf338e50b873b53f04eb1484f6209b3aa37515` / `f16bf31a60438dedf95f5ac1539d56baf49685f62ec2d2f7c7e92a786f689d7f` |
+| Owner affected source/IR/registration replay | `e9105875a6fb58b6702cfce19ff440ba862da0e5418bd67aeb40ea444e62cde9` |
+| Current toolchain replay | `ab3a0239d3f91b76a07464d105bf0ae7bea1b8f183a5738696bcaa2887789467` |
+| Complete independent occurrence-policy review index | `03d33f415d23e5d4bdc7e4e47085d5c3bc78d1808273b29d468f2c671a9e507d` |
+| Corrected occurrence corpus replay / independent edge review | `ff628ed3058f131028d3b2a0ae18e134aae6faacc139709cd1a16b0552a2f4fe` / `25341c676459c045d684aeeb9a55dd34ef48d1db87af3a3a27a9a5dfbc9301ff` |
+
+All 75 product tasks remain planned candidates with implementation authorization
+false. Independent managed-object admission execution, actual interface slots,
+wider reference/CFG/ABI semantics, nonempty npm mutator projection, generated
+async/transport and the complete remaining capability register continue. This
+publication records bounded completed work and preserves its unfinished gates.

@@ -363,7 +363,7 @@ byte-identical to the first publication.
 | Generation and upgrade controls | Captured generations remain 14/24 with separate statics; immutable snapshot holds; only the private Lazy body changes code while its ABI remains the same; the actual signature upgrade rejects the old consumer and returns 34 for the new one |
 | Manifest/path/content mutations | All original 22 authored refusal definitions are rejected |
 | Real cyclic PE/module initialization | Four first-entry/format routes preserve all three reads of 42 and the original static-state observations |
-| Real Node worker isolation | Eight actual workers execute the original four scenarios; independent 101/102 counters, surviving-worker 103 and old/new generation results all agree |
+| Real Node worker isolation | Eight actual workers execute two scenarios in two formats, giving four combinations; independent 101/102 counters, surviving-worker 103 after explicit invalidation of its peer Runtime and before terminating either thread, and old/new generation results all agree |
 | Independently authored review controls | The coordinator reruns the unchanged seventeen assertions and eight baseline routes, changing only output-stage paths; all pass |
 
 The last row is explicitly **coordinator execution of independently authored
@@ -387,7 +387,7 @@ not added to this established seventeen-assertion count.
 | Generated complete records | `6c7dd0dd81af6a5aa3a93fcb6f069851fdf5f7b3e58782a31da814282a952b9c` |
 | Generation and 22-refusal observations | `a8efeb50658c132e37ee43546b8cfd97f08abdd732fea81031ffb4ca35f73606` |
 | Cyclic observations | `3a0db9800f9c5de7c75a75c05bc8f4e7c58a0b41d1da22814863ff8bf8c3e59e` |
-| Eight-worker/four-scenario observations | `ae137c90618b734a55465f7310e78d829c79c70df36eb7969236685ebb933e18` |
+| Eight-worker/four-combination observations | `ae137c90618b734a55465f7310e78d829c79c70df36eb7969236685ebb933e18` |
 | Coordinator replay of independent controls | `a6071371a7783ec2295f6088b427583e93038ee625639c69c1065220852a189b` |
 
 All eleven frozen core source/binary/contracts assets are checked after these
@@ -491,7 +491,7 @@ recipe fields; changing a version label alone does not admit stale output.
 | Captured generations, immutable snapshot, private body and signature change | All four existing generation controls pass; old/new calls remain 14/24, and the new signature returns 34 only to its matching consumer |
 | Authored manifest/path/content negatives | All 22 existing refusal definitions pass |
 | Reciprocal cycle, first A/B in both formats | Four routes retain the expected reads and initialization state |
-| Node worker_threads | Eight actual workers complete four original isolation/termination/generation scenarios |
+| Node worker_threads | Eight actual workers complete four original isolation, explicit Runtime-invalidation and captured-generation combinations; thread termination is later harness cleanup |
 | Independently authored controls executed by the coordinator | Eight baseline routes have zero differences; all seventeen admission/rollback assertions pass |
 
 | Current artifact or observation | SHA-256 |
@@ -511,3 +511,60 @@ The separate original ten native Node host controls are inherited. There is no
 new browser run, source-debugging campaign, shared managed worker heap, complete
 generic ABI or state-preserving hot-replacement claim. The concrete browser block
 and the remaining toolchain research stay open.
+
+## 15. Affected replay on the managed-object core
+
+The [managed-object integration](runtime-managed-objects-round4.md) adds instance
+method identities, class field storage, constructor invocation and receiver
+operations. The coordinator repeats the established eight-stage publication and
+execution procedure on its frozen candidate. It freshly prepares the same
+g1/g2/g3 and reciprocal-cycle sources, independently verifies public C03, emits
+both formats, writes the actual artifact manifests, and runs the existing
+generation, cycle and Node worker controls. This is a necessary affected replay;
+the original scenario definitions in sections 1–10 remain its reconstruction
+inputs, and it adds no feature or BCL-member credit.
+
+The core seal is
+`38a5cafb0d416bcd3ed649bbed878b8bcca1a87ea73f3726e18c6bbce03f905b`.
+Its recipe is `r4-c03-emitter/5-managed-objects`, with Runtime fingerprint
+`33436288c7be71add9d2bd6799df9db6151585f8c2957d00a2a24ae9aab068e7`
+and emitted Runtime hash
+`17c09d41c7695d84dca617fed0daa60645c10b36d6d9abc88246a43e1993d51f`.
+Public Contracts, the `r4-c03-dependencies/2` content domains, ArtifactManifest
+wire 0.2, Generation/2 and registration/1 are unchanged. The manifest writer
+changes only its two expected recipe literals from the array recipe; the loader
+source remains byte-identical. Current verifier and emitter receipts still bind
+actual input and output content.
+
+All four ordinary/compact g1/g2 routes match the fresh native observations. The
+four generation controls retain old/new results 14/24, independent static state,
+an immutable generation snapshot, and result 34 only for the matching changed
+signature. All 22 established authored manifest/path/content refusals pass.
+The reciprocal cycle completes all four first-A/first-B routes. Eight actual
+Node workers complete the four existing isolation, explicit Runtime invalidation
+and captured-generation combinations. In the isolation pair, one Runtime is
+explicitly invalidated and the other worker still returns 14 and advances its
+counter to 103; both threads are terminated afterward. This sequence does not
+test calling the surviving worker after terminating its peer thread.
+The coordinator also executes the unchanged independently authored
+control program: eight baseline routes have no differences, and all seventeen
+admission/rollback assertions pass. That is a new execution by the coordinator,
+not a new execution by the original control author.
+
+| Current artifact or observation | SHA-256 |
+| --- | --- |
+| g1 / g2 public C03 | `b9954213c7c44468f4e11461e0d2a3e64876804fb1fc4eae4c20355c49bec703` / `51c0c9f074771c74e69b244b54c8b91fea0700d0fd705289c3b07bded6e34a90` |
+| g3 / cycle public C03 | `1581567809b9c4a3c37f2dd7799bcd73c1eb9051eae3a02d7b6cdb06da507d26` / `d796fad99055d141bbbfc1a169e17a515631e2fbb33f8bd45722f8123fa989c6` |
+| Manifest writer source / binary | `a4225bbb3bfbe6b7b1028505d42b3c352dc98c5be945d5291e26da19d061558e` / `0e152ea12e694644514d94cf36bbc8cb45f1eb8c4b48bfa5ef84dd15a0996f6b` |
+| Unchanged loader | `61305cc92fe2d60b3b90742582f7df022ad93bfe257eb51cabcd14e08f2bfea2` |
+| Generated complete records / generation and refusal records | `682d55e1542ac11aeaba0fb3d86e2ad025abc849bcef0fce7e0b9e11257dbd25` / `651bea5c5cdd4e29507eb0653e0109564e0d7e2e4bc5988a98fb7901135e8ab2` |
+| Cycle / worker records | `e7cafbcdfc394eecb9bbc037b8c873a66a074d88220af6e25e2e53549c2879bd` / `397d79e2812c409c0c9b65fecc00b5fedfb890ebf0f51b2839e0db6b8e47dede` |
+| Coordinator execution of independent controls | `278c206c553622de5faa7973a0f08876aec784cbee385d8d3a5361ce1aeb3ebc` |
+| Full affected execution/identity receipt | `ab3a0239d3f91b76a07464d105bf0ae7bea1b8f183a5738696bcaa2887789467` |
+
+All seventeen core/helper assets, the writer source/binary and the loader remain
+unchanged throughout this replay. The original ten separate native host controls
+are inherited without reexecution. No new browser, debugger, complete generic
+ABI, shared managed worker heap or state-preserving replacement acceptance is
+claimed. In particular, the managed-object behavioral review does not replace
+the separate unresolved interface-dispatch and wider lifetime obligations.

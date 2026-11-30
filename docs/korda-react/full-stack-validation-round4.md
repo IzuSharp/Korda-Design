@@ -741,3 +741,296 @@ The original provider's four failures remain, and
 as a product default or labelled universal native parity. General property/alias
 occurrence state, callbacks which change flow, wider graphs and generated
 Task/async/EH execution retain separate admission and execution obligations.
+
+## 16. FS-R4-E04: one operation can contain two occurrences of one object
+
+Status: independent base-matrix replay and separately authored admission/re-entry
+controls are complete for the declared shape. The controls first expose an
+ancestor-admission defect, then verify its repair with the same executable and
+only the adapter dependency changed. Both the original provider failure and the
+rejected receiver-only candidate remain recorded below.
+
+E04 studies an explicit E03 exclusion: the same object appears at two properties
+within one serialization operation. It adds no public declarations and does not
+extend E03's frozen single-root profile. The original System.Text.Json provider
+from section 1 remains unchanged. Source-generated Metadata contracts execute its
+actual object/collection converters and user callbacks. A local scalar converter
+only writes its selected number; it does not implement the object/array grammar.
+
+The exact graph is one AliasPair whose ordered Left and Right getters return the
+same OccurrenceNode instance. Both root getters remain unwrapped. The child has
+one serialized property, Items. Its real OnSerializing increments an occurrence
+counter and selects a new enumerable: the first occurrence chooses A, with raw
+value 11; the second chooses B, with raw value 22. Every GetAsyncEnumerator creates
+a fresh iterator, so revisiting A is legal and cannot be confused with reuse of an
+already exhausted IEnumerator. The retained scalar converter writes raw value
+plus 100 times its own call count. The ordinary result is therefore 111 then 222.
+
+Every included iterator yields its one value synchronously, then has a pending
+second MoveNext returning false, followed by pending DisposeAsync. Both awaitables
+implement IValueTaskSource. GetStatus captures the actual status, announces a gate
+once if Pending, then returns that unchanged status. A separate controller releases
+the gate; it never queries the observed ValueTask. Recorded events check captured
+Pending before release before GetResult. The actual E02 GatedSink assembly is
+unchanged, with holdFirst=false: its WriteAsync commits the offered bytes before
+completing. DefaultBufferSize is 16,384; there is no ReferenceHandler, polymorphic
+model or custom object/collection converter.
+
+Each scenario/mode cell starts with fresh state, converter, root, child, options,
+metadata and counters. Three modes deliberately distinguish the original provider,
+an inadequate local candidate, and a limited alternative:
+
+| Mode | Selection ownership | Classification |
+| --- | --- | --- |
+| Native | Actual getter and explicit source predicate execute on selected native entries | Original-provider control |
+| ReceiverSnapshot | One cached value/decision for the child receiver for the whole operation; the property metadata is the same at both appearances | Local candidate counterexample, not an admitted policy |
+| OccurrenceSnapshot | One cached value/decision for each actual child occurrence; repeated continuation entries share that occurrence's selection | Limited first-selection policy, not native effect parity |
+
+The ordinary Native control evaluates the child's getter and predicate six times
+in total, three for each occurrence. ReceiverSnapshot evaluates them once and
+reuses A for both appearances, producing 111/211 instead of 111/222. OccurrenceSnapshot
+evaluates them twice, once per occurrence, and selects A and B separately. The
+root's own repeated getters still execute. A cache indexed by operation, object
+identity and this property cannot distinguish its two occurrences.
+
+### Exact seven-by-three inputs and thirty-three native calls
+
+Unless changed below, the source getter returns the enumerable selected by the
+most recent actual OnSerializing and every source predicate returns true. Predicate
+invocation numbers are per occurrence and exclude adapter cache hits. Both move
+and disposal suspensions use the captured-Pending gates above.
+
+| Scenario | Exact change to the common fixture | Native calls per mode |
+| --- | --- | --- |
+| stable-alias | A and B each yield one value, then complete pending move and disposal successfully | 1 |
+| omit-then-include | Every predicate in occurrence 1 returns false; every predicate in occurrence 2 returns true | 1 |
+| resumed-false | Only predicate call 2 in occurrence 1 returns false; every other call returns true | 1 |
+| after-first-throws | OnSerialized for occurrence 1 records its event and throws the captured AfterError on attempt 1 only | 2: initial and retry |
+| before-second-throws | OnSerializing for occurrence 2 records its event, selects B and throws the captured BeforeError on attempt 1 only | 2: initial and retry |
+| first-dispose-fails | A's genuine pending disposal completes with its captured DisposeError on attempt 1 only | 2: initial and retry |
+| nested-serialization | The first original child OnSerializing invokes another SerializeAsync with a different root/state/options/converter and the same mode; the inner moves/disposal complete synchronously | 2: outer and inner |
+
+The total is 21 primary calls, nine retries and three nested calls: **33 actual
+SerializeAsync invocations in 21 scenario/mode groups**, with 1,337 author
+assertions. The inner call is a real native API invocation whose Task must already
+be complete before the synchronous callback obtains its result; the fixture does
+not block an outstanding inner asynchronous operation.
+
+Each retry retains the same root, child, options, metadata, source delegates and
+converter. Only occurrence-local counters/gates are reset; the adapter creates a
+fresh operation. The first attempt has already advanced the converter to one, so
+a correct retry writes 211 and 322. It does not roll back converter effects.
+
+The following table defines all result schedules. V(a,b) is the exact UTF-8
+`{"Left":{"Items":[a]},"Right":{"Items":[b]}}` with the displayed integer
+arguments substituted. O is `{"Left":{},"Right":{"Items":[122]}}`; OO is
+`{"Left":{},"Right":{}}`. P is the committed prefix `{"Left":{"Items":[111`.
+M is the malformed byte sequence in section 17. No BOM or newline is added.
+S(bytes) means both native and wrapper Tasks are RanToCompletion. F(error,P)
+means both are Faulted with the exact captured exception object and prefix P.
+
+| Scenario | Native | ReceiverSnapshot | OccurrenceSnapshot |
+| --- | --- | --- | --- |
+| stable-alias | S(V(111,222)) | S(V(111,211)) | S(V(111,222)) |
+| omit-then-include | S(O) | S(OO) | S(O) |
+| resumed-false | S(M) | S(V(111,211)) | S(V(111,222)) |
+| after-first-throws | F(AfterError,P), then S(V(211,322)) | F(AfterError,P), then S(V(211,311)) | F(AfterError,P), then S(V(211,322)) |
+| before-second-throws | F(BeforeError,P), then S(V(211,322)) | F(BeforeError,P), then S(V(211,311)) | F(BeforeError,P), then S(V(211,322)) |
+| first-dispose-fails | F(DisposeError,P), then S(V(211,322)) | F(DisposeError,P), then S(V(211,311)) | F(DisposeError,P), then S(V(211,322)) |
+| nested-serialization | Outer and inner S(V(111,222)) | Outer and inner S(V(111,211)) | Outer and inner S(V(111,222)) |
+
+## 17. Native callback failure and implementable occurrence ownership
+
+The original resumed-false case completes its Task and the root's OnSerialized,
+but emits exactly:
+
+```text
+{"Left":{"Items":[111},"Right":]},"Right":{"Items":[222]}}
+```
+
+There are two child OnSerializing calls and three child OnSerialized calls. The
+first occurrence's after callback runs immediately after the false predicate,
+then runs again after its original iterator is later disposed. Between them, the
+root's Right getter executes and the first child is re-entered without another
+before callback. Its getter runs four times, followed by three calls for the
+actual second occurrence. Both original iterators eventually have one native
+DisposeAsync call. This is a preserved provider failure with a different cleanup
+schedule from E03's single-root Dispose=0 branch. The fixture does not establish
+that aliasing is necessary for every manifestation of that provider failure.
+
+ReceiverSnapshot produces valid JSON but makes the wrong second selection; that
+is a local policy defect. OccurrenceSnapshot produces the intended 111/222 and
+two before/two after callbacks within this shape. Its frame bookkeeping is an
+adapter implementation, not instrumentation of the provider's private WriteStack.
+It changes the source getter/predicate schedule explicitly and leaves the original
+provider untouched.
+
+The executable candidate follows these ownership rules:
+
+1. Construct the binding through the local factory, with immutable mode/info
+   properties and frozen root and child metadata. Entry checks the exact state
+   receiver, supported mode and read-only metadata/options. The policy modes
+   require normal execution-context flow before native invocation. Arbitrary
+   caller-supplied metadata is outside this factory's contract.
+2. Before creating a new operation, compare its requested root against every
+   active operation in the current ambient parent chain and reject a match.
+   Bind the new operation to that parent chain, save the previous ambient value
+   and install the new one. It owns its selection caches, occurrence frames and
+   root/parent references; it does not own/reset the retained converter or
+   application state. Its parent link is unchanged while active.
+3. Before invoking the original child OnSerializing, create a frame with the exact
+   receiver and a new occurrence ordinal. The first actual getter and predicate
+   populate that frame. Resumed accesses require the matching current frame and
+   reuse its selection. A later appearance creates another frame even when its
+   receiver and metadata are identical.
+4. Invoke the original child OnSerialized inside a try/finally whose finally
+   removes that exact frame. If that user callback throws, the frame is removed
+   and the captured error survives. OnSerializing failure and disposal failure
+   have no matching OnSerialized; their unmatched frame remains until the outer
+   operation finally clears it after the native Task completes or faults.
+5. Finally clear every remaining frame/selection and this operation's root and
+   parent references, then restore the previous ambient operation. Do not clear
+   or close the parent. Do not synthesize missing user after callbacks to balance
+   bookkeeping. The controlled nested call returns to the exact original outer
+   operation and its still-active frame.
+
+The three first-attempt failures retain exact BeforeError/AfterError/DisposeError
+identity. AfterError leaves no frame when operation cleanup begins, because the
+callback wrapper's finally already removed it. BeforeError in occurrence 2 and
+DisposeError in occurrence 1 each leave one unmatched frame for operation cleanup.
+Their fresh-operation retries have no previous selection or frame, but do retain
+the converter's prior count. All native iterator disposals and the caller's later
+Stream disposal are recorded separately. A failure can leave prefix P committed;
+this policy provides no transactional output.
+
+A new scope alone does not authorize re-entry of an active mutable root. The
+original candidate compared only the immediately current operation's root.
+Independent controls execute A-to-B-to-A with synchronous inner iterators and
+OccurrenceSnapshot: the third A is wrongly admitted, writes 122/222 and changes
+the original A's final result to 322/422. Both report Task success; B and the
+immediate scope restoration appear normal. This is a local adapter admission
+defect, separate from the unmodified-provider malformed-success failure above.
+
+The corrected entry traverses all active parents before any new native call or
+callback. The same independent executable then rejects the third A with zero
+native calls and no new source effects: A's visit counter stays at one at that
+point, and the outer A and middle B both finish with V(111,222). Their exact
+parent scopes survive the rejected call; admitted operations clear only their
+own parent references on completion. This repairs the local entry guard within
+its declared execution-context profile.
+
+### Complete independent admission and re-entry inputs
+
+The reviewer uses the same graph, scalar conversion and unheld Stream schedule
+defined above, with fresh state/root/binding for each definition except the
+explicit within-case reuse. Ordinary outer calls retain the pending second move
+and disposal schedule. All policies below are OccurrenceSnapshot unless another
+mode is named. Synchronous inner controls use completed moves/disposal and check
+Task completion before obtaining its result. Every source-defined re-entry is
+made from the first original child OnSerializing; no private native frame is
+modified. V(a,b) has the exact byte definition from section 16.
+
+| Independent case | Exact input or action | Start attempts; native calls before to after | Observed result |
+| --- | --- | --- | --- |
+| Frozen factory metadata | Bind a stable-alias state; assign the existing delegates back to the root OnSerializing, child OnSerializing and child Items getter, as three separate mutations | 0; 0 to 0 | Root/child metadata and options are read-only; all three assignments throw InvalidOperationException before any Start |
+| Unknown factory mode | Bind a fresh stable-alias state with mode integer 99 | 0; 0 to 0 | Bind throws InvalidOperationException with `Unsupported occurrence policy.` |
+| Wrong retained state | Bind state A, but call Start with a fresh root whose child retains state B | 1; 0 to 0 | Entry throws `Bounded metadata/root admission failed.`; no native callbacks or bytes |
+| Native under suppressed flow | Suppress execution-context flow only around Start, restore it before awaiting, and use Native mode on stable-alias | 1; 1 to 1 | Success with V(111,222); the source getter/predicate still run six times each |
+| ReceiverSnapshot under suppressed flow | The same entry-only suppression, with ReceiverSnapshot | 1; 0 to 0 | Entry throws `Policy requires execution-context flow.` before native callbacks or bytes |
+| OccurrenceSnapshot under suppressed flow | The same entry-only suppression, with OccurrenceSnapshot | 1; 0 to 0 | The same early flow refusal |
+| Direct same-root re-entry, caught | The first child before callback calls Start with the exact active root/binding and catches the entry error | 2; 1 to 1 | Inner call is refused; the exact outer scope and its one active frame survive; outer succeeds with V(111,222) |
+| Direct same-root re-entry, propagated, then retry | Propagate that same inner entry error through the first callback; remove the nested action and retry the same root/binding with a fresh operation and reset occurrence-local counters | 3; 2 to 2 | First outer Task faults with the identical inner exception and zero committed bytes; its unmatched frame is cleared; retry succeeds with V(111,222), since the first call never reached the scalar converter |
+| Different-root nested failure | From an ordinary pending outer call, serialize a fresh root/state/binding with synchronous iterators and after-first-throws; catch its actual result | 2; 2 to 2 | Inner Task faults with its exact AfterError and zero committed bytes; callback finally removes its frame; the exact outer scope and one active frame survive, and outer succeeds with V(111,222) |
+| Active ancestor A-to-B-to-A | Use synchronous iterators for A and B. A's first child before callback serializes fresh B; B's first child before callback calls Start with the original A root/binding without resetting A's state, and catches any entry refusal | 3; 3 to 2 | Before: third A succeeds with V(122,222), advances the original visit counter to three, and contaminates outer A to V(322,422). After: third A is refused before native effects, the counter remains one, and both outer A and B succeed with V(111,222) |
+
+The direct and repaired ancestor re-entry error is an InvalidOperationException
+with `Reentrant serialization of this same mutable root is excluded.` The other
+entry errors in the table also have that exception type. Scope restoration,
+exact propagated exception identity and final release of every admitted scope's
+root/parent/selection references are checked separately from output validity.
+
+There are **ten definitions and fourteen Start attempts per revision**. Native
+calls decrease from nine to eight; entry refusals increase from five to six.
+The three metadata assignments and one invalid-mode Bind are additional actions,
+not Start attempts. The 63 before checks verify the preserved observations,
+including the actual admission defect; they do not certify the broken guard.
+All 70 after checks pass. Of the five executable/dependency files used for the
+two control runs, only Occurrence.dll changes. The independently authored source,
+reviewer executable, deps/runtimeconfig and actual Stream dependency remain
+identical, and both runs record the same unchanged System.Text.Json binary.
+
+This ancestry follows the supported execution context; it is not a global
+concurrent-root registry. Overlapping use of mutable application state, cycles,
+reference preservation, general nested graphs and arbitrary callback changes to
+execution-context flow remain excluded. The positive base nested case still uses
+a different root/state and synchronously completed inner operations.
+
+The pinned Runtime ObjectDefaultConverter.OnTryWrite guards OnSerializing with
+ProcessedStartToken and invokes OnSerialized after the property loop.
+JsonPropertyInfoOfT.GetMemberAndWriteJson evaluates the getter/predicate before
+the saved-name guard and value converter. The exact source identities are already
+listed in section 10. These branches support the observed continuation/callback
+distinction without claiming an inspection of private native frame contents or
+a general proof that callback pairs can represent every serializer mode.
+
+## 18. E04 artifact history and current review boundary
+
+The first actually executed revision, its raw native malformed result and its
+receiver-cache failures remain preserved. A second revision restricts binding
+construction to the factory, freezes child metadata before entry and clears the
+operation's root reference. The latest revision adds active-ancestor admission
+and clears its own parent reference. None alters the provider or the base
+matrix's selected result semantics. All 21 terminal scenario groups and nested
+results agree across those revisions after separately retaining raw gate
+snapshots and the newly recorded root/parent-clear observations.
+
+| E04 artifact | SHA-256 |
+| --- | --- |
+| First executed source / assembly | `52ff85baaa17567adbb3ae0589119d26b66eff7e11bf260bce585fcb8d407b6a` / `07af01020dcf1e276de3b856767b4916ba19aa95524d05ac1778995e0d36cda7` |
+| First observations | `fb1eb52475e874e7ecb714833ea03ddf040e7c2c8032d8d6d77b37abbc479ad1` |
+| Factory-bound source / assembly before ancestor repair | `97dd8a46c8698afdb5f314eeae96b2f4c028a4fd790ea994bb55f2759a529293` / `da3320d214275d90ca02651a8f66cb8d3af2f9e634a89dc6dd7f844ff7908d83` |
+| Factory-bound author observations / historical seal | `8bf94f955654bcc9e4913c8233022b117bce372afdef11b39c1ccc712b9eeccc` / `e359ed3d3ecec76d99a2a171e4542b874681d2cfee9f414d2cad132d568de9dd` |
+| Corrected ancestor-admission source / assembly | `5573e9154319733c9133d0b050bfc6661f57add1b12b99440486ee1342314f49` / `ca819a62150a17e6264c4175721bbc4625e3cae043f82fa09ed891e28154aeea` |
+| Corrected author observations | `c396e1a5bae78f54c4c4535279083a425fccc06b71e9d4f3ae82d754f0b75614` |
+| Corrected author validator / eleven-file seal | `edc0528b9494514bc76b1f83a6f6b46aa121c9963dcdbfe970bc1efd14627f5c` / `4c4ba8de66318341aa5630af0c8bb181462e33f4bb2b14cfcdb6b9a486faaadf` |
+| Independent original base replay observations / review | `6401011d75323417b0b00c050781668c4501a27b8a869ffc655f3ef087a8d8a5` / `670d9ea66c5a9c9b082effb25df21f6c268202f454eab9614ac03257f82b0a9a` |
+| Independently authored control source / executable | `84b1e138a9a4d48e53b35140481fea1a1fb428aed15c6c0eb6a11d16e8a51630` / `9b98fc8852c53b70db131e33ad84e3e112af4321d2939ae10de3b67aa899d971` |
+| Independent before-control observations / review | `197cd15e04a17842f3abc6bad1953197cd10c306bef6ce2d03ed60ca96092ac9` / `a6f6c1060b388e40ef3bb9bf8290fa0150f78ac69a9d07abf3bbc02e587bebd1` |
+| Independent after-control observations / review | `48b148bdd761c8eeadca2cd1571b56d53cb39cea6c95e2dc4a66041ff0423a7a` / `25341c676459c045d684aeeb9a55dd34ef48d1db87af3a3a27a9a5dfbc9301ff` |
+| Independent control dependency comparison | `2400d7b13aa80566640c088b0e6a90859967b9a8f79244805d259c36d0482daa` |
+| Independent corrected base replay observations / review | `3b1f5560db4238f9ed8df03521d44b61bd3034f1a640a7c2e67d830c0f2b948e` / `ff628ed3058f131028d3b2a0ae18e134aae6faacc139709cd1a16b0552a2f4fe` |
+| Independent final review index | `03d33f415d23e5d4bdc7e4e47085d5c3bc78d1808273b29d468f2c671a9e507d` |
+
+Independent execution reruns both the factory-bound and ancestor-corrected
+21-group/33-call matrices and all 1,337 assertions for each revision. The thirty
+outer/retry terminal records, three nested records and all final event sequences
+agree with the corresponding author results. The corrected independent run also
+agrees with the independent before run. These are executions of the same base
+inputs, not additional new-scenario counts.
+
+Each comparison retains eight attempt-level intermediate gate snapshot differences;
+the raw reports are not byte-identical. To compare terminal records across the
+ancestor repair, the review first verifies every recorded retainedParent is false,
+then omits only that newly added diagnostic field and the separately retained
+intermediate gates. It does not remove differing final effects, errors or events.
+All eleven source/binary/report assets in each revision's seal remain unchanged
+through its independent replay. The author and independent corrected runs each
+clear the parent reference in all 33 completed scopes. The unchanged independent
+ten-control executable separately verifies the repaired entry behavior described
+in section 17; the final index records no outstanding issue for the corrected
+OccurrenceSnapshot candidate within this executed profile. The original provider
+failure remains open; the receiver-only candidate remains rejected.
+
+Local reconstruction uses the separate `interop/stream-stateful-write-occurrence`
+net11.0/C#15 project, its exact loaded provider/Stream identities and the explicit
+input definitions above. Run its frozen Occurrence.dll with a fresh output
+directory and validate.py on observations.json; disable telemetry/shared build
+servers and keep source/output items explicit when rebuilding. Raw source,
+binaries and reports remain outside the documentation repositories.
+
+The original native failure remains explicit, and
+`allRequestedNativeCapabilitiesPassed=false`. The receiver-only candidate is
+rejected; the occurrence policy has only the finite scope above. E04 makes zero
+new C03 producer requests and executes no generated JavaScript, HTTP/Fetch or
+browser path. E03's actual compiler refusal retains its own input/producer identity
+and cannot be relabelled as execution of this new fixture.

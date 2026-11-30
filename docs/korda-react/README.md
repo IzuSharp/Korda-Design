@@ -87,6 +87,27 @@ retain precise input identities. Managed class construction/dispatch, broader
 reference lifetimes, alias-occurrence serialization and the remaining research
 continue after this publication.
 
+The sixth reviewed increment executes [managed class construction, closed field
+storage and precise instance-call behavior](runtime-managed-objects-round4.md).
+An independent reviewer joins [four actually called original Object/Tuple
+members](bcl-managed-reference-round4.md) to their reference declarations,
+implementation PE, MethodDefs and public C03 identities. They add four exact keys
+and four rows to the cross-publication ledger, giving 528 keys / 523 rows. The
+coordinator independently executes 179 object/call/constructor-failure records;
+necessary array, value, numeric, BCL and [module/worker replays](toolchain-validation-round4.md#15-affected-replay-on-the-managed-object-core)
+pass on the same frozen candidate. A preserved Boolean-to-Int32 stack-inference
+failure informs the implementation. New independent malformed-input execution
+remains open; its preparation is not credited as a passed review.
+
+The [same increment's Full Stack work](full-stack-validation-round4.md#16-fs-r4-e04-one-operation-can-contain-two-occurrences-of-one-object)
+executes repeated appearances of one object under different property paths and
+defines an explicit per-occurrence selection policy. Independent native review
+finds and repairs an active-ancestor admission gap while retaining the provider's
+malformed-success observation, callback/disposal effects and partial bytes.
+These remain native policy results. Interface dispatch, wider lifetimes,
+nonempty npm mutators, generated async/transport and the complete remaining
+capability register continue after publication.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
