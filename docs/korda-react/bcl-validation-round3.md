@@ -14,6 +14,10 @@ A provenance digest identifies the exact completed publication at its recorded
 compiler/helper revision; subsequent compiler changes require a fresh rerun.
 Raw sources, oracle outputs, binary data and traces remain local research inputs.
 
+E16's Dictionary publication is an independently reviewed private composition of
+the audited memory-view and primitive-hash deltas. Its positive result does not
+relabel the frozen shared provider or earlier publications as freshly rerun.
+
 ## BCL-R3-E01: ordinal equality and Int32 parsing integration
 
 **Observed:** 1,561 inputs in each generated variant, zero differences. The exact
@@ -969,3 +973,692 @@ fixed-width operations; no native allocation or timing equivalence is claimed.
 Remaining TimeSpan parsing/formatting/provider/span/UTF-8 APIs and interfaces,
 general public Int128, DateTime/DateOnly/TimeOnly/DateTimeOffset, calendars and
 timezone behavior remain separate required work.
+
+## BCL-R3-E16: original Dictionary bodies and dependency closure
+
+**Observed:** 19 real C# source files, 89 types, 502 methods and 9,296 typed IR
+nodes; **434 distinct requests** executed against the emitted .NET PE and both
+ordinary/optimized JavaScript variants. All 434 native and generated records are
+result records and agree in full, with zero residual managed frames after every
+invocation. No normalization or matching unexpected exception is counted as a
+positive result. This comparison covers the observations made by the fixture;
+localized exception messages are not observed or claimed compatible.
+
+This is an independently reviewed **private composition**, combining the separately
+reviewed live typed-memory-view and primitive-hash deltas with exact Dictionary and
+dependency bindings. The frozen shared compiler/providers were not changed or
+freshly rerun by this experiment. Primitive-hash v1 retains its separate result of
+191 positive requests out of 192: the remaining default ValueType hash case is not
+accepted by the Dictionary result. The private NaN collection-comparer repair is
+not part of this composition.
+
+### Original bodies, tests and actual observations
+
+Runtime authority remains
+[`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce),
+MIT. The source audit checks **32 complete upstream files and 322 BOM-aware UTF-16
+spans**. It independently reruns the existing extraction/adaptation scripts in
+isolated destinations and reproduces all fourteen original algorithm/fixture
+source files plus the official-test source, requests and expectations exactly.
+The 206 selected algorithm member records include fields and nested declarations;
+they are neither 206 executed methods nor the separate 206-type selected BCL scope.
+
+The compiled source includes the selected original Dictionary constructors,
+FindValue/TryInsert/Resize/CopyEntries/Remove, views and enumerators, HashHelpers,
+KeyValuePair/DictionaryEntry, empty enumerators and string-comparer/hash dependencies.
+It retains unsigned bucket selection, free-list encoding, typed copies, source
+callback order and ordinary resize/version behavior. The
+[implementation companion](bcl-implementation-round3.md#16-original-dictionary-bodies-and-exact-public-facades)
+maps every directly joined signature to its original body, dependencies and actual
+fixture group. Source extraction, facade registration and a positive call are
+recorded separately from unexecuted branches.
+
+| Request group | Requests | Actual scope and independent expectations |
+|---|---:|---|
+| Original authored Dictionary controls | 52 | Int32 default/custom constant-collision keys; enumeration mutations; live views; array/exact-Dictionary/enumerable/List copy; default/ordinal/ignore-case strings; nongeneric wrong/null arguments |
+| Original Runtime test invocations | 194 | 57 original methods and one original helper type; 4,648 original assertion calls and 4,674 instrumented checks, including exception type/ParamName, capacity, order, comparer and mutation assertions |
+| Authored assertion canary | 1 | Four deliberately false assertions return four failures, proving that the test adapter does not silently accept its assertions |
+| Char formatting routes | 102 | Seventeen UTF-16 units through direct, boxed Object, generic, constrained, null-format IFormattable and ignored-format/provider paths; provider access would throw |
+| Invariant Int32 formatting and parsing | 58 | 36 null/empty-format signed-boundary requests and 22 parsing requests covering null, limits, overflow, whitespace, trailing NUL and malformed input |
+| Contains dependencies | 24 | Array/yield/custom-ICollection/null sources, string/null values, short-circuit callback counts and enumerator disposal |
+| Process width and duplicate-key formatting callbacks | 3 | Explicit Linux x64/native-integer width; original Dictionary formatting callback order and callback failure |
+
+The 187 added dependency requests have **141 independently specified literal
+expectations**, all matched by .NET and both generated variants. The remaining
+requests compare complete source-produced observations. The original Dictionary
+test bodies come from the pinned
+[`System.Collections/tests/Generic/Dictionary`](https://github.com/dotnet/runtime/tree/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/Dictionary)
+test family. The selection contains 36 generic, nine nongeneric, six standalone,
+two key-view, one key-copy, two value-view and one value-copy methods. Original
+collection sizes 0/1/75 and insertion sizes 10/1000 are retained; the million-entry
+row is excluded. Deterministic test-base key factories are authored adapters and
+are not credited as original test bodies.
+
+Five originally excluded methods remain unexecuted: the unannotated growing
+DictResized_CapacityChanged case, ContainsValue_Present, the two IReadOnly view
+cases requiring further LINQ closure, and TrimExcessBulk requiring Random.Shuffle.
+Implementing a Contains dependency for another test does not retroactively execute
+the omitted ContainsValue_Present method.
+
+Original two-parameter Enumerable.Contains/ContainsIterate and Iterator.Contains
+bodies supply the new terminal path. The array ICollection.Contains dependency
+uses the original scalar EqualityComparer.IndexOf loop with a static receiver
+adaptation; custom collection implementations still receive real virtual calls.
+Char.ToString returns one UTF-16 code unit and its exact Object slot is preserved.
+Char's original IFormattable rule ignores both format and provider. The boxed Int32
+format dependency admits only null/empty format with a null provider under the
+invariant profile; other formats/providers are explicitly outside the adapter.
+Int32.Parse(String) reuses the previously audited invariant Integer grammar.
+Environment.Is64BitProcess and IntPtr.Size reflect the declared 64-bit target,
+not the host JavaScript Number representation.
+
+### Preserved failures and dependency repairs
+
+| Frozen stage | Requests | Differences per variant | Cause and retained consequence |
+|---|---:|---:|---|
+| Original admission | 52 | 31 | 24 constrained primitive Object.GetHashCode failures plus six missing exact String.Equals comparison bindings and one List ICollection policy configuration gap |
+| First private composition | 247 | 17 | Six IFormattable, six Enumerable.Contains, two process-width and two Int32.Parse dependencies; one original Cyrillic ignore-case test exposed Char.ToString returning decimal digits instead of a character |
+| Expanded dependency candidate | 434 | 151 | 94 authored helper API-name errors (`rt.string` instead of `managedString`), 51 concrete Char virtual-slot failures, five array Contains slots and one IntPtr.Size getter |
+| Final private v3 | 434 | 0 | Exact dependencies and concrete virtual routing repaired; all prior source/request/expected observations remain unchanged, with one added original array-search source file |
+
+The full earlier PE/source/provider/request/results remain retained. The 51 virtual
+failures show why a passing direct Char leaf was insufficient. The source-defined
+formatting callbacks and original Cyrillic test were not rewritten to conceal that
+dispatch problem. The final 19-source publication retains the previous eighteen
+source files byte for byte and the same 434-request file.
+
+### Publication, exact join and independent review
+
+The private publication provenance is
+`a3db4a9d8f658f8550c088534723cb47ac6d6cdd9e5ae5ae3000df47534bba1d`;
+the native PE is
+`c1ab59cdb1cdffed590d5d27dfae71bd66eb3371a4aadcfa62bef50ce1cf42d7`.
+Its runtime and memory revisions are respectively
+`49eecceb5e27cb48b5d452db5eba405d9d854b48542013133077f482a8769112`
+and `47c92e155878bb32b5a647cf85d84d7f7144947556d98536f5b29ba267adf7c9`.
+An explicitly recorded output-only writer gzip-stores unsealed AST/maps and verifies
+byte-exact restoration; the nine sealed publication artifacts retain their ordinary
+format. This storage adaptation changes no import, lowering or generated function.
+Three fresh publication gates pass around the native and generated executions.
+
+**60 exact directly referenced and positively invoked binding keys join 59 selected
+declaration rows.** Their overlap with the prior 349-key/345-row record adds 53 keys
+and 52 rows, yielding **402 keys / 397 rows**. The original declaration, accessor,
+strategy and dependency columns are unchanged; only evidence markers are added.
+The old exact-join audit and its prior snapshot remain immutable, and the formal
+update has a separate versioned audit.
+
+Twenty-six additional selected concrete keys are observed only through exact
+virtual slots and receive no direct row marker. Seventeen public dependency keys
+outside the selected type inventory (thirteen direct and four slot-only), four
+direct private storage/entropy/casing keys and 271 distinct generated trace keys
+are separate quantities. The registered ReadUnaligned dependency has zero calls
+in this 434-request publication. Its actual fixed-seed hash evidence belongs to the
+separate 124-request memory/hash lane and is not added here.
+
+The coordinator independently executes the native PE and both generated variants,
+checks all 434 full records and per-invocation frame states, repeats all source-file/
+UTF-16/reconstruction checks, recomputes original assertions and independently
+joins exact members to the selected rows. The independent review SHA is
+`2bdbc185ab374ac07ed5653c2ac5cfb6cfc8365a213081b142d97d8704800b3d`.
+The frozen source audit is
+`e171a2b543071dcbd6564096929930129d321d6854100ec83b9a2415f2d76a31`
+and the exact-member audit is
+`6ad24032ffaab8238455b64d0b3da76be1d05ac495075dd0f8fb1ba6f8560fc4`.
+
+In this original 434-request publication, randomized rehash at the collision
+threshold was unexecuted; selected source and entropy initialization did not
+establish that transition. The independently accepted continuation below supplies
+24 authored controls for the natural threshold transition. Alternate-key,
+serialization and Dictionary CollectionsMarshal ref-return APIs, default ValueType
+hash, Char/Half comparer-versus-key-hash consistency, other untested closed generic
+types and general culture/formatting remain open. This bounded private result does
+not accept the whole Dictionary type, the 11,076-declaration BCL scope or a product
+implementation.
+The separately identified [composed-core follow-up](#frozen-composed-core-follow-up-for-e16e17-and-nan-guards)
+imports this original PE afresh and records its own provider/closure identity.
+
+
+### E16 continuation: natural collision-threshold randomized rehash
+
+**Independently accepted execution:** 24 authored public-C# controls match the real
+.NET PE and both generated variants in complete 32-field records, with zero
+differences and zero EH frames after every invocation. The independent review is
+`4d998feb109893e47968c3ef5e292533dc2142b81237e59b872b169ce92ae7fa`.
+It repeats all 24 native/two-JS controls and all 216 native/two-source hash checks,
+and independently derives every expected field. This is additional branch evidence
+under E16. It adds no public-member credit, original-test count or declaration row.
+
+The preceding 434-request publication did not execute this transition. The retained
+preparation had 24 successful native-only controls and no emitted/executed generated
+Dictionary control. The new publication compiles and executes the real source path;
+it needs no new compiler, provider or algorithm repair. Neither the earlier missing
+execution nor E16's earlier failure ledger is rewritten as a passing result.
+
+| Evidence quantity | Actual observation and limit |
+|---|---|
+| C# publication | 14 source files, 43 types, 254 methods and 5,080 typed instructions |
+| Prior algorithm sources | 13 original E16 source files are byte-identical; one authored public-call/observation fixture is added |
+| Dictionary controls | 3 comparer modes × 4 insertion counts × 2 free-list states = 24 distinct argument tuples |
+| Collision-input verification | 216 distinct strings, checked through actual private Runtime hash methods natively and through both newly generated original hash bodies; zero differences |
+| Threshold transition | Twelve controls at 100/101 inserts never switch; twelve controls at 102/108 switch on insertion 102 |
+| Original-body replacement audit | 151 exact keys in the private Dictionary/hash/comparer algorithm families have no replacement binding; this is not 151 executed methods or public members |
+| Explicit boundaries | Five existing private storage/entropy/casing boundaries plus one new read-only ReadState observer; no original Dictionary/comparer/Marvin algorithm is shadowed |
+| Closure audit | All 36 actual module dependencies and exact binding/dependency hashes are recomputed; no legacy compiler dependency remains |
+| Frozen implementation | All 38 audited composed compiler/host/provider files remain unchanged |
+
+Runtime authority remains `deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT).
+`Dictionary.TryInsert` counts traversed bucket-chain entries and, after inserting,
+calls `Resize(entries.Length, true)` when `collisionCount > 100` and the comparer
+is the original NonRandomizedStringEqualityComparer. The selected original
+`Resize(Int32,Boolean)` replaces that internal comparer, recomputes live-entry
+hashes and rebuilds buckets. The exact source and host boundaries are explained
+in the [implementation continuation](bcl-implementation-round3.md#natural-collision-threshold-rehash-and-read-only-evidence-boundary).
+
+#### Complete input reconstruction
+
+Construct the two ordered key arrays using the pinned original nonrandomized hash
+functions, not a handwritten substitute or a process-randomized public String hash.
+Enumerate nonnegative integers i in increasing order, using invariant decimal text:
+
+| Dataset | Candidate string | Hash function | Retention rule and endpoint |
+|---|---|---|---|
+| Ordinal | `"collision-" + i` | String.GetNonRandomizedHashCode | Retain the first 108 candidates with `(UInt32)hash % 197 == 0`; examine i=0..19996, from collision-229 through collision-19996 |
+| Unicode ignore-case | `"ёж-" + i` | String.GetNonRandomizedHashCodeOrdinalIgnoreCase | Retain the first 108 candidates with `(UInt32)hash % 197 == 0`; examine i=0..23259, from ёж-953 through ёж-23259 |
+
+The 216 checks independently call the native Runtime methods using an exact private
+hash probe and compare both generated original source implementations, including the
+unsigned modulo result and zero remaining frames. These are input-construction
+checks, not 216 additional Dictionary scenarios. All 108 full 32-bit hashes are
+distinct within each dataset. Their shared bucket is zero. Same-bucket collisions
+suffice for the actual TryInsert counter; this is not an equal-full-hash corpus.
+
+A request supplies keys, lookupKeys, seedKeys, mode, n and holes to the same real C#
+fixture. Modes 0/1 use the ordinal dataset with EqualityComparer<String>.Default /
+StringComparer.Ordinal respectively. Mode 2 uses the Unicode dataset with
+StringComparer.OrdinalIgnoreCase; lookupKeys replaces its lowercase `ёж-` prefix
+with uppercase `ЁЖ-`. Other modes use unchanged lookup keys. seedKeys is the ordered
+array `"seed-0"` through `"seed-149"`. Cross each mode with n in 100, 101, 102, 108
+and holes=false/true. Request IDs are `mode{mode}-count{n}-holes{0-or-1}`.
+
+For each request, create `Dictionary<String,Int32>(197, comparer)` and read its
+initial capacity and internal randomized/nonrandomized flag. If holes=true, Add
+all 150 seed keys with values `-i`, then Remove them in the same order, checking that
+every removal succeeds. Those are public calls: used count remains 150 and free
+count becomes 150. Do not write entries, comparer, count, free count or bucket state.
+
+Add keys[0..n-1] in order with values 1..n. After each Add, read the actual internal
+comparer flag and retain the first nonzero transition index. Then record internal
+used/free counts and public count/capacity. Lookup every corresponding lookupKey
+using TryGetValue; missing keys raise a fixture failure. Accumulate
+`sum((i+1)*foundValue)`. Enumerate real KeyValuePairs in order and accumulate
+`unchecked(Int32 checksum*31 + pair.Value)`, starting at zero. Compare the public
+Comparer by ReferenceEquals with the original comparer object.
+
+Next call EnsureCapacity(500), repeat the state/lookup observations, call TrimExcess,
+and repeat them again. Remove lookupKeys[0] with its real out value, TryAdd keys[0]
+with value 999, read the indexer through lookupKeys[0], and repeat count, comparer,
+lookup and enumeration observations. Finally TryGetValue the absent literal
+`"this-key-was-never-inserted"` and record its Boolean and out value. Only these
+public operations mutate the dictionary; the observer reads state after them.
+
+#### Exact 32-field result contract
+
+The following indices are zero-based. Let r be 1 when n>=102 and 0 otherwise;
+let u be 150 when holes=true and n otherwise; let f be 150-n when holes=true and
+0 otherwise. Let S=`n*(n+1)*(2*n+1)/6`. Let O be `[n,...,1]` when holes=true and
+`[1,...,n]` otherwise. Define C(O) as the signed unchecked Int32 fold
+`acc = acc*31 + value`. O' replaces the value 1 in O with 999. These formulas are
+independent literal expectations, also checked against the native records.
+
+| Index | Observation | Required value |
+|---:|---|---|
+| 0 | Initial public Capacity | 197 |
+| 1 | Initial internal randomized flag | 0 |
+| 2 | First insertion that switches the internal comparer | 102 when r=1; otherwise 0 |
+| 3 | Randomized flag after inserts | r |
+| 4 | Internal used count after inserts | u |
+| 5 | Internal free count after inserts | f |
+| 6 | Public Count after inserts | n |
+| 7 | Public Capacity after inserts | 197 |
+| 8 | Weighted lookup checksum after inserts | S |
+| 9 | Enumeration checksum after inserts | C(O) |
+| 10 | Public Comparer retains original object identity | 1 |
+| 11 | EnsureCapacity(500) result | 521 |
+| 12 | Randomized flag after growth | r |
+| 13 | Internal used count after growth | u |
+| 14 | Internal free count after growth | f |
+| 15 | Weighted lookup checksum after growth | S |
+| 16 | Capacity after TrimExcess | 107 for n=100/101/102; 131 for n=108 |
+| 17 | Randomized flag after trim | r |
+| 18 | Internal used count after trim | n |
+| 19 | Internal free count after trim | 0 |
+| 20 | Weighted lookup checksum after trim | S |
+| 21 | Remove(lookupKeys[0], out value) succeeds | 1 |
+| 22 | Removed out value | 1 |
+| 23 | TryAdd(keys[0],999) succeeds | 1 |
+| 24 | Subsequent indexer value through lookupKeys[0] | 999 |
+| 25 | Final public Count | n |
+| 26 | Final internal randomized flag | r |
+| 27 | Final public Comparer retains original object identity | 1 |
+| 28 | Final weighted lookup checksum | S+998 |
+| 29 | Final enumeration checksum | C(O') |
+| 30 | Absent-key TryGetValue succeeds | 0 |
+| 31 | Absent-key out value | 0 |
+
+Compare the complete native/generated record, including array/type representation
+and request identity, rather than comparing only a transition Boolean. With holes,
+the reused entry slots enumerate in descending inserted-value order; growth and
+trim preserve that observable order. Live-entry rehash must skip free entries even
+though `_count` is 150 and public Count is smaller.
+
+#### Source, observation and entropy audit
+
+The 13 unchanged files are DictionaryAlgorithms, HashHelpers, NonRandomizedStringComparer,
+RandomizedStringComparer, StringHashAlgorithms, MarvinAlgorithms, Utf16Utility,
+OrdinalComparers, PairAlgorithms, EmptyEnumerators, ThrowHelper, StorageAdapters and
+CollectionsStorage. Six unrelated E16 fixture/dependency files are omitted from
+this smaller publication; their previous observations remain at their own publication.
+The new control does not execute or reattribute the 57 original E16 test methods.
+
+The native ReadState uses reflection only to read `_comparer`, `_count` and
+`_freeCount`. Its exact generated-side private observation binding validates the
+Dictionary<String,Int32> facade and owned original instance, reads those fields and
+classifies the actual internal comparer type. It writes only a newly allocated
+result array. It neither supplies lookup/enumeration answers nor changes the
+internal state. This adapter is evidence instrumentation, not a public reflection
+implementation or an admitted general Dictionary helper.
+
+The full compiled-method/binding intersection has six keys: the new ReadState and
+five preceding adapters, CollectionsStorage.Items/Size, HashStorage.NextSeed and
+Ordinal.CompareIgnoreCase/ToUpperOrdinal. All 151 audited private algorithm-family
+keys remain generated. Both variants record these positive calls:
+
+| Exact source/dependency path | Calls per variant |
+|---|---:|
+| NonRandomizedStringEqualityComparer.GetRandomizedEqualityComparer | 8 |
+| NonRandomizedStringEqualityComparer.OrdinalIgnoreCaseComparer.GetRandomizedEqualityComparer | 4 |
+| RandomizedStringEqualityComparer.Create | 12 |
+| RandomizedStringEqualityComparer.OrdinalComparer.GetHashCode | 4,232 |
+| RandomizedStringEqualityComparer.OrdinalIgnoreCaseComparer.GetHashCode | 2,116 |
+| Marvin.ComputeHash32OrdinalIgnoreCaseSlow | 2,112 |
+| Unsafe.ReadUnaligned<UInt32>(ref Byte) exact primitive dependency | 45,512 |
+| HashStorage.NextSeed exact entropy boundary | 13 |
+
+The first six rows are original generated C# bodies. ReadUnaligned is the already
+present exact primitive adapter, which had zero calls in the original 434-request
+E16 publication. Its positive count here is branch/dependency evidence and does not
+retroactively add calls to the earlier report or create a public-member row.
+
+The entropy adapter calls Node `crypto.randomBytes(8)` and reads one little-endian
+UInt64; it does not use a fixed test seed. The original randomized-comparer constructor
+splits that value into p0/p1, and original generated Marvin bodies perform the hash
+mixing. The 13 calls consist of one HashStorage static seed plus twelve real
+randomized-comparer creations. Independent processes may obtain different seeds
+while every recorded dictionary observation still agrees. This establishes the
+algorithm/state behavior with an explicit Node host dependency; it does not measure
+entropy quality/security or establish a browser entropy adapter.
+
+#### Publication, replay scope and remaining boundaries
+
+The owner checkpoint is
+`6c0132c889d151baa5535dc2047d8f5cf380941086eae0475e4b1ee070aae2bd`;
+publication provenance is
+`223ffffa8f62ea6aa7d7de7c71b2371135dbb42c689dfec52d0e0e2425f048ed`;
+the native PE is
+`baf9299a17a70e2853db40427d6ba81d4b404d9f00caffbbb58dabf89e0307ad`.
+The unchanged request and collision-data digests are respectively
+`26f1c4332a4216301c345a10d57ec840cfba4b3c9f0106cb340c630fc57acf6c`
+and `03b14ea02d96a4231e2481f107beac45961bf86ac6b5a39b5612d9edcc2a7f43`.
+
+The independent reviewer executes the sealed PE and both generated variants,
+derives all 32 expected fields for every input, verifies the 216 native/generated
+hash values and each dataset's 108 distinct full hashes, and recomputes the complete
+36-module closure. The review checks all thirteen inherited source identities,
+normalizes TryInsert/Resize/GetBucket against the pinned Runtime bodies, excludes
+replacement bindings for all 151 audited private algorithm keys and verifies all
+38 frozen core/host/provider files before and after execution. The review does not
+perform another fresh source compilation or rerun the prior 434 requests. Its
+actual execution, source and closure checks support this bounded acceptance;
+the reconstruction specification below is not a claim of an additional rebuild.
+
+Rebuild the 13 unchanged algorithm/dependency files plus the public control through
+Roslyn Emit and the frozen composed compiler, with the existing exact Dictionary
+facade/storage/primitive/casing manifests and the separately labeled ReadState
+observation. Run all 24 requests against that PE and both generated outputs;
+check the 32 fields, literal expectations, original-body calls and per-request EH
+state. Independently verify all 216 source hash values and the unsigned bucket
+condition. Verify source/provider/publication hashes before execution, after it
+and at sealing; a stale or incomplete publication cannot supply a passing report.
+
+There was no core, provider or original-algorithm change. The sole new exact private
+key occurs only in this control fixture, so the recently completed 434-request
+composed E16 replay remains the relevant unchanged-dependency regression evidence;
+it is not counted as an additional execution of 434 requests here. Public member
+credit remains the existing 460-key/455-row named-publication join.
+
+The pinned official source anchor
+[`HashCollisionScenarios/OutOfBoundsRegression.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Collections/tests/Generic/Dictionary/HashCollisionScenarios/OutOfBoundsRegression.cs)
+contains ComparerImplementations_Dictionary_WithWellKnownStringComparers,
+GenerateCollidingStrings and the large OutOfBoundsRegression input sequence.
+Those methods were inspected, not executed by these 24 authored controls. Full
+official collision tests, alternate lookup, serialization and the large InputData
+suite remain unexecuted, as do unselected comparer/type/host branches. This bounded
+continuation is not whole Dictionary acceptance or product implementation authority.
+
+## BCL-R3-E17: Original Queue/Stack bodies and enumeration dependencies
+
+The sealed private candidate executes **412 distinct real-C# requests** on the
+same native PE and ordinary/optimized generated JavaScript. Each variant matches
+all 412 complete fixture records and leaves **zero EH frames after every request**.
+The independent reviewer also reconstructs the original source/test selection,
+recompiles into an empty destination, obtains byte-identical decoded/bound/lowered
+modules and both generated files, and executes the new PE against all 412 inputs.
+This is bounded Queue/Stack and dependency evidence on a private provider
+composition. Its original publication remains distinct from the separately sealed
+composed-core follow-up below.
+
+| Request group | Distinct requests | What actually executes |
+|---|---:|---|
+| Initial authored Queue/Stack scenarios | 25 | Five operation/identity/version scenarios at seeds -2, 0, 1, 123 and 999 |
+| Retained source dependency controls | 52 | Array.Resize null/size/alias/struct/reference cases and Int32/null argument guards |
+| Original Runtime tests | 256 | 60 original test methods, 30 per collection, at the exact arguments below for both Int32 and String |
+| Authored assertion canary | 1 | Four deliberately failing assertions must be caught by the strict assertion adapter |
+| Added enumeration/search/callback controls | 78 | Exact interface dispatch, empty singleton, span-storage identity, validation order and disposal observations |
+| Total | **412** | 334 previous requests remain an unchanged prefix; 78 controls are appended |
+
+The 256 original-test requests execute **3,118 assertion calls / 3,134 checks**.
+The strict assertion shell checks actual scalar or sequence values, exact exception
+type and requested ParamName; successful return alone is insufficient. The 257
+native counter records, including the separate canary, are independently verified.
+Assertions thrown and caught inside a successful fixture are not reported as
+additional top-level exception requests. All 412 top-level records are results.
+
+### Source lineage and preserved failures
+
+Source authority is Runtime
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT. Original bodies come from
+`System.Private.CoreLib/src/System/Collections/Generic/Queue.cs`,
+`System.Collections/src/System/Collections/Generic/Stack.cs`,
+`Common/src/System/Collections/Generic/EnumerableHelpers.cs`, and
+`System.Private.CoreLib/src/System/Array.Enumerators.cs` and `ThrowHelper.cs`.
+The dependency source map and necessary scalar/storage adaptations are specified
+in [E17's implementation section](bcl-implementation-round3.md#17-original-queuestack-bodies-and-exact-enumeration-slots).
+The test authority is `System.Collections/tests/Generic/Queue/Queue.Generic.Tests.cs`
+and `System.Collections/tests/Generic/Stack/Stack.Generic.Tests.cs` at that pin.
+All paths are relative to Runtime `src/libraries/`.
+
+The source extraction uses Roslyn symbol selection and hashed UTF-16 source spans.
+Namespace relocation, debugger metadata removal and resource/primitive boundaries
+are recorded transformations. The final publication preserves all nine preceding
+source files byte for byte: Queue, Stack, EnumerableHelpers, EmptyEnumerators,
+ThrowHelper, the two original dependency files, the authored initial scenarios and
+the selected official tests. Six added files provide List algorithms/storage,
+ToList, scalar array searches, bounded LINQ dependencies, the empty/array enumeration
+factory and new controls. Its 15-source compilation contains 53 types, 329 methods
+and 6,885 typed instructions. These are publication counts, not public coverage.
+
+The original four `GenericQueueFactory`/`GenericStackFactory` bodies and all 60
+selected test bodies remain unchanged. `CreateT`, inherited data construction,
+`AddToCollection`, the assertion shell and request dispatcher are authored adapters.
+`CreateT(seed)` returns the Int32 seed or String `"v" + seed`; fixture lists use
+successive seeds from 9600. `AddToCollection` uses the public Count/Contains and
+Enqueue/Push operations. None of those adapters is counted as an original test.
+
+| Frozen stage | Requests | Differences per variant | Finding and repair |
+|---|---:|---:|---|
+| Initial operation fixture before dependency closure | 25 | Dependencies incomplete | Original source bodies require Resize, argument guards and exact primitive/interface operations; adding those dependencies makes all 25 pass |
+| Covariant Resize controls before the recorded v4 repair | 77 | 4 | `object[]` access over actual `string[]` storage was rejected by exact-element comparison; the checked raw-move boundary now distinguishes storage type, access type and destination type |
+| Original-test candidate v5b | 334 | 136 | ToList 68, List(IEnumerable) 24, nongeneric IEnumerable 18, direct helper enumeration bypassing type-policy slots 16, Array.IndexOf 6 and LastIndexOf 4 |
+| First resumed dependency composition | 334 | 26 | SequenceEqual 12, span SequenceEqual 6, List.Remove 4 and ElementAt 4 still lack exact dependencies |
+| Completed original-test dependency composition | 334 | 0 | Compiled scalar/source dependencies and exact virtual interface calls close those selected paths |
+| Added control candidate | 410 | 1 | Empty List generic-interface Current incorrectly returned default(T) from an ordinary carrier enumerator |
+| Sealed candidate with two singleton controls | 412 | 0 | Empty List/array interface enumeration uses the generated original per-T SZGenericArrayEnumerator.Empty; invalid Current, identity and post-mutation behavior match native |
+
+The failure records remain retained. The fix does not alter the Queue/Stack test
+bodies or expected records. All 22 compiler/runtime/host files audited against the
+preceding private compiler are unchanged. The bridge uses the existing virtual
+resolver and type policies; it adds no second dispatch engine. All 66 compiled
+private Queue/Stack members remain unshadowed by JavaScript bindings. The 56 public
+Queue/Stack facade registrations invoke the renamed original source bodies; a
+registration is not a claim that every registered signature was called.
+
+### Reconstructing the selected original test requests
+
+For each exact method in the following table, retain its upstream body and execute
+every listed argument tuple twice: once with T=Int32 and once with T=String.
+`()` means no arguments; `sizes` means `(0)`, `(1)`, `(75)`. The original InlineData
+values are retained. This produces 128 argument tuples and therefore 256 requests.
+The original factory seed rule `count * 34` is preserved. Use real public Queue,
+Stack, Array, List and Enumerable calls in the caller; redirect only the generated
+side's exact facade mappings to the compiled source bodies.
+
+| Family | Exact original method | Arguments per closed type |
+|---|---|---|
+| Queue | `Queue_Generic_Constructor_IEnumerable_Null_ThrowsArgumentNullException` | () |
+| Queue | `Queue_Generic_Constructor_int` | sizes |
+| Queue | `Queue_Generic_Constructor_int_Negative_ThrowsArgumentOutOfRangeException` | () |
+| Queue | `Queue_CreateWithCapacity_EqualsCapacityProperty` | (1); (100) |
+| Queue | `Queue_Generic_Dequeue_AllElements` | sizes |
+| Queue | `Queue_Generic_Dequeue_OnEmptyQueue_ThrowsInvalidOperationException` | () |
+| Queue | `Queue_Generic_EnqueueAndDequeue` | (0, 5); (1, 1); (3, 100) |
+| Queue | `Queue_Generic_ToArray` | sizes |
+| Queue | `Queue_Generic_ToArray_NonWrappedQueue` | sizes |
+| Queue | `Queue_Generic_Peek_AllElements` | sizes |
+| Queue | `Queue_Generic_Peek_OnEmptyQueue_ThrowsInvalidOperationException` | () |
+| Queue | `Queue_TrimAccessWithInvalidArg_ThrowOutOfRange` | (1, -1); (2, 1) |
+| Queue | `Queue_TrimAccessCurrentCount_ReducesToCount` | () |
+| Queue | `Queue_Generic_TrimExcess_OnValidQueueThatHasntBeenRemovedFrom` | sizes |
+| Queue | `Queue_Generic_TrimExcess_Repeatedly` | sizes |
+| Queue | `Queue_Generic_TrimExcess_AfterRemovingOneElement` | sizes |
+| Queue | `Queue_Generic_TrimExcess_AfterClearingAndAddingSomeElementsBack` | sizes |
+| Queue | `Queue_Generic_TrimExcess_AfterClearingAndAddingAllElementsBack` | sizes |
+| Queue | `Queue_Generic_TryDequeue_AllElements` | sizes |
+| Queue | `Queue_Generic_TryDequeue_EmptyQueue_ReturnsFalse` | () |
+| Queue | `Queue_Generic_TryPeek_AllElements` | sizes |
+| Queue | `Queue_Generic_TryPeek_EmptyQueue_ReturnsFalse` | () |
+| Queue | `Queue_Generic_EnsureCapacity_RequestingLargerCapacity_DoesInvalidateEnumeration` | sizes |
+| Queue | `Queue_Generic_EnsureCapacity_NotInitialized_RequestedZero_ReturnsZero` | () |
+| Queue | `Queue_Generic_EnsureCapacity_NegativeCapacityRequested_Throws` | () |
+| Queue | `Queue_Generic_EnsureCapacity_RequestedCapacitySmallerThanOrEqualToCurrent_CapacityUnchanged` | (5) |
+| Queue | `Queue_Generic_EnsureCapacity_RequestedCapacitySmallerThanOrEqualToCount_CapacityUnchanged` | sizes |
+| Queue | `Queue_Generic_EnsureCapacity_CapacityIsAtLeastTheRequested` | (0); (1); (5) |
+| Queue | `Queue_Generic_EnsureCapacity_RequestingLargerCapacity_DoesNotImpactQueueContent` | sizes |
+| Queue | `QueueResized_CapacityUpdates` | () |
+| Stack | `Stack_Generic_Constructor_InitialValues` | () |
+| Stack | `Stack_Generic_Constructor_IEnumerable_Null_ThrowsArgumentNullException` | () |
+| Stack | `Stack_Generic_Constructor_int` | sizes |
+| Stack | `Stack_Generic_Constructor_int_Negative_ThrowsArgumentOutOfRangeException` | () |
+| Stack | `Stack_CreateWithCapacity_EqualsCapacityProperty` | (1); (100) |
+| Stack | `Stack_Generic_Pop_AllElements` | sizes |
+| Stack | `Stack_Generic_Pop_OnEmptyStack_ThrowsInvalidOperationException` | () |
+| Stack | `Stack_Generic_ToArray` | sizes |
+| Stack | `Stack_Generic_Peek_AllElements` | sizes |
+| Stack | `Stack_Generic_Peek_OnEmptyStack_ThrowsInvalidOperationException` | () |
+| Stack | `Stack_TrimAccessWithInvalidArg_ThrowOutOfRange` | (1, -1); (2, 1) |
+| Stack | `Stack_TrimAccessCurrentCount_DoesNothing` | () |
+| Stack | `Stack_Generic_TrimExcess_OnValidStackThatHasntBeenRemovedFrom` | sizes |
+| Stack | `Stack_Generic_TrimExcess_Repeatedly` | sizes |
+| Stack | `Stack_Generic_TrimExcess_AfterRemovingOneElement` | sizes |
+| Stack | `Stack_Generic_TrimExcess_AfterClearingAndAddingSomeElementsBack` | sizes |
+| Stack | `Stack_Generic_TrimExcess_AfterClearingAndAddingAllElementsBack` | sizes |
+| Stack | `Stack_Generic_TrimExcess_DoesNotInvalidateEnumeration` | () |
+| Stack | `Stack_Generic_TryPop_AllElements` | sizes |
+| Stack | `Stack_Generic_TryPop_EmptyStack_ReturnsFalse` | () |
+| Stack | `Stack_Generic_TryPeek_AllElements` | sizes |
+| Stack | `Stack_Generic_TryPeek_EmptyStack_ReturnsFalse` | () |
+| Stack | `Stack_Generic_EnsureCapacity_RequestingLargerCapacity_DoesNotInvalidateEnumeration` | sizes |
+| Stack | `Stack_Generic_EnsureCapacity_NotInitialized_RequestedZero_ReturnsZero` | () |
+| Stack | `Stack_Generic_EnsureCapacity_NegativeCapacityRequested_Throws` | () |
+| Stack | `Stack_Generic_EnsureCapacity_RequestedCapacitySmallerThanOrEqualToCurrent_CapacityUnchanged` | (5) |
+| Stack | `Stack_Generic_EnsureCapacity_RequestedCapacitySmallerThanOrEqualToCount_CapacityUnchanged` | sizes |
+| Stack | `Stack_Generic_EnsureCapacity_CapacityIsAtLeastTheRequested` | (0); (1); (5) |
+| Stack | `Stack_Generic_EnsureCapacity_RequestingLargerCapacity_DoesNotImpactStackContent` | sizes |
+| Stack | `StackResized_CapacityUpdates` | () |
+
+Five methods remain explicitly unexecuted: both
+`Queue_Generic_Constructor_IEnumerable` and `Stack_Generic_Constructor_IEnumerable`
+require the separate inherited EnumerableTestData profile;
+`Queue_Generic_IterateLastIndexOfMaxSizedQueue_DoesNotOverflow` and both
+`*_Generic_EnsureCapacity_LargeCapacityRequested_Throws` retain their original
+large-allocation requirement. The bounded run does not characterize those methods
+as impossible on JavaScript or as passing. Inherited generic/nongeneric collection
+suites are not implicitly included by selecting the two concrete test classes.
+
+### Reconstructing the authored controls
+
+The initial 25 requests use each seed in `{-2,0,1,123,999}` with these five scenarios:
+Queue capacity 3, enqueue seed+0..5, remove three, enqueue seed+6..9, snapshot then
+trim and observe sequence/count/capacity; Queue enumerator invalidation after
+EnsureCapacity(100); Stack copied enumerator values before/after EnsureCapacity(100),
+TrimExcess and Dispose; Stack push five then TryPop/TryPeek and ToArray; and default
+Queue/Stack value enumerators' Current and NullReferenceException behavior. The
+compiled fixture also contains other unrequested methods; they earn no evidence.
+
+The 52 retained dependency controls have this complete parameter matrix:
+
+| Dependency | Inputs | Required observations |
+|---|---|---|
+| Resize<Int32> (20) | old length -1/null, 0, 1, 4 crossed with new length -1, 0, 1, 4, 7; source element i is `17*i-9` | Result length/first/last, old array identity and length; negative size reports ParamName newSize, null ActualValue and unchanged reference |
+| Resize<Pair> (5) | new length 0, 1, 2, 3, 7; two values `(7, sharedRef)`/`(11, sharedRef)`, sharedRef.Value=3 | Change old[0].Number to 19 and sharedRef.Value to 23 after resize; distinguish unchanged-array alias, copied struct fields, shared references and default tail |
+| Covariant Resize<Object> (5) | actual String[] `{"alpha","beta"}` accessed as Object[]; new length 0, 1, 2, 3, 7 | Same-size retains actual String[] identity and rejects storing Object; changed-size allocates Object[], preserves referenced strings and permits Object stores |
+| Int32 argument guards (20) | value Int32.MinValue, -1, 0, 1, Int32.MaxValue; one ThrowIfNegative each, plus ThrowIfLessThan with other Int32.MinValue, 0, Int32.MaxValue | Compare without subtraction overflow; ParamName `range-value`, exact ActualValue and throw ordering |
+| Null guard (2) | null and a fresh Object | ParamName `null-value` only for null |
+
+The 78 appended controls use sequences 1..n. Carrier kinds are typed Array, List,
+Queue and Stack constructed from that same array. Stack enumeration retains its
+reverse order. Every observation is compared as a complete native/JS result record.
+
+| Control group | Input matrix / exact construction | Required observations |
+|---|---|---|
+| Nongeneric enumeration (12) | four carrier kinds × n=0,1,5 | Current failure before/after traversal, sum/count, Reset followed by first MoveNext/value and whether IDisposable is actually implemented |
+| Generic enumeration (12) | same matrix | Current before/after and sum; preserve each source type's default-versus-throw rule rather than imposing one universal rule |
+| ToList (12) | same matrix | Count, Capacity and enumeration sum; this extends the earlier E14 List/null-only dependency profile to these four admitted carriers |
+| Forward/reverse array search (26) | each direction × `(length,start,count)` in `(-1,-1,-1)`, `(0,-1,0)`, `(0,0,0)`, `(0,1,0)`, `(0,0,1)`, `(3,-1,0)`, `(3,0,-1)`, `(3,3,0)`, `(3,4,0)`, `(3,0,3)`, `(3,2,3)`, `(3,2,0)`, `(3,2,4)` | length -1 means null; other arrays are Range(0,length), searched value is 1; observe index or exact array/startIndex/count ParamName and exception type |
+| Mutating SequenceEqual comparer (2) | first List `[1,2,3]` has capacity 3 or 4; second has `[1,2,3]`; first comparator call appends 4 and writes first[1]=90 | Capacity 3 reallocates and the captured old span yields true with three comparisons; capacity 4 mutates the same captured storage and yields false with two comparisons; final count 4/value 90 |
+| SequenceEqual disposal (5) | custom left/right sources with lengths (2,2), (1,2), (2,1), or a throwing left/right GetEnumerator | Exact acquisition/MoveNext/Current/disposal log; dispose right before left; a failed right acquisition disposes the already acquired left; failed left acquisition acquires nothing else |
+| ElementAt disposal (4) | custom two-item source returning indices 0,1; request -1,0,1,2 | Negative index raises index error without acquiring an enumerator; positive selection or exhaustion disposes the acquired source once |
+| Enumerator mutation (3) | List/Queue/Stack of two items; acquire and advance, then Add/Enqueue/Push | Subsequent MoveNext raises InvalidOperationException through the actual implementation's version check |
+| Empty List identity (2) | two generic-interface enumerators from an empty List; compare with another empty List or Array.Empty<Int32>; append 1 after acquisition | Shared per-Int32 empty singleton identity; old enumerator remains empty; Current still throws InvalidOperationException |
+
+For disposal reconstruction, source IDs 1/2 are left/right and ID 3 is ElementAt.
+Append `10*id` at GetEnumerator, `10*id+1` at MoveNext, `10*id+2` at Current and
+`10*id+3` at Dispose. Current returns the zero-based position. Prefix the result
+(true=1, false=0, caught InvalidOperationException=-1 for SequenceEqual; selected
+value or caught index error=-1 for ElementAt). This definition distinguishes
+acquisition failure, premature disposal and a wrong post-short-circuit MoveNext.
+The canary separately requires failures for Assert.True(false), unequal scalars,
+unequal sequences and an expected InvalidOperationException that is never thrown;
+four failures must be observed. The original assertion adapter separately enforces
+exact exception type and ParamName on the selected positive tests.
+
+### Exact join, publication and independent review
+
+Each variant records 560 distinct closed invocation records over 325 member keys,
+including 185 generated-source keys and 107 public binding keys. Exact static
+MethodRefs plus positive binding invocation join **79 keys / 78 selected rows**.
+Eleven additional selected keys are reached only through virtual slots, and 17
+public dependencies lie outside the selected-type inventory; neither group receives
+a direct row marker. Seven private dependencies are recorded separately.
+
+The coordinator-reviewed row join against E16's frozen 402-key/397-row record adds 58 exact
+keys/58 rows: B09 44, B07 4, B06 1 and B11 9. The cumulative result is
+460 keys/455 rows. This is a finite closed-type/branch evidence join, not acceptance
+of each member's entire contract. The 107 public binding keys are never treated as
+107 new members. The exact-join candidate audited before row publication has SHA
+`52fbaa1df2335ec053be0f7f19eb20498f949c5cdf3bf1fd14d66ad2ecba652a`;
+the formal row update records the separate coordinator review. The independent
+source/rebuild review below predates this join and is not presented as its audit.
+
+The sealed checkpoint is
+`c9b6d31c369c3c7ab9c737dad2c474af9473b7787ee050d0f894d8edb3a749f5`;
+publication provenance is
+`4b15ca679702339119015adaf940506c221e24807103ef5dd7d911564c26a0fb`;
+native PE is
+`d7a3b8a3d18e7953181ee340d9db0cdf22e98be1370efdc234a84e71c86b207d`;
+and the 412-request file is
+`48eb51ff49806a6c4d736103e08f70d30dff3dfedcbc639255a61d44eb10c2dd`.
+The independent source/rebuild/native/dual-JS review is
+`7357152bcc3f9f258209b2d3a4be064d4b2266e8a41641e6ce24116a2044c3fa`.
+These hashes identify retained local evidence; they are not a substitute for the
+source, transformations, test matrix and observations specified above.
+
+Reproduction has three separate gates: rebuild the exact selected source and
+facade/dependency closure into a new destination; run the public-C# requests on
+that destination's native PE; run the identical request file on both generated
+outputs and compare complete observations plus per-call frame state. Verify
+source/helper/module hashes before and after execution, reject incomplete or stale
+publications, and independently count official assertion calls/checks. A second
+fresh build must reproduce decoded/bound/lowered/generated artifacts; a different
+PE MVID is permitted only with the same source/provenance and native observations.
+
+SIMD/bitwise search acceleration is not imported by the scalar dependencies.
+Internal optimized Enumerable.Iterator subclasses, the five excluded original
+methods and inherited/stress suites remain open. The reference-covariant Resize
+repair does not establish signed/unsigned/enum storage-equivalent raw moves.
+Other closed generic types, remaining public/interface branches and universal
+provider composition remain obligations; the named composed-core follow-up below
+records its own finite fresh-execution scope. No whole Queue/Stack/List/LINQ or product
+implementation acceptance follows from this experiment.
+
+### Frozen composed-core follow-up for E16/E17 and NaN guards
+
+A separate local integration publication imports each original, source-derived PE
+afresh using the frozen composed host, rebuilds typed IR and emits both JS variants.
+It then executes that exact same PE natively and compares every generated result
+record, including exceptions/messages where present and EH-frame state after every
+request. The original private E16/E17 publication identities remain unchanged.
+
+| Independently identified input group | Requests per variant | Ordinary/optimized differences | Per-call EH violations | New publication provenance SHA-256 |
+|---|---:|---|---|---|
+| E17 Queue/Stack original sealed PE | 412 | 0 / 0 | 0 / 0 | `a1449621d1693a5ecf3e1224193c2e30cbae41139687b167ba0c21f1ef6d2a7f` |
+| E16 Dictionary original sealed PE | 434 | 0 / 0 | 0 / 0 | `fbaed5a0c55f63a395d3bbd438db7600259cc741576a50a98d90c889237a151d` |
+| Original NaN collection/comparer requests | 128 | 0 / 0 | 0 / 0 | `9f86611436805a8d7b316f1135cd2b62813457c72e0ec78532eada13d6e5d6ab` |
+| NaN/shared-provider guard requests | 152 | 0 / 0 | 0 / 0 | `f85dafca6b7263d83251dc77aea13e560d3bdd035ea7a5102461966c999bac69` |
+| Custom Dictionary payload comparer requests | 16 | 0 / 0 | 0 / 0 | `00bdcc75d783635dfcd494fe0fbc10674c80c8df4b83adfb05a27f783db7063d` |
+
+The NaN rows are 296 **request executions** across three identified groups. They
+overlap the earlier 280-case observation (128 original, 136 successful guards and
+16 custom Dictionary controls); those quantities are not added as new feature or
+member coverage. The 16 guard requests that formerly lacked the exact
+`HashSet<T>(IEqualityComparer<T>)` constructor now execute through the frozen
+`linear-set-runtime` registration and pass. No new Half/comparer/type admission
+is inferred from that dependency repair.
+
+The composed runtime is
+`807bf36232d0f55131340a227221565d50ac5bf62c174f6f94f6269802421201`;
+its memory module remains
+`47c92e155878bb32b5a647cf85d84d7f7144947556d98536f5b29ba267adf7c9`.
+The actual helper dependency closure contains the composed BCL runtime
+`22fa8f6d3ab3b8442123a05f2e05db80da82452a1d528ebbab2cf5cd6492a81a`
+and comparers
+`03d6e184e7772e7c8c5a08e4eee3d6dc08fe1516104d9b04e48ee9edec5f483c`.
+All 38 frozen compiler/host/provider files checked before and after the five groups
+are unchanged. The integration checkpoint is
+`be5d2ae3e9ae2761651d269837e8b864b1c40236392969fc742f6b8205e57154`.
+
+Provider relocation is explicit. Load the composed base manifest first, then the
+original per-group manifests in their sealed order, resolving each source facade's
+imports to the composed provider. Eight Queue/Stack and five Dictionary helper
+files are copied only to relocate import specifiers; reversing those substitutions
+reproduces their original source hashes exactly. Queue/Stack records 59 meaningful
+exact override steps, Dictionary 19, and the three NaN groups zero. Those are
+registry composition facts, not invocation/coverage totals. The final dependency
+closure contains no old compiler/provider file. Unchanged common BCL port modules
+remain explicit hashed dependencies.
+
+For Queue/Stack, the four relocated original manifests are the base enumeration
+manifest, List source manifest, Queue/Stack v4 source/dependency manifest and added
+search/terminal/interface manifest, in that order. For Dictionary they are its base
+manifest, original source facade, explicit ReadUnaligned primitive and v3 dependency
+manifest. Each NaN group uses its single original manifest over the composed base.
+The original source/helper hashes and original PE SHA are checked before import;
+new publication hashes are checked before replay, after replay and again at seal.
+Only unsealed derived AST/maps are compressed with byte-restoration hashes.
+
+This establishes fresh execution for these named five contributions with one
+frozen core and composed primitive providers. Their private original-source facades
+are still explicit per-group contributions, not a universal all-domain BCL manifest.
+It does not retroactively refresh unrelated earlier publications or accept their
+unexecuted branches. Full product ownership, admission and acceptance gates remain
+unchanged.

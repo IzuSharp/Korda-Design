@@ -91,23 +91,30 @@ The round-two BCL research registry contains **207 exact member keys**, includin
 Only suites whose validation lineage, published artifact hashes and recorded provider hashes agree contribute a publication's S/O joins. A changed provider requires a new publication and rerun before a current aggregate can be claimed. The round-two join includes passing language/BCL compiler suites, the actual source-port reference resolver and generated graph lane, and separately validated Full Stack sync/HTTP/writer artifacts. Private renamed algorithm types are not relabeled as their original public types. The graph member trace is the recorded direct generated invocation lane, not an inferred HTTP/browser call count. Full Stack uses its successful domain reports plus browser-provenance artifact hashes; its exact call traces remain Node observations, not an inferred browser call count. Other independently reported npm/React suites retain their own ledger rather than being silently included in these counts.
 
 The [round-three ledger](bcl-validation-round3.md) adds exact `R3` markers to
-**345 declaration rows**, joined from 349 exact keys: one B01 argument-exception
-row, four B02 rows, four B03 Double/Math rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
-17 B06 String/Char/Rune rows, four B07 Array rows, 30 B09 List rows, 19 B11 Enumerable
-rows, 64 B17 TimeSpan rows, 32 B18 CompareInfo rows, 58 B20 Regex/capture/collection rows and 44 B21
-Encoding/Decoder/Encoder/fallback rows. These join E01, E02b, E03b, E06, E07, E08,
-E09, E10, E11, E12, E13, E14 and E15. Decoder.Fallback, Encoder.Fallback, List.Capacity
-and List.Item each join their getter and setter to one property row. Original
+**455 declaration rows**, joined from 460 exact keys: two B01 argument-exception
+rows, four B02 rows, four B03 Double/Math rows, 30 B04 Decimal rows, 38 B05 BigInteger rows,
+19 B06 String/Char/Rune rows, ten B07 Array rows, 115 B09 collection/comparer rows,
+30 B11 enumeration/Enumerable rows, 64 B17 TimeSpan rows, 35 B18 comparison rows,
+58 B20 Regex/capture/collection rows, 44 B21 Encoding/Decoder/Encoder/fallback rows,
+one B22 MemoryMarshal array-data dependency and one B31 process-width row. These join
+E01, E02b, E03b, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16 and E17.
+Decoder.Fallback, Encoder.Fallback, List.Capacity, List.Item and Dictionary.Item
+each join their getter and setter to one property row. Original
 signatures, accessor links and conversion return discriminators remain intact.
-Thirty distinct public dependency keys outside the selected 206 types and
-fourteen private decode/representation/throw/weak-storage/list-storage keys remain
+Forty-nine distinct directly referenced public dependency keys outside the selected
+206 types and nineteen private decode/representation/throw/weak-storage/list-storage/
+hash-casing/raw-move keys remain
 separate from these rows. E10 additionally invokes Regex.ToString
 and Capture.ToString through exact Object.ToString virtual-slot policies; their two
 slot-only keys are not added to this direct-method-reference row count. E15 also
 records TimeSpan.Equals(Object) and GetHashCode through exact Object virtual slots,
 plus three static-field references/type-policy reads, outside that MethodRef total.
+E16 separately records 26 selected concrete keys reached only through exact virtual
+slots; these are not additional direct row markers. Its private compiler/provider
+composition and independent replay retain their own publication identity, rather
+than relabeling the frozen shared provider as freshly tested.
 
-The 345 rows are not added arithmetically to the older 336-row count, which may
+The 455 rows are not added arithmetically to the older 336-row count, which may
 overlap and has different provider revisions. E08 joins the specified public
 CompareInfo facade while preserving E04/E05's separate portable algorithm evidence;
 E09/E12 join selected public UTF-8 Decoder/Encoder state routes and E12 adds exact
@@ -120,8 +127,25 @@ rows after the existing exception-row overlap: 64 TimeSpan, two Int64 and two
 Math dependencies. Its 71 private-manifest keys are positively invoked, with 69
 direct row joins and two separately observed virtual slots. E10/E11 join invariant Regex match/capture/collection/split/
 replacement/Result routes and scoped String dependencies. E02b contributes two
-Double infinity predicates reached by a real consumer. These bounded profiles do
-not establish whole-type coverage. Most of the 11,076 selected declarations still
+Double infinity predicates reached by a real consumer. E16 contributes 60 directly
+invoked keys sharing 59 rows; overlap with prior publications leaves 53 new keys
+and 52 new rows. Its original Dictionary bodies, Contains dependency and finite
+Char/Int32/process-width dependencies pass 434 actual requests on an independently
+reviewed private composition. A separate 24-input authored supplement independently
+executes the original collision-threshold randomized rehash with 216 actual
+native/generated hash checks; it adds no public-row credit. The full official
+collision suite and other named unexecuted branches remain explicit gaps.
+E17 contributes 79 direct keys sharing 78 rows;
+overlap leaves 58 new keys/58 rows, including 44 B09, four B07, one B06 and nine
+B11 rows. Its 412-request private Queue/Stack publication independently rebuilds
+and matches native plus both JS variants. Eleven selected virtual-slot-only keys,
+17 outside-inventory public dependencies and seven private dependencies remain
+separate; the observed 107 public binding keys are not 107 new rows. The coordinator
+reviews this exact join separately from the sealed source/behavior review. These
+bounded profiles do not establish whole-type coverage. The separately sealed
+[E16/E17 composed-core follow-up](bcl-validation-round3.md#frozen-composed-core-follow-up-for-e16e17-and-nan-guards)
+reruns the original PEs with fresh import/emission and the composed primitive
+providers. It preserves these exact member scopes and creates no additional rows. Most of the 11,076 selected declarations still
 require body/dependency closure and semantic assertions.
 
 ## Per-overload strategies and acceptance rules

@@ -312,6 +312,50 @@ and writable spans reject covariant element storage. These checks belong at the
 shared typed boundary. The result does not admit unrelated Index/Range overloads
 through an integer-argument fallback.
 
+### Live typed byte views
+
+Primitive managed storage has one owner and a byte-addressable view. The source
+element type determines its physical width; the indirect instruction or selected
+intrinsic determines the access width. Reinterpreting a Char array as UInt32
+therefore combines adjacent UTF-16 units, and a Byte view of an Int32 location
+updates the original scalar. A numeric conversion or a detached copied buffer
+cannot implement this relationship. Keep byte offset, declared access type and
+storage identity separate in location lowering.
+
+For an array, derive the byte origin from the original element index and physical
+element width. For a scalar, retain the original location getter/setter and its
+owner/path identity. A load reads the current affected cells, preserves raw
+Single/Double bits, and decodes the requested width using the target byte order.
+A partial store updates only affected cells and preserves the remaining bytes.
+Subsequent ordinary array/scalar writes must be immediately visible through every
+existing view. Bounds, readonly rights and lifetime belong to the storage owner;
+forming a reference must not perform a load. In particular, `Unsafe.As` can form
+a null or one-past reference without dereferencing it.
+
+Pointer addition accepts both legal operand orders. Equality, ordering and
+subtraction within one contiguous storage object use its byte offsets; subtract
+addresses before applying the source element-size division. This does not assign
+physical host addresses or define cross-allocation order. Preserve the existing
+separate address-zero comparison and pinned-clear rules.
+
+R3-L18's private candidate retains 102 original String/Marvin differences among
+124 inputs and 80 differences among 88 new memory inputs. Its first repair passed
+those inputs but failed sixteen independent null/one-past/right-add controls.
+The second repair passes all 359 inputs per output, including 131 original
+span/pinning/memory regressions, in nineteen fresh same-PE publications. The
+reviewer independently executed the 212-input first repair and both versions of
+the sixteen controls, then checked every final raw result/frame record and gate.
+The exact byref `Unsafe.ReadUnaligned<T>(Byte&)` admission delegates to this typed
+load; its pinned [Unsafe source](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/Unsafe.cs)
+prescribes an unaligned typed load. It is an intrinsic adapter, not execution of
+that declaration's placeholder C# body.
+
+This evidence covers Linux x64 little-endian primitive storage. General aggregate
+layout, noncanonical managed Boolean bytes, arbitrary physical addresses and
+production allocation costs remain distinct obligations. The reviewed private
+candidate does not make older shared publications fresh; composition requires
+new publications against the resulting runtime and memory dependencies.
+
 ## Exception search, filters and unwind
 
 C# handler search and unwind are two stages. An outer filter can observe state
@@ -509,6 +553,46 @@ overloads, conversions, operators, named/ref arguments and checked mode. Cache
 rules include argument runtime type/shape and invalidation policy. Native JS
 dynamic access is a separately declared interop operation with JS semantics.
 The two APIs can coexist but must not be conflated.
+
+The reviewed R3-L17 invocation candidate makes the argument and selection stages
+explicit. Preserve the call-site delegate's parameter types, compile-time versus
+runtime type flag, constant value, argument name, ref/out flag and static-type
+receiver. Reorder already evaluated named arguments into parameter slots without
+changing source evaluation order. A ref/out argument carries its actual location
+and exact element type; no temporary value conversion can replace it. Generated
+delegate Invoke metadata supplies parameter names, including framework Action
+and Func signatures.
+
+Infer method arguments using exact, lower and upper bounds across arrays and
+actual inherited generic interfaces, respecting declared variance. Determine
+applicability before choosing a unique better member, then validate the selected
+method's constraints. A selected constrained overload cannot silently fall back
+to a less specific overload after constraint failure. Runtime's
+[MethodTypeInferrer](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/MethodTypeInferrer.cs),
+[nullable conversion](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/ImplicitConversion.cs)
+and [better-conversion rules](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/Binding/Better.cs)
+are the source authorities. Nullable boxing targets the underlying type's object,
+ValueType and implemented-interface conversions, with absent values becoming null.
+The predefined signed-integral target tie-break applies after identity and
+one-way implicit conversions. Return conversion uses the selected method's real
+return type and the actual call-site delegate result type.
+
+Type.Name uses the producer's authoritative simple name, with array/pointer/ref
+suffixes composed from the element descriptor. Do not derive public reflection
+names from scoped runtime keys. Every metadata producer, including independent
+assembly hosts, must emit that fact and the constructor/abstractness facts needed
+by later constraint work. Emitting these facts does not itself implement new()
+or unmanaged constraints.
+
+The final private candidate passes 157 inputs in both outputs with full recorded
+.NET equality and zero EH frames. Original 40/47, extended 13/38 and independent
+18/36 failures are preserved. The nullable repair exposed two further Int32
+IComparable dependency failures; exact Int32 CompareTo and its two interface slots
+then passed 27 dedicated controls, including wrong boxed types and custom source
+dispatch. Its ten-rule cache remains a bounded research mechanism. Optional/params
+expansion, full accessibility/hiding, remaining dynamic operations, broader
+constraints/operators, full DLR caching and public C03 admission remain required
+work, separate from this reviewed invocation subset.
 
 Expression trees preserve the allowed C# node graph and bound members. DS-33
 shows the mature LambdaExpression/LightCompiler/Interpreter route, including
@@ -764,5 +848,103 @@ separate source-defined branch. These library semantics do not change the static
 emission of ordinary source method bodies. The independent failures, 2,543-input
 candidate, exact source authorities and 5,679-input shared composition are in
 [the comparison/metadata/expression ledger](language-validation-round3.md#25-stack-comparisons-field-context-and-expression-constant-timing).
-The ordinary runtime's stable shared hash is `d3ac68d1`; broader factory, metadata,
-C03, lifetime and native-address behavior requires its own evidence.
+Runtime `d3ac68d1` identifies that historical checkpoint-seven composition. The
+subsequent reviewed runtime `807bf362` and its 63-publication affected regression
+are in [ledger §29](language-validation-round3.md#29-affected-regression-on-the-resumed-combined-core).
+Broader factory, metadata, C03, lifetime and native-address behavior requires its
+own evidence.
+
+## Primitive hash and default value profile
+
+R3-L19 supplies a reviewed private value-hash increment and a separately executed
+scoped producer composition. [The evidence ledger](language-validation-round3.md#28-primitive-and-default-value-hashing-layout-discovery-and-scoped-composition)
+records original failures, exact source authorities, output counts and remaining
+bounds; [the producer algorithm](language-implementation.md#19-hash-layout-production-and-scoped-metadata-closure)
+defines required layout facts and module admission. Earlier shared checkpoint
+hashes retain their historical identities; the separate explicit combination is
+now validated within the affected corpus recorded in ledger §29.
+
+### Exact arithmetic and dispatch
+
+| Admitted primitive category | Hash operation |
+| --- | --- |
+| Boolean | False/true map to 0/1 |
+| Byte/SByte, UInt16/Int16 | Preserve the selected unsigned or sign-extended width |
+| Char | `v | (v << 16)` for the UInt16 code unit |
+| Int32/UInt32 | Preserve the signed Int32 interpretation of the same 32 bits |
+| Int64/UInt64 and Linux x64 native integers | XOR low and high UInt32 words, then interpret as Int32 |
+| Half/Single/Double | Read exact bits; normalize zero and NaN for hashing only; fold Double's two words |
+| Enum | Delegate to its declared underlying integral category |
+| Nullable | Absent gives zero; present invokes the underlying value's actual hash behavior |
+
+Floating hash normalization cannot alter a stored raw NaN or signed-zero carrier.
+Hash lookup follows exact virtual slots before the builtin fallback. Same-named
+hidden methods and overloads do not become Object.GetHashCode overrides. For a
+constrained present Nullable, the underlying mutable value location is preserved.
+For a nested value selected by the default ValueType strategy, boxing creates the
+copy on which an override can mutate. A selected reference field retains the
+original referenced object and observable callback effects.
+
+### Layout, field selection and mixing
+
+For the pinned Linux x64 profile, use managed size/offsets and the separate
+hash-specific declared-field sum. An ordinary nested value contributes one to that
+sum even when its storage is larger. The tight-packing predicate tests total size
+against this declared sum and rejects overlays. It also rejects references,
+actual InlineArray, true Equals/GetHashCode overrides and recursively unsuitable
+fields; Single and Double fields require their numeric hash treatment.
+
+When fast bytes are unavailable, inspect instance fields in metadata order. A null
+reference advances to the next field. A nonnull reference, floating field or
+scalar selects its own strategy. A nested value selects bytes if fast, boxes and
+invokes its true override if present, or recurses. Once that recursion is selected,
+a nested empty strategy does not continue to a later field of the outer value.
+No arbitrary JavaScript object enumeration supplies field order or type identity.
+
+The pinned UInt32 accumulator uses primes 2654435761, 2246822519, 3266489917,
+668265263 and 374761393, four rotating lanes and queued words. The initial input
+is the nominal type token hash; selected bytes then follow HashCode.AddBytes's
+16-byte rounds, remaining words and individual byte additions. Use wrapping
+multiplication and rotations at each specified step. Exact fixed-seed values are
+validated separately from default hashes, whose entropy and nominal identities
+are runtime-local. Arbitrary native addresses are not observable inputs in this
+profile. An opaque managed reference that would need raw pointer bytes requires
+an explicit capability decision instead of a fabricated integer.
+
+### Cache and exception ordering
+
+The fast-comparison cache has an unchecked state and a checked Boolean result.
+The public ValueType gate returns a checked result before testing InlineArray.
+On a cold InlineArray it throws NotSupportedException without filling the cache.
+The recursive native fast-path probe can mark that type checked-false without
+throwing; later public requests observe that cached false. Equals and GetHashCode
+share this cache and its timing. This deliberately models the pinned runtime's
+observable sequence, not a general promise that InlineArray hashing is supported.
+
+Default field equality enters the same public gate and uses ordinary field reads,
+value boxing copies and virtual Equals. Instance equality on the same box must
+still reach the value-type body. Static Object.Equals can return true before
+entering that body when both references are identical. Tests include both forms,
+cold failures, warm nested probes, exceptions and subsequent requests. Eighteen
+retained controls consist of twelve returned-result records and six expected
+exception records; all agree with native observations. The further 39 controls
+return results and agree in both generated variants.
+
+### Scope and producer obligations
+
+A closed descriptor and its layout row retain the same defining assembly/load
+scope. Identical simple names in two assemblies never share the hash type token,
+field storage identity or equality type check. Layout discovery follows closed
+MethodSpec contexts inside all selected owned modules, including wrappers that
+appear only in a referenced generic body. It does not execute that body to learn
+its layout and does not specialize its emitted executable implementation.
+
+Module admission unions every required table and rejects a conflicting duplicate,
+missing table or duplicate assembly identity. The tested six-module graph has
+36 layout occurrences and nineteen distinct rows. Real generated consumers
+separately execute initialization, Type.Name, nested hashes, reference callback
+effects and scoped same-name equality. Their metadata producer also carries
+simple names, abstract flags and public parameterless-constructor facts from the
+actual defining PE. Those facts do not by themselves implement all constructor
+constraints. Expanding generic instantiations, public C03 layout admission and
+arbitrary runtime-created layouts remain independently tracked requirements.

@@ -955,3 +955,284 @@ profile. Arbitrary polymorphic hashing, instance receivers, other lifetimes,
 cross-module consumers and concurrent initialization remain active research;
 none is ruled out as a platform restriction. The declaration candidate remains
 0.3.0 with 806 public types and unchanged independent wire schema versions.
+
+## Eighth checkpoint: reviewed private repairs and explicit composition
+
+This checkpoint continues the existing branch and preserves every earlier
+publication's scope. The interrupted work already contained later private fixes
+than its last progress message. Review used the actual source, same native PEs,
+request bytes and sealed result records before extending the experiments. No
+older passing subset was substituted for the later failing official-test corpus.
+
+### Dynamic invocation, live views and collection equality
+
+The dynamic reviewer independently executes all 157 requests against the actual
+.NET PEs and both generated variants. The original 40/47 and later 13/38 failures,
+18/36 independent controls and two newly reached Int32.CompareTo failures remain
+recorded. Argument metadata, closed inference contexts, exact Type.Name facts,
+normalizing Int32.CompareTo and rule reuse support the bounded selection rules in
+[language validation §26](language-validation-round3.md#26-dynamic-invocation-inference-and-authoritative-names).
+The review is
+`008a8f43f2774e8ff5656f1afce326f56f44354bb04d304f71832e8ad05c2d07`.
+It does not accept full DLR binding, arbitrary accessibility/hiding or every
+optional/params/operator combination.
+
+The live-view candidate's nineteen publications contain 359 requests per output.
+The review checks original and generated records, per-case frames, current gates
+and actual independent execution, preserving the 102 original String/Marvin hash
+differences, eighty memory-view differences and sixteen additional reference-
+formation/right-add failures. The accepted rule keeps storage identity, byte
+offset and requested access width separate; a zero-length reference can be formed
+without a read, and subsequent access validates the actual width. The independent
+review is
+`68618496f9576ba72c79bfcf3a64d44a4c7a864c95ff8d91cd5abc645f1b2918`.
+Its exact scalar/aliasing profile does not establish unrestricted unsafe memory.
+
+NaN collection equality has a separate two-file typed comparer repair and an
+exact HashSet comparer-constructor admission repair. The independently executed
+280-input and 152-input corpora overlap and must not be added. They establish
+the specified typed equality/order and dependency paths; no original HashSet
+algorithm-body credit follows from the helper implementation.
+
+### Original Dictionary closure
+
+E16's independent reviewer actually reruns all 434 native and ordinary/optimized
+records: 52 original inputs, 194 invocations of 57 original official methods, one
+authored assertion canary and 187 dependency controls. The review also repeats
+32 fixed upstream Git files, 322 UTF-16 source spans, fourteen original
+algorithm/fixture files, official-source reconstruction and the native
+4,648 assertion-call / 4,674 check expectations. The first 31/52 failures,
+seventeen subsequent differences and unsuccessful intermediate fixes remain
+part of the causal record.
+
+The exact publication joins sixty directly referenced and observed public keys
+to 59 selected rows. Existing overlap leaves 53 new keys and 52 new rows, moving
+that historical cumulative join to 402 keys / 397 rows. Twenty-six selected
+concrete keys reached only through virtual slots remain separate. Review
+`2bdbc185ab374ac07ed5653c2ac5cfb6cfc8365a213081b142d97d8704800b3d`
+accepts the finite original-body closure in
+[E16](bcl-validation-round3.md#bcl-r3-e16-original-dictionary-bodies-and-dependency-closure).
+At that private checkpoint, forced collision-threshold randomized rehash remained
+unexecuted. The later independent supplement below reaches it naturally. The five
+excluded official dependencies and other named branches retain their own scope.
+
+### Owned metadata, initializers and scoped layout discovery
+
+The configured-instance review independently executes E06's unchanged fifteen
+requests in native .NET, both Node outputs and both Chromium outputs. It repeats
+49 parsed refusals per variant, five native public-record roundtrips, twenty hash
+refusals and the changed-callee native experiment. It separately audits saved
+physical mutants and restoration for 23 controls rather than describing that
+audit as a new execution of all physical mutations. All four PEs, seven sources
+and original request bytes remain unchanged. Review
+`88d38c69f750948e6116ea56dcf3d80177436f79e4f07fa6a88f09ebede4c3cd`
+accepts the specified configured receiver, lookup/cast and ownership profile.
+
+Metadata review first independently rebuilds three source PEs and two hosts,
+matching nineteen owned definitions and 546 external-header occurrences /
+197 identities to reflection and raw PE facts. Correct owning-module initializer
+associations are then exercised in actual static JS, not left as a metadata-only
+claim. Independent review
+`a9d0acdd558fafa740507b9cd3f398e517c27aa708cc2fad7b2da19a8ccee630`
+reproduces the old initializer omission and the repaired 17/29 values, alongside
+three Type.Name requests. This closes the previously separate five-input JS
+gate; it does not by itself establish generic layout discovery.
+
+The later scoped-layout review independently rebuilds both metadata hosts and
+three additional Layout PEs, executes nine imports and the native/two-JS lanes,
+and reconstructs all eleven scope changes, two type-fact additions and two
+selected-owned discovery changes exactly. The old discovery fails fifteen of
+eighteen Layout requests; the corrected work queue reaches the closed generic
+layouts declared only in a selected callee's generic body. The existing five
+Facts inputs also pass with the changed host. Two three-PE suites provide 36
+layout occurrences and nineteen unique scoped keys; six conflicting/missing-
+table/identity controls reject. The independent review is
+`35847fee225c45bc40e0ea29fa54adae120b3a5f996cf426dafda8310e6b6860`.
+
+### Default value hashing and cache ordering
+
+Independent v2c review reruns 114 requests per output: eighteen layout/cache,
+39 additional controls, 49 layout/copy and eight hiding/virtual-slot cases. These
+contain 108 result records and six expected NotSupportedException records. It
+also reproduces the old v2b differences on all eighteen original requests and
+34 of the additional 39, imports two native PEs afresh and checks seven fixed
+upstream files with thirteen source spans.
+
+Review
+`301853a33324f24648fc7bc6a6e92ef3a20de46434e7b9291d81467ca4f211b6`
+accepts hash-specific nested declared-field-size accounting, exact Object virtual
+override slots, cold/warm InlineArray refusal ordering and closed MethodSpec
+metadata discovery within the stated boundaries. The full owner replay preserves
+253 earlier requests and runs the same 1,080 mixer inputs through the nine
+generated original C# bodies and the helper seam separately. Call traces prove
+which route executed; repeating those inputs does not create 2,160 semantic cases.
+Recursive growing generic contexts and public C03 layout admission remain open.
+
+### Original Queue/Stack dependencies and official assertions
+
+E17 preserves the interrupted 334-request result with 136 differences per output.
+Actual dependency closure first supplies ToList, List constructors, exact generic
+and non-generic enumeration, scalar Array search and the subsequently reached
+SequenceEqual/ElementAt/List.Remove paths. Added controls then expose the empty
+List interface-enumerator bug even after the original 334 requests pass. The
+repair selects the original typed empty-array enumerator singleton for the empty
+IEnumerable route while preserving direct List.Enumerator.Current behavior.
+
+The independent reviewer reruns all 412 unchanged final requests against native
+.NET and both generated variants, reconstructs the pinned source selections and
+all sixty official test calls, and compiles all fifteen final C# files afresh.
+That new PE produces byte-identical decoded/bound/lowered/generated artifacts and
+matching native results. Nine original source files and 22 compiler files remain
+unchanged. The native fixture executes 3,118 assertion calls / 3,134 checks; the
+separate canary catches four deliberate assertion failures. Source inspection
+checks the List span's captured array identity, callback/disposal order, exact
+closed interface dispatch and scalar comparer dependencies.
+
+Review
+`7357152bcc3f9f258209b2d3a4be064d4b2266e8a41641e6ce24116a2044c3fa`
+accepts this bounded profile. A subsequent exact member audit, separately checked
+by the coordinator, joins 79 direct keys to 78 rows; 58 new keys/rows extend the
+cumulative join to **460 keys / 455 rows**. Eleven selected slot-only keys,
+seventeen outside-inventory keys and seven private dependencies are separate.
+The member audit is
+`52fbaa1df2335ec053be0f7f19eb20498f949c5cdf3bf1fd14d66ad2ecba652a`.
+Two inherited EnumerableData constructor profiles and three large-allocation
+official methods remain excluded, with their dependencies explicit in E17.
+
+### Effective C10 factories retain one compiled cache owner
+
+E07 connects the existing native effective-contract records to real generated
+service and factory bodies. Independent review reruns all 25 requests, including
+sixteen original-STJ comparisons, against native .NET, both Node outputs and both
+actual Chromium outputs. It also repeats 35 parsed controls per variant, five
+native public-record roundtrips and fifteen stale-content hash refusals, then
+rechecks the four original PE identities, business source bytes and implementation
+closure.
+
+Each host/variant observes 32 factory events and ten balanced writer creations/
+disposals, with zero residual frames, active writers or browser page errors.
+Source review verifies that the record adapter only selects/invokes the declared
+factory; the original compiled Codec.SampleScope remains the sole owner of
+activation, exception capture/rethrow and first-published terminal entries. The
+effective contract key is separated from the retained metadata-service key and
+from the older type-only key. Both reentry terminal orders are actually executed.
+The review is
+`4f4f3399a3194f86300372733c65dbd86a9f7966fc8be961bc7e53cdaba2a26b`.
+The admitted two-service/one-direct-factory/zero-transported-codec profile and its
+cache-key construction are specified in
+[full-stack implementation §13.10](full-stack-implementation.md#1310-effective-contract-factories-and-one-compiled-publication-owner).
+Other factory families, lifetimes and concurrency retain their own gates.
+
+### Combined core and dependent collection publications
+
+The independently reviewed ordinary producer and dynamic/memory/hash changes
+now compose on the preserved checkpoint-seven baseline. Independent review
+`81bdbbbeb0f4a518fd550a7c4868bc8e2bbeb1d378f1bbd0334c9acc722313a5`
+reconstructs the runtime merge, including its single append conflict, byte for
+byte. The Int32.CompareTo branch closes before GetHashCode; neither reviewed
+behavior is lost. Five other core files equal their approved sources, thirteen
+baseline files remain unchanged, and independent host compilation reproduces
+the actual DLL. The two NaN provider deltas and exact HashSet constructor's
+linear-set module/export also match their approved sources.
+
+Owner execution freshly imports the old 44 publications / 5,679 requests, fourteen
+hash/dynamic publications / 2,627 executions and five missing memory publications /
+241 requests. Both outputs match every recorded native field with zero per-call
+frame residues. The original fifteen PE-profile and nine source refusals retain
+their diagnostic expectations; seven pinning PE refusals are bounded-profile
+limitations, not evidence of invalid CLR. The resulting 63 publications contain
+8,547 executions per variant, including the intentionally repeated mixer seam.
+
+The composition reviewer independently checks all 44 baseline record sets and
+actually re-executes their current complete gates. Separately, four fresh imported
+PEs and 47 original requests are executed in native .NET and both JS outputs,
+covering both merged builtin branches, console observation and field metadata.
+That actual execution and the 5,679-record audit are distinct activities. The
+first missing dependency path and the wrong narrow console runner are preserved
+setup attempts; neither changed an expected observation or a semantic algorithm.
+
+Dependent collection integration relocates both binding manifests and their
+transitive imports. Thirteen small helpers reproduce their originals exactly
+after reversing only the recorded import-path changes. The final closure uses
+the new typed comparer/BCL providers and retains the newly admitted HashSet
+comparer constructor. A separate reviewer actually repeats native and both JS
+execution for Queue412, Dictionary434 and the three NaN groups128/152/16, with
+zero full-record or per-call frame differences. All 38 frozen core/host/provider
+files remain unchanged, and no old compiler/provider module survives in those
+five closures. Review
+`acb318a3e334e16c7c8db586ecff607f2d1456774a4d91507c4a0b81141fccd2`
+records this 1,142-execution-per-variant replay; it is not a second compilation
+of every original source. The earlier NaN280/152 reviews overlap these inputs.
+Neither these counts nor the 460-key/455-row join establish a complete common
+revision of every historical BCL publication.
+
+### Fresh serializer compositions and required all-module layouts
+
+All four affected Full Stack profiles now have their own fresh composed-core
+publication and independent review. E04 retains 281 main plus one capacity input,
+E05 nine original/owned observations, E06 fifteen configured-instance inputs and
+E07 twenty-five effective-contract inputs. Reviewers actually execute native .NET,
+both Node outputs and both Chromium outputs for every main profile. Complete
+observations and per-request frames/writers agree. E04/E05 reviewers rerun native
+record readers; E06/E07 additionally perform four fresh same-PE imports each.
+Original business sources and PEs remain unchanged. E07's corrected inventory is
+eight unique business C# files; its sixteen original plus nine authored requests
+are unchanged.
+
+The all-module layout merge is now required in actual E06/E07 publications.
+Thirty table occurrences reduce to eleven E06 and ten E07 scoped keys; both
+reviews actually reject four missing-table cases, conflicting duplicate layouts
+and duplicate assembly identity. Equivalent duplicates are accepted once. The
+new closure check also rejects a transitive old text/casing provider. The first
+E06/E07 preparation's stale provider path remains recorded; a separate v2 stage
+fixes selection and repeats the affected executions. Source-byte equality alone
+was insufficient to claim complete provider relocation.
+
+Independent parsed/protocol execution and actual native record reproduction are
+distinguished from retained physical-mutation audits. E04's four controls have
+owner execution and an independent audit of that report/restored input hashes;
+E06's 23 additionally have independent saved-mutant/restoration checks. Neither
+review claims a second physical mutation campaign. E06's changed-
+callee native/producer result and E05's extra controls likewise retain explicitly
+named owner-execution boundaries. All final sealed input/closure checks pass.
+The four checkpoint/provenance/review triples and exact scope are in
+[full-stack validation §12](full-stack-validation-round3.md#12-fresh-e04e07-publications-on-the-composed-compiler).
+This accepts the four stated profiles on the composed core, while broader C03,
+factory/lifetime/async/worker and unrelated historical publications stay open.
+
+### Real Dictionary collision-threshold rehash
+
+The separate E16 supplement executes 24 authored controls: three string comparer
+modes, counts 100/101/102/108 and ordinary/free-list storage. Two 108-string
+datasets have distinct complete 32-bit hash values but share unsigned hash modulo
+197 equal to zero. Independent native Runtime and both generated source-hash
+routes agree on all 216 values. Public Add/Remove alone constructs the empty-slot
+state; no entry/count/comparer mutation fabricates the threshold.
+
+Independent review actually repeats native and both JS routes and independently
+derives all 32 observation fields per request. Twelve 100/101 controls retain the
+nonrandomized comparer. Twelve 102/108 controls switch at insertion 102, when the
+original collision count first exceeds 100. Subsequent lookup, enumeration,
+capacity growth, trimming, removal, replacement and missing out values agree.
+The generated trace confirms original TryInsert/Resize/randomized comparer and
+Marvin execution; all 151 original algorithm keys remain unshadowed.
+
+Thirteen inherited algorithm sources and the prior native fixture are unchanged.
+The new exact private ReadState binding reads only _comparer/_count/_freeCount
+and writes a new result array. Existing five storage/entropy/casing seams retain
+their earlier boundary. The seed adapter actually calls Node randomBytes(8),
+with thirteen calls per output: one static seed plus twelve randomized comparer
+creations. This verifies the stated Node algorithm/state path, not entropy quality,
+browser entropy admission or equality of process-specific random hash values.
+
+Review `4d998feb109893e47968c3ef5e292533dc2142b81237e59b872b169ce92ae7fa`
+accepts checkpoint
+`6c0132c889d151baa5535dc2047d8f5cf380941086eae0475e4b1ee070aae2bd`
+and provenance
+`223ffffa8f62ea6aa7d7de7c71b2371135dbb42c689dfec52d0e0e2425f048ed`.
+The actual 36-module closure and all 38 frozen core/provider files remain
+unchanged. This review performs actual same-PE execution and source/gate checks;
+it does not claim another source compilation or repeat the already reviewed 434
+inputs when their compiler/provider/algorithms did not change. There is no new
+public-member credit. Full official collision/alternate-lookup/serialization and
+large outer-loop suites remain unexecuted beyond the stated authored controls.

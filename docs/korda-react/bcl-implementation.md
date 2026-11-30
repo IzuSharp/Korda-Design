@@ -50,7 +50,23 @@ Lookup computes the hash, visits only matching bucket entries, compares equal ha
 
 Generic comparer callbacks use exact generated `IEqualityComparer<T>` slots. BCL-R2-E03 includes a real C# comparer class, side-effect counters and aliased modulo keys. `TryGetValue` writes through the actual managed `out` location using the value-copy rule. `KeyValuePair<TKey,TValue>` has two typed copied fields, rather than an untyped native two-tuple.
 
-Cost: expected O(1) lookup/update, O(n) resizing/trim, with declared adversarial-collision handling. The complete string-comparer randomization transition and all alternate-lookup overloads still require their distinct source/acceptance packets; the current integer/custom-comparer port is not evidence for those branches.
+The later [BCL-R3-E16 original-body closure](bcl-implementation-round3.md#16-original-dictionary-bodies-and-exact-public-facades)
+executes the selected upstream Dictionary, comparer, HashHelpers, pair/view and
+enumerator bodies through exact public facades on an independently reviewed private
+composition. Its 434 requests include 194 original-test invocations from 57 methods,
+with 4,648 original assertion calls. Int32 and String default/ordinal/ignore-case
+paths, ordinary resize, copy specializations, free-list reuse and mutation semantics
+are observed separately from the older handwritten algorithm port. Exact public
+keys, dependencies and private/shared boundaries are recorded in the companion.
+
+Cost: expected O(1) lookup/update, O(n) resizing/trim, with declared adversarial-collision
+handling. The original E16 434-request corpus did not reach randomized rehash.
+The separate [natural-threshold continuation](bcl-validation-round3.md#e16-continuation-natural-collision-threshold-randomized-rehash)
+now independently executes 24 actual Dictionary controls and 216 collision-hash
+checks through the original bodies, with the stated Node entropy adapter.
+The full official collision suite, alternate-lookup overloads and other host
+entropy admission retain distinct acceptance. Fixed-seed String/Marvin hash
+observations remain separate from the actual Dictionary transition.
 
 ## 4. Comparers, binary search and callback exception ownership
 

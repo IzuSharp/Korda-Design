@@ -775,3 +775,396 @@ declaration unit and its 116 synthetic protocol checks retain their separate
 scope. The implementation algorithm, current-field semantics and versioned
 closure/hash rules are in
 [full-stack-implementation §§13.6–13.7](full-stack-implementation.md#136-executable-public-record-admission-and-retained-argument-identity).
+
+## 10. FS-R3-E06: configured instance records across managed modules
+
+E06 transports real public CodecRequirement, WireServiceBindingPlan and nonnull
+ServiceWireReceiver records against the same Contracts.dll and wire schema 0.3.
+RetainedConfiguration has Factory=null; the consumer uses the actual already
+registered ConfiguredTokenConverter instance. It does not reconstruct its captured
+state or duplicate the E03 converter/reader/writer algorithms. The exact source
+lineage is in
+[full-stack-sources](full-stack-sources.md#e06-configured-instance-and-cross-module-source-lineage).
+
+Four actual PEs define Services, Bridge, Codecs and App separately. The defining
+Services PE is the original E03 artifact, SHA-256
+`9ee0b1bec560015c59558f4a1900e119440c3e884fbc426b4db14903642a5413`.
+All four PE bytes, seven C# source files and request bytes are unchanged between
+the independently reviewed initial baseline and final admission candidate. The
+final candidate performs fresh PE import and native replay, without a new Roslyn
+Emit of those four assemblies. Its 84 source-method records include twelve selected
+bridges: ten existing reader/writer/options entries and the two C10 call wrappers.
+GetReceiver and all converter/codec bodies remain ordinary compiled C#. The 72
+unreplaced source records are not a claim that all those methods execute.
+
+### 10.1 Actual source execution and instance observations
+
+The fifteen main inputs contain the original Token scenarios 03, 15, 23 and 29
+at offsets 0 and 17, plus seven authored controls. The eight original selections
+match the original STJ oracle's full recorded outcomes and remain part of the
+fifteen-input vector; they are not eight additional C10 requests.
+
+| Control | Required observation |
+| --- | --- |
+| Same configuration, distinct options/instances | Independent counters, exact retained identities and repeated use of the first instance |
+| Different caller options | Read/Write receive the caller's actual options; converter Owner remains the registration's original options |
+| Registered null | Managed NullReferenceException before converter-body effects |
+| Missing registration | Existing registered-options lookup throws KeyNotFoundException |
+| Wrong-type registration | Original compiled managed cast throws InvalidCastException |
+| Duplicate registration | Original registration rejects before a value call |
+| Later external dictionary replacement | The already registered original instance remains in use |
+
+The final native fifteen-input run and ordinary/optimized Node and actual Chromium
+158.0.8127.0 runs agree on every recorded Outcome/InstanceOutcome field. Per host
+and variant, actual converter Read executes fourteen times and Write nine times.
+The 24 C10 value-call events include those 23 target calls and one null-receiver
+attempt; they are not 24 positive target-body executions. Each variant creates and
+disposes nine writers, with zero active writers and managed frames after every
+input. The browser has no Node Buffer. These records do not include exception
+messages or arbitrary object graphs.
+
+### 10.2 Identity, physical controls and public-record transport
+
+The producer index contains seven type rows and two actual target methods. The
+independent PEReader associates assembly/module identity, MVID/PE SHA, type token,
+name, attributes/base type and selected method token/owner/name/IL. The final
+candidate adds the PE-backed IsSealed/IsValueType comparisons missing from the
+initial gate. Merely editing the flags and recomputing the artifact hashes cannot
+change the admitted type facts.
+
+The implementation closure contains 118 inputs, including all four PEs, actual
+transitive provider/helper/compiler/host dependencies, binding configuration and
+25 exact build/validation inputs with preserved copies. The two generated wire
+JSON outputs have explicit cycle exclusions and separate content/publication
+identity checks. Expected outcomes are verification inputs, not codec algorithms.
+
+Forty-nine parsed semantic/structural cases execute against each variant: 98
+dedicated C10I refusals with no managed calls or remaining frames. They cover
+receiver discrimination and exact registration references, null-factory legality,
+null/shape/callback ownership, argument/ref/ordinal roles, defining-module targets,
+and null/duplicate or inconsistent type/method/index rows.
+
+The owner also actually executes 23 controls on the then-unsealed owned candidate,
+restoring bytes and rerunning the complete gate after each one:
+
+- Four raw physical edits: defining PE, caller-options provider, generated module
+  and validation-tool copy.
+- Fourteen physically replaced index controls with recomputed artifact hashes:
+  module/type/method identity, including four sealed/value-type flag mutations.
+- Two dependency controls: omission of an actual provider with closure/service/
+  codec/bundle hashes recomputed; and a changed actual provider retaining the old
+  service/codec implementation fingerprint.
+- Three actual emitter invocations: missing bridge, duplicate bridge and attempted
+  replacement of the original converter body. Each rejects before output writes.
+
+Five actual native public-record roundtrips use ASCII, accented text, U+2028, a
+supplementary character and U+0085. Native canonical bytes and JS hashes agree for
+the nonnull ServiceWireReceiver/null-Factory representation. Twenty separate hash
+controls reject default-serialization and stale receiver/registration/factory
+representations. They are distinct from the application-input vector. The first
+object-erased canonical-root failure and its extra root discriminator are retained;
+the repair uses typed Canonical<T> and explicit receiver polymorphism. This is not
+acceptance of all polymorphic public-record variants.
+
+The real changed-callee PE alters only Token's constructor assignment from value
+to value + 1. Both direct converter method-index entries remain identical, but
+seven of the fifteen native outcomes change. The final native producer also runs
+against that same preserved mutant and changes both implementation fingerprints.
+The physical gate rejects the stale PE. No generated-mutant JS execution is claimed.
+The separate first-build dependency-walker failure, caused by checking existence
+before honoring the two not-yet-produced wire exclusions, is preserved as a build
+failure before JS emission, not a semantic comparison result.
+
+### 10.3 Final seal, independent review and remaining scope
+
+The final publication is
+`aa6731b80a31947f02a9a8c65f8ed427017ab5877ca75a6878ef611ef49d01cd`,
+stage seal
+`9bb13693d4ff317df6b7a093006e55f196fe3b712cfdf5a327c0f608fe1c5c37`
+and actual browser bundle
+`e070f4f1400ddb403463ca365a7eeb5250726a3212891cbe56da5c2f53081ac6`.
+The owner's complete source/result/control audit is
+`c11f458bb98d0cbb1cef86fcc92b2a8c3ac4f9adf6b4b9560265f104dc24c4ab`.
+
+The coordinator independently reruns native fifteen, both fifteen-input Node and
+Chromium variants, 49 parsed controls per variant, five native public-record
+roundtrips and twenty hash controls. It reruns the preserved mutant's fifteen
+native inputs, confirms the same seven differences, and executes the final producer
+and independent PEReader against original and mutant PEs. The direct Read/Write
+entries remain equal. The eight original STJ selections retain the coordinator's
+separate baseline original-oracle replay with byte-identical source/PE/request
+joins. The final review is
+`88d38c69f750948e6116ea56dcf3d80177436f79e4f07fa6a88f09ebede4c3cd`.
+
+That reviewer audits all 23 physical controls' saved mutant bytes and restoration;
+it does **not** reexecute those physical controls. Both full seals remain unchanged:
+224 stage files/77 external snapshots/25 tool copies for the final candidate and
+210/71/20 for the first baseline. These seal counts describe preserved records,
+not independent semantic features or method coverage.
+
+This evidence closes the specified configured-instance, Factory=null and
+cross-module connection. It adds no upstream member/test credit and does not
+establish arbitrary converters, interface dispatch, streaming/async continuation
+or every service activation. The unchanged Token.Read neither advances its reader
+nor uses typeToConvert; ref-signature/location and scalar cursor observations
+cannot establish those broader behaviors. Future shared-core composition needs
+fresh affected publications and current host-fact production. The concrete
+admission, retained identity and hash rules are in
+[full-stack-implementation §13.8](full-stack-implementation.md#138-configured-instance-receivers-across-managed-modules).
+
+### 10.4 Private producer consistency and initializer repair
+
+A separate private increment audits eleven metadata-producing source roles and
+six frozen E04/E05/E06 decoded modules against the approved dynamic host's three
+runtime facts: simpleName, isAbstract and hasPublicParameterlessConstructor. It
+keeps serializer descriptions, C10 type keys and PE identity tables distinct from
+the authoritative runtime TypeDef/header producer. The existing publications stay
+unchanged; this audit does not retroactively add fields to their decoded records.
+
+The original MultiHost source adapter contains eleven replacements. Ten match
+once; its outdated moduleInitializer insertion matches zero times and silently
+omits the association. The new private adapter checks every replacement's exact
+cardinality and fixes that anchor. Both independent E03 serializer-metadata source
+rewrites also match exactly once and reproduce the frozen adapted source.
+
+Two private hosts import the same three tiny PEs. The native/reflection/raw-PE
+differential checks nineteen independently enumerated owned definitions and all
+546 external-header occurrences, representing 197 distinct external headers.
+Two synthetic module records are separate from those nineteen reflected types.
+The corrected projection has eighteen owning-module initializer associations;
+the old projection has none and fails the association check. Seven mutations
+cover missing simple names, flipped abstract/constructor facts in owned and
+external rows, and removal of an independently enumerated owned type. All reject.
+The same-named Twin types in two assemblies retain distinct keys and different
+constructor facts. Abstract/public-ctor, optional-argument ctor, implicit/explicit
+struct ctor and nested generic names are facts checks, not new() constraint credit.
+
+The subsequent static-JS increment uses those unchanged PEs and the approved
+private dynamic runtime. Native execution under each host returns 17 and 29 for
+the two module initializers, followed by ``Inner`1``, Twin and Twin for the three name
+requests. The old ordinary and optimized modules each return 0,0 for the initializer
+requests: two real full-record differences per variant. Both corrected variants
+match all five native records. Every case leaves zero frames. The linker records
+zero old versus six corrected initializer dependency edges; these six edges do
+not represent six distinct initializers. There are two actual module initializers.
+
+The native proof checkpoint is
+`f99342115af0efb9f45610869a4adb01fabc5fb33048c61b5dd835e3b0574069`
+and its independent build/import/native review is
+`c51b18069b7e795ce9a8334994deccded9ff4bf5642e5f4ecd90238a0dd39d7a`.
+The separate old/new JS checkpoint is
+`c380862e41da95c0d5e4371fecfe4a79641050a70add6c3dc291ddb671e9bfeb`
+and its independent actual replay is
+`a9d0acdd558fafa740507b9cd3f398e517c27aa708cc2fad7b2da19a8ccee630`.
+That reviewer executes both native hosts and all four JS modules, reproduces the
+two old failures and corrected matches, and verifies the sixteen new files and
+thirteen JS dependencies plus the original 106-file/198-input native seal before
+and after execution.
+
+This is an additional private producer/initialization proof, outside E06's fifteen
+application inputs. It is not a shared-core merge, a new upstream test, arbitrary
+runtime reflection support or a completed default-struct layout producer. E06's
+original PEs have no module initializer. Future integration must preserve both
+the corrected facts and an explicit cross-module valueLayouts union once that
+separate producer is reviewed. See
+[implementation §13.9](full-stack-implementation.md#139-consistent-metadata-facts-and-scoped-module-initialization).
+
+
+## 11. FS-R3-E07 effective-contract records and compiled cache publication
+
+E07 resumes the existing native/protocol preparation without rebuilding its
+source or oracle setup. The four exact Services, Bridge, Codecs and App PEs are
+freshly imported by the independently corrected scoped metadata host. Native
+execution of all twenty-five requests is byte-identical to the preserved native
+checkpoint. The emitted route uses the actual public C10 records and one direct
+instance factory. This is an extension of E03/E06's finite service profile, not
+new upstream test or public-member credit.
+
+### 11.1 Original bodies, cache identity and execution
+
+Services, Transport and the original Cases source remain byte-identical to E03.
+The earlier preparation changes Codecs only at four counted occurrences: one
+retained registration before Freeze, one factory invocation, and two qualified
+cache-key uses. Normalizing those substitutions restores the complete original
+file. The unchanged compiled SampleScope remains the sole Find/Capture/Cache/Throw
+owner. GetReceiver's original registration lookup/cast and ResolveSample's body
+remain generated C#. Exactly eleven declared native bridges are selected: ten
+existing reader/writer/options leaves and CreateSelection. No original service,
+codec, factory, callback or cache body is replaced by expected output or a second
+JavaScript implementation.
+
+The native producer roundtrips two Services entries, one nonnull effective
+Factory/ServiceWireReceiver and zero Codecs entries using the unchanged 806-type
+Contracts assembly. The effective service's result type is CallbackSelection;
+MetadataType is the exact closed Sample definition. A native metadata reader
+joins three selected types and one target method to actual PE type flags,
+module/MVID/content and token/owner/name/IL. Two Bridge constants match the
+qualified retained registration and canonical closed-metadata cache key.
+
+| Evidence axis | Actual executed scope |
+| --- | --- |
+| Original E03/STJ cases | Scenarios 30–37, offsets 0/17: sixteen selected complete records |
+| Added managed controls | Nine requests for lazy/cache/error/options/registration/key identities |
+| Native caller | Twenty-five requests against the same four PEs |
+| Static JavaScript | Twenty-five requests in each ordinary and optimized Node output |
+| Actual browser | The same twenty-five requests in each output under Linux Chromium 158.0.8127.0 |
+| Factory activity | Thirty-two recorded direct-instance attempts per output; repeated requests are not thirty-two independent features |
+| Resources | Ten created and ten disposed writers per output; zero active writers and EH frames after every request |
+
+All six Outcome fields agree with native observations. The first sixteen also
+agree with the preserved original STJ cases; they are part of the twenty-five,
+not an additional corpus. Both terminal reentry orders remain in the original
+scenarios. The new outer-filter control shows that a winning inner success
+suppresses the subsequently thrown outer failure. Missing registration,
+present-null receiver and wrong receiver type preserve KeyNotFoundException,
+NullReferenceException and InvalidCastException respectively, including stored
+ExceptionDispatchInfo and repeated exception identity. Equal configurations with
+different options do not share selected objects. A legacy `type:Sample` entry
+remains untouched. Browser execution has no Node Buffer or page errors.
+
+### 11.2 Admission and canonical transport controls
+
+Thirty-five distinct parsed mutations run against each emitted runtime, for
+seventy refusal observations. They cover missing/duplicate registrations; wrong
+lifetimes and activation/failure/publication combinations; null/empty/unadmitted
+multicast factories; missing/wrong receiver identity; incorrect direct/static/
+virtual/constraint/generic/module targets; unexpected parameters; malformed or
+duplicate type/method/module rows; stale runtime/return/owner identities; a stale
+cache key or different MetadataType; and an unadmitted codec table. The bundle
+content hash is recomputed before semantic admission, so a stale raw hash cannot
+stand in for these checks. All refuse with the intended diagnostic prefix before
+managed calls, and every request leaves zero frames.
+
+Five additional native public-record roundtrips use ASCII, accented text, U+2028,
+a supplementary character and U+0085 in the contract identity. Canonical native
+bytes and JavaScript hashes agree for the nonnull effective-factory shape. Fifteen
+separate stale-hash mutations change failure policy, remove the factory or change
+MetadataType and are refused. These controls are protocol evidence, not additional
+application scenarios or execution of an unadmitted service profile.
+
+### 11.3 Private publication and independent review
+
+The connected private checkpoint is
+`ac61672bb44a335a0c97b6319bcf2e3549472c06c1f9257d50df9463a58fb428`;
+its emitted provenance is
+`282e0fe5149c58525913ed86597e1736c93cad4fb3b24957e6a1c374181217df`
+and the actual browser bundle is
+`1afcd566965e6d273af7aef1570cf57b9d82c723ee01daf483457aa1663292bc`.
+The seal covers 191 files and 100 implementation-closure inputs. Those inventories
+are not semantic or member counts. The compiler core is still checkpoint seven
+for this private run; subsequent composed-core adoption needs its own fresh
+publication. The independent reviewer actually reruns all twenty-five native inputs and both
+Node/Chromium variants, seventy parsed refusals, five native protocol roundtrips
+and fifteen hash refusals. It checks the four original PEs, the original business
+source bytes, all 191 sealed files and all 100 closure inputs, then verifies that
+SampleScope/GetReceiver/ResolveSample remain generated and that only the stated
+eleven bridges are replaced. Its bounded acceptance report is
+`4f4f3399a3194f86300372733c65dbd86a9f7966fc8be961bc7e53cdaba2a26b`.
+The later composition review recounts eight unique business C# source files,
+correcting the old report's nine-file inventory label. PE/source-byte equality
+and the sixteen-plus-nine request split are unaffected by this counting correction.
+The new source and adapter remain outside the documentation repositories.
+
+This evidence establishes the stated effective-contract, first-terminal-entry
+and direct-instance factory path. It does not establish arbitrary factories,
+service lifetimes, metadata families, async/streaming activation or all C03 nodes.
+[Implementation §13.10](full-stack-implementation.md#1310-effective-contract-factories-and-one-compiled-publication-owner)
+provides the exact algorithm, finite replacement boundary and reconstruction
+recipe for the future implementation packets.
+
+## 12. Fresh E04–E07 publications on the composed compiler
+
+The reviewed dynamic, memory, hash and metadata repairs now have separate fresh
+E04, E05, E06 and E07 publications. These preserve the original business sources,
+exact native PEs, requests and expected observations. They import, lower and emit
+again with the composed runtime whose SHA-256 is
+`807bf36232d0f55131340a227221565d50ac5bf62c174f6f94f6269802421201`.
+E04/E05 use the ordinary producer without changing their unscoped identities;
+E06/E07 use the reviewed selected-assembly producer and require every module's
+layout table. The earlier private stages retain their own evidence identities.
+
+### 12.1 Scope, provider closure and executed observations
+
+| Publication | Preserved inputs and imported methods | Native and each Node/Chromium variant | Resource observations per variant |
+| --- | --- | --- | --- |
+| E04 composed | One exact PE; twenty business source files; 406 method records; six declared bridges | 281 main inputs and one isolated capacity input; six additional native-only value controls remain separate | Main batch 69 writer creations/disposals; capacity 0/0 |
+| E05 composed | One exact PE; five business source files; 47 method records | Nine original-native and nine owned-native observations; the corresponding nine generated inputs | 95 consumer events and two balanced writers |
+| E06 composed v2 | Four exact PEs; seven business source files; 84 method records; twelve declared bridges | Fifteen configured-instance inputs | Fourteen original Read calls, nine Write calls, 24 factory events and nine balanced writers |
+| E07 composed v2 | Four exact PEs; eight unique business source files; eleven declared bridges | Twenty-five effective-contract inputs, including sixteen original-STJ comparisons and nine authored controls | 32 factory events and ten balanced writers |
+
+Every recorded result field agrees with the appropriate original native caller.
+Both ordinary and optimized JavaScript run in Node and Linux Chromium
+158.0.8127.0. Every request leaves zero EH frames and active writers; the browser
+has no Node Buffer dependency or page errors. Method records, factory events,
+writer counts and native-only controls are not independent feature counts.
+
+The complete module graphs contain 25 E04, 29 E05 and 58 E06/E07 dependencies.
+All selected compiler/runtime/provider imports resolve to the intended composed
+closure. An initial E06/E07 preparation still selected an older text parser/casing
+path. Although the selected source bytes matched, that preparation could not
+support the new closure claim. The preserved first preparation is superseded by
+separate v2 publications with relocated direct and transitive paths. A new guard
+rejects a stale provider path before publication, including an unchanged source
+file under the wrong compiler root. Expected records and managed algorithms were
+not changed to obtain the final result.
+
+E06's four tables contain 6/5/8/11 layouts: thirty occurrences and eleven distinct
+scoped keys. E07 has 6/6/8/10: thirty occurrences and ten distinct keys. Each union
+rejects a missing table from any of the four modules, a conflicting duplicate
+layout and a duplicate assembly identity. Structurally identical duplicate
+layouts are retained once. Importing only the first module's table is insufficient.
+The earlier three-PE initializer/layout proofs remain separate from these actual
+serializer publications.
+
+### 12.2 Admission controls and independent review
+
+Owner execution repeats each affected admission suite against the new stage:
+E04's eighteen parsed and four physical controls; E05's thirty-seven parsed,
+caller/carrier and selected-entry controls; E06's 49 parsed controls per output,
+23 physical/emitter controls, five native protocol roundtrips and twenty hash
+refusals; E07's 35 parsed controls per output, five protocol roundtrips and fifteen
+hash refusals. E05 also retains its separately identified Unicode/numeric,
+null/structural, provider-omission, multicast and original-mutant producer checks.
+These are admission and protocol observations, not additional application cases.
+
+Independent review actually repeats all four main native/Node/Chromium profiles.
+E04 repeats the 281+1 and six native-only observations, eighteen parsed refusals
+and both native metadata readers. E05 repeats both nine-input native callers,
+the two generated/browser routes, eight caller and six carrier controls in native
+and both JS outputs, thirty-seven parsed refusals, explicit codec selection and
+stale-hash rejection. Its original producer and PE reader reproduce the current
+stage documents exactly. E06/E07 additionally perform four fresh same-PE imports
+each and compare all decoded output bytes with the stage, repeat their parsed
+and canonical-protocol suites, and independently exercise all six union refusals.
+E07 also actually rejects a transitive old-provider selection.
+
+Physical controls have a different independent-review scope: E04's four and
+E06's 23 were executed by the integration owner. The E04 reviewer audits the
+owner's current report and restored input hashes; the E06 reviewer additionally
+checks saved mutant bytes and restoration. Neither repeats mutation of the frozen
+publication. E06's preserved changed-callee experiment has fifteen native inputs,
+seven changed observations and actual producer-fingerprint invalidation; that
+owner execution is record-audited, not claimed as a second reviewer execution or
+as execution of a changed-callee JS module. E05's additional controls beyond the
+explicit reviewer list likewise retain their owner-execution evidence.
+
+The reviewer confirms unchanged business-source/PE identities and original
+consumer, cache and bridge algorithms. Fresh native identity/record production
+matches the current publication byte for byte. Final gates pass after execution:
+94 sealed E04 files, 108 E05 files, E06's 125 closure inputs and E07's 196 sealed
+files/109 closure inputs remain unchanged. These seal inventories serve identity
+checks, not semantic coverage credit.
+
+| Publication | Owner checkpoint SHA-256 | Emitted provenance SHA-256 | Independent review SHA-256 |
+| --- | --- | --- | --- |
+| E04 composed | `80b99e624d238516fa0951eac497bb7e29324ed781f575f11c1b494d86829299` | `d0a48032222eb82f76c2f6be2b2dc08a15d38b72affcda234adeb170b365b5ba` | `cc9d976526e54748abd759347f030f45812d19ff4240854ac799329e932c0b85` |
+| E05 composed | `4664ed6aae41c5e33b42967e2a908137b8a66047cde0c1675a3ca4d197f54c71` | `d2bde246661758499f48f82b846425e5ce98ca9a12e8096982b091eeb40afd99` | `a0cfff4405007d13687033010ff3e3514a82f0b55cc3cffd489df6904812b40a` |
+| E06 composed v2 | `dc72aafac522364a98cdc12349b7d1cea05caa132902e9e8e991f5e45c582dcf` | `ceaffd7addab8953291706995f8fa990e92d201d1cd759ccc3c11d64b6a05450` | `5620212f61b82c4422e26f666c94f29e4cbbc40c298fb49d45a13712072cb6da` |
+| E07 composed v2 | `ed68c11efb9a9d7a33fe38e9b55babf6cffe9b16ed1507478d298aa48961c33e` | `a3891f3f9248026afc7ed95b3876bcbbc8c012181aad838514266f63d7d6a507` | `fbf2ac9467dada567659a53561c04ef4442ba1d357ec258b101ad70a632bbcd9` |
+
+This closes the required fresh composition for these four finite profiles. It
+does not turn every older Full Stack publication into a test of this core, add
+upstream source/test/member credit, or accept arbitrary factories, lifetimes,
+metadata families, async activation, streaming or worker concurrency. The exact
+integration algorithm and ownership boundary are in
+[implementation §13.11](full-stack-implementation.md#1311-composed-publications-and-required-layout-union).

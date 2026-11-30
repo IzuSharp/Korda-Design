@@ -774,7 +774,7 @@ changing Code First schemas retain their own admission and execution obligations
 
 ### 13.6 Executable public-record admission and retained argument identity
 
-The connected C10 experiment constructs real WireContractBundle, CodecRequirement,
+FS-R3-E05 constructs real WireContractBundle, CodecRequirement,
 WireServiceBindingPlan and closed WireMethodReference records against the existing
 0.3.0 Contracts assembly. A separately implemented consumer resolves those
 transported records to the ordinary compiled factory and ReadValue/WriteValue
@@ -855,8 +855,9 @@ The versioned hash serialization is `c10-canonical-json-utf16-ascii/1`:
 
 - Sort object keys by ordinal UTF-16 code units and preserve array order. Any
   newly admitted polymorphic transport must also include its declared variant
-  discriminator in the hashed representation; the current static-call profile
-  has no nonnull polymorphic receiver and does not establish that extension.
+  discriminator in the hashed representation. E05's static-call profile has no
+  nonnull polymorphic receiver; section 13.8 separately validates one configured
+  ServiceWireReceiver profile.
 - Quote strings with exact quote/backslash escaping; use the five standard
   control escapes for backspace, tab, LF, form feed and CR. Encode every other
   code unit below 32 or at least 127 as four lowercase hexadecimal digits after
@@ -880,3 +881,284 @@ production closure must retain the same changed-callee and provider-omission
 rejections while using the shared linker's stable logical identities and separately
 versioned diagnostic/source artifacts. The tested conservative route determines
 correct invalidation before that optimization; it is not a performance result.
+
+### 13.8 Configured instance receivers across managed modules
+
+FS-R3-E06 connects the existing retained-configuration declaration to an actual
+configured converter in a separately defined assembly. It reuses E03's Services,
+reader/writer transport and Token codec algorithms. The only codec-source edits
+replace the two Token Read/Write callsites with declared boundary wrappers;
+GetReceiver remains ordinary compiled C#, including the existing registered-options
+lookup and managed cast. The read/write targets remain the original converter
+bodies. This requires no new public contract or wire-schema revision.
+
+For the admitted sealed reference instance, retain the exact supplied object under
+the qualified service reference. Use SerializerOptions lifetime,
+RetainedConfiguration activation, null MetadataType, null Factory, DoNotCache and
+ExclusiveRegistration. Original application constructors still execute; null
+Factory means this binding does not create a second instance. Configuration hashes
+describe registration/call policy and must not substitute content equality for live
+options or instance identity. Updating an external configuration dictionary after
+registration cannot replace the object already retained by that registration.
+
+Keep registration options and caller options distinct. The compiled GetReceiver
+uses the former; the SerializerOptions argument forwards the latter unchanged.
+Read binds JsonReader with Ref, DeclaredValueType and SerializerOptions. Write
+binds JsonWriter, MemberValue and SerializerOptions. Join their exact ordinals,
+closed parameter/result types and ref modes to the defining method. The selected
+methods use Virtual dispatch on the exact sealed owner. Preserve its null check
+before target-body effects: missing registration, registered null and a registered
+object of the wrong managed type are different outcomes. ReadNull/WriteNull remain
+InvokeCodec; the converter owns value shape/callbacks and requires no read-ahead.
+Root initial/trailing reads and writer finally/disposal remain outside these
+single-value calls.
+
+Link the four actual Services, Bridge, Codecs and App PEs by their full managed
+assembly identity. Separately bind their MVID/content and the exact defining type
+and method tokens; do not erase defining-module identity to make a member name
+match. The independent PE reader also derives IsSealed from TypeAttributes and
+IsValueType from the actual selected base-type metadata. Compare these facts with
+every indexed type row before trusting the sealed-reference profile. The producer's
+reflection flag, an internally rehashed index or an unchanged direct-entry IL hash
+cannot replace that join.
+
+The immutable implementation closure includes all four PEs, actual selected
+helper/provider/compiler/host dependencies, bindings and exact build/validation
+tools. Verify provider completeness against the actual emitted module dependency
+table, retaining only the two declared wire-output cycle exclusions. E06 uses
+the following separately versioned hash domains:
+
+| Fingerprint | Canonical input after the domain, newline, closure hash and newline |
+| --- | --- |
+| `C10-Retained-Implementation/1` | ServiceType followed by the ordered array of actual Read/Write method-index entries |
+| `C10-Codec-Implementation/2` | Ordered array of actual Read/Write method-index entries |
+
+The common text rules remain `c10-canonical-json-utf16-ascii/1`. Apply the same
+explicit WireReceiverPlan discriminator configuration to transport, roundtrip and
+hash production, preserving the nonnull ServiceWireReceiver and null Factory.
+Use the declared generic root type when producing the canonical JSON element.
+The retained original failure shows an object-erased canonical root acquiring an
+extra root discriminator absent from the actual typed transport. A content hash
+must describe the transported representation, including its actual discriminator.
+
+The changed-callee control modifies only Token's constructor assignment. Native
+outcomes change while direct Read/Write method-index entries remain identical;
+the whole defining PE therefore participates in both implementation fingerprints.
+Changing a selected provider while retaining the old implementation fingerprint
+must likewise reject, even after outer artifact hashes have been recomputed.
+
+This experiment admits one exact configured converter and registered-options
+adapter. Its unchanged Read body neither advances the reader nor uses
+typeToConvert. Ref-location/signature and caller-cursor observations do not prove
+every mutating-reader behavior or a new observed managed Type comparison. General
+converter shapes, interface receivers, async/streaming continuation and other C10
+activation profiles keep their separate acceptance. The precise executed controls
+and independent review are in
+[full-stack-validation-round3 §10](full-stack-validation-round3.md#10-fs-r3-e06-configured-instance-records-across-managed-modules).
+
+### 13.9 Consistent metadata facts and scoped module initialization
+
+The authoritative runtime metadata producer supplies simpleName, isAbstract and
+hasPublicParameterlessConstructor on both owned TypeDefs and external type
+headers. The approved private dynamic candidate obtains them from the actual
+Type.Name, Type.IsAbstract and GetConstructor(Type.EmptyTypes) results. Serializer
+Desc values and public ManagedTypeKey records remain references to those type
+identities; neither replaces a runtime TypeDef with independently guessed facts.
+The constructor fact describes reflection's public zero-parameter constructor
+lookup. It does not by itself implement all generic new() constraints or imply
+that an abstract type is constructible.
+
+Adapt a producer with exact counted source matches. The preserved MultiHost
+adapter attempted to inject moduleInitializer using an outdated TypeDef prefix;
+that replacement silently matched zero times after intervening fields changed.
+The corrected private adapter requires each of its eleven transformations to
+match exactly once. It associates every real type with the actual scoped module
+initializer when that defining module has one, and retains the independently
+scoped synthetic module record. The linker follows this association as an
+initializer dependency and the runtime ensures the owning module before access.
+Do not recover a scoped initializer by searching for one unqualified module name.
+
+The separate native/PE differential enumerates all types in three tiny actual
+assemblies, then checks emitted external headers. An independent metadata-table
+reader checks simple names, Abstract flags and public instance constructor
+signatures against reflection. Same full names in different assemblies remain
+different scoped type keys. The actual old/new JS execution demonstrates the
+initializer defect; E06's original defining PEs have no module initializer, so
+this failure does not invalidate its narrower configured-converter result.
+
+Every changed host source and binary must participate in both initial production
+and same-PE import. When a separately reviewed producer adds valueLayouts, a
+multi-module consumer must explicitly union every module's table and require exact
+equality for duplicate scoped closed keys. Inheriting only the first module's
+top-level table loses later modules' facts. Layout discovery, override selection
+and closed-generic coverage remain separately reviewed work; they are not supplied
+by this three-fact repair. The private candidate and independent old/new results
+are recorded in
+[validation §10.4](full-stack-validation-round3.md#104-private-producer-consistency-and-initializer-repair).
+That historical private candidate keeps its original publication. The subsequent
+reviewed layout producer and actual E04–E07 composition have separate stages and
+evidence in [§13.11](#1311-composed-publications-and-required-layout-union).
+
+
+### 13.10 Effective-contract factories and one compiled publication owner
+
+E07 connects the existing `WireServiceActivation.EffectiveTypeContract` records
+with the already compiled E03 selection algorithm. It consumes the unchanged
+Contracts 0.3.0/C10 0.3 declarations. No new activation enum or cache protocol is
+needed for the tested shape. The native producer emits two service bindings and
+zero codec bindings:
+
+| Binding | Lifetime | Activation | Failure | Publication | Executable input |
+| --- | --- | --- | --- | --- | --- |
+| Existing `Services` instance | SerializerOptions | RetainedConfiguration | DoNotCache | ExclusiveRegistration | Exact already registered object; Factory and MetadataType are null |
+| `CallbackSelection` for closed `Sample` | SerializerOptions | EffectiveTypeContract | CaptureAndReplay | FirstPublishedEntry | One DirectInstance `Services.ResolveSample()` call, a nonnull ServiceWireReceiver and exact closed MetadataType |
+
+A typed factory result is the selected service value. It is distinct from the
+metadata type whose effective contract is being selected. Both descriptors must
+resolve to exact native definitions. The instance receiver is the retained
+registration, not a newly constructed `Services` and not the callback result.
+
+**Binding and key construction.** Resolve the actual defining method from its
+module, token, owner/name/IL and the imported static method table. Require the
+record's DirectInstance dispatch to match the nonstatic, nonvirtual target;
+require no generic arguments, constrained receiver or parameters in this admitted
+shape. The target result must be exactly the selection service type. Resolve the
+recorded receiver registration, including its configuration and implementation
+identity, before generating the call. Preserve the existing compiled
+`EffectiveCalls.GetReceiver(options)` registration lookup and managed cast.
+Absent, null and wrongly typed registrations remain different managed failures.
+
+The options object owns the outer cache. Its entry key is the versioned canonical
+identity below, with UTF-16 ordinal property/string encoding as in §13.7:
+
+```text
+C10-EffectiveCache/1 + newline + Canonical({
+    ContractId,
+    RegistrationId: effective-service-registration,
+    MetadataType: exact-closed-TypeInstanceKey
+})
+```
+
+Generate this key and the retained registration constant before compiling the
+callers. Read both constants back from the actual Bridge PE and compare them with
+the native public-record index. Configuration/content hashes do not replace the
+live options identity. The key intentionally excludes implementation hashes:
+including a hash of the compiled caller containing that key would introduce a
+content cycle. Publication admission still verifies the complete implementation
+closure separately. The legacy application key `type:Sample` cannot collide with
+the qualified C10 entry.
+
+**Activation and terminal selection.** There is one cache algorithm. The original
+compiled `Codec.SampleScope` retains the following operations and ordering:
+
+```text
+existing = OptionsAdmission.Find(options, exactKey)
+if existing is captured exception: existing.Throw()
+if existing is nonnull: return (CallbackSelection)existing
+try:
+    candidate = recorded factory invocation
+catch managed Exception e:
+    candidate = ExceptionDispatchInfo.Capture(e)
+selected = OptionsAdmission.Cache(options, exactKey, candidate)
+if selected is captured exception: selected.Throw()
+return (CallbackSelection)selected
+```
+
+`Cache` returns the first terminal entry already published for the same options
+and key, or publishes this candidate when absent. A reentrant inner success can
+therefore suppress a later outer failure; the suppressed exception must not reach
+an outer application filter. An inner captured failure can remain authoritative
+after an outer factory recovers. Repeated failures rethrow the same exception
+object through the stored dispatch information. Registration errors reached by
+factory invocation participate in the same capture/publication policy. They do
+not trigger a second JavaScript activation cache or a hidden factory retry.
+
+A per-runtime immutable bound-plan cache may retain resolved callable metadata.
+It cannot own the selected service, captured exception or options cache entry.
+Only `EffectiveCalls.CreateSelection` crosses the record invocation boundary;
+`GetReceiver`, `Services.ResolveSample`, `SampleScope`, callbacks and the actual
+reader/writer bodies remain ordinary generated managed code. The five original
+GraphNative leaves and five OptionsAdmission leaves form an exact eleven-source-
+method allowlist with that one factory bridge. Reject replacement of a service,
+codec, cache or callback body. Keep initial/trailing reads and writer disposal in
+the existing generated schedule.
+
+**Fingerprint and admission.** Retain the whole four defining/caller PEs, selected
+compiler/host/provider modules and build/validation tools in the conservative
+closure. Only the two resulting wire documents are excluded from their own input
+cycle. The retained instance fingerprint uses the closure plus its exact service
+type. The effective fingerprint uses that closure plus the indexed factory target.
+Transport hashing covers the nonnull factory and receiver discriminator. Validate
+all rows before service activation; enforce the activation/failure/publication
+matrix, exact cache key, type/result/receiver/method identity and target arity.
+Hash-valid transport is not by itself native definition or executable admission.
+
+**Reconstruction and acceptance.** Preserve E03 Services, Transport and Cases;
+change only the counted Codecs registration, factory-call and cache-key sites.
+Use original scenarios 30–37 at offsets 0/17, then nine independent controls:
+lazy first use, equal configuration with distinct options, cached original failure
+identity, inner-success/outer-failure filter suppression, missing/null/wrong-type
+registration capture, duplicate registration and legacy-key separation. Compare
+all Outcome fields with the exact four-PE native caller and the sixteen original
+STJ observations. Execute ordinary and optimized output in Node and Chromium;
+check zero frames/active writers after every request. The concrete evidence and
+separate refusal controls are in [validation §11](full-stack-validation-round3.md#11-fs-r3-e07-effective-contract-records-and-compiled-cache-publication).
+Multicast factories, other service lifetimes, async activation and arbitrary
+metadata/converter families retain their independent research obligations.
+
+### 13.11 Composed publications and required layout union
+
+Shared runtime/producer changes require a new publication of every affected
+serializer profile. Preserve the exact native PEs, input order and original
+expected records; import them again with the selected host, then bind, lower,
+emit and execute both outputs. Preserve each earlier stage unchanged. The new
+closure identifies the actual ordinary or scoped host source/binary, compiler,
+runtime, selected providers, bindings, native readers and validation tools.
+Complete source identity does not imply identical module selection: resolve and
+check every transitive import before claiming a common compiler/provider closure.
+
+The single-module E04/E05 profiles retain their ordinary type-key domain. The
+four-module E06/E07 profiles use the reviewed selected-owned-assembly discovery
+rules, module initializer associations and closed value-layout production. A
+merge receives an explicit layout policy; these profiles require it:
+
+```text
+mergeScopedModules(modules, layoutPolicy = Required):
+    require unique defining assembly identities
+    definitions = empty scoped definition map
+    layouts = empty exact closed-key map
+    for each module in the selected assembly order:
+        require a valueLayouts table when policy is Required
+        add each scoped definition using the existing duplicate-definition checks
+        for each (closedKey, layout) in this module's table:
+            if closedKey is absent: add its immutable layout
+            else: require structural equality of the complete layout record
+    return one module with merged definitions and the complete layouts map
+```
+
+Equality includes field identity/order, scalar/aggregate shape, sizes, alignment,
+offsets and the other recorded layout facts. Do not choose whichever duplicate
+appears first when facts differ; do not treat a missing later table as empty.
+Equivalent duplicates add no second identity. Keep the selected-owned closed
+MethodSpec/body discovery rules in the producer; a post-import union cannot
+discover a layout that no defining producer emitted. The expected finite E06
+and E07 table sizes and six rejection definitions are in
+[validation §12](full-stack-validation-round3.md#12-fresh-e04e07-publications-on-the-composed-compiler).
+
+Relocate only declared import specifiers in retained helpers and bindings.
+Reverse that path transformation and compare the resulting bytes with the
+original source; any algorithm delta needs its own review and affected tests.
+Enumerate the complete module graph from the actual emitted entrypoints and
+reject old compiler/provider roots, including transitively imported text or
+casing providers. Pin the implementation closure only after this check. A fresh
+native producer must reproduce the wire records and PE identities for the new
+closure; recomputing an outer content hash cannot admit stale implementation
+identities. Keep this whole-closure fingerprint separate from the effective cache
+key that is embedded in a caller PE, as required by §13.10.
+
+Acceptance executes native, ordinary/optimized Node and ordinary/optimized
+Chromium with complete observations and per-request resource checks. Repeat the
+affected parsed/physical/protocol controls and independently review the new
+publication. Distinguish independently repeated execution from an audit of
+retained mutation records. These steps are now actually complete for the four
+specified profiles; no new wire version or product authorization follows.

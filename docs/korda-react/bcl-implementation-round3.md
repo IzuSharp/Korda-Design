@@ -25,6 +25,7 @@ requires the exact public facade, typed dependency closure and all declared test
 | UTF-8/ASCII Encoder and Decoder span profiles | Six public Span Count/GetBytes/GetChars/Convert signatures; ASCII constructor/Encoding.ASCII factory; existing array/state entries under both profiles | Runtime Encoder/Decoder span wrappers composed with NLS state bodies; ASCII fast/fallback paths, scalar narrowing/widening, per-Encoding strategy identity and real custom pair callbacks | BCL-R3-E13 |
 | Public List bulk, predicate and storage state | Three constructors; Add/Insert/AddRange/InsertRange, Clear/RemoveAt/RemoveAll; Find/FindAll/FindLast, six FindIndex/FindLastIndex signatures, Exists/TrueForAll/ForEach; three CopyTo signatures, EnsureCapacity and Count/Capacity/Item accessors | Original List bodies with live typed storage, source growth/validation/version order, exact array collection slots and reference-containing tail clearing; bounded List/null ToList dependency | BCL-R3-E14 |
 | Public TimeSpan arithmetic | Five constructors, components/totals, integer/floating factories, comparison/equality/hash, arithmetic and operators; 66 exact TimeSpan entries | Original TimeSpan bodies, scalar BigMul and private Int128 word arithmetic, original Int64 comparison/hash and Math rounding/absolute-value dependencies; exact typed value/field/virtual-slot boundary | BCL-R3-E15 |
+| Original Queue/Stack and enumeration dependencies | Exact public constructors/content/capacity/enumeration entries; scalar Array searches; SequenceEqual, ElementAt and expanded ToList dependencies | Original Queue/Stack/EnumerableHelpers/empty-enumerator bodies, E14 live List storage, exact interface slots and bounded scalar comparer/span adapters | BCL-R3-E17 |
 | Exact infinity predicates | Double.IsNegativeInfinity(Double), IsPositiveInfinity(Double) | Runtime Double equality bodies with the shared raw-NaN value boundary; exact UInt64 bit construction in the compiled caller | BCL-R3-E02b |
 
 Conversions include their return type in the canonical research method key. Four
@@ -648,6 +649,404 @@ Exact original TimeSpan parsing, formatting, provider/span/UTF-8 APIs and remain
 interface members stay open, as do DateTime, DateOnly, TimeOnly, DateTimeOffset,
 calendar and timezone behavior.
 
+## 16. Original Dictionary bodies and exact public facades
+
+[BCL-R3-E16](bcl-validation-round3.md#bcl-r3-e16-original-dictionary-bodies-and-dependency-closure)
+executes the actual selected Runtime Dictionary bodies through the public managed
+facade on an independently reviewed **private** compiler/provider composition.
+Its 434 native/ordinary/optimized requests pass with full fixture-record equality;
+this is not a shared-provider rerun or acceptance of every Dictionary member.
+
+Source authority is Runtime
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT):
+[`Dictionary.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/Dictionary.cs),
+[`HashHelpers.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/HashHelpers.cs),
+[`NonRandomizedStringEqualityComparer.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Collections/Generic/NonRandomizedStringEqualityComparer.cs),
+the original randomized comparer/String/Marvin/ordinal and pair/empty-enumerator
+dependencies, and the original
+[`Contains.cs`](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Linq/src/System/Linq/Contains.cs).
+The source audit verifies 32 complete pinned files and 322 UTF-16 spans. Repeating
+the existing extraction/transformation scripts in isolated destinations reproduces
+all fourteen original algorithm/fixture source files and the official-test source,
+requests and expectations exactly. The **206 selected algorithm member records**
+include fields and whole nested declarations; this number is neither executed
+method breadth nor the separate 206-type normative BCL inventory.
+
+The public facade constructs renamed original Dictionary objects, maps exact
+generic/interface slots and retains a per-runtime wrapper identity for reference
+objects. Enumerator and KeyValuePair wrappers use typed copy/default policies.
+Public Count/CopyTo calls on arrays and Lists remain real interface calls; successful
+array casts alone do not establish those methods. String raw storage becomes owned
+NUL-terminated UTF-16 arrays; original hashing/mixing and casing fallback order stay
+in compiled C#. Owned char arrays replace stack/ArrayPool scratch. The scalar modulo
+branch is selected explicitly, with little-endian storage and a 64-bit native-integer
+profile. Entropy and versioned ordinal casing remain explicit dependencies.
+
+### Exact public-key to algorithm mapping
+
+All **60 keys** below have an original public MethodRef in decoded IL and positive
+binding calls in both variants; they join **59 selected rows**. `!0`/`!1` denote
+declaring-type parameters and `!!0` a method parameter. The complete signatures
+remain visible even when several share an algorithm. Existing helper dependencies
+are distinguished from the newly compiled Dictionary/Contains bodies.
+
+| Exact directly joined keys | Original body / algorithm | Key dependencies | Actual fixture groups |
+|---|---|---|---|
+| ``System.Collections.Generic.Dictionary`2::.ctor()``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Int32)``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Collections.Generic.IEqualityComparer`1<!0>)``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Int32,System.Collections.Generic.IEqualityComparer`1<!0>)``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Collections.Generic.IDictionary`2<!0,!1>)``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Collections.Generic.IDictionary`2<!0,!1>,System.Collections.Generic.IEqualityComparer`1<!0>)``; ``System.Collections.Generic.Dictionary`2::.ctor(System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!0,!1>>,System.Collections.Generic.IEqualityComparer`1<!0>)`` (7) | Seven original constructor bodies → Initialize/AddRange. Keep null and negative-count/capacity validation, prime allocation, comparer selection, exact-Dictionary/array/List/enumerable copy branches and duplicate handling. | HashHelpers; exact comparer identity; ICollection Count/CopyTo; E14 List storage and CollectionsMarshal.AsSpan; typed KVP copies. | Basic/Copy/Strings; original constructor, copy-exception and duplicate-source tests. |
+| ``System.Collections.Generic.Dictionary`2::Add(!0,!1)``; ``System.Collections.Generic.Dictionary`2::set_Item(!0,!1)``; ``System.Collections.Generic.Dictionary`2::TryAdd(!0,!1)`` (3) | Original TryInsert with None/ThrowOnExisting/OverwriteExisting. Hash and equality precede source-defined duplicate/free-list/growth behavior; ordinary resize rebuilds chains from stored hashes. | Declared key GetHashCode/EqualityComparer; copied key/value state; source callback EH; ThrowHelper formatting callbacks. | Basic; enumeration mutations; original TryAdd and insertion-order tests; FormattingCallback. |
+| ``System.Collections.Generic.Dictionary`2::ContainsKey(!0)``; ``System.Collections.Generic.Dictionary`2::TryGetValue(!0,!1&)``; ``System.Collections.Generic.Dictionary`2::get_Item(!0)`` (3) | Original FindValue, unsigned bucket selection, matching-hash equality and bounded chain traversal. Keep the null-ref sentinel distinct from a value containing default(TValue); TryGetValue writes its real out location. | Typed byrefs/default/copy; equality/hash strategy; missing-key ThrowHelper. | Basic/Strings; original Cyrillic OrdinalIgnoreCase test and lookup/removal assertions. |
+| ``System.Collections.Generic.Dictionary`2::Remove(!0)``; ``System.Collections.Generic.Dictionary`2::Remove(!0,!1&)`` (2) | Original bucket unlink and free-list encoding -3-oldFreeHead. Capture out value before clearing reference-containing storage; preserve removal version behavior. | IsReferenceOrContainsReferences; managed out locations; default/copy and comparer callbacks. | Basic/Enumeration; original remove-first/current/last and absent/default-key tests. |
+| ``System.Collections.Generic.Dictionary`2::ContainsValue(!1)`` (1) | Original live-entry scan, null branch and value/reference comparer paths; free entries are skipped. | Closed TValue equality and null/default semantics. | Original NotPresent/DefaultValuePresent/DefaultValueNotPresent tests. |
+| ``System.Collections.Generic.Dictionary`2::get_Count()``; ``System.Collections.Generic.Dictionary`2::get_Comparer()``; ``System.Collections.Generic.Dictionary`2::get_Capacity()`` (3) | Original used-minus-free count, entry capacity and public underlying-comparer projection. | Owned original fields and IInternalStringEqualityComparer projection. | Basic/Strings; constructor/capacity and comparer identity assertions. |
+| ``System.Collections.Generic.Dictionary`2::EnsureCapacity(System.Int32)``; ``System.Collections.Generic.Dictionary`2::TrimExcess(System.Int32)``; ``System.Collections.Generic.Dictionary`2::TrimExcess()`` (3) | Original EnsureCapacity/Resize and TrimExcess/CopyEntries. Retain no-op decisions, negative/smaller-than-count validation, prime sizing, live-entry compaction and actual-change version increments. | HashHelpers primes; typed Array.Copy/Clear; copied Entry arrays. | Enumeration; original ensure/trim/prime/collision-chain tests, including counts 1/85/89. |
+| ``System.Collections.Generic.Dictionary`2::Clear()`` (1) | Original count/free-list reset and clearing of occupied storage/buckets, preserving the current Runtime version rule. | Exact Array.Clear overloads and typed default values. | Enumeration; original clear-then-trim assertions. |
+| ``System.Collections.Generic.Dictionary`2+Enumerator::MoveNext()``; ``System.Collections.Generic.Dictionary`2+Enumerator::get_Current()``; ``System.Collections.Generic.Dictionary`2::GetEnumerator()``; ``System.Collections.Generic.Dictionary`2::get_Keys()``; ``System.Collections.Generic.Dictionary`2::get_Values()`` (5) | Original cached live KeyCollection/ValueCollection and copied Enumerator. MoveNext checks version, scans live entries, copies Current, and preserves terminal/default state. | Exact public/private wrapper identity and value policies; version/entry fields; KVP. | Enumeration/Views; original insertion order, TryAdd, removal and invalidation tests. |
+| ``System.Collections.Generic.Dictionary`2+KeyCollection::GetEnumerator()``; ``System.Collections.Generic.Dictionary`2+KeyCollection::CopyTo(!0[],System.Int32)``; ``System.Collections.Generic.Dictionary`2+KeyCollection::get_Count()``; ``System.Collections.Generic.Dictionary`2+KeyCollection::.ctor(System.Collections.Generic.Dictionary`2<!0,!1>)``; ``System.Collections.Generic.Dictionary`2+ValueCollection::GetEnumerator()``; ``System.Collections.Generic.Dictionary`2+ValueCollection::CopyTo(!1[],System.Int32)``; ``System.Collections.Generic.Dictionary`2+ValueCollection::get_Count()``; ``System.Collections.Generic.Dictionary`2+ValueCollection::.ctor(System.Collections.Generic.Dictionary`2<!0,!1>)`` (8) | Original constructor null guard, live Count, generic CopyTo validation/scan and view GetEnumerator bodies. | Owner Dictionary identity; typed target arrays; original nested enumerators and exception ParamName. | Views; original null-owner, view enumeration and exactly-sized copy tests. |
+| ``System.Collections.Generic.KeyValuePair`2::get_Key()``; ``System.Collections.Generic.KeyValuePair`2::get_Value()``; ``System.Collections.Generic.KeyValuePair`2::.ctor(!0,!1)`` (3) | Original two readonly fields, constructor and Key/Value getters in the private Pair representation. | Closed generic field copy/default semantics; boxing at nongeneric enumeration boundaries. | Basic/Copy/Views and original collection/boxed-pair assertions. |
+| ``System.Collections.Generic.List`1::.ctor()``; ``System.Collections.Generic.List`1::Add(!0)``; ``System.Collections.Generic.EqualityComparer`1::get_Default()``; ``System.Collections.Generic.EqualityComparer`1::Equals(!0,!0)``; ``System.Collections.Generic.EqualityComparer`1::GetHashCode(!0)`` (5) | Reuse existing exact default-comparer dispatch and E14 List construction/Add/storage. These dependencies are invoked in this publication; E16 does not reattribute their prior helper bodies as original Dictionary source. | Source IEquatable/virtual callbacks, primitive hash v1, generic context and List ICollection policy. | All Dictionary families, explicit List copy path and original generic assertions. |
+| ``System.StringComparer::.ctor()``; ``System.StringComparer::get_Ordinal()``; ``System.StringComparer::get_OrdinalIgnoreCase()`` (3) | Exact Ordinal/OrdinalIgnoreCase factories return the renamed original StringComparer subclasses. The empty protected base constructor keeps the already allocated receiver. | Original comparer Equals/Compare bodies; versioned ordinal casing; nonrandomized String hash source. | Strings; comparer/duplicate-source tests and original 33-letter Cyrillic test. |
+| ``System.Array::Copy(System.Array,System.Array,System.Int32)``; ``System.Array::Clear(System.Array)``; ``System.Array::Clear(System.Array,System.Int32,System.Int32)`` (3) | Typed Copy and Clear dependencies retain managed bounds/covariance/default behavior and source Dictionary ordering. | Existing Array helpers; primitive live byte view and typed reference-containing arrays. | Resize/trim/clear/copy branches and original array-copy tests. |
+| ``System.Linq.Enumerable::ToArray``1(System.Collections.Generic.IEnumerable`1<!!0>)``; ``System.Linq.Enumerable::Contains``1(System.Collections.Generic.IEnumerable`1<!!0>,!!0)`` (2) | Contains uses original two-parameter Contains/ContainsIterate and Iterator.Contains bodies. ICollection.Contains remains observable; other sequences use default equality and finally-disposed enumerators. ToArray retains its existing exact dependency. | Compiled source generic calls; source ICollection override; SZArrayHelper adapter → compiled original EqualityComparer.IndexOf scalar loop. | Original NotPresent/collision-chain tests; 20 Contains and four reference/null sequence requests. |
+| ``System.String::Equals(System.String,System.String,System.StringComparison)``; ``System.Char::ToString()`` (2) | Reuse E01 ordinal equality. Char.ToString follows Char → String.CreateFromChar: one UTF-16 unit, including NUL/surrogates. Exact Object.ToString virtual policy routes boxed and constrained Char calls to that same leaf. | ManagedString creation; exact type-policy override; original Char explicit IFormattable ignores format/provider. | Strings/Cyrillic; 102 Char requests over six direct/boxed/generic/constrained/interface routes. |
+| ``System.Environment::get_Is64BitProcess()``; ``System.Int32::Parse(System.String)``; ``System.IntPtr::get_Size()`` (3) | Reuse the invariant Integer-grammar Parse leaf. IntPtr.Size follows sizeof(nint); Is64BitProcess follows Size==8 under the admitted 64-bit runtime profile. | E01 parser, primitive layout and explicit target profile; no host-OS-architecture inference. | Original insertion-order/collision-chain tests; 22 parse and one process-width request. |
+| ``System.ArgumentException::get_ParamName()``; ``System.ArgumentException::.ctor(System.String,System.String)``; ``System.Runtime.InteropServices.MemoryMarshal::GetArrayDataReference``1(!!0[])`` (3) | Array data reference exposes the original first-element location. Exception constructor/ParamName dependencies preserve managed type/name and key/value formatting callbacks; localized resource text is excluded. | Managed locations; argument helper; exact IFormattable bridge with source virtual implementations resolved first. | List span copy, original exception assertions and FormattingCallback throw/nonthrow requests. |
+
+The separate slot-only ledger records 26 additional selected concrete targets:
+List.Count; Dictionary generic/nongeneric enumeration and CopyTo, SyncRoot and
+nongeneric IDictionary get/set/Add/Contains/Remove; Enumerator Dispose and its
+nongeneric Current/Entry/Key/Value; and view mutation refusal, Contains, nongeneric
+enumeration/copy/SyncRoot paths. They are actual calls, but do not acquire a direct
+MethodRef row marker through their interface caller. Seventeen other public closure
+keys are outside the selected type inventory, including the nested key/value view
+enumerators, IEqualityComparer/ICollection slots, IFormattable and exact exception
+constructors. Four positively invoked private storage/entropy/casing keys are kept
+outside the public-member count.
+
+The primitive GetHashCode and live typed-byte-view fixes are independently reviewed
+private deltas; the compiler semantic changes are only their audited composition.
+The original fixed-seed/nonrandomized String/Marvin 124-request lane remains separate
+evidence at its memory-v2 revision. The byref ReadUnaligned adapter is registered in
+this original 434-request candidate but receives no invocation/row credit there.
+Selected randomized-rehash source and an entropy call alone did not prove the
+Dictionary transition. The separate natural-threshold continuation below records
+actual generated branch calls and its accepted independent review.
+
+For numeric IFormattable calls, the added bridge admits boxed Int32 only with null
+or empty format and null provider under the invariant-current-culture profile.
+Its decimal digits follow Number.UInt32ToDecChars quotient/remainder pair emission;
+a fixed scratch buffer replaces the allocation and small-number cache, whose
+identity is not claimed. Other numeric formats/providers are not silently ignored.
+Source-defined formatting callbacks dispatch before the fallback bridge and retain
+their side effects and thrown exception. Char's original explicit interface method
+ignores format/provider, which is tested with a provider that would throw if queried.
+
+The corpus covers Int32/String Dictionary use and the separate custom-key formatting
+callback cases. String-comparer randomization gains the separately identified
+independently accepted 24-control continuation below.
+Alternate-key/serialization and Dictionary CollectionsMarshal ref-return entries
+remain open. Default ValueType
+hash, Char/Half comparer-versus-key-hash agreement, remaining closed types, complete
+general numeric/culture formatting and unselected official cases remain separate
+obligations. The five originally excluded official methods retain their unexecuted
+status; adding Contains for another selected test does not retroactively execute
+the excluded ContainsValue_Present test. No million-entry test is claimed.
+
+
+
+### Natural collision-threshold rehash and read-only evidence boundary
+
+The [E16 rehash continuation](bcl-validation-round3.md#e16-continuation-natural-collision-threshold-randomized-rehash)
+records 24 successful native/ordinary/optimized controls, repeated by the independent
+reviewer with all 32 expected fields independently derived. Thirteen original E16
+algorithm/dependency files are unchanged; only
+an authored public-call fixture and an exact private state observer are added.
+No compiler, provider or algorithm repair is needed for the measured path. The
+original 434-request report, its failures and its zero ReadUnaligned call count
+remain historical facts; this continuation supplies new branch observations.
+
+The authority is Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT:
+Dictionary.cs, HashHelpers.cs, NonRandomizedStringEqualityComparer.cs,
+RandomizedStringEqualityComparer.cs, String.Comparison.cs, Marvin.cs and
+Marvin.OrdinalIgnoreCase.cs under `System.Private.CoreLib/src/System/`.
+The original test anchor is
+`System.Collections/tests/Generic/Dictionary/HashCollisionScenarios/OutOfBoundsRegression.cs`.
+Its official comparer/alternate-lookup/serialization and large-input tests are not
+credited as executed by the new authored control.
+
+Implement and retain this precise dependency chain:
+
+1. The source constructor recognizes the supported default/Ordinal/OrdinalIgnoreCase
+   String comparer and selects its nonrandomized wrapper, retaining the public
+   underlying comparer identity. Unsigned hash reduction chooses a bucket. In
+   TryInsert, `collisionCount` counts traversed chain entries even if their full
+   32-bit hashes differ. No test hook may lower the threshold or write bucket state.
+2. Complete the source insertion, including free-slot reuse or used-count increment,
+   typed Entry writes, bucket link and version increment. Only then evaluate the
+   original guard: reference key, collisionCount greater than HashCollisionThreshold
+   (100), and the current comparer is NonRandomizedStringEqualityComparer. Its true
+   branch calls Resize with the existing entries length and forceNewHashCodes=true.
+3. Resize allocates/copies the Entry array using `_count`, obtains the original
+   randomized comparer through GetRandomizedEqualityComparer/Create and recomputes
+   hashes only for entries whose next is >= -1. `_count` is occupied-ever storage,
+   not public Count; free entries may remain inside its range. In the holes controls,
+   `_count` is 150 with only 100..108 live entries. Hashing a removed/default key or
+   rebucketing free entries is an implementation error.
+4. After both arrays are successfully allocated, install the bucket state and
+   rebuild chains from the live-entry hashes, preserving original entry indices,
+   free-list state, public count and public comparer projection. Capacity stays 197
+   at the threshold transition. Later ordinary growth and TrimExcess retain their
+   own source paths and preserve every live key/value and observed enumeration order.
+5. Original randomized Ordinal hashing consumes owned UTF-16 bytes through
+   Marvin.ComputeHash32. The ignore-case path consumes chars through
+   ComputeHash32OrdinalIgnoreCase and its Unicode slow path. Preserve little-endian
+   reads, actual byref/range semantics, source casing order and source loops;
+   Unsafe.ReadUnaligned<UInt32> is an explicit existing primitive dependency.
+6. Keep entropy as a declared host boundary. The measured Node adapter obtains
+   eight bytes with crypto.randomBytes and reads UInt64 little-endian. The original
+   constructor splits the seed into p0/p1, and generated Marvin mixes it. A fixed
+   seed may test deterministic arithmetic separately but cannot replace the declared
+   production entropy dependency or establish its security quality.
+
+The 24 controls use three comparer modes, counts 100/101/102/108 and optional
+150-slot public Add/Remove setup. Two independently verified ordered datasets of
+108 same-bucket strings each are derived from the actual pinned nonrandomized hash
+methods. All 108 full hashes are distinct within each dataset; unsigned reduction
+places them in bucket zero at capacity 197. At 101 entries the next insertion
+traverses 101 existing chain entries;
+therefore the real transition occurs at insertion 102. The full reconstruction and
+all 32 expected result fields are normative test details in the validation entry.
+They include used/free state, public comparer identity, lookup/enumeration checksums,
+growth, trim, remove/reinsert and missing out-value behavior. A flag-only test is
+insufficient to establish that the rebuilt dictionary still works.
+
+The diagnostic boundary is deliberately narrow. Native ReadState uses GetField /
+GetValue; generated ReadState checks the exact Dictionary<String,Int32> facade and
+owned implementation, reads `_comparer`, `_count`, `_freeCount` and writes a new
+result array. It never stores into the dictionary, recomputes a requested result or
+supplies comparer/lookup/enumeration answers. Its declaration is a private evidence
+observation, not general reflection or public BCL implementation.
+
+The compiled-method/binding audit finds only this observer and five pre-existing
+storage/entropy/casing adapters: CollectionsStorage.Items/Size, HashStorage.NextSeed
+and Ordinal.CompareIgnoreCase/ToUpperOrdinal. All 151 audited private algorithm-family
+keys are unshadowed. This count does not mean every method was executed. Actual
+per-variant generated calls include 12 RandomizedStringEqualityComparer.Create,
+4,232 randomized Ordinal hashes, 2,116 randomized ignore-case hashes and 2,112
+Unicode slow-path calls. The existing ReadUnaligned<UInt32> primitive now receives
+45,512 calls. Thirteen entropy calls correspond to one static HashStorage seed and
+twelve comparer constructions. The original source bodies remain the behavior
+provider at each algorithm step.
+
+The Node entropy provider is not a browser entropy port or an entropy-security
+measurement. The observed caller never requires independently randomized raw hash
+bits to match across processes; it requires the entire recorded dictionary state
+and public behavior to match. The 216 nonrandomized hash checks are deterministic
+input validation and remain separate from these 24 Dictionary executions.
+
+The same frozen composed core/provider already passes the original E16 434-request
+regression. No existing algorithm, helper or key changes here; the new private
+observation key is reachable only from the new fixture. Repeating 434 would add no
+changed-dependency coverage, so it is not claimed as another run. There are no new
+public member or declaration-row credits. The accepted independent review in the
+validation entry checks the thirteen source identities, 151 unshadowed algorithm
+keys, all 36 module dependencies and 38 unchanged frozen core/host/provider files.
+It reruns the sealed native PE and both outputs, not a fresh source compilation;
+neither the owner nor this review reruns the prior 434 requests for this increment.
+Full official collision, alternate lookup,
+serialization, ref-return, large-input and other generic/host profiles remain open.
+
+## 17. Original Queue/Stack bodies and exact enumeration slots
+
+[BCL-R3-E17](bcl-validation-round3.md#bcl-r3-e17-original-queuestack-bodies-and-enumeration-dependencies)
+closes the selected original Queue/Stack test dependency path on a private
+composition: 412 native/ordinary/optimized records agree, including 256 requests
+from 60 original Runtime tests and 78 new interface/validation/callback controls.
+The independent rebuild reproduces both generated files and intermediate typed
+artifacts. The core compiler/runtime/host remains unchanged. This section specifies
+the source algorithms and adapters required to rebuild that result, not a type-wide
+acceptance decision. The separately sealed composed-core follow-up below retains
+its own freshness identity.
+
+### Source and exact public contribution
+
+All Runtime paths below are relative to `src/libraries/` at
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce` (MIT). The finite direct member join is
+79 keys/78 rows; 107 observed public binding keys also include 11 slot-only keys and
+17 outside-inventory dependencies. Source definitions, registrations, positive
+invocation and direct row evidence remain separate quantities.
+
+| Public operation or dependency | Fixed source and compiled algorithm | Required bridge/representation |
+|---|---|---|
+| Queue<T>: parameterless, Int32 and IEnumerable<T> constructors; Count/Capacity; Clear, Enqueue, Dequeue/TryDequeue, Peek/TryPeek, Contains, ToArray, EnsureCapacity, both TrimExcess signatures and GetEnumerator | `System.Private.CoreLib/src/System/Collections/Generic/Queue.cs`; original head/tail/size/version ring state, growth/SetCapacity, segmented copies, validation and enumeration bodies | Exact closed public signature invokes the renamed original body; reference wrapper keeps one identity per original instance |
+| Stack<T>: the same three constructor shapes; Count/Capacity; Clear, Push, Pop/TryPop, Peek/TryPeek, Contains, ToArray, EnsureCapacity, both TrimExcess signatures and GetEnumerator | `System.Collections/src/System/Collections/Generic/Stack.cs`; original array/size/version state, reverse-order scan/copy, growth and enumerator bodies | Real typed arrays and source version policy; Stack capacity-only changes retain their source-specific enumerator behavior |
+| Queue/Stack generic and nongeneric IEnumerable slots; IEnumerator MoveNext/Current/Reset and IDisposable | The same original types and nested Enumerator declarations; `Common/src/System/Collections/Generic/EnumerableHelpers.cs`; `System.Private.CoreLib/src/System/Array.Enumerators.cs` | Actual interface maps and type-policy slots, correct closed T, wrapper/box translation and value-copy policy |
+| Array.Resize<T>(ref T[],Int32); ThrowIfNegative<Int32>, ThrowIfLessThan<Int32>, ThrowIfNull; Int32 comparison/negative leaves | `System.Private.CoreLib/src/System/{Array,ArgumentOutOfRangeException,ArgumentNullException,Int32}.cs` | Generated original validation/allocation/control flow; explicit typed raw-move and exact argument resource boundaries |
+| Array.IndexOf<T>(T[],T,Int32,Int32); LastIndexOf<T>(T[],T,Int32) and (T[],T,Int32,Int32) | `System.Private.CoreLib/src/System/Array.cs` and `System/Collections/Generic/EqualityComparer.cs` | Scalar semantic adaptation retains exact validation order and EqualityComparer<T>.Default; no bitwise/SIMD shortcut claim |
+| List(IEnumerable<T>), selected existing List bulk/capacity dependencies; Remove(T) and IndexOf(T) | `System.Private.CoreLib/src/System/Collections/Generic/List.cs`; reuse E14 original constructor/storage/bulk bodies and add original Remove/IndexOf bodies | Live owner/items/size/version storage; selected ICollection Count/CopyTo and generated enumeration callbacks |
+| Enumerable.ToList<T>(IEnumerable<T>) | `System.Linq/src/System/Linq/ToCollection.cs`, null check and source List constructor path | E17 extends the earlier private List/null guard to the four admitted Array/List/Queue/Stack carriers; optimized Iterator specializations remain outside this profile |
+| Enumerable.SequenceEqual<T>(IEnumerable<T>,IEnumerable<T>) and comparer overload | `System.Linq/src/System/Linq/SequenceEqual.cs`, collection/span/IList and ordinary enumeration paths | Exact-type span detection, captured underlying array and original count, real comparer callbacks and nested using/finally |
+| MemoryExtensions.SequenceEqual<T>(ReadOnlySpan<T>,ReadOnlySpan<T>,IEqualityComparer<T>) | `System.Private.CoreLib/src/System/MemoryExtensions.cs`, scalar comparer loop | Length comparison before element access; preserve exact span storage/range and comparer calls |
+| Enumerable.ElementAt<T>(IEnumerable<T>,Int32) | `System.Linq/src/System/Linq/ElementAt.cs`, source null validation, IList indexer and ordinary enumerator branch | Real IList slot or generated enumeration/disposal; omitted internal Iterator specializations are an explicit boundary |
+
+The Array/Span/LINQ scalar dependency files are semantic adaptations and are labeled
+accordingly; they are not described as byte-for-byte copies of complete upstream
+files. Original Queue/Stack test and algorithm bodies remain separately auditable.
+No private Queue/Stack algorithm has a replacement JavaScript binding. The public
+bridge's 56 registrations point to source methods; the independent audit checks all
+66 compiled private Queue/Stack members for accidental shadowing.
+
+### Original state and copy rules
+
+Queue stores `_array`, `_head`, `_tail`, `_size` and `_version`. Enqueue grows when
+full; growth copies the occupied first segment and any wrapped remainder, resets
+head to zero, and sets tail according to the new capacity. Dequeue advances head,
+clears reference-containing removed storage and decrements size. Count and Capacity
+read actual source state. Contains searches only occupied ranges; ToArray and CopyTo
+preserve queue order over a wrap. Trim/EnsureCapacity use the source's change/no-op
+and version rules; they do not inherit List or Stack's policy by name similarity.
+
+Stack stores `_array`, `_size` and `_version`; push grows and appends, pop removes
+the last occupied slot and clears reference-containing storage. Enumeration and
+ToArray run from the current top downward. Contains uses the reverse scalar search
+dependency with the source's empty/start/count rules. Original tests distinguish
+Queue growth invalidation from Stack capacity-only preservation. Replacing both
+with one generic carrier version rule would erase that distinction.
+
+Reference wrappers retain original object identity within one runtime. Enumerator
+wrappers are managed value types: copy/default operations copy the original fields,
+including owner reference, version, cursor and Current, rather than sharing one
+mutable JavaScript cursor between value copies. Interface boxing copies the value
+once into a box; later calls mutate that box's enumerator state. Generic Current
+uses the declared T copy policy; nongeneric Current boxes that typed value. Direct
+GetEnumerator, generic-interface GetEnumerator and nongeneric-interface
+GetEnumerator retain their distinct return/boxing behavior.
+
+### Exact enumeration calls from BCL helpers
+
+A BCL helper invoking an interface constructs the full known method descriptor
+with declaring interface, canonical slot, parameter/return types and closed T,
+and calls the existing managed resolver with virtual dispatch enabled. It must not
+call a leaf `enumerableMember` implementation directly, because that bypasses
+source-defined interface maps and Queue/Stack runtime type policies. This defect
+was visible in 16 original-test requests before the repair.
+
+| Interface slot | Descriptor and result requirements |
+|---|---|
+| `IEnumerable<T>.GetEnumerator()` | Declaring type closed over T, return IEnumerator<T>; resolve source/type-policy implementation before an admitted carrier fallback |
+| `IEnumerable.GetEnumerator()` | Nongeneric interface, return IEnumerator; preserve actual runtime enumerator type and whether IDisposable is implemented |
+| `IEnumerator.MoveNext()` | Nongeneric slot with Boolean return; call the boxed/source implementation and retain its version check |
+| `IEnumerator<T>.Current` | Exact generic accessor, return T with typed value-copy semantics |
+| `IEnumerator.Current` | Exact nongeneric accessor, return Object after correct boxing and source-defined state validation |
+| `IEnumerator.Reset()` / `IDisposable.Dispose()` | Void-returning slots; preserve Reset support, Dispose side effects and original exceptions |
+
+The fallback admits only known array/List or already declared carrier representations.
+A missing closed element descriptor or unsupported receiver is an explicit missing
+member/representation error. It must not grow into method-name duck typing for an
+arbitrary object. Generated user-source enumerators and the original Queue/Stack
+policies are resolved before that fallback.
+
+List's generic-interface empty branch is observable. With Count=0, it returns the
+original `SZGenericArrayEnumerator<T>.Empty`, the same per-T static object used by
+an empty typed array. It does not return a newly boxed ordinary List.Enumerator.
+The resumed candidate now invokes a compiled factory returning that original static
+field. Repeated empty-List calls and the array path share identity; mutation of the
+List afterward does not attach the empty singleton to the mutated owner. Both
+Current accessors retain their invalid-state failure. Direct List.GetEnumerator
+still returns the ordinary value enumerator with its own Current behavior.
+
+For a nonempty List, the adapter boxes the existing typed ListEnumerator with its
+concrete value-type descriptor and correct T. A generic array uses the compiled
+original SZGenericArrayEnumerator body. The separate nongeneric array cursor
+retains before/after Current validation and Reset; it is not given an invented
+IDisposable interface merely because a local helper has a cleanup function.
+
+### Resize/search and List dependency order
+
+Array.Resize first rejects negative newSize, preserving ParamName and reference
+state; null allocates the declared T array; unchanged length preserves the same
+actual array; changed length allocates T[newSize], moves min(old,new) elements and
+then assigns the ref argument. The raw-move bridge carries actual source storage
+U[], the legal access view T[], and actual destination T[] separately. With
+String[] accessed as Object[], a changed-size resize must allow Object stores in the
+new Object[]; unchanged-size resize retains the String[] store check. For structs,
+element fields copy by value while embedded references retain identity. A zero
+length move does not dereference an empty array. Signed/unsigned/enum storage
+reinterpretations mentioned by the original source remain unvalidated here.
+
+Forward IndexOf validates null array, then unsigned startIndex <= length, then
+unsigned count <= length-startIndex. It scans `[startIndex,startIndex+count)` with
+EqualityComparer<T>.Default and returns the first equal position or -1. LastIndexOf
+validates null first; its empty-array branch admits startIndex -1 or 0 and only
+count 0. A nonempty array requires startIndex in range and nonnegative count no
+greater than startIndex+1, then scans backward. The three-argument wrapper supplies
+zero count for an empty array and startIndex+1 otherwise. These checks retain
+startIndex-before-count precedence and avoid a JavaScript slicing normalization.
+
+The original List constructor checks source null, obtains ICollection<T>.Count and
+uses its actual CopyTo when available; other sources enumerate through exact slots.
+List.Remove delegates to original IndexOf and RemoveAt. IndexOf searches only
+`_size`, not unused capacity, and RemoveAt retains source shifting, tail clearing,
+size and version order. E14's live-storage bridge is reused so callbacks see the
+same owner and array; the adapter cannot build a detached List snapshot and copy
+it back after a callback.
+
+### SequenceEqual/ElementAt observable branch decisions
+
+SequenceEqual checks first for null and then second, preserving the parameter
+name. For two collections it attempts exact-array/exact-List span extraction
+before the remaining count/IList path. Type equality matters: a subclass is not
+silently treated as exact List<T>. Capture both backing-array identities and their
+current lengths once. The scalar span comparer checks lengths, obtains the default
+comparer only when needed, compares in order and short-circuits at the first
+inequality. A later List growth may replace its live backing array without changing
+the captured span's storage. Reading the owner's current `_items` on every step
+would be incorrect.
+
+E17's comparator appends 4 and writes element 1 to 90 during its first comparison
+of `[1,2,3]`. At initial capacity 3, growth detaches the captured old storage and
+three comparisons still yield true. At capacity 4, the captured storage receives
+the write and the second comparison yields false. Both leave Count=4 and live
+index 1=90. This proves the storage choice separately from count and final values.
+
+If span extraction is unavailable, unequal collection counts return false; the
+IList path captures count and uses actual indexer slots. The general path acquires
+left then right enumerators, advances left before right, compares Currents only
+after both successful moves, and checks one final right MoveNext after left ends.
+Original nested using/finally disposes right then left. If right acquisition throws,
+left still disposes; if left acquisition throws, right is never acquired. No helper
+may pre-enumerate, omit disposal after false or substitute a native iterator protocol
+with different exception behavior.
+
+ElementAt validates source, then uses the IList indexer where applicable. In the
+ordinary enumerable branch, a negative index fails without acquiring an enumerator;
+other indices enumerate until selected or exhausted and dispose exactly once.
+The indexer's own validation remains its own managed exception path. Internal
+optimized Iterator<T> branches and the Index-based public overload are outside
+this experiment; their remaining source closure must be implemented separately.
+
+### Rebuild and integration obligations
+
+E17's validation section fixes all original method/argument selections, authored
+control matrices, precise callback event encoding, assertion canaries and evidence
+hashes. Rebuild source and both JS outputs, run the native public caller from the
+same PE, compare full records and verify per-call frame emptiness. Verify publication
+inputs and output hashes around every execution. The 3,118 original assertion calls
+and 3,134 checks are an additional gate beyond the 412 request count.
+
+The separately coordinator-reviewed exact-member audit adds 58 keys/58 rows over E16, with finite
+closed-type/branch scope; slot-only/outside-inventory dependencies remain explicit.
+The formal row markers retain that separate join review. The later
+[composed-core follow-up](bcl-validation-round3.md#frozen-composed-core-follow-up-for-e16e17-and-nan-guards)
+freshly imports/emits the same original PEs and passes Queue/Stack 412, Dictionary
+434 and the distinct NaN groups 128/152/16 with full records and per-call EH checks.
+All 13 copied helper files differ only in import specifiers; 38 frozen core/host/
+provider files remain unchanged, and final closures exclude old provider files.
+Loading the composed base before exact source-facade overrides retains the admitted
+HashSet comparer constructor. This verifies the named contributions; a universal
+all-domain provider join remains separate. The omitted original/stress tests,
+optimized LINQ Iterator paths, other closed generic types and primitive storage
+reinterpretations stay named gaps.
+
 ## Selected-surface audit and remaining algorithm work
 
 E07 maps the original public Enumerable calls to renamed compiled bodies from
@@ -683,11 +1082,11 @@ join after the shared compiler/helper revisions change.
 | Remaining domain | Concrete closure still required |
 |---|---|
 | B02/B03/B05 numeric types | E06 executes 38 exact BigInteger entries; remaining BigInteger and Int128/UInt128 signatures, remaining generic static-interface dispatch, complete conversions/parsing/formatting and arithmetic source/test closure stay open |
-| B09/B10 collections | E14 executes 31 exact List constructor/mutation/predicate/copy/accessor keys with original source and reentry/tail-state assertions; remaining List, Queue/Stack/linked, Dictionary/HashSet/tree operations and interface slots, persistent builders, public frozen factories/alternate lookup, full concurrent families and worker representation policies stay open |
-| B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; E14 adds a List/null-only ToList dependency. General ToList, remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type/callback/disposal assertions; Queryable retains its provider protocol |
+| B09/B10 collections | E14 executes 31 exact List keys; E16 adds original Dictionary Int32/String bodies and 24 independently accepted authored natural-threshold rehash controls; E17 adds selected original Queue/Stack constructors/content/capacity/enumeration and exact dependency slots with 412 private-composition requests. Full official collision tests, alternate-key/serialization/ref-return entries, remaining generic-type/hash strategies and unexecuted List/Queue/Stack/interface branches, linked/HashSet/tree operations, persistent builders, frozen factories and concurrent families remain open |
+| B11 LINQ | E07 executes 18 grouping/lookup/join/empty/count signatures; E16 adds two-parameter Contains; E17 extends E14 ToList to admitted Array/List/Queue/Stack carriers and adds both SequenceEqual overloads plus Int32-index ElementAt with span-storage and disposal controls. Contains with comparer, optimized ToList/Iterator branches, remaining overloads, ordering/set/numeric reductions and optimized terminal combinations still need exact closed-type evidence; Queryable retains its provider protocol |
 | B17/B18 time/globalization | E15 executes 66 exact TimeSpan entries with original arithmetic/dependency bodies, 64 direct TimeSpan row joins and separate virtual-slot/field evidence; parsing/formatting/provider/span and remaining interfaces, DateTime/DateOnly/TimeOnly/DateTimeOffset/calendar/timezone behavior stay open. E08 executes 32 CompareInfo signatures under 57 admitted profiles; remaining prefix/suffix/key/hash/span/Rune and culture/provider/cache behavior stays open |
 | B20 Regex | E10/E11 execute selected invariant-culture construction/match/capture/collection/split and instance replacement/Result facades; static/cache APIs, complete interface/copy routes, source-generated and symbolic NonBacktracking engines, timeout policy and remaining option/culture/character-class closure stay open |
-| B06/B21 text/Unicode/encoding | E09/E12/E13 cover selected UTF-8/ASCII Decoder/Encoder array/span/state/fallback routes; E12 adds exact public Rune UTF-16 decode/UTF-8 emission and String copy dependencies, and E11 adds invariant simple casing plus string/null-argument format grammar. ASCII one-shot, UTF-16/UTF-32, pointer/custom Encoding, mutable Encoding configuration and remaining fallback branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
+| B06/B21 text/Unicode/encoding | E09/E12/E13 cover selected UTF-8/ASCII Decoder/Encoder array/span/state/fallback routes; E12 adds exact Rune and String-copy dependencies, E11 adds invariant casing and string/null-argument format grammar, and E16 adds Char's direct/boxed/constrained/interface formatting plus finite invariant Int32 dependency profiles. ASCII one-shot, UTF-16/UTF-32, pointer/custom Encoding, mutable Encoding configuration and remaining fallback branches, full culture/formatter/alias/error-order contracts and remaining strings/builders/Rune/Char APIs stay open |
 | Other selected families | Their exact members retain existing owners and independent C# binding, managed BCL, JS import and JS/TS export evidence axes |
 
 Compiled renamed source kernels remain useful algorithm evidence even when no

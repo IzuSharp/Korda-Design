@@ -3,8 +3,8 @@
 Status: active Linux research. These are executed, bounded experiments and
 implementation decisions, not product acceptance. The
 [round-two ledger](language-validation-round2.md) retains the original failing
-results and isolated models. This ledger records subsequent repairs on the same
-shared experimental compiler and separates source scenarios, input cases,
+results and isolated models. This ledger records subsequent repairs on the restored experimental compiler,
+identifies shared and private checkpoints, and separates source scenarios, input cases,
 upstream extraction, compile-time evidence and canonical-contract evidence.
 
 ## 1. Starting audit and execution route
@@ -64,6 +64,9 @@ and oracle do not require metadata-service or package-network access.
 | R3-L14 | 1,537 equality inputs; 12 independent null controls and 12 common-call controls; 16 further independent review controls | Main 27 / 602; null 5 / 65; common-call 4 / 59 | Exact boxed primitive identity, constrained value receiver, field virtual equality/copy/side effects and reference receiver null checks match .NET. The unchanged four official List controls recover (§22) |
 | R3-L15 | 57 positive inputs in thirteen isolated publications; seven actual-PE proof refusals; three independent capability controls | Original source plus preserved emitted-PE mutations; per-publication definitions and node counts retained | Reviewed isolated pinned-reference clearing, null truth/equality and unsigned zero ordering match .NET in both generated variants. The seven stricter-profile refusals are not CLR-invalidity claims; the original isolated review is in §24 and the completed shared combination is in §25 |
 | R3-L16 | Fifteen source groups / 2,543 requests, 2,522 distinct method/argument inputs | Per-publication method/node inventories retained; thirteen pinned Runtime source authorities identify the selected rules | Opcode-selected integral comparison, lifted nullable expression comparisons, field policy reads, TypeHandle/FieldInfo context and expression constant timing pass both typed variants. Independent review retained and repaired the v2/v6/v7 counterexamples. The shared combination executes 5,679 requests per output, with exact original negative controls (§25) |
+| R3-L17 | Five invocation/dependency groups / 157 inputs | Per-publication source/method inventories; nine reused Runtime test methods / eleven assertion calls | Reviewed private managed invocation, generic bounds, nullable boxing, signed-target selection, authoritative Type.Name facts and exact Int32 comparison dependency; unchanged failure controls and independent full reexecution in §26 |
+| R3-L18 | Nineteen same-PE publications / 359 inputs | Original 124 String/Marvin inputs, 88 memory controls, sixteen independent controls and 131 prior regressions | Reviewed private live primitive byte views, access width, aliases and exact byref ReadUnaligned; owner full reexecution and distinct independent replay/record-review scope in §27 |
+| R3-L19 | 253 existing primitive/value/dispatch controls; eighteen retained layout/cache controls and 39 further controls; 1,080 mixer inputs through two distinct routes | Twelve layout/cache entry methods; nine extracted HashCode method bodies; six actual assemblies in the scoped producer composition | Private v2c matches ordinary/optimized .NET observations; eighteen controls include twelve result records and six expected exceptions. Changed scoped producer executes five initializer/name inputs and eighteen cross-module value inputs; actual old-discovery failures and table admission controls are separate (§28) |
 | R3-H01 | 44 observation controls; no language feature increment | 14 / 159 | Nullable boxing, boxed runtime type and public inherited field observations match the .NET harness. This repairs the observer, not JSON or language execution (§23) |
 | R3-C02 | Nine generic entry shapes / 36 inputs; 13 constraint/owner inputs; five independent unused-argument controls | Generic source: 25 metadata definitions / 381 nodes; 24 canonical bodies / 60 types / 498 expressions / 41 regions. Constraint source: 18 / 94; independent probe: 10 / 30 | All 54 inputs pass both typed variants and both C03 formatting variants. Original 65 + nine + 224 inputs are recompiled and rerun under the same producer/verifier. Thirty-seven generic controls and 22 constraint/profile controls reject; five independent and three additional frozen false acceptances reject separately (§19) |
 
@@ -1387,3 +1390,507 @@ Original sources, PEs, observed results and retained review failures were preser
 These counts are regression requests, not feature counts or independent algorithm
 implementations. Managed varargs, full lifetime proof, physical address semantics
 and broader C03/expression/reflection admission remain separately tracked.
+
+## 26. Dynamic invocation, inference and authoritative names
+
+R3-L17 is an independently reviewed private increment. Its first 47-input source
+set retained 40 differences on the frozen shared runtime. The first repair passed
+those inputs, and a further 38-input set found thirteen differences. After those
+repairs, the original 47, extended 38 and nine prior dynamic regressions all passed.
+The reviewer then introduced 36 independent inputs and retained eighteen new
+differences. Every original source, request and failure remains attributable to
+its actual candidate; later successes do not make an older publication fresh.
+
+### 26.1. Arguments, inference and member selection
+
+The invocation plan preserves the call-site delegate's parameter types and each
+argument's compile-time/runtime-type choice, constant value, name and ref/out
+mode. Named arguments are reordered after their source evaluation, and a ref/out
+argument retains its actual location and exact element type. Delegate invocation
+uses the declared parameter names, including the tested Action/Func signatures.
+The selected method's return type and the call-site delegate's result type both
+participate in return conversion. C# dynamic method invocation continues through
+managed metadata and managed conversion rules.
+
+Generic inference collects exact, lower and upper bounds from the admitted
+argument shapes, including arrays and inherited generic interfaces. Variance
+controls the direction of those bounds. Applicability, better-member selection
+and selected-method constraint validation are distinct stages. A selected generic
+overload that fails its constraint must not silently fall back to a less specific
+candidate. These stages follow the pinned
+[MethodTypeInferrer](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/MethodTypeInferrer.cs)
+and RuntimeBinder member/conversion mechanisms, with the actually executed
+subset identified by the local source and call-site joins.
+
+The independent eighteen failures exposed two specific conversion rules. A
+nullable source has the underlying value type's boxing conversions to Object,
+ValueType and implemented interfaces; an absent value becomes null. The rule also
+applies when a nullable method result returns through an object-valued call site.
+The signed-integral preference table runs after identity and one-way implicit
+conversion tests, so Byte-to-Int16 versus UInt16 and UInt32-to-Int64 versus UInt64
+retain Runtime's selected target. The repaired branches are joined to
+[ImplicitConversion](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/ImplicitConversion.cs)
+and [Better](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/Microsoft.CSharp/src/Microsoft/CSharp/RuntimeBinder/Semantics/Binding/Better.cs).
+
+The binder-only repair then exposed two missing Int32 IComparable calls. A
+separate exact dependency supplies Int32.CompareTo(Object), Int32.CompareTo(Int32)
+and the corresponding IComparable/IComparable<Int32> slots. It preserves null,
+wrong boxed types, signed extrema and source-defined override dispatch. Twenty-seven
+additional inputs validate those paths against the actual
+[Int32 source rules](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Int32.cs).
+The repair does not imply that every primitive comparison interface is complete.
+
+### 26.2. Metadata producer obligations
+
+Type.Name consumes authoritative simpleName metadata. Array, pointer and byref
+suffixes derive from their element descriptor; a scoped internal key is not a
+reflection display name. The private host emits simpleName on both owned type
+records and external headers, alongside abstractness and public parameterless
+constructor facts. Every independent metadata producer must supply the same
+facts before using this candidate. Merely producing those facts does not complete
+new() or unmanaged constraint validation. Independent multi-assembly producers
+remain a separately verified adoption step.
+
+The actual upstream test reuse comprises nine Runtime test methods with eleven
+executed assertion calls: six methods from the unchanged DelegateInDynamicTests
+file, one predefined-name method and two inherited-interface methods. This is a
+selected source subset, not execution of the whole Runtime test project or every
+original test configuration.
+
+### 26.3. Final private execution and review
+
+| Group | Requests per output | Final route |
+| --- | --- | --- |
+| Original invocation controls | 47 | Import the exact original emitted PE |
+| Extended alias, generic, delegate and cache controls | 38 | Import the exact original emitted PE |
+| Prior dynamic regressions | 9 | Import the exact original emitted PE |
+| Independent nullable and signed-target controls | 36 | Import the reviewer's unchanged PE and requests |
+| Exact Int32 comparison dependency | 27 | Actual new source Emit, then the same PE for CLR and JS |
+| **Total** | **157** | **Five publications; ordinary and optimized static output** |
+
+Both variants match the complete recorded .NET observations, with zero EH frames
+after every invocation. The reviewer independently reran all 157 requests and
+both outputs, checked all five fresh publications, and inspected 48 source/build
+files, three pinned Git source files and five selected source bodies/table spans
+for the final delta. The prior review separately recorded the 94 passing inputs
+and eighteen independent failures. The final candidate checkpoint is
+`f9371bad40fbaca0038d24d4f80ecf941caec6612b5886670096af12e0b92b5f`;
+the final independent audit is
+`008a8f43f2774e8ff5656f1afce326f56f44354bb04d304f71832e8ad05c2d07`.
+A failed extended import caused by ENOSPC produced no semantic result; its partial
+files were byte-verified in a lossless archive and a new output directory was used
+for the successful retry.
+
+This private publication retains its original identity. Its ten-rule cache is a
+bounded research implementation. Optional/params expansion, complete accessibility
+and hiding rules, remaining dynamic operations including SetIndex, broader
+constraints, user-defined/Decimal operators, full DLR cache layers and public C03
+dynamic admission remain open. The counts are requests, not new language-feature
+rows. Runtime d3ac68d1 identifies the earlier shared checkpoint. The subsequent
+composition and fresh affected execution are separately recorded in
+[§29](#29-affected-regression-on-the-resumed-combined-core).
+
+## 27. Live primitive byte views and access width
+
+R3-L18 is the root-owned, independently reviewed private memory increment. Actual
+String/Marvin source bodies first exposed 102 differences among 124 fixed-seed
+inputs: twenty-four wider pointer reads over Char storage used the wrong width,
+forty-four inputs lacked the exact byref ReadUnaligned dependency, and thirty-four
+Char-to-Byte views were refused. Eighty of 88 additional live-memory inputs also
+differed on the shared baseline. Those original sources and requests were retained.
+
+### 27.1. Storage identity, width and aliasing
+
+The repair distinguishes the source storage width from the requested access
+width. A Char-array location supplies its original element index and two-byte
+physical cells; a UInt32 indirect read consumes four consecutive bytes. A Byte
+view over an Int32 scalar retains the scalar location's getter/setter and
+owner/path. Each load reads the current affected cells. A partial store rebuilds
+only those cells and preserves their other bytes, including raw floating payloads.
+Later ordinary array or scalar writes are immediately visible through an existing
+view. The view is not a persistent detached copy of the backing storage.
+
+Reference formation does not read storage. The first repair incorrectly loaded a
+value while forming an Unsafe.As alias, which rejected valid null and one-past
+references. Sixteen independent real C# controls exposed that behavior and a
+missing numeric-plus-pointer operand order. The second repair defers access and
+handles both legal addition orders. Within one storage owner, address equality,
+ordering and subtraction use byte offsets; source pointer subtraction applies
+its element-size division afterward. This preserves the existing zero-address
+and pinned-clear rules without inventing arbitrary host addresses.
+
+The exact admitted intrinsic is
+System.Runtime.CompilerServices.Unsafe.ReadUnaligned<T>(Byte&). Its adapter
+performs the typed unaligned load required by the pinned
+[Unsafe declaration](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/Unsafe.cs).
+The source/body join and actual calls are retained: eighteen UInt16 and 596 UInt32
+calls per variant in the original 124-input set. This is an intrinsic boundary;
+the placeholder C# declaration is not claimed as the executed algorithm, and the
+void-pointer overload is not admitted by that one-key binding.
+
+### 27.2. Evidence, independent review and limits
+
+| Group | Requests per output | Preserved observation |
+| --- | --- | --- |
+| Original fixed-seed String/Marvin source callers | 124 | Original 102 differences repaired |
+| Additional live alias, width, unaligned and floating-bit controls | 88 | Original eighty differences repaired |
+| Independent null/one-past/right-add controls | 16 | All sixteen first-candidate differences retained and repaired |
+| Existing memory, span and pinning regressions | 131 | Exact original PEs imported |
+| **Total** | **359** | **Nineteen publications; two static outputs** |
+
+The owner reran all 359 requests on actual .NET and both outputs with full raw
+record equality and zero frames after every invocation. The reviewer independently
+executed the first candidate's 124 + 88 inputs and both versions of the sixteen
+new controls. For the final candidate, that reviewer checked all 359 raw result
+and frame records per output, all nineteen live publication gates, the exact
+two-file patch, sixteen unchanged core files and the unchanged host. That record
+review is kept distinct from reexecution of the whole final batch.
+
+The isolated checkpoint hash is
+`0b43aef84f1eb66bfc926dadc7cf09e96df90116589f178a89e6bc6023c037b2`;
+the independent audit is
+`68618496f9576ba72c79bfcf3a64d44a4c7a864c95ff8d91cd5abc645f1b2918`.
+All final publications import the exact preceding emitted PE; nineteen publications
+are not described as nineteen new Roslyn compilations. The scope is Linux x64
+little-endian owned primitive storage. General aggregate/reference-containing
+layouts, explicit unions, noncanonical Boolean storage bytes, arbitrary physical
+addresses and production allocation/performance costs remain separate obligations.
+Default structure hashing, dynamic invocation and floating comparer repairs retain
+their own candidates. No shared runtime or provider is changed by this private
+review; composition requires fresh evidence for the resulting dependencies.
+
+## 28. Primitive and default value hashing, layout discovery and scoped composition
+
+R3-L19 resumes the existing private hash candidates. The retained v2b candidate
+already passed its original primitive, value-copy, slot and mixer controls. New
+layout/cache observations then exposed eighteen differences; the interrupted v2c
+repair had already brought those eighteen complete records into agreement. The
+resume executes the 39 additional prepared controls and the affected regressions.
+It preserves each original PE and request set. No test body or expected result is
+replaced to obtain a pass.
+
+### 28.1. Exact hash and slot rules
+
+The authority is Runtime `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`:
+[ValueType.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/ValueType.cs),
+[comutilnative.cpp](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/comutilnative.cpp),
+[methodtablebuilder.cpp](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/methodtablebuilder.cpp)
+and [HashCode.cs](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/HashCode.cs).
+The source audit binds complete source bytes and selected bodies for
+CanCompareBitsOrUseFastGetHashCode, GetHashCodeStrategy, the QCall entry, the
+field-layout builder and the HashCode mixer. Primitive GetHashCode bodies supply
+their own exact rules, including Char's repeated word, signed small integers,
+64-bit word folding and floating zero/NaN normalization without changing storage.
+
+Resolve a real generated override before the builtin fallback. Both Equals and
+GetHashCode override facts identify the virtual Object base slot and exact
+signature. A same-named `new` method, a generic method or another overload does
+not override that slot. The eight hiding inputs retain their original v2 failure
+and repaired observations. Nullable absent values hash to zero; a present value's
+direct/constrained call preserves its underlying field location, including a
+mutating user override. Boxing for a nested value-field strategy instead creates
+a copy, while a reference field retains the referenced object's identity.
+
+The closed layout row carries size, actual field offsets and sizes, ordered field
+identities, field categories, reference containment, overlap, InlineArray,
+Equals/GetHashCode virtual-override facts and the selected hash method identity.
+It also separates `declaredFieldSize` from `declaredStorageSize`. In the pinned
+MethodTableBuilder, an ordinary nested value field contributes **one** to the
+hash-related declared-field sum (`dwLog2FieldSize = 0`), even when its actual
+storage is larger. Primitive/enum/pointer/reference fields contribute their
+selected scalar or pointer width. Thus an outer layout may be physically packed
+but still fail this runtime's tight-packing test. Replacing the declared sum with
+`sum(sizeof(field))` caused the retained nested-layout differences. This is a
+named Linux x64 runtime-profile fact, not a universal native ABI formula.
+
+Fast hashing requires no references, no packing/overlap rejection, no actual
+InlineArray and no real Equals/GetHashCode override; nested fields must also be
+fast and Single/Double fields disqualify that path. Otherwise inspect instance
+fields in the native metadata order. Skip null reference fields. Select the first
+nonnull reference, Single/Double hash, scalar bytes, fast nested bytes or boxed
+nested override. Recursing into a nonfast nested value commits to that field:
+a nested `None` result does not resume at a later outer field.
+
+HashCode starts with the nominal type token and follows the pinned accumulator:
+four UInt32 lanes, queued words, 16-byte rounds, remaining 4-byte words, then
+individual remaining bytes added as integers. Rotations, multiplication and sums
+wrap at 32 bits. Runtime entropy and canonical type tokens replace process-native
+addresses; they are not fabricated pointers. Independent CLR/JS raw default hash
+numbers are not compared. Tests compare hash relationships, exact call effects
+and copy behavior; the explicit-seed mixer controls compare exact Int32 results.
+
+### 28.2. InlineArray cache and equality timing
+
+The public comparison/hash gate first observes the cached checked flag. On a cold
+actual InlineArray it throws NotSupportedException before populating that cache.
+The internal recursive fast-path probe can instead cache `false` for the same
+type without throwing. A later public request then observes the cached result.
+Keep these two entries distinct; neither unconditional rejection nor unconditional
+acceptance reproduces the pinned behavior.
+
+Default ValueType.Equals goes through the same public gate before fieldwise
+virtual comparisons. Field values are read through the ordinary storage helpers
+and value fields are boxed as copies. A direct instance Equals on a shared boxed
+InlineArray must reach that body; static Object.Equals may return immediately
+when its two object arguments are identical. The retained controls exercise cold
+failure, nested Equals failure, hash warming, later Equals, deep wrappers and
+same-box static versus instance calls. Failed cold calls do not install a fake
+successful cache result.
+
+Reproduce the supplement in the recorded request order within one fresh runtime
+per emitted variant. Use `n = -1, 0, 7`, in that order. Direct and generic wrapper
+tests use size selectors 1, 2, 4, 8, each with those three n values. Their nested
+fields are respectively Byte, Int16, Int32 and Int64; a Pack=1 outer has that
+value field followed by a Byte tail. Copy the outer, change tail 3 to 4 and return
+`[Hash(a)==Hash(b), Hash(a)==((object)a).GetHashCode()]` as 0/1. The recorded pair
+is `[0,1]` for size one and `[1,1]` for sizes two/four/eight. The reference variant
+uses null/present Counter selectors 0/1 and the same n sequence; Counter increments
+Calls and returns its Code. Compare the call count as well as hash relationships.
+
+The following source shape fixes the same-box cache control without a handwritten
+runtime model. Give the other cold/warm controls separate InlineArray definitions
+so one control's cache does not initialize another's type accidentally:
+
+```csharp
+[InlineArray(2)] public struct Self { private int First; }
+public struct SelfOuter { public Self First; public int Tail; }
+static int Status<T>(T value)
+{
+    try { value!.GetHashCode(); return 0; }
+    catch (NotSupportedException) { return 1; }
+}
+static int SelfEqual(object value)
+{
+    try { return value.Equals(value) ? 2 : 0; }
+    catch (NotSupportedException) { return -1; }
+}
+public static int[] SelfInstanceAndStatic(int n)
+{
+    Self x = default; x[0] = n; x[1] = n + 1;
+    object box = x;
+    int shared = object.Equals(box, box) ? 1 : 0;
+    int before = SelfEqual(box);
+    int warm = Status(new SelfOuter { First = x, Tail = n });
+    return [shared, before, warm, SelfEqual(box)];
+}
+```
+
+For the first request the recorded array is `[1,-1,0,2]`; later requests in the
+same runtime observe `[1,2,0,2]`. Reordering requests or recreating the runtime
+changes the cold/warm premise and requires its own native control. The supplement's
+caught deep-Equals failure returns `[1,-1,1]`, while hashing a wrapper before
+comparing unequal first inline elements returns `[0,0,0]`. The first eighteen
+controls deliberately retain two uncaught Equals-failure methods; all three n
+values of each produce the six expected exception records in the table below.
+
+### 28.3. Actual private execution and independent review
+
+| Corpus | Inputs per emitted variant | Observed result |
+| --- | ---: | --- |
+| Original primitives | 129 | Complete .NET records agree |
+| Guard, Nullable and copy controls | 63 | Complete records agree |
+| Default value fields and layout | 49 | Complete records agree |
+| Hidden versus virtual hash methods | 8 | Complete records agree |
+| Hash overload controls | 4 | Complete records agree |
+| First layout/cache supplement, six entry methods | 18 | Twelve result records and six expected NotSupportedException records agree |
+| Further layout/cache supplement, six entry methods | 39 | All 39 result records agree; the unchanged v2b route differs on 34 |
+| Nine extracted HashCode bodies compiled to static JS | 1,080 | Exact seeded mixer outputs agree |
+| Same mixer PE with only its test seam bound to the port | 1,080 | Exact seeded mixer outputs agree; this route does not execute the source mixer body |
+
+Every invocation leaves zero active EH frames. The two mixer routes use the same
+1,080 inputs and are not 2,160 independent algorithms. The 253 original controls
+are necessary regression inputs, not new feature rows. The first supplement's
+six exceptions are expected records, not successful returned values.
+
+Independent review reexecuted eighteen plus 39 controls, 49 default-value inputs
+and eight hiding inputs: 114 requests per variant, comprising 108 result records
+and six expected exception records. It also reproduced the old eighteen and
+34-of-39 differences, freshly reimported both supplement PEs, compared their
+layout/discovery/type/method records with the retained publications, and checked
+seven pinned source files and thirteen selected source spans. The independent
+review identity is
+`301853a33324f24648fc7bc6a6e92ef3a20de46434e7b9291d81467ca4f211b6`.
+The v2c private runtime, value-hash helper and ordinary host source hashes are
+`2d216c54b679badfe5d4723e37ef4492931dfa4ead3dc82c2657b41af3c2eedf`,
+`dcda97684ffb409727fab074913addd82375a648bc040bc4b425f6ad66ef7422`
+and `f3a434d206f41504d1977ad16a339980894d9f9f8bc777b6489c514efcdef7f2`.
+This private delta keeps its original identity; the subsequent reviewed shared
+combination and affected regression are in
+[§29](#29-affected-regression-on-the-resumed-combined-core).
+
+### 28.4. Closed MethodSpec discovery across selected assemblies
+
+The metadata producer reads method bodies, local signatures, member/type operands
+and generic substitutions without invoking user methods, constructors or hash
+implementations. A closed layout can appear only inside an instantiated generic
+method body: scanning definitions, public signatures or explicit typeof operands
+alone misses it. Seed a work queue with referenced closed owned MethodBase
+contexts; resolve each body's metadata under its declaring-type and method
+arguments, collect the resulting types and enqueue newly discovered contexts.
+Keep executable method bodies as the existing generic IR; this pass specializes
+metadata discovery, not executable methods.
+
+The ordinary host processes its own assembly. A scoped host must use the complete
+explicitly selected owned-assembly set for both queue seeding and successor
+admission. Leaving either check restricted to the currently decoded assembly
+misses App -> B.Relations<A.Value> -> B.Envelope<A.Value>. A new actual three-PE
+control preserves that old producer: fifteen of eighteen requests raise
+KJS.ValueHashLayout. The corrected producer discovers the four closed Envelope
+layouts and all eighteen requests match .NET in both emitted variants. The
+three entry methods cover 1/4/8-byte nested values, reference-field hash effects,
+boxed versus unboxed relations and same-named value types from two assemblies.
+Both relevant module initializers execute through their scoped dependencies.
+
+The scoped controls run `n = 0, -1, 37` for each selector. StructRelations uses
+size selectors 1/4/8 and returns `[hashEqual, boxedHashEqual, valueEqual, B.Init]`:
+the recorded arrays are `[0,1,0,53]` for size one and `[1,1,0,53]` for sizes
+four/eight. ReferenceRelations uses null/present selectors 0/1 and appends the
+Counter call count and A.Init: `[1,1,0,53,0,41]` or `[1,1,0,53,4,41]`.
+SameName compares an Int32-field struct from A with an Int64-field struct of the
+same namespace/name from B; `[crossEquals, ABoxHashEqual, BBoxHashEqual, sameType]`
+is `[0,1,1,0]`. These observations establish the stated equality/side-effect
+relations; they do not assert cross-process raw hash values.
+
+Repeated identical closed contexts terminate through a visited set. A recursively
+expanding context, such as a repeat of the same method definition with a strictly
+containing type argument, is recorded as deferred instead of allowing unbounded
+metadata expansion. This is an unfinished runtime generic-layout dictionary
+requirement, not a CLR-invalidity or JavaScript-platform prohibition. The bounded
+success above does not erase that remaining case.
+
+### 28.5. Producer composition and table admission
+
+Compose the v2c ordinary producer with the authoritative simpleName, abstractness
+and public parameterless-constructor facts in both owned and external-header
+records. The existing scoped adapter then has eleven exact source splice points,
+each required to match once. Correct its stale type-record anchor so that every
+owned definition retains its scoped moduleInitializer association. The separate
+two discovery checks described above extend only to selected owned assemblies.
+Type.Name uses the previously reviewed metadata consumer, not string parsing of
+an assembly-prefixed key.
+
+The changed host reimports the three unchanged Facts PEs. Five original
+initializer/Type.Name inputs match .NET in both variants, including the two
+initialization values. Independent raw-PE enumeration and reflection compare all
+nineteen owned definitions and 546 header occurrences (197 unique headers).
+The three new Layout PEs independently compare twelve owned definitions and
+538 header occurrences (180 unique headers). Each group rejects seven deleted
+or changed fact/type controls. These are metadata-fact observations, not complete
+new() constraint validation; external-header unique counts across groups overlap.
+
+Union every supplied module's valueLayouts by scoped closed type identity. An
+identical duplicate row is admitted once; conflicting size, reference containment,
+Equals override or hash override rejects. Missing required tables and duplicate
+assembly identities also reject. Across all six real decoded modules, 36 layout
+occurrences produce nineteen distinct rows; six explicit mutations/rejections
+validate admission. Actual generated code execution is the separate five-input
+Facts and eighteen-input Layout experiment, not the synthetic mutation controls.
+
+The scoped producer source hash is
+`5fc5bcddb0077f71b822d9cb9832f6aaa332d55d798d1a642efa5b1150d4070f`.
+Its repeatable build is: compile the corrected host from the exact ordinary source
+and recorded splice rules; import each selected PE with the same complete assembly
+selection; union definitions, methods, headers and required layouts; import the
+union into typed IR; emit ordinary and linked optimized JS; execute the declared
+entry methods in that JS and in the same native PE graph. All dependency hashes
+are checked before and after execution. Independent scoped review rebuilt both
+hosts and all three new Layout PEs, performed nine imports, reran the native and
+both JS routes, reproduced the fifteen old failures, reran all metadata and union
+controls, and verified all 147 sealed files unchanged. It reconstructed the two
+fact additions, eleven scoped splices and two owned-discovery substitutions to
+the exact candidate bytes. Its identity is
+`35847fee225c45bc40e0ea29fa54adae120b3a5f996cf426dafda8310e6b6860`.
+This is distinct from ordinary v2c review and does not refresh a shared runtime.
+
+Public C03 schema admission, unbounded runtime generic layout construction,
+physical address hashing and arbitrary external hash providers remain separate.
+No product code, temporary source, emitted JavaScript or raw observations are
+part of the documentation delivery.
+## 29. Affected regression on the resumed combined core
+
+The separately reviewed dynamic, live-memory and primitive-hash deltas now form
+one explicit experimental compiler candidate. This is a fresh composition from
+the checkpoint-seven baseline, preserving the old baseline and all private
+publications. The ordinary producer also includes the independently reviewed
+simple-name, abstract/public-constructor facts and v2c closed-layout discovery.
+The selected-owned scoped producer remains a distinct host for actual multi-PE
+inputs; a single-PE import does not gain artificial scoped identities.
+
+Composition preserves both additions at the shared builtin-call dispatch point:
+the exact Int32.CompareTo branch closes before the primitive GetHashCode branch.
+Neither branch falls through into the other or discards the existing fallback.
+Lowering transports the produced value-layout table into the runtime manifest;
+the runtime's memory-view API and dynamic metadata/inference API retain their
+reviewed signatures. Provider composition separately carries the two typed NaN
+comparer changes and the exact HashSet comparer-constructor registration. That
+constructor belongs to the linear-set provider, not the general BCL dispatcher.
+
+The frozen runtime SHA is
+`807bf36232d0f55131340a227221565d50ac5bf62c174f6f94f6269802421201`.
+The ordinary producer source is
+`91e41dcee0bfe077980988fff3b4be45e16e282c921507e23e58c11cfd26d3c6`,
+and the actually executed host DLL is
+`30349cbb97111baadd56d42a694ae016504764dd3a3a6b713587b02042b4fd42`.
+These are local research identities, not a new public ABI or product release.
+
+| Fresh publication group | Publications | Requests executed per JS variant | Comparison and scope |
+|---|---:|---:|---|
+| Previous composed language baseline | 44 | 5,679 | Same original PEs; complete .NET records, including messages, console output and controlled async completion; zero per-case frame residues |
+| Primitive hash and dynamic affected sets | 14 | 2,627 | Hash 253 + 18 + 39; the same 1,080 mixer inputs through original generated bodies and the helper seam separately; dynamic 157 |
+| Missing live-memory regression sets | 5 | 241 | Live views 88, String/Marvin 124, original memory 9, original memory edges 4 and independent controls 16; every top-level record is a result |
+| Total request executions | **63** | **8,547** | Zero complete-record differences in both outputs; request executions are not feature counts or distinct semantic combinations |
+
+The 61 Span and 57 pinning requests already occur in the 44-publication group;
+they are not counted again in the 241-request supplement. The 1,080 mixer inputs
+intentionally execute twice and retain separate generated/binding traces. The
+eighteen layout/cache requests contain twelve result records and six expected
+NotSupportedException records; agreement on those expected exceptions is not
+described as eighteen successful return values.
+
+All 63 publication gates were actually executed against the current compiler,
+source/PE, binding, provider and output hashes. The initial baseline-array attempt
+lacked a required BCL dependency path and was not admitted. An initial narrow
+runner also omitted MakeRefTest01 console capture; the existing strict
+console/async-aware runner was restored and the unchanged inputs were rerun.
+Neither setup correction changed an oracle or constituted a compiler repair.
+
+The original negative corpus is also re-executed: eight TypedReference PE
+admission controls, seven pinning proof-profile PE controls and nine C# source
+controls retain their original exit categories and exact diagnostic expectations.
+None produces generated JS. The seven pinning controls are valid under the
+original CLR but outside the declared finite proof profile; their rejection does
+not establish invalid CLI or a universal platform restriction. Three previously
+recorded signed-address capability controls remain outside positive equivalence.
+
+The integration-owner record/current-gate audit for the 44-group corpus is
+`943f8f0731d2e64fc427477c54d4ee7c40031af30f1d2a2643c79a1ffdd46ccf`;
+the hash/dynamic checkpoint is
+`d2e7f1b229035b343ef8935caf19f089509614c2a3672b94a24e990d7c9a467b`;
+the memory/admission checkpoint is
+`33b0a1eea231f3794501473e332e505864c55ecf624d9ae40f5309eb1b0f2608`.
+The first is a verification of the owner's real executions and current seals,
+not an independently executed second copy of all 5,679 requests. The private
+semantic reviews in §§26–28 keep their separate review identities.
+
+Independent composition review
+`81bdbbbeb0f4a518fd550a7c4868bc8e2bbeb1d378f1bbd0334c9acc722313a5`
+reconstructs the runtime merge exactly from the three reviewed deltas, confirms
+the five other changed core files and thirteen unchanged baseline files, and
+rebuilds the ordinary host to the same DLL bytes. It independently checks all
+44 baseline record sets and actually runs their current full publication gates.
+Separately, four fresh imports exercise 47 original inputs through native .NET
+and both generated variants, including Int32.CompareTo, primitive hashes, console
+capture and field metadata. Invocation traces confirm both formerly conflicting
+builtin branches. The reviewer also verifies the two NaN provider files and the
+exact HashSet constructor binding. This bounded review does not claim a second
+semantic execution of all 8,547 requests.
+
+Reproduction imports the exact retained PE into an empty destination, preserves
+the original request sequence and relocates binding manifests plus their actual
+transitive provider imports to the frozen combination. Reusing a manifest while
+silently loading the old runtime is insufficient. Execute the native oracle and
+ordinary/optimized outputs, compare every recorded field and per-request frame
+count, then recheck complete publication identity. Downstream BCL and Full Stack
+publications have their own fresh integration gates. This finite combination
+does not close all C03 families, general dynamic semantics, recursive expanding
+generic layouts or the complete language/BCL research register.

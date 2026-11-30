@@ -561,3 +561,166 @@ pass freshness checks. The original 51 refanyval Read+Throw annotations remain.
 records full hashes, source authorities, the independent 2,543-input candidate
 review and the shared combination. No managed-vararg delta or new public C03
 admission is included, and production task authorization does not change.
+
+## 18. Reviewed private invocation and primitive-storage increments
+
+R3-L17 preserves each dynamic call site's typed argument facts before inference,
+applicability and better-member selection. Named argument mapping retains source
+evaluation order, ref/out retains real locations, and return conversion uses the
+selected member and delegate result types. The generic inference subset follows
+array and inherited-interface bounds with declared variance. Selected constraints
+are checked after overload selection. Nullable boxing and Runtime's signed-target
+preference table were repaired against retained independent counterexamples.
+Exact Int32 comparison slots supply the dependency actually reached by the repaired
+nullable-interface calls.
+
+Type.Name now requires the producer's simpleName fact rather than parsing an
+internal key. The host also supplies abstractness and public parameterless
+constructor facts without claiming completed new()/unmanaged constraints. Those
+facts are obligations for every metadata producer, including scoped assembly
+hosts. The 157-input private candidate is independently rerun and reviewed;
+optional/params, full accessibility/hiding, remaining dynamic operators,
+SetIndex, full DLR caching and public C03 admission remain separate work.
+[Ledger §26](language-validation-round3.md#26-dynamic-invocation-inference-and-authoritative-names)
+records the exact failure controls, source authorities and review identity.
+
+R3-L18 gives primitive managed storage live typed byte views. Storage element
+width, access width and byte offset are separate facts. Loads read current cells;
+partial stores update only affected bytes through the original array or scalar
+location. Raw IEEE payloads and ordinary-write alias visibility survive those
+views. Reference formation performs no load, so null and one-past aliases remain
+formable. Both pointer addition orders and same-owner byte differences are
+implemented alongside the prior zero-address rules. The exact byref
+Unsafe.ReadUnaligned intrinsic delegates to this typed load.
+
+The root-owned memory candidate passes 359 requests in nineteen same-PE
+publications. Its independent review distinguishes actual reexecution of the
+212-input first repair and sixteen new controls from verification of all final
+359 raw records and gates. The Linux x64 primitive-storage scope excludes a claim
+of general aggregate/union/reference layouts or arbitrary physical addresses.
+[Ledger §27](language-validation-round3.md#27-live-primitive-byte-views-and-access-width)
+retains those limits and the one-key intrinsic boundary. Those private results
+keep their identities. The separately reviewed composition now freshly executes
+63 affected publications / 8,547 requests per output as specified in
+[ledger §29](language-validation-round3.md#29-affected-regression-on-the-resumed-combined-core).
+That finite combination does not refresh every older shared publication.
+
+## 19. Hash layout production and scoped metadata closure
+
+R3-L19 adds the private implementation specified by
+[ledger §28](language-validation-round3.md#28-primitive-and-default-value-hashing-layout-discovery-and-scoped-composition).
+Keep primitive hash arithmetic, default value strategy, layout production and
+module admission as distinct responsibilities. The private layout record is an
+internal input to the named Linux x64 runtime profile; it is not a silent change
+to the public C03 declaration or wire version.
+
+### 19.1. Internal layout record and producer
+
+Produce one row per closed nominal value type. Its required content is:
+
+| Field | Derivation / purpose |
+| --- | --- |
+| key, definition | Existing closed type identity and open definition, preserving assembly/load scope |
+| size, declaredStorageSize | Actual managed sizeof(type) and sum of actual field storage sizes |
+| declaredFieldSize | Pinned hash-profile declared-field contribution sum, independently computed |
+| hasOverlaidField, notTightlyPacked | Pairwise field extent overlap; size versus declaredFieldSize or overlap |
+| containsReferences, isInlineArray | Recursive managed reference containment and actual InlineArray attribute |
+| overridesEquals, overridesGetHashCode | Exact virtual Object base slot and signature, excluding hiding/overloads |
+| hashMethod | Selected exact method identity, retaining the declaring context |
+| fields | Native metadata order; exact field identity, substituted type, offset, size, scalar/reference/Single/Double/value kind and hashSizeContribution |
+
+For the pinned MethodTableBuilder, ordinary nested value fields contribute one
+to declaredFieldSize; other selected categories contribute their scalar/pointer
+width after enum-underlying normalization. Never substitute declaredStorageSize
+for that sum. Keep actual size/offset data available for bytes even when the
+hash-specific packing predicate is false. Validate nonnegative extents and reject
+any extent outside the containing size before a byte operation. Static fields do
+not participate. The Linux probe obtains sizeof and field-address differences
+through isolated metadata-only DynamicMethods; it does not call a user constructor
+or GetHashCode to infer these facts.
+
+Initial declared-type enumeration is insufficient. For each actual referenced
+closed MethodSpec, read IL operands and local signatures with the resolved
+declaring-type arguments and method arguments. This discovers a closed wrapper
+that exists only inside a generic body. The algorithm is:
+
+```text
+queue = referenced closed method contexts within the admitted owned set
+seen = empty set of resolved MethodBase contexts
+while queue has a context:
+    skip an identical context already in seen
+    detect a repeated method definition with a strictly expanding type argument
+    if expanding: record a deferred generic-layout requirement and stop this edge
+    otherwise resolve only body metadata under the closed context
+    collect resolved value types and recursively their instance-field value types
+    enqueue newly discovered closed contexts in the same admitted owned set
+emit closed layout rows without replacing the original generic executable bodies
+```
+
+The ordinary producer's owned set is its assembly. A scoped producer uses all
+explicitly selected assemblies at both queue seeding and successor admission.
+Calling an external selected generic method is therefore allowed to discover
+another selected assembly's type argument and wrapper body. Framework assemblies
+outside that set are not recursively imported as user bodies. A visited set only
+solves repeating identical contexts; expanding generics require a runtime layout
+dictionary and remain explicitly deferred by this bounded producer.
+
+### 19.2. Default value helper lowering
+
+Preserve GetHashCode's exact intrinsic/root signature after ordinary virtual
+resolution. Source overrides, explicit implementation maps and true virtual slots
+retain precedence. For a builtin primitive, apply its exact arithmetic; for a
+present Nullable, retain the underlying location for constrained mutable calls;
+for a default value type, require its closed layout row. Missing layout is an
+explicit compiler/runtime dependency failure, not object-shape hashing.
+
+The helper has separate public `canCompare` and internal recursive `canFast`
+entries. Public access checks the existing per-type checked cache, then rejects a
+cold actual InlineArray. Internal probing may cache a false InlineArray result.
+No failed public cold check writes a cache entry. Default Equals and GetHashCode
+share this state. Fieldwise Equals obtains ordinary stored values, boxes value
+copies and invokes the actual virtual Equals slot; reference fields retain their
+referents. Static Object.Equals's identical-reference shortcut remains outside
+the instance ValueType body.
+
+Fast hash admission requires the complete profile predicate in ledger §28.
+For nonfast types, traverse native instance fields in order: skip null references,
+otherwise select reference hash, floating hash, scalar bytes, nested fast bytes,
+nested boxed override or a committed recursive nested strategy. A nested None
+ends selection. Write integer bytes little-endian using exact storage widths;
+opaque managed addresses have no invented integer representation. The source port
+uses the pinned HashCode accumulator and a runtime-local nominal token before the
+selected data. Seed and token are runtime leaves; raw cross-process hash equality
+is not an acceptance condition.
+
+### 19.3. Multiple producer and module composition gate
+
+The ordinary host supplies simpleName, isAbstract and
+hasPublicParameterlessConstructor on both owned definitions and external headers.
+The scoped host preserves those fields and all layout rows. Its eleven adapter
+splices must each match exactly once; stale source anchors reject the build. The
+module-initializer splice anchors the complete owned type-record prefix, so a
+newly inserted metadata field cannot silently remove initialization associations.
+The two selected-owned discovery checks are counted separately from those eleven
+existing adapter operations.
+
+The module merge performs four explicit joins:
+
+1. Owned definitions and executable methods require unique scoped identities.
+2. External headers admit an identical duplicate and reject a different row;
+   an owned definition cannot also survive as an external header.
+3. Layout-aware input requires a valueLayouts table from every module. Union all
+   closed keys; identical rows collapse once, while any structural difference
+   rejects. Compare ordered fields as well as aggregate flags and sizes.
+4. Preserve every owning module's initializer association and dependency edge.
+   A merged module's first table or first initializer cannot stand for all inputs.
+
+Rebuild the changed producer and run real generated consumers after merging.
+R3-L19 executes the three unchanged Facts PEs and three new Layout PEs, verifies
+native-owned type enumeration separately, and preserves the actual old
+assembly-only discovery failure. The six-module table mutation test is an
+additional admission check; it does not replace those executions. Consumers bind
+source, host binary, imported PEs, module graph, helper closure and outputs before
+and after execution. Public-contract admission, runtime-created expanding layouts
+and broad external hash providers continue to require their own implementation
+and acceptance evidence.

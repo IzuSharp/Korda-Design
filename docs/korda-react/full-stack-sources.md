@@ -318,6 +318,94 @@ profile boundaries are in full-stack-implementation §§13.6–13.7. Source, bin
 tool and observed-result hashes identify each local publication; none of those
 temporary implementations or raw records is stored in this documentation repository.
 
+## E06 configured-instance and cross-module source lineage
+
+E06 reuses the exact E03 Services.cs, Transport.cs and Cases.cs bytes and the
+original defining Services PE. ConfiguredTokenConverter constructor/HandleNull/
+Read/Write, the original registered-options lookup and reader/writer leaves are
+unchanged. Codecs.cs has exactly two recorded Token callsite substitutions routing
+through InstanceCalls.Read/Write. Root initial/trailing reads, exception-path
+handling, writer finally/disposal and every other codec body retain their original
+source. There is no second converter implementation in the JS adapter.
+
+The new authored C# consists of the small typed InstanceCalls adapter and seven
+instance/options/registration controls. GetReceiver executes as ordinary compiled
+C#, preserving its actual lookup and cast. Only Read/Write are declared C10 source
+bridges. Eight selected original Token observations are scenarios 03/15/23/29 at
+offsets 0/17, compared to the original STJ oracle; they do not create new upstream
+test or member credit. The final admission candidate reuses all four previously
+emitted PEs and seven source files byte-for-byte, with fresh import/native replay.
+
+The actual native public-record producer references the unchanged Contracts.dll
+and roundtrips a nonnull ServiceWireReceiver with null Factory. Its typed canonical
+root and explicit WireReceiverPlan discriminator use the same representation for
+transport and hashing. The independent metadata-table reader derives selected
+type flags from actual TypeAttributes/base-type metadata as well as checking
+module/MVID/content and token/IL associations. These producer/consumer/admission
+algorithms are authored research implementations, not newly ported Runtime bodies.
+
+The original Token-constructor mutation is an actual separately emitted callee
+control: native results change while direct Read/Write entries remain identical.
+Its final-producer replay verifies whole-PE fingerprint invalidation without
+claiming generated-mutant execution. The exact controls, counts, final source/tool
+seals and bounded coordinator review are in
+[full-stack-validation-round3 §10](full-stack-validation-round3.md#10-fs-r3-e06-configured-instance-records-across-managed-modules);
+[implementation §13.8](full-stack-implementation.md#138-configured-instance-receivers-across-managed-modules)
+defines the registration/options and polymorphic-hash rules. The existing E01/E03
+source inventory remains authoritative; E06 adds no new mature-source spans.
+
+The later private producer-consistency increment reuses the independently approved
+dynamic host's Type.Name, Type.IsAbstract and public empty-constructor facts in
+both runtime TypeDefs and external headers. It audits all eleven MultiHost source
+transformations and both original E03 serializer-metadata source substitutions.
+The preserved zero-match initializer anchor and its correction are authored
+producer-adaptation evidence, separate from the unchanged E06 application bodies.
+Three small authored assemblies provide the actual module initializers, nested
+generic name and same-name/different-assembly constructor controls. Reflection
+and an independent PE metadata reader supply the expected facts; generated JS
+does not consume expected result vectors. The old adapter's actual 0,0 initializer
+outputs and the corrected 17,29 outputs are independently reproduced. Exact
+counts, private checkpoints and the original shared/layout integration boundary
+are in [validation §10.4](full-stack-validation-round3.md#104-private-producer-consistency-and-initializer-repair).
+The later reviewed scoped layout producer and actual four-profile shared-core
+composition are separately recorded in
+[validation §12](full-stack-validation-round3.md#12-fresh-e04e07-publications-on-the-composed-compiler).
+This adds no original Runtime/STJ source body or upstream assertion credit.
+
+## E07 effective-contract source lineage
+
+E07 reuses E03's exact Services, Transport and Cases and the four already emitted
+native-preparation PEs. Codecs has one retained registration insertion, one
+ResolveSample-to-record-factory substitution and two versioned cache-key
+substitutions. Undoing exactly those four substitutions reconstructs the entire
+original Codecs file. SampleScope's first-terminal-entry and ExceptionDispatchInfo
+algorithm is not rewritten in JavaScript. The authored EffectiveCalls facade
+retains generated GetReceiver and admits only CreateSelection as a record bridge.
+The nine additional C# controls test options/entry/error/registration identities;
+the sixteen selected original cases reuse E03 scenarios 30–37 at offsets 0/17.
+
+The native record producer reuses E06's typed canonical writer, exact assembly/
+closed-type identities and token/IL index. Its new tail creates retained and
+effective service bindings, with a real ServiceWireReceiver and factory. A native
+PE reader checks the two compiled registration/key constants. The JavaScript
+consumer validates and calls the actual generated method; it does not supply
+expected STJ observations, activation values or exception outcomes. The retained
+source inventory and Runtime/STJ commit pins from E03 remain authoritative.
+E07 adds no original upstream method, member or assertion credit. Its generated,
+browser and protocol observations are in
+[validation §11](full-stack-validation-round3.md#11-fs-r3-e07-effective-contract-records-and-compiled-cache-publication),
+with reproducible algorithms in
+[implementation §13.10](full-stack-implementation.md#1310-effective-contract-factories-and-one-compiled-publication-owner).
+
+The subsequent E04–E07 composed publications preserve those source and PE
+identities. The selected producer, required all-module layout union and actual
+provider import closure change; original consumer/cache algorithms do not. E07
+contains eight unique business C# source files, correcting the earlier nine-file
+inventory label without changing the sixteen original plus nine authored inputs.
+Independent fresh imports, native record production and native/Node/Chromium
+execution are reported separately in
+[validation §12](full-stack-validation-round3.md#12-fresh-e04e07-publications-on-the-composed-compiler).
+
 ## Licenses and maintenance
 
 The inspected ASP.NET, .NET Runtime, Kiota, NSwag, Vite and node-jsonc-parser files carry MIT licensing;
