@@ -1455,3 +1455,111 @@ fingerprint exercised by g3 is bounded. The missing browser executable and HTTP
 Node/layout/npm work. GC-bearing/Auto/Explicit layouts, closed-context dependency
 propagation and additional mature npm roots continue after this publication.
 All future product tasks remain planned and unauthorized.
+
+## Managed layout, contextual BCL closure and mature-package projection
+
+This continuation reviews three distinct mechanisms without replaying the old
+layout or collection campaigns. The exact algorithms, input shapes and observed
+failure revisions are maintained in [runtime-layout-round4.md](runtime-layout-round4.md),
+[bcl-generic-closure-round4.md](bcl-generic-closure-round4.md) and
+[npm-round4-validation.md](npm-round4-validation.md).
+
+### Layout and reference-bearing values
+
+Actual compiled PE metadata and public TypeLayout declarations feed a separately
+authored layout/storage component. The producer is trusted to read the named PE;
+the component does not independently reopen that PE to authenticate every fact.
+The original 23 observation rows, 74 field geometries, 33 directly compiled
+offset checks, eight behavior records and fifteen structural refusals are
+independently repeated. Four real CLR TypeLoadException cases retain their
+separate overlap/alignment/generic-layout boundaries.
+
+The reviewer adds six actual C# shapes, 22 fields, a separate typed-byref offset
+procedure and one Boolean behavior. Expanded totals are 29 rows, 96 fields and
+55 direct offset checks, including the original baseline. A real failure returns
+numeric zero/one for Boolean typed loads; the repaired codec preserves Boolean
+values and explicitly refuses noncanonical raw Boolean storage in this profile.
+All seven additional structural refusals pass. The final model is
+`2a76e7e685f13e55ada2a21b1d3ef523fabdf50c27feea13ea4fcea43df9bdb3` and the
+independent passing review is
+`a9cd27a11a7b319078514b0a32a509fd506c5fe10b77862e5f8a64ebee62a664`.
+
+The evidence establishes the stated managed Auto/Explicit placement, separated
+byte/reference-slot storage, by-value copy and legal reference-overlay component
+behavior. These JavaScript clients are authored component scenarios. Actual
+IL import, public BoundModule acceptance, generated loads/stores and their
+lifetime rules remain a distinct integration obligation; no new BCL member-row
+or whole-runtime credit follows from layout agreement.
+
+### Closed generic contexts and open definition joins
+
+The new exact-context resolver follows actual Enumerable.Empty<T>, Array.Empty<T>,
+closed cache fields and cctors, plus finite/growing method and initializer
+transitions. Its 15 entry roots and two exact demands produce 60 contexts over
+39 MethodDefs, 380 reason edges and 219 matching independent native metadata
+observations. Seventeen finite native requests and nine boundary controls pass.
+Eight growth deferrals include two later satisfied through independent finite
+entry paths; unresolved frontiers remain visible. This is per-query metadata
+closure, not a combined-root linker fixed point or JavaScript array execution.
+
+A genuine closed-signature collision required a correction after the first
+baseline passed. Pick(T) and Pick(Int32) remain different MethodDefs when T is
+Int32, including the corresponding generic-method overload pair. Joining after
+substitution wrongly produced two candidates; joining the MemberRef under the
+target owner's open formals before attaching closed arguments fixes it. The final
+four-target native expression is 36. The earlier valid-PE failure is retained.
+
+Independent review reconstructs all five final base result files byte for byte.
+It then compiles three-position drop/growth transitions and independent overloads
+returning 7/70: 64 contexts, 353 edges, 209 metadata observations and seventeen
+native requests pass, with both overloaded definitions retained. Those changed-
+fixture counts are separate from the base. The complete review identity is
+`aec55c1eb8c70cb7e8e6701346e0dbd8d55751bdf60d758500eab865037c9650`.
+
+### Real Zod types and the projection trust boundary
+
+Zod 4.6.7 introduces actual transform/default/prefault, partial/required and
+readonly input/output differences into the real Checker/public-C07/independent-
+admission path. Explicit undefined, null and property omission remain distinct.
+The unchanged package configuration yields fourteen type roots, forty public
+graph types and twenty-six admitted typed values. Strong managed consumers and
+native package behavior are separately checked; neither executes a generated
+C#-to-JavaScript binding in this increment.
+
+Independent review discovers three legal-source defects: capitalization merges
+different property names, a parameter uses a reserved C# keyword, and mutable
+arrays lack their declared carrier. It also changes an admitted fact while
+retaining its claimed graph identity; the initial projector emits the wrong
+type. The repairs preserve injective external-name mapping, legal C# identifiers
+and both array carriers. The projector now reruns the fixed independent consumer
+against the graph and compares its typed output before writing code. A self-
+reported snapshot identity is not executable admission.
+
+The unchanged three legal variants now generate and compile. Seven additional
+managed value checks and three native Zod variant cases pass. The unchanged
+tampered snapshot rejects with KJSB1183 before generation. Fresh baseline
+reconstruction passes fourteen positive/fourteen negative C# consumers and
+fourteen managed value observations. The same bridge correction is applied to
+the earlier R4-N04 private projector while preserving its original producer,
+consumer and published 0.0.4 package bytes. The owner checks all eight retained
+payload identities; the additional independent review compares three generated
+C# sources and six archived metadata payloads and observes tamper refusal without
+output changes. It does not rebuild the DLLs or repeat the earlier full binary
+installation review. No package is rebuilt under the same version.
+
+The coordinator then supplies three further legal exported type aliases:
+`event`, an otherwise unique object named `JsNull`, and one named `DataWitnesses`.
+All three initially pass extraction, graph admission and projection, then fail
+actual C# compilation through a keyword or generated-type/container collision.
+The common scope allocator is extended to the whole generated type namespace and
+witness methods, preserving external names in explicit mappings. Ordinary unique
+names remain stable; C# tokens are escaped and collisions receive injective
+UTF-16-derived names. Independent re-admission of the same three graphs,
+generation and real builds all pass with the final projector
+`82b8e2896729fc4c1573abc09fef726f754e62bd63c702d94e369ef49634ffdf`.
+
+All three increments retain their stated trust and execution boundaries. Shared
+contract declarations stay at 807 types; the BCL exact execution ledger and
+75-task graph do not change. Actual generated value operations, array/static
+cache integration, remaining React lifecycle/Full Stack/debug work and complete
+research acceptance continue after publication.

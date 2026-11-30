@@ -35,6 +35,16 @@ generated execution, inherited evidence and unresolved branches. The amended
 Contracts assembly has 807 public types; C07/C10 wire 0.3 and C03 wire 0.2 remain
 independent. Complete research acceptance remains open.
 
+The next reviewed increment adds [managed-reference, Auto and Explicit
+layout/storage](runtime-layout-round4.md), [actual closed generic BCL
+dependencies](bcl-generic-closure-round4.md), and the real Zod input/output and
+projection controls in [the maintained npm record](npm-round4-validation.md).
+The layout evidence is a component fed by real PE metadata, the generic evidence
+is independent metadata resolution/native execution, and the Zod evidence is
+native package behavior plus typed projection/consumer validation. None is
+relabeled as generated C# execution. Actual value operations through the shared
+public-C03 compiler continue as a separate next integration gate.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

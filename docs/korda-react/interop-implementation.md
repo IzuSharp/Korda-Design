@@ -598,3 +598,35 @@ The finite identity controls do not prove all cancellation, realm or generic ABI
 equivalences. Raw floating values additionally unwrap through the registered
 numeric adapter; a managed exact-bit carrier must not leak into a native number
 parameter, and the host boundary makes no unsupported NaN-payload promise.
+
+
+## Real-library optional domains and projection provenance
+
+R4-N05 supplies original Zod 4.6.7 schema roots through the public C07 graph and
+an independent typed consumer. An optional property's write domain may itself
+include undefined. Preserve that entire checked union independently from CanOmit;
+do not subtract undefined from a read domain to guess the write contract.
+Zod ordinary optional and exactOptional both allow omission but differ on an
+explicit undefined write. Defaults and transforms can also change input/output
+requiredness or value type. The concrete TS, C# and original-runtime controls are
+recorded in [npm-round4-validation.md](npm-round4-validation.md).
+
+The typed projection output is a private bridge artifact. Its own success flag
+and copied input hash are insufficient evidence: an altered string-to-number
+fact previously generated an incorrect, compilable surface. Bind every consumed
+fact to the precise independently admitted consumer output. The research bridge
+pins and reexecutes that consumer, compares output bytes and refuses divergence
+before producing code. This also hardens the earlier R4-N04 bridge while retaining
+the original consumer/producer identities and 0.0.4 archive bytes. A production
+service may provide a different authenticated transport, but cannot delegate
+admission to fields supplied by the artifact being admitted.
+
+Managed name allocation operates over each complete declaration scope: the type
+namespace including runtime carriers, the facade method container, object members
+and constructor parameters. Preserve ordinary unique names; escape keyword tokens,
+resolve collisions injectively and retain exact external names in the mapping.
+Do not fix a member collision while allowing the alias to collide with a carrier
+or its enclosing facade class. The independent legal-source failures for
+case-distinct properties, a keyword, carrier/container root aliases and mutable
+arrays must survive actual generated C# compilation after admission. These data
+carrier checks do not imply C#-generated JavaScript or native-library invocation.

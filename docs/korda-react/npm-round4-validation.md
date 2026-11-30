@@ -284,6 +284,189 @@ The existing R3 evidence still owns its tested closed predicates, packages and
 native runtime routes. This bounded increment must not turn those historical
 results into missing work or broaden them by association.
 
-The next R4-N05 mature-package lane is in progress against the existing Zod 4.6.7
-pin. It has no accepted result in this checkpoint; its real package extraction,
-projection and native observations will be recorded separately from R4-N01–N04.
+R4-N05 below records the subsequent real Zod increment. Its native runtime and
+typed data projection lanes remain distinct from R4-N01–N04 and generated-JS
+interop acceptance.
+
+
+## 7. R4-N05: original Zod input/output and optional-domain semantics
+
+The next increment installs the original `zod@4.6.7`, using the existing
+[fixed package integrity](typescript-sources.md),
+`sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==`.
+The registry reports MIT and gitHead `b500a2ee95134f81d74da7911d7378dd2853d042`;
+that metadata does not prove a reproducible source build. No package declarations
+or runtime files are patched. TS/Babel pins remain unchanged.
+
+The inspected package basis is `v4/core/core.d.ts:input/output`,
+`v4/core/schemas.d.ts` object/union/record, optional/default/prefault/nonoptional
+and readonly internals, `v4/classic/schemas.d.ts` public methods,
+`v4/core/util.js:partial/required`, and the corresponding constructors in
+`v4/core/schemas.js`. The latter runtime file has SHA-256
+`0ee56e8afbae28eeb1060a162ad7e56f0675ee6fb83f0ae56bea2e088f6cdbc0`.
+The source is used as an API and behavioral reference, not ported into a library
+emulation. All validation invokes the installed original runtime.
+
+An authored application schema selects real library generics. Its profile
+contains a `'profile'` tag, a trimmed string transformed to its numeric length,
+a `z.coerce.number<string>().int().default(7)` count, readonly boolean array,
+optional string note and required nullable string. Other roots apply
+`partial().required()`, exhaustive enum-key records, a discriminated union whose
+successful data changes from string input to numeric output, and a string
+transform with `default(99)` versus `prefault('  hello  ')`.
+This configured-schema boundary is explicit: it does not extract every open Zod
+constructor or generate the library's complete parse API.
+
+| Lane | Actual result |
+| --- | --- |
+| Real Checker and public transport | 14 exported input/output roots, 29 checked objects, 40 canonical public types, 14 alias scopes, zero diagnostics; 171 inputs including 95 Zod declarations |
+| Independent typed projection | 26 admitted value nodes, nine structural classes, five literal carriers and two-/three-alternative unions |
+| TS6/TS7 consumers | 24 source units: eleven positive and thirteen negative; exact codes agree under both pinned compilers |
+| Generated C# data consumers | 28 units: fourteen positive and fourteen negative; fourteen native .NET observations |
+| Original Zod runtime | 22 native Node scenarios; 95 actually loaded original Zod ESM files, each load's bytes checked against the file and hashed |
+| Additional boundaries | Four projection/admission refusals, three real source controls, and a separate exactOptional source with two TS and two C# consumers |
+
+The original 31 damaged-graph and ten source-variant artifacts also pass the new
+consumer's affected regression gate. Those 41 repetitions are not new Zod type
+or runtime scenarios. The public Contracts assembly remains the same 807-type
+artifact; this increment adds no contract record.
+
+### Preserve explicit undefined independently from omission
+
+The preceding finite projector correctly refuses the real profile's optional
+write domain rather than widening it. Zod's ordinary optional string admits
+explicit undefined as well as absence. Its declaration-derived WriteType is a
+string/undefined union; the corresponding exact-optional authored fixture from
+R4-N03 had a narrower declared domain. `CanOmit` alone cannot choose between them.
+
+The extended projector retains that entire write union and represents omission
+separately. Its managed carrier can distinguish absent, present undefined and
+present string. Nullable required properties remain required constructor inputs
+with a distinct null alternative. The defaulted count is optional on input but
+required numeric output; the name transformation changes string to number; the
+required mapped shape removes optionality and undefined. No source member is
+replaced by object/dynamic/any, and no undefined alternative is stripped from a
+read type to guess a write rule.
+
+A fourth actual source control changes only the note to
+`z.string().exactOptional()`. The Checker still reports `CanOmit=true`, but the
+declared write type becomes string. The independent public graph and projection
+produce `JsOptional<string>`. A TS source that explicitly writes undefined fails
+TS2375 in both compilers; the matching C# assignment fails CS0029. Original Zod
+accepts omission and a string, rejects explicit undefined with `invalid_type` at
+`note`, and the ordinary optional baseline accepts that same explicit value.
+The two TS and two C# units are additional controls, not included in the 24/28
+baseline totals.
+
+Open relations, unsupported asymmetric optional writes and the unproved readonly
+optional construction domain remain explicit KJSB1201 projection refusals after
+valid C07 transport. A request to project after bypassing graph hashes is rejected
+before any facts are emitted. Complete graph admission and complete C# projection
+are separate gates.
+
+### Native observations and content identity
+
+The 22 native scenarios test transformed/coerced values; defaulted output presence;
+absent versus present undefined; wrong tag and numeric domain; frozen array and
+object mutation failures; default bypass of the transform versus prefault traversal
+and its actual callback trace; partial/required omission and undefined; exhaustive
+record keys and missing/extra-key errors; and both discriminated branches plus an
+invalid tag. Runtime error paths are checked as structured values. These cases
+use original Zod ESM under Node, not a handwritten replacement or a managed method
+lowered to a JavaScript template.
+
+Three real source perturbations bound the result. An invalid configured-schema
+`default` call yields TS2769 and publishes no graph in its fresh request directory;
+this is a consumer-source error, not an upstream package declaration defect.
+Changing note from optional to required changes its public property contract and
+makes the original library reject both absent and undefined inputs. Changing
+`default(99)` to `default(100)` leaves the public type shape unchanged but changes
+the full content identity and actual native result. A semantic type hash therefore
+cannot admit a runtime provider or invalidate all behavior caches by itself.
+
+### Independent review failures and actual repairs
+
+The initial independent review reproduced the complete baseline and exactOptional
+control, then supplied four counterexamples that passed the prior stage too far:
+
+| Counterexample | Original failure | Corrected rule and observation |
+| --- | --- | --- |
+| Add both `NameLength` and `nameLength` to the real schema | Capitalization merged names and the generated C# failed CS0102 | Allocate names over the entire shape, retain each exact native key and use an injective UTF-16 suffix for collisions; the independently re-extracted source now builds |
+| Add a required `event` property | An unescaped constructor parameter caused C# syntax errors | Escape parameter identifiers and qualify assignments with `this`; the real source now builds |
+| Remove the array's readonly wrapper | Public ArrayType passed, but generation referenced missing JsArray<T>, causing CS0246 | Generate the mutable carrier as well as the readonly carrier; the actual changed schema now builds |
+| Change an admitted fact from string to number while retaining its graph hash and success flag | The forged facts generated and compiled an incorrect C# surface | Pin the independent consumer revision, rerun full admission/projection and compare output bytes before generating any C#; the forged facts now fail KJSB1183 |
+
+A second independent review then found three additional real exported aliases:
+`event` caused C# syntax errors, a new object named `JsNull` collided with its
+carrier, and `DataWitnesses` collided with both the generated container and its
+method. All three had passed extraction/admission/generation before actual C#
+builds failed. The same allocator now handles the entire type namespace and
+facade-method scope as well as object members and constructor parameters. It
+reserves helper names, escapes keyword tokens and uses an injective UTF-16 name
+when allocation collides. Ordinary unique names stay unchanged. The report keeps
+exact external aliases and their managed type/method mapping; native property
+keys retain their member/parameter mapping. Independent re-admission of the same
+three graphs, regeneration and actual builds now succeed. These are general
+emitter mechanisms, not switches for particular Zod names. Native array ownership,
+indexed presence and conversion remain their product owners' broader obligations.
+
+The same private-facts trust issue affected the earlier R4-N04 bridge. Its guard
+now reruns the original pinned consumer and rejects altered facts. The original
+producer and consumer binaries remain unchanged. The author rechecked the eight
+existing package payload identities against the 0.0.4 archives. Independent bridge
+review separately compares three regenerated C# sources with the published source
+snapshot and six graph/manifest/props payloads with the archives; it does not
+rebuild or reverify the two binary DLLs. The original complete installed-package
+review remains the binary/behavior evidence. No package was repacked under an
+existing version. An altered fact file fails KJSB1183 while all existing generated
+files remain unchanged.
+
+Independent review reran all three legal source counterexamples through extraction,
+full admission, generation and actual C# builds, and observed pre-generation
+refusal for the forged snapshot. Seven additional managed value observations keep
+both case-distinct fields independent, exercise the keyword member, and write a
+mutable array index; three corresponding original-Zod source variants also pass.
+The affected 28 C# baseline compilations and fourteen managed data observations
+pass after both naming fixes. Original failed source/build outputs and the
+corrected results remain distinct local evidence.
+
+The final source/consumer identities are:
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Configured Zod schema source | `1a866e70288f1342fa1831f6be60d049df2db73e4a5a7d55ae6599c05827fadd` |
+| Real Checker producer | `f9085be9395b89014d06a7f8f9d737c8fa195d7f2944065089b3542f2047529b` |
+| Independent typed consumer DLL | `b4d43544553b8d0a7b46e5f7b4d64c7478ada330cf2b48c49dc80c4c4c01061f` |
+| Final guarded projector | `82b8e2896729fc4c1573abc09fef726f754e62bd63c702d94e369ef49634ffdf` |
+| Public graph file | `3f9cfb3418901bf5fe3a59efce4470d0052d2c1999d4278246d609302533fafa` |
+| Independently admitted fact file | `2d4d0926d67d65de6ca30df4cd1d38572bd8b3cbb0d0885d7e7955599944f91a` |
+
+The graph's canonical Content identity is
+`ffea5928a6aeec50c1c569e8881dc3f0792d789d7f080996b763d1320687d3fd`;
+this is distinct from its file-byte hash. Independent baseline review identity is
+`71209e57d8d24f5872155a0069a18e306a1885add09c2cd6caf05f72604f380c`.
+The first four repair review is
+`e949be421a2908874262148a4da42863ac36ddffc7504edb956e6acd7074b347`
+and retains its then-current projector identity. The subsequent same-graph root
+name review of the final projector is
+`4d826acf083c5bbd7829be20e0bcefeb5a45161da265166f006afddf01b4cea8`.
+The separate R4-N04 bridge review is
+`93332d8d1f790c4f5f3bc72f968aa21505dd4272c02d45d2c5d368ae13a125dc`.
+The original 807-type Contracts identity is unchanged.
+
+### Scope and reproduction
+
+The suite is `interop/zod`: its actual Program emits the schema module; the public
+graph is admitted by a separate Contracts-referencing consumer; the projector
+reexecutes that fixed consumer before code generation; the real SDK compiles the
+generated data assembly and positive/negative consumers. `native.mjs` observes
+actual ESM load bytes and invokes original Zod. `controls.mjs` exercises stage
+boundaries and source changes; `exact-optional.mjs` independently rebuilds the
+exact-optional variant. Review outputs use independent directories.
+
+This is a real mature-package declaration/runtime increment with an authored
+schema adapter. The generated C# assembly represents the admitted data contracts
+and its managed observations. It does not yet call Zod through C06/C03, execute
+C#-generated JavaScript, establish native-array ownership, or accept full open
+Zod/TypeScript assignability. Those obligations remain visible. The separately
+completed R3 generated Zustand path is not rerun or enlarged by association.
