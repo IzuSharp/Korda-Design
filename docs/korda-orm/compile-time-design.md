@@ -345,8 +345,9 @@ null. Append `ReceiverOperations` after `AvailabilityId`. Its entries contain
 Resolve the C# symbol first. For each proved receiver variant, select the entry
 from the shared mutation root and use its pair for coverage, capability checks
 and lowering. A reference upcast to `Mutation` preserves a proved origin.
-An opaque receiver follows ORMPC003. A proved legal operation without a
-reviewed binding for that receiver follows ORMPC002. Apply the existing profile
+An opaque receiver follows ORMPC003. ORMPC002 applies when a legal fixed-degree
+overload has no MethodBinding row at all. An existing row with any missing
+receiver entry fails catalogue load with ORMPC026. Apply the existing profile
 candidate policy to the selected pair, including ORMPC009 for an unsupported
 required target. Evaluation order, capture, result degree and frozen replay
 follow the exact bound overload.
