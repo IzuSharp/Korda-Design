@@ -3540,3 +3540,121 @@ driver, so its independent execution authority remains the separately owned
 review. Earlier README and review text is fully preserved. No formal finding
 remains, and no compiler, native reference, Producer, Verifier, consumer or
 target is rerun by this review.
+
+## Twenty-second clean-environment increment: ordinary value-copy boundaries
+
+The [value-copy record](value-copy-boundaries-round4.md) adds six ordinary legal
+C# definitions on the unchanged eighth shared research core. A two-Int32 Pair
+passes and returns by value; a detached local is subsequently mutated while
+the original and returned fields remain observable. All eight own fields,
+return, inputs, exception result and read counts agree across the same fixed PE
+and both generated formats. This is finite new current-core execution; it does
+not count historic value/switch rows or their mechanisms again.
+
+The first fixture compilation and passive metadata read both exit zero. The
+original qualification driver then stops before harness/CLR execution because
+its three-caller-local assumption is too specific: the optimized PE has two
+physical Pair locals and retains the returned value on the evaluation stack.
+Run IL 100/101 is dup/stloc.1; detached writes at 107/116 use local 1, while
+result reads at 159/169 consume the retained result. The original failed gate,
+execution, source, PE and frozen expected rows remain intact. Independent
+physical/source review qualifies that actual shape and a separate continuation
+performs the first harness compilation and first CLR reference on the same PE,
+without fixture recompilation or metadata executable replay.
+
+Native execution records six roots, 48 field reads and 60 successful checks.
+Independent native result review
+`3fcb8cecea05a30ed4fab1879d4aaa53df860c02bab4b42ec505e4a58c524e1f`
+passes 3,601 passive checks over 464 assets. PassCalls=1 is a fixture field,
+not CLR body-entry instrumentation. Complete fields are essential because the
+return XOR simplifies to replacement XOR 0x55aa55a4 and cancels original.
+
+One Producer and one Verifier accept the unchanged fixed PE. Producer output
+and accepted canonical are identical,
+`aaf80ee822788affc91af73c8f2e5d7be27499b63d9f35806a847c81efe5d282`,
+with proof `c01420a24d24d555fa8f5e3134560b52fa4130dcfaccc1d78f10453f9ed53c95`.
+The two managed methods contain 381 expressions, 92 statements, fourteen
+copy-required loads, fourteen stores and two CopyExpressions. The explicit
+copies have physical origins Run call IL 80 and Pass return IL 52. Independent
+actual-admission review
+`780f980e555c0e1337966c572d752b28c471de2f86856b905f4da0e59871a189`
+passes 5,997 checks over 700 assets, including full physical-to-public statement,
+capture, address/value, method/field-key and copy-boundary joins. It gives no
+credit to unexecuted malformed inputs.
+
+The existing Producer captures ordinary values once, copies exact Struct
+loads/stores and inserts argument/return CopyExpressions. The independent
+physical projection consumes each supported instruction and its corresponding
+C03 operation with exact origin, type, local/parameter ordinal, field receiver
+and evaluation order. Actual generated l10 retains the return and l2 owns the
+detached local. Existing Runtime ArrayBuffer/DataView storage uses real byte
+copies and typed Locations, with an independent RValue from a Struct store.
+No core source, binary, public contract or recipe changes in this increment.
+
+One consumer and two fresh Node processes pass. Each format executes the six
+rows in one Runtime and records twelve managed bodies, 48 typed reads,
+102 owner checks and zero EH/registered Runtime-member/native/callback entries.
+The runner retains twenty complete execution-projection snapshots per format:
+beforeAll/afterAll and before/afterAction/afterReads for each row. The raw review
+checks cumulative continuity, exact Run/Pass contexts and complete after-read
+equality. These snapshots exclude storage/object graphs/GC state. Private
+copy/location/storage operations are outside registered Runtime-member counters;
+zero registered entries supplies no private-copy or allocation count.
+
+Independent generated-result review
+`ae9162d1301a353675300c6726f570bedf04b9e95516db721b2fd197459b277a`
+passes 4,739 checks over 902 assets. Full rows, streamed rows, snapshots,
+typed fields, stage stdout/receipts and ordinary/compact normalized token
+streams agree. Each target loads five exact ESM files, six builtins and twelve
+resolve edges; the consumer has thirteen nonbuiltin files, five builtins and
+24 edges. Returned ESM source hashes, the Runtime node:util/types edge and
+eleven Babel packages/165 files are independently joined. All 869 generated
+input pins and seven pretarget publication files remain unchanged; each
+target's distinct closure has 208 paths. No workload or parser is repeated
+by these passive reviews.
+
+The native reviewer authored the frozen Verifier but reviews no Verifier
+execution in that stage. The separate driver-source reviewer authored
+Producer/Protocol and earlier Runtime work, and reviews only the new driver
+workflow. The actual-admission/generated reviewer authored none of the fixture,
+core, driver or actual execution. These boundaries prevent own implementation
+work from being relabeled independent certification.
+
+The generated source review's version-two admission-to-publication binding
+finding is closed in version three before the first positive/target calls:
+the driver requires canonical/proof/current-Verifier membership in the actual
+admission review, rehashes that closure and pins all three review reports.
+The earlier source and exact patch remain. The original physical stop and
+reader-only path, PE-helper-alias, public-inventory and Node-notice line-count
+corrections are retained separately. They do not become product/admission
+failures or justify rerunning a completed target. The old native RESULT.json
+is retained as a historical checkpoint; current success is established by
+the later exact reviews.
+
+Across both formats this is twelve generated root executions of six new
+definitions, 24 managed bodies, 96 typed reads and 204 owner checks. There are
+nine actual stage commands, two source/harness compilations, no core builds,
+no previous-suite reruns and no new BCL-member credit. The 4,351,299-byte C03
+and 1,183,988-byte ordinary fixture module are publication sizes, not performance
+measurements; approximately 27.6 MB raw observation files are not runtime
+memory measurements. Dynamic private-copy counts, allocation and GC behavior,
+wider values, async continuation and original C10 generated transport remain
+open. Four screened malformed ideas remain stopped, the generic lane remains
+separate, and public Contracts, 529/524 BCL credit, 75 planned candidates,
+74/438/506/20 dependency counts and product authority are unchanged.
+
+
+The independent formal-diff review
+`f2ecc6b21b5f311572ccee9486db1a722cdf4728924d4448149648c066466b3c`
+passes 3,193 passive checks over 924 assets with no open finding. It joins the
+actual three-file increment to the already sealed native, admission and
+generated reviews, checks all four complete source fences, nine executed
+commands, 65 path/byte/hash table rows, 176 reference-pack DLLs and seven
+links/anchors, and preserves the preceding README and review history byte for
+byte. The final article hash is
+`e82fd85e7582ef725db4932950779f22668b2b25299e731e670c679118dcf18f`.
+A first passive-reader hash-index omission was corrected by explicitly joining
+the existing physical metadata; its original report is retained. No article
+correction, workload, parser invocation or additional acceptance follows from
+that reader-only correction. This paragraph records the completed formal
+review; it does not extend the experiment or its product authority.

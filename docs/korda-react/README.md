@@ -348,6 +348,21 @@ Verifier calls. Wider value layouts, the separately paused generic-constructor
 work, C10 async/transport and product acceptance remain incomplete; BCL credit,
 public Contracts, planned task states and the dependency graph are unchanged.
 
+The twenty-second reviewed increment executes [ordinary by-value Struct
+arguments, returns and detached-local mutation](value-copy-boundaries-round4.md)
+on the unchanged eighth shared core. Six new definitions pass one same-PE CLR
+reference and both static generated formats. Every format records six roots,
+twelve managed-body entries, 48 typed own-field reads and 102 successful checks,
+with zero EH events. Complete original, returned and detached fields agree;
+the return-only XOR is insufficient evidence. Actual C03 contains fourteen
+copy-required loads, fourteen stores and two CopyExpressions. Independent raw
+reviews retain the original two-physical-local qualification stop and compare
+complete before/after-action/after-read snapshots, exact loaded bytes and package
+closure. No core change, rebuild, old-suite rerun or BCL credit occurs. Private
+copy/allocation counts and performance remain unmeasured, and wider values,
+async/C10 transport, the stopped malformed ideas and product acceptance retain
+their separate boundaries.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
