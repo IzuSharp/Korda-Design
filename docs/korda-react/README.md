@@ -305,6 +305,19 @@ Independent source/PE/result review preserves the reader failure and exact
 native-only scope. General async, generated C10/codec/reader/Fetch and pending
 cleanup remain open; ordinary buffered client policy and BCL credit are unchanged.
 
+The nineteenth reviewed increment adds [native suspended C10 cleanup and
+exception replacement](full-stack-pending-cleanup-round4.md). Three fresh
+definitions make both existing cleanup awaits observe authored pending
+ValueTasks, retain the original cancellation, then select successful cleanup,
+an inner IOException or a later outer IOException. Every same-scope retry
+succeeds. The original HTTP owners still dispose synchronously. Separately,
+[finite authored-source admission controls](runtime-returned-native-failures-round4.md#12-subsequent-finite-authored-source-admission-controls)
+accept one legal relocation, reject five semantic associations in both
+Producer and independent Verifier, and reject one changed receipt-recursive
+compiler leaf before publication. Complete sources, identities, first failures
+and independent reviews remain explicit. These native and admission results
+add no generated async, runtime, BCL-member or product acceptance.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |

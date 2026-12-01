@@ -827,3 +827,210 @@ The retained Full Stack C10/HTTP read, cancellation, ownership and retry composi
 is separate ongoing work. Broader runtime, language, BCL, React/host and toolchain
 obligations remain open. All 75 implementation tasks retain planned_candidate
 status and false implementation authorization; the dependency topology is unchanged.
+
+## 12. Subsequent finite authored-source admission controls
+
+This section records the completed, independently reviewed continuation of
+§5's source-admission obligations. It uses the exact frozen private
+`6-native-callable` tools and the accepted RF input from §§2–8. It adds no
+compiler implementation or runtime change. The seven definitions are one legal
+physical-relocation calibration, five semantic source-association failures and
+one separate post-admission physical-freshness failure. Their names are P00 and
+N01–N06; the physical-freshness control is N05.
+
+The actual stage consists of **six Producer invocations, six independent
+Verifier invocations and two consumer invocations**. All fourteen process
+receipts are retained. There are zero C# or TypeScript compiler invocations,
+zero checked-Program or isolated-transpile invocations, zero native/CLR
+references, and zero generated target executions. Existing RF and affected
+Zustand observations are not replayed or re-credited.
+
+### 12.1 Fixed baseline, calibration and actual outcomes
+
+The baseline uses the same complete provider, selection and managed sources
+already printed in §2, the same physical PEs, actual C07/C06 artifacts and
+frozen core identities recorded in §§3–5 and §10. All requests keep
+`Builds=[]`. A passive preparation first reproduces the complete original
+bundle/header/receipt bytes and their documented hash domains: 68 checks over
+58 frozen assets. Thirty new control/preparation files and the actual tools
+are separately sealed before any of the fourteen process invocations.
+
+P00 copies only the compiler entry into a regular, separately allocated local
+file, with a distinct inode and link count one. Its bytes equal the original
+TypeScript 6.0.3 entry. A copied emission receipt names that copy, preserving
+its role, hash, version, sources, outputs and imports. The request changes only
+the receipt dependency path and actual new receipt hash. Source/output/header
+paths, PEs and all semantic C03 modules remain unchanged.
+
+The actual P00 Producer output exactly equals the pre-sealed expected
+canonical. Compared with the original RF bundle, its only two structural
+differences are the receipt dependency's path and hash. The unchanged
+independent Verifier accepts this real Producer output; the consumer then
+emits from that exact real canonical/proof pair. This establishes legal
+provenance relocation and emission. No emitted application is loaded.
+
+| Definition and exact intervention | Actual Producer result | Actual independent Verifier or consumer result |
+|---|---|---|
+| **P00 — legal relocation.** Move the receipt and a byte-identical compiler entry as described above, updating declared paths/hashes normally. | Exit 0; exact expected canonical. | Verifier exit 0, then consumer exit 0; seven native provenance files. |
+| **N01 — explicit kind/role contradiction.** Change only `SourceKind` from `AuthoredTypeScriptEmit` to the supported enum `ZustandNpm`, retaining the four valid authored dependency roles. | Exit 2, `invalid-input`; `NATIVE_SOURCE: exact artifact role count`. | Exit 4, `SEMANTIC_REJECTION / NATIVE_PROVIDER_DEPENDENCIES`. |
+| **N02 — wrong but internally consistent selected input.** Set the copied C07 module's `ResolvedInput` from `fixture/selection.mts` to the existing `fixture/authored-provider.mts`, and its `Content` to that input's real content. Keep the provider selected-source pin on the actual selection. | Exit 2, `invalid-input`; selected C07 input / TypeScript source bytes and integrity. | Exit 4, `SEMANTIC_REJECTION / NATIVE_AUTHORED_C07_SOURCE_HASH`. |
+| **N03 — ambiguous authored-content association.** Append a copied authored `BindingInput` with only its key changed to `control-only/authored-input-alias.mts`; retain the actual relative path, package, content and integrity. | Exit 2, `invalid-input`; distinct authored source is an actual C07 Program input. | Exit 4, `SEMANTIC_REJECTION / NATIVE_AUTHORED_PROVIDER_C07_INPUT`. |
+| **N04 — valid relative syntax, wrong resolution.** Change only the receipt import specifier from `./authored-provider.mjs` to `./selection.mjs`, retaining its original real importer and authored resolved endpoint. | Exit 2, `invalid-input`; static import resolves to the exact emitted authored module. | Exit 4, `SEMANTIC_REJECTION / NATIVE_AUTHORED_STATIC_IMPORT_RESOLUTION`. |
+| **N06 — equal output bytes, wrong declaration path.** Point the receipt's selected-module output at a byte-identical control-owned copy while retaining the provider's original `ModulePath`. | Exit 2, `invalid-input`; receipt selected emitted module / native provider. | Exit 4, `SEMANTIC_REJECTION / NATIVE_AUTHORED_SELECTED_OUTPUT`. |
+| **N05 — recursive physical freshness.** After P00's actual acceptance and successful consumer, append one fixed comment only to its isolated compiler copy; retain the accepted canonical, receipt, proof and expected hash. | No Producer invocation; no Verifier invocation. | Consumer exit 2, `NATIVE_PROVIDER_OR_HEADER_PIN`, naming that exact compiler-copy path; no output directory created. |
+
+All five semantic Producer failures occur at `metadata-il-import`, before
+canonical publication. For each, the independent Verifier is deliberately
+given a separately constructed invalid candidate after the Producer refusal.
+That candidate is never labelled a Producer output. Every such Verifier
+refuses before writing an accepted canonical or proof; none is passed to a
+consumer or target. There is no unexpected admission or earlier schema,
+profile or stale-content refusal credited to a deeper source relation.
+
+### 12.2 Normal identity refresh and finite attribution
+
+The semantic controls refresh the normal affected identities before execution.
+N01 changes no embedded semantic hash. N04 and N06 serialize a new canonical
+receipt, hash its actual bytes and update its exact dependency path/hash in
+both request and candidate.
+
+For N02 and N03 the order is explicit:
+
+1. Recompute the C07 `PublicShape` framing over Modules, Symbols, Types and
+   Signatures. N02 changes the module; N03's input-only addition leaves this
+   value equal. Recompute C07 `Content` with empty Content and the final
+   PublicShape, using the documented UTF-16 framing and code-unit lengths.
+2. Place the complete graph into the copied C06 header ABI and the matching
+   binding-owner C03 public ABI. The fixture/CoreLib empty native graphs stay
+   untouched.
+3. Recompute the header ABI under
+   `korda.c06.header-research/v1/PublicAbi`, then its Candidate-domain content.
+   Serialize the header and replace the request/bundle's exact physical header
+   path and SHA.
+4. Recompute the binding owner's public ABI under
+   `korda.c03.interop/v1/NativePublicAbi`. Refresh `RequiredContent` on the
+   one PublicAbi dependency whose complete provider module owns that ABI.
+   Consumer/provider/kind/origin remain unchanged.
+5. Serialize the invalid canonical candidate normally and record its actual
+   file SHA. No accepted proof, module proof or capability set is invented.
+
+The original checked Program, admitted C07 facts, export origins and emission
+audit remain historical input evidence. N02/N03 are deliberately corrupted
+candidate graphs, not new actual C07 extractions. N02 retains 78 unique input
+keys and the module/input content agreement. N03 has 79 unique keys and
+creates two content associations without a duplicate-key shortcut. This
+finite source-role rule does not assert that public C07 universally forbids
+two real files with identical bytes.
+
+N06 is credited only for the first selected-output/provider path join. Its
+retained import endpoints do not validate the relocated copy as their
+importer; no later relation is claimed valid. The structural differences are
+P00 2, N01 1, N02 8, N03 6, N04 2 and N06 2. An added input object is one
+structured difference in that accounting, not one scalar leaf.
+
+### 12.3 Genuine accepted proof followed by one recursive leaf change
+
+P00's real proof contains the same twenty Contracts/Protocol/Verifier tool
+artifacts as the original proof. The compiler entry is absent from that list.
+The positive consumer's seven-file native inventory reaches the relocated
+compiler through `sourceEmission.compiler`. The physical recipe changes
+legitimately because the declared receipt/compiler paths are recipe inputs.
+
+Before N05, the actual canonical and proof retain their accepted bytes, all
+twenty proof artifact pins still match, and all six top-level native
+provider/header/dependency pins match. Among thirty sealed new inputs, the
+isolated compiler copy is the only changed file. All fifty-eight frozen
+assets and the separately pinned executable tools remain unchanged.
+
+The compiler entry's original SHA is
+`569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39`;
+the copied entry after the one fixed ASCII comment has SHA
+`b03de0f6bfd9fd6ae3409ab12c51ac4650fdb879699dac9da69d226f86b37457`.
+The original installation is untouched. The consumer diagnostic names
+`native-callable-source-controls-01/cases/P00/artifacts/typescript.js`
+under the local research root, and refuses before creating the new output.
+
+This is a receipt-recursive physical check after genuine proof acceptance,
+distinct from top-level tool or provider-pin checking. N05 intentionally does
+not refresh the expected inner hash: stale physical bytes are its condition.
+It is counted separately from the five normally hash-refreshed semantic
+controls.
+
+The isolated copy remains in its changed state for review. Its successful P00
+publication is historical evidence and is not advertised as currently
+replayable against the now-drifted copy. No restore, repeat consumer call or
+target execution conceals that state.
+
+### 12.4 Independent review and reproduction identities
+
+The independently authored passive reader reconstructs full candidate and
+request bytes directly from the baseline and public framing rules; it does
+not invoke the experiment author's encoder, Producer, Verifier, consumer or
+generated JavaScript. It compares every retained difference and first reached
+predicate, checks all fourteen actual process receipts, reproduces module
+semantic digests and publication recipe/native artifact hashes, and verifies
+the genuine proof and isolated physical change.
+
+The review passes **665 passive checks across 327 read files**, with no
+remaining finding. Its preparation initially failed `ast.parse` because a
+new reader token `else79` lacked a space. The original source and diagnostic
+are preserved. That failure invoked no experiment; the corrected passive
+reader passed on its first actual review invocation. No core, input,
+expectation, proof or reference was modified.
+
+| Retained local record | SHA-256 |
+|---|---|
+| Fixed control definitions, `controls.json` | `a0ba9e64ff5cf1bf8f6af4712f348f77e388754fdf31960069d077139d66318a` |
+| Preparation and normal refresh rules | `fa21925b2f3a0143b5d6e121a3b1975afbbc417f706ebc5560946c95e1a69624` |
+| Baseline passive inspection | `f815ef9c0c586c66561a749301a574c924c6fe8cdfd41d099eefef1153b8b920` |
+| Pre-execution seal | `c88b42f82c8512ad07844866a7005d8503f05be8e36328fb6cdea512edf5df93` |
+| Actual fourteen-stage execution | `d5c2735e60a51d64631dbe6ac93ffc25b612b828ad657a0d650607c4ddc94581` |
+| Final owner result | `88d0b702d563bcffe9201428981b88585b012f60cc58718a371f37ca533f3e0c` |
+| Final owner explanatory notes | `8e555e1cc2a4089ab47695033b8c86900abc083cf3df39ce58f3ce301716f994` |
+| Actual P00 accepted canonical | `fc331f409760e29934b81ff2e752f4fbdbe2776e800ea7065676c0f30c25f493` |
+| Actual P00 proof | `95eefeb8c4ac4c087b904f62b0cc2f4ecbc8b1f2f06368db012fa1713b8c5d9d` |
+| Actual P00 emitted manifest | `70db412278aa4b07074739668eaaf79606243ce5f274c1841405b667d22667ed` |
+| Actual P00 runtime recipe fingerprint (derived domain) | `cd1a3189e8f7a35f76a9b1d734d7e596a9abe86c5bce3376a8e750b22a4ea74a` |
+| N05 precondition across proof, top-level pins and recursive leaf | `62524fb51e3be5b24de1fa3ddcaa0314043e61280fb6395faea7310f4f21bdee` |
+| Independent review | `bf98d4498eea8efeb80e254e5ca473800b2e147c33c00c2bd0a5f03e55a7f5b7` |
+| Independent explanatory notes | `256d1bb0ef2b1ad5992fea902aa4485d50bb2d54946acc5d525df33afa7a7e6e` |
+
+The runtime recipe row is the SHA-256 of its canonical component array; the
+other table rows identify file bytes. Stability claims above describe the
+sealed experimental interval. This later authorized section append preserves
+the complete frozen article as a byte prefix; the original article is also
+retained at Design commit `cdb49b7b4f3d64d1865b65079ca787b9f7ec814b`.
+The experiment seals and results are not rewritten to hide that later
+documentation change.
+
+The local experiment driver is
+`0331c500d03ecebb0d0d7857efffd751a7d900ba1dcf1201ba907430cfbecaf0`.
+The actual commands use the pinned .NET host to run frozen `Producer.dll`
+with each control request and a fresh output, then frozen `Verifier.dll`
+with the real P00 output or the explicitly invalid candidate and another
+fresh output. The two consumer commands use the pinned Node host with the
+real P00 accepted canonical/proof and distinct publication destinations.
+Their complete argument vectors, order, exit codes, stdout and stderr are
+retained in the actual execution receipt. These source-level definitions and
+identity-refresh rules are the durable reproduction specification; raw
+drivers, candidates, binaries and logs remain local.
+
+### 12.5 Implementation obligations and remaining coverage
+
+JS-TS-EXTRACT, JS-BINDING-PROJECTION, JS-BINDING-IR, JS-INTEROP,
+JS-MODULE-LINK, JS-VALIDATION and JS-INTEGRATION must preserve the distinction between checked-source facts,
+candidate graphs, physical provenance and independent admission. Supported
+source kinds need exact role domains, selected-source joins, unique finite
+authored-source association, actual relative import resolution and exact
+selected-output/provider path agreement. Publication must rehash recursive
+receipt leaves after proof validation. A valid logical relocation and a stale
+physical leaf require different acceptance outcomes.
+
+These controls do not establish compiler-version mismatch handling,
+arbitrary same-version compiler substitution, all selected-source receipt
+paths, dynamic import/require or traversal variants, universal duplicate-key
+rules, or general source-to-output semantic equivalence. They add no managed
+body, native callback, subscription release, GC, async, Browser, Full Stack or
+BCL runtime coverage. The independently paused generic Verifier is untouched.
+The historical 529 exact BCL keys and 524 rows remain unchanged, and all
+implementation authority stays with the existing planned-candidate gate.

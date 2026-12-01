@@ -3193,3 +3193,79 @@ No finding remains. The review preserves the native-only scope, actual catch
 regions and synchronous cleanup, existing ordinary-client policy, explicit
 remaining generated work and complete earlier research text. It executes no
 compiler, metadata reader, native reference, Producer, Verifier or target.
+
+## Nineteenth clean-environment increment: pending C10 cleanup and source controls
+
+[The pending-cleanup reference](full-stack-pending-cleanup-round4.md) adds three
+new PC01–PC03 definitions over the unchanged C10 PE and unmodified HTTP adapter
+source. One new harness compile and three fresh native processes make six C10
+calls and six real HTTP requests. Actual callers observe Pending and register
+continuations at both authored cleanup layers while the root remains pending.
+Original owner disposal is separately observed as synchronous and successful.
+
+PC01 propagates the same retained canceled-read exception and caller token.
+PC02 replaces it with the exact prepared inner IOException; PC03 replaces that
+with the distinct outer IOException. Each root's state is checked as canceled
+or faulted accordingly. The retained partial DTO remains 103/0/0 through both
+waits; all three retries use the same converter/options/type-info scope and
+produce distinct complete 203/7/5 DTOs. Five checkpoints per definition preserve
+every field, token, identity and event prefix. Each 33-event authored sequence
+is included in the 62-event original combined trace and is not added again.
+
+The preseal driver's first failure compares logical SDK symlink paths with
+resolved paths despite unchanged bytes. A separately preserved driver fixes
+the exact logical-to-real relationship and seals 438 files, 416 inherited
+joins and four output/load files. The original fixed client is not recompiled.
+The successful owner result is
+`fcbf82aba8da62e99776ab64cb3266875457dafc4ebd5ae6a0bc008077cc8910`.
+Independent review passes 24,718 passive assertions across 483 assets:
+`19a437973ea6270b1539cf673722b876fe63a252ca2e27955c1361aa630e3d73`.
+Its own initial overbroad response-path comparison and narrowly corrected
+reader remain preserved. No experiment is rerun to repair either reader.
+
+[The source-admission continuation](runtime-returned-native-failures-round4.md#12-subsequent-finite-authored-source-admission-controls)
+runs on the frozen sixth private core. The actual total is six Producer, six
+independent Verifier and two consumer invocations. It compiles no source or PE,
+runs no reference and loads no generated target. P00 legally relocates only a
+byte-identical compiler entry and its receipt; actual admission and emission
+succeed with two canonical path/hash differences and unchanged semantic modules.
+
+Five normally hash-refreshed semantic controls separately reject a source-kind
+role contradiction, wrong selected-source identity, ambiguous authored-content
+association, wrong relative import resolution and selected-output path mismatch.
+Every refusal reaches its intended source gate. Each invalid Verifier input
+is explicitly a candidate after Producer refusal, not a claimed Producer output.
+N02/N03 retain the historical checked Program facts and do not claim fresh
+C07 extraction. N06 claims only its first selected-output join refusal.
+
+A separate N05 consumer uses the genuine P00 canonical/proof after only its
+control-owned compiler copy changes. Twenty proof artifacts and six top-level
+native pins remain valid; the actual diagnostic identifies the receipt-recursive
+compiler path and no output directory is created. The copy remains drifted for
+review; the earlier positive publication is historical, not currently replayable
+against that copy. Actual execution receipt:
+`d5c2735e60a51d64631dbe6ac93ffc25b612b828ad657a0d650607c4ddc94581`.
+Independent full-candidate/hash-domain review passes 665 passive checks over
+327 files, receipt
+`bf98d4498eea8efeb80e254e5ca473800b2e147c33c00c2bd0a5f03e55a7f5b7`.
+A reviewer syntax-preparation error is retained separately from experiment work.
+
+The existing ordinary buffered-client default, public Contracts, 529 exact BCL
+keys/524 rows, 75 planned task states, dependency graph and product authority
+are unchanged. Generated async/C10/codec/transport acceptance remains open.
+The separately investigated switch prerequisite has no completion credit here;
+the paused generic lane remains untouched. Only maintained formal documents
+are added, with raw prototypes, observations and tools retained locally.
+
+A final independent formal review covers the complete four-file difference,
+one new verbatim source fence and four inherited immutable source fences,
+all fifteen native checkpoints, the four actual process commands and complete
+response file, fourteen source-admission stages and the genuine P00/N05 boundary.
+It passes 8,707 passive checks over 636 files, with exact witnesses for 54 printed
+SHA values and nine new links/anchors; receipt
+`5e07e5351b27789dfbe08c3f8d0e46f0a32e1c59a76a4cc00bd90af87ad5d77b`.
+The owner list is corrected to the actual JS-BINDING-PROJECTION task. The
+reviewer's first digest inventory omitted three separately published companion
+notes; their original cited values were correct, and an explicit reader-only
+addition resolves the retained first failure. No experiment is rerun, no input
+or expected result changes, and no unresolved formal finding remains.
