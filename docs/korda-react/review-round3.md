@@ -3269,3 +3269,120 @@ reviewer's first digest inventory omitted three separately published companion
 notes; their original cited values were correct, and an explicit reader-only
 addition resolves the retained first failure. No experiment is rerun, no input
 or expected result changes, and no unresolved formal finding remains.
+
+## Twentieth clean-environment increment: physical switch/EH recovery
+
+[The switch/EH recovery record](switch-eh-recovery-round4.md) connects one new
+fixed PE, the public C03 contract, independent semantic admission and ordinary
+static JavaScript generation on the current shared core. It follows the actual
+C10 prerequisite without replaying closed historical language suites. The
+private research bundle/proof use 7-switch-eh; public C03 0.2 and the 807-type
+Contracts 0.4.0 assembly remain unchanged. Copied inventory envelope names do
+not replace the actual profile, source, DLL, proof and publication identities.
+
+The new input compiles once. A separately compiled CLR observation harness
+executes eight roots on that same PE, with 144 checks and 104 own-field reads.
+One existing passive metadata reader inspects the actual PE without loading
+or invoking it. These original inputs and observations are not rerun during
+admission or generated execution. The physical switch at IL 86 has ordered
+targets 109/139/139/175. Its default successor is IL 107, whose subsequent
+branch reaches 217; the public default target remains label 108. Repeated
+targets retain their independent ordinal slots.
+
+The initial Verifier incorrectly admits two independently constructed,
+normally hash-refreshed inputs: a different same-type selector value and an
+extra evaluation of the original selector call inside an arm. Both actual
+accepted proofs and the exact erroneous candidate bytes remain preserved.
+The revised source establishes physical stack heights, matches the exact
+finite Int32 selector projection and capture/local lineage, audits executable
+occurrences without deduplicating NodeIds and requires one Goto in each
+empty-residual arm. It readmits the original legal bytes and semantically
+rejects both original invalid inputs. No malformed input reaches a consumer
+or target.
+
+Six subsequently sealed controls reject swapped ordinal destinations, a
+removed duplicate arm, a default jump that skips the real next instruction,
+a wrong finally-entry destination, an extra selector-call evaluation outside
+the arms, and another same-type physical local. The last two actually reach
+the global occurrence-owner and physical-local-lineage rules. The default
+case checks physical edge fidelity even though this fixture's skipped branch
+has equivalent behavior. The finally-entry case first reaches the ordinary
+case-successor rule and therefore earns no isolated EH-path refusal credit.
+These six are new candidates, not reruns of the original two controls.
+
+Actual cumulative admission work is one Producer and twelve Verifier calls:
+two legal admissions, two initial false admissions and eight final semantic
+refusals across eight distinct malformed inputs. Only the original two
+malformed inputs undergo same-byte repair verification. The later six-control
+stage has 527 unchanged pins and no compiler, Producer, consumer, native
+reference or target execution. The independent final source/control review
+is `23e88ebee5a53fdc47d65f23ef3877b999a52b2550ac1f84f2ac7c240cf3147e`.
+Its source reasoning, real invocation records and unexercised opcode branches
+remain separately identified.
+
+One actual consumer emits the legal final canonical with its real revised
+proof. One fresh ordinary and one fresh compact Node process each run the
+eight sequential roots. Each format observes 23 managed-body entries,
+104 typed own-field reads and 98 EH events; totals are sixteen roots/records,
+46 body entries, 208 reads and 196 EH events. Native body-entry counts were
+not instrumented and are not inferred from these generated counts. Every
+return and complete Fields/References projection matches the retained CLR
+result and presealed expectations. Fault rows observe the same non-null
+managed DivideByZeroException in filter and catch. Normal null values supply
+no reference-identity credit. Every after-action/after-read context is empty;
+the host field observations add no body, helper or EH execution.
+
+Independent raw review reconstructs the actual PE metadata and complete EH
+event sequences, checks all observations and source/loader joins, and passes
+50,612 passive assertions across 743 assets. Receipt
+`04cacc79203f22fc0e4e7898345c4845f1174ecaff31b9a493a4d1997ca357be`
+is explicitly a native/generated-result review by the new selector helper's
+author; the separate reviewer above supplies the helper's independent source
+and admission review. A subsequent record-only check of the six additional
+controls retains that same authorship distinction. Reader-only failures in
+empty-inventory serialization, legitimate compact token spelling and URL
+encoding remain preserved and corrected without changing an experiment or
+replaying a target. Preparation-only package-copy and host-owner-lookup
+corrections are likewise distinct from actual compiler or target failures.
+
+The ordinary and compact programs use actual static Babel output and the
+unchanged runtime. Five file-source loads, six builtin loads and twelve
+resolution edges per target bind the executed publication. The final normal
+result `d7b8093e7cf6eb22d4ae76613d2d7be1b91a6e1859bb8ae3520673f52bfd6831`
+retains its original six-Verifier-call time point; the additional-controls
+result `2343f37509e7741d3d04625b78bd1316b966c257fd7c04dcd06a78cf1f244d35`
+adds the later six actual calls without rewriting that history.
+
+Whole-method analysis here proves stack heights, not complete abstract stack
+types or whole-IL expression equivalence. Exact typed lineage is finite and
+local to the selector projection. Physical local slot n uses LocalId n+1;
+cross-block local values, instance-field selectors, generic selectors and
+nonempty incoming/residual stacks retain explicit unsupported boundaries.
+The original C10 MoveNext really stores its state field into local 0 before
+the protected entry and reads it for the switch inside that entry. This
+passive source/metadata observation defines the next concrete obligation;
+it is not another current Verifier invocation or an async acceptance claim.
+That real C10 owner is a value type. The current shared profile also lacks
+the needed value-receiver locations, ldloca/initobj import and value-copy
+admission. The existing public Location/CopyRequired/Default-plus-Store design
+must be restored into this shared path before field/cross-block selector
+checking can support that input. This is a source-level integration boundary,
+not new runtime implementation or a newly executed refusal.
+The independent generic-constructor lane remains separately paused. The
+529-key/524-row historical BCL union, ordinary buffered-client policy, all
+75 planned tasks, graph and product implementation authority remain unchanged.
+
+A final independent formal review reads the complete three-file difference,
+checks all four verbatim input/configuration fences, joins twenty actual stage
+commands and twelve printed command forms, and verifies all four core build
+closures. It binds 65 printed SHA values and all seven local-link occurrences,
+including the multiline README link. Its 6,982 passive claim/pin checks across
+367 assets pass; report
+`64400f8cbe6ac1b5c3c28fa957c2c2aaffae525f2291445671cd7bd58aecae00`.
+The separately counted JSON structure guards are reader bookkeeping, not
+additional execution or capability coverage. Both earlier documents preserve
+their complete previous text. Four reader-only assumptions about newline
+separation, response-file reference syntax, a numeric empty-context field and
+the digest inventory are corrected with their original failures retained.
+No formal-content finding remains, and no experiment, compiler or target is
+rerun by this review.

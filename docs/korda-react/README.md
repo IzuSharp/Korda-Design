@@ -318,6 +318,20 @@ compiler leaf before publication. Complete sources, identities, first failures
 and independent reviews remain explicit. These native and admission results
 add no generated async, runtime, BCL-member or product acceptance.
 
+The twentieth reviewed increment restores [physical switch/EH admission and
+static execution](switch-eh-recovery-round4.md) on a shared successor core.
+One fixed PE supplies eight new input rows to the ordinary CLR reference and
+both actual generated formats. Duplicate ordinal targets and the physical
+default-next instruction are preserved; selector evaluation, complete fields,
+non-null error identity and filter-before-finally behavior agree. Independent
+controls expose two real initial false admissions, retain their proofs and
+subsequently reject the same bytes after a finite selector-provenance repair.
+Six further malformed inputs reach their specific semantic refusals. The
+runtime and public Contracts remain unchanged. This is current shared-core
+recovery evidence, with explicit empty-entry/residual and selector-shape limits;
+it does not add historical switch/BCL credit or accept the remaining C10
+field-to-local provenance, async continuation and generated transport work.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
