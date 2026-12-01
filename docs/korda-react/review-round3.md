@@ -3135,3 +3135,61 @@ It finds and corrects two documentation errors: the new README paragraph belongs
 in Round-three, and the 27 changed dependency references comprise 24 RuntimeAbi
 and three PublicAbi entries. The previous prose and research records remain
 unchanged, and no workload is executed during this review.
+
+## Eighteenth clean-environment increment: retained native C10/HTTP read
+
+[The complete inputs, native results and PE requirements](full-stack-retained-http-read-round4.md)
+record one reconstructed historical E01 cancellation/retry pair and one new
+native composition through the existing public C10 client and two real HTTP
+requests. The HTTP harness reuses the fixed common PE without recompilation.
+The converter, options and type-info identities persist across the canceled
+partial DTO and successful distinct DTO. Actual client read, MoveNext and root
+tasks gate cancellation; server writes and watchdog timers do not choose it.
+
+Two native input builds and two native processes succeed, with respectively
+26 and eighteen in-process checks. They make four DeserializeAsync calls in
+total, of which the latter two are C10/HTTP calls. Original STJ and HttpClient
+provider bytes and the exact Contracts assembly are pinned. One source-generated
+native metadata context is not Korda JavaScript output. All 402 controlled-stage
+and 416 HTTP-stage pins remain stable.
+
+The separate metadata reader builds twice and reads three times. Its initial
+read fails by decoding Module's nil BaseType before testing IsNil. The preserved
+v2 fixes only that reader, then reads both unchanged PEs. Actual C10 MoveNext has
+855 IL bytes, three catch-based EH regions, four awaiter fields/sites and two
+EDI capture/rethrow pairs. Its two disposal awaits complete synchronously in
+this composition; this is not evidence of suspended or faulting cleanup.
+
+The independent reader opens original sources, native observations and raw PE
+metadata/IL/EH without executing the author harness or reader. Its 32,173
+passive assertions across 479 assets pass; report
+`d2feea3aaf5ae94fdca40e78aa90f0fd733ddbd83896c477ff53771e789d0fa0`.
+The author separately records 573 passive checks over 443 assets. Both review
+counts are audit work, not additional feature, process or BCL coverage. Four
+complete compiled C# source units and the actual nine process argument arrays
+are retained in the formal article for reconstruction.
+
+A scoped storage audit and coordinator recheck remove only 64 old duplicate
+JSON files with separately retained identical witnesses. All current research,
+sources, first failures and final matrices remain. The measured free-space
+increase is 329,490,432 bytes; execution receipt
+`66440b4687af37e1c925f15cb2e63e370910989ddaf93c5f5a59cc07c0c4f639`.
+No whole directory, worktree, dependency or active artifact is removed.
+
+This explicit DeserializeAsync study does not change the ordinary client's
+buffered synchronous materialization policy. General async admission, generated
+transport/codec/reader support and actual suspended-cleanup inputs remain open.
+No Producer, Verifier, consumer or generated target runs in this increment.
+The separately paused generic lane remains unchanged. Public declarations,
+529 exact BCL keys/524 rows, all 75 planned states, dependency topology and
+product authority are preserved. Temporary artifacts stay outside both repos.
+
+A final independent formal review reads the complete three-file difference,
+compares all four source fences byte for byte, rehashes twenty primary receipt
+entries and checks all nine actual process argument arrays. Its 2,802 passive
+assertions across 523 files pass; report
+`7fa48a2c5b7874b10efde5ca02bd56c55d151b5af6bd03828a74420df5e21b2e`.
+No finding remains. The review preserves the native-only scope, actual catch
+regions and synchronous cleanup, existing ordinary-client policy, explicit
+remaining generated work and complete earlier research text. It executes no
+compiler, metadata reader, native reference, Producer, Verifier or target.

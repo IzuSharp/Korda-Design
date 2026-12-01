@@ -292,6 +292,19 @@ and first-read default-slot materialization remain explicit. Neither the six
 current-core definitions nor the audit counts add a BCL member or accept broader
 host, generic, async or Full Stack behavior.
 
+The eighteenth reviewed increment records [retained-reader cancellation and
+retry through native C10 and real HTTP](full-stack-retained-http-read-round4.md).
+One controlled-stream reconstruction precedes one new C10/HTTP composition on
+the same fixed client PE. Cancellation is gated by actual pending read, move
+and root tasks after the converter and first setter have affected a partial
+DTO. The same converter/options/type-info scope then supplies a complete retry.
+Original HttpClient, STJ and exact public interfaces preserve token, exception
+identity and enumerator-before-response cleanup. Physical PE inspection finds
+four actual awaiter sites; the tested cleanup itself completes synchronously.
+Independent source/PE/result review preserves the reader failure and exact
+native-only scope. General async, generated C10/codec/reader/Fetch and pending
+cleanup remain open; ordinary buffered client policy and BCL credit are unchanged.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
