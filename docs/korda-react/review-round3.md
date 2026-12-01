@@ -2710,3 +2710,58 @@ BCL credit, all 75 planned-candidate states and implementation authorization are
 unchanged. Continue native/conversion failure attribution, precise generic and
 reference behavior, generated Full Stack transport and the remaining register
 after this publication and document CI.
+
+## Twelfth clean-environment increment: distinct input-failure boundaries
+
+[The complete input-failure record](runtime-native-input-failures-round4.md)
+executes two previously prepared definitions against the eleventh increment's
+unchanged fixture PE, accepted public C03/proof and ordinary/compact publication.
+The five original preparation sources remain byte-identical. Missing preparation
+pin records are completed before execution; this does not turn the earlier
+preparation into an earlier target run. Producer, Verifier, consumer and fixture
+compilation each execute zero times in this increment.
+
+Each format passes seventeen records and elementary calls: ten managed roots
+plus two actual ObserveA bodies, seven original setState attempts, four callback
+entry attempts, fourteen helpers, two subscribe calls and two original off calls.
+Four ForeignEntry and sixteen ForeignCall entries leave correctly. Four
+non-managed boundary-throw events describe C01's two plain Error values; P01's
+additional native TypeError crosses no runtime boundary. Diagnostic static field
+reads are separately counted at 115 per format.
+
+C01 first refuses current null and then previous null before the managed body.
+Its replacement assignments remain committed. The third update succeeds without
+re-registering. P01's revoked Proxy throws in original Object.assign before
+assignment or listener delivery, so its target-action snapshots are identical.
+Both cases recover, release their own roots after successful original off and
+remain quiet on the next update. Original package function references are
+explicitly retained and compared before and after execution.
+
+The native reference makes eleven API calls with four raw deliveries and one
+provider TypeError; it deliberately has no adapter guard. The one CLR process
+loads the same fixed PE and executes the successful callback body directly.
+Neither lane is relabeled as generated carrier conversion or managed EH. The
+native reference's returnedUndefined field is not applicable on a throwing row:
+its unassigned result slot also reads undefined. Completion determines the
+meaning; the original source and observation are preserved.
+
+Independent review reconstructs the step results, per-method and closed-context
+counts, all 48 foreign events per format, handle/root lifetimes and actual host
+error-reference comparisons without using the author's comparator or rerunning
+a target. All 652 execution pins and 699 independently read assets are unchanged;
+forty generated and ten native returned-source load observations match disk bytes.
+The independent receipt is
+`71b7d05d3d65a2eb4a57acb6ac8ea0e58fe56d3ad3b432d1778116dfd19f7d04`;
+the actual execution receipt is
+`7669ef679d6465085c0a994759b499cc7ab5ebbf85b6c8f4d8277e69b03c92de`.
+A reader's initial display-name/ModuleName assumption is corrected in that reader
+alone, retaining its first failed report. It is not a target failure or repair.
+
+Host catch identity does not identify an internal error-creation point or the
+values at internal boundary catches. Carrier shape validation proves no property
+typing, weak-view reuse or collection timing. No BCL member is added to the
+historical 529-key/524-row union. The previous 33-record replay, twelve admission
+refusals and twenty-one unexecuted object controls retain their own identities.
+True managed search/filter/finally, native round trips, generic/reference behavior
+and generated Full Stack transport remain active work; all product tasks and
+authorization flags remain unchanged.

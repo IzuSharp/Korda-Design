@@ -215,6 +215,18 @@ catch identity does not establish internal error-creation identity or managed EH
 The compiler/provider/contract bytes and recipe are unchanged; broader native
 failures, managed EH, generic/reference and Full Stack work continue.
 
+The twelfth reviewed increment distinguishes [callback-conversion failures from
+original-provider failures](runtime-native-input-failures-round4.md) on that same
+accepted publication. Each format executes seventeen new steps: ten roots and
+two callback bodies, with four callback-entry attempts. Current-null and then
+previous-null conversion failures occur before a managed callback body; Zustand
+has already committed the replacement state. A revoked Proxy instead fails in
+the original merge before assignment or callback entry. Recovery, original off
+and post-release silence pass in both cases. Native raw-carrier observations,
+the single same-PE CLR body reference and actual generated execution retain
+separate meanings. No compiler stage, fixture compilation or old suite is
+repeated. True managed EH and the remaining register continue on a separate core.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
