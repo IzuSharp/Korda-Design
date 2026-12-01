@@ -3947,3 +3947,112 @@ evidence distinction and the two frozen scalar-count readbacks are verified.
 The reviewer inherits separate independent compiler and native gates for its
 own earlier implementations. This document review invokes no compiler, CLR,
 Producer, Verifier, Consumer, generated target, parser or historical suite.
+
+## Design increment 26: original official Math managed body and batch continuation
+
+[math-min-managed-body-round4.md](math-min-managed-body-round4.md) completes the
+fixed CoreLib `Math.Min(Int32, Int32)` managed-body route. Its exact TypeDef
+`0200006b`, MethodDef `060005dd`, signature `0002080808`, complete eight-byte /
+seven-instruction signed-branch body and original Read MoveNext IL 250 caller
+remain physical authority. Official Math.cs commit/Git blob/content pins and
+the preserved one-newline transfer correction are recorded without claiming
+installed-binary reproducibility or CLR JIT/body-entry instrumentation.
+
+The real component has five roots, two modules, nine bodies / 754 IL bytes /
+274 instructions, 875 expressions, 282 statements, 731 origins, 36 CFG entries,
+37 mappings and 1,517 dependencies. Static copy requirements remain 28 loads /
+53 stores / four explicit copies. One method helper is removed; its exact Math
+type-policy edge and all other 37 contracts remain. Old helper None is distinct
+from old complete call 413 Read; current call 413 and its direct store 414 use
+Read/Write/Throw/TypeInitialization. Only those two retained-body effects change.
+
+Nine native rows pass 171 complete comparisons and 38 binding checks with 572
+inputs unchanged. Each generated leaf format passes 63+63 comparisons and 96
+invariants with 9 body/0 helper entries. Each affected Read format passes fourteen
+rows totaling 14,494 comparisons against each authority plus 274 invariants,
+with 334 body/738 helper entries. The 49 actual EH activation frame IDs are
+verified independently of the 1,072 aggregate entry count; no full raw per-call
+enter/leave trace is claimed. Both overlap directions, task/result/cancellation,
+full snapshots and complete raw format equivalence are reviewed.
+
+All actual compiler/CLR/P1/V1/Consumer/four-target processes pass first time.
+Native role-order, compiler draft-XML property, admission's three reader rules,
+behavior I/O-role and final-join exact-details-path corrections remain preserved
+reader history; none is a product rejection, negative case or workload retry.
+
+| Independent research layer | Assertions / assets | Report SHA-256 |
+| --- | --- | --- |
+| Native source | 33,159 / 568 | `e2b7e1fb1ca67dd89b50194946e95b9edfe405e49879b80967b84895e0e18d75` |
+| Native raw | 11,455 / 594 | `f8209413d8e846e715bcb338382588e7c917267e660450d8746be383656db7dc` |
+| Compiler source | 12,051 / 2,529 | `a8e90866959aba9b4043bcf2b07d30c433923a7c35143604649d13e0c8e3e220` |
+| Actual build closure | 7,197 / 2,630 | `a9ca32bff3f5cbfd4d5e30d9ce3633c9f8dbe886bf39e724d3a43da6188f6018` |
+| Runtime/Consumer source | 240 / 35 | `77d69eb8c4e947fd1a5cb27bf10a168c4d1c7fa0983a6996b4fbbccb434815ca` |
+| Runner/driver source | 8,991 / 2,506 | `91e0614d42cd1efbe9f2a66badc5a8f125a0143db8655d6c5a71b0d944c363f8` |
+| Physical admission | 42,586 projection + 32,400 join = 74,986 / 2,798 | `b85b827d9b0bfb4b1f45201eacc4e56440d438005ff77b763bc78a0177a3b326` |
+| Publication/loader/serialization | 297,081 / 337 | `fa314012857798ec41c1d932a1db6a9ee5d758e4b223dba8772591c34f6ca00e` |
+| Complete generated behavior | 1,046,470 / 2,859 | `ac5ad27a3d93108a6f8e46cad35e76b36154af819a7f3e6b4c02bcfd2d934382` |
+| Final evidence join | 1,343,551 peer + 45,928 join = 1,389,479 / 2,903 | `5f77d2e744d20084d3285eed6736b783e072786a960985165e9af948e7a3b9cc` |
+
+The final peer 1,343,551 plus join 45,928 equals 1,389,479 assertion records with
+2,903 unique assets. Serialization already belongs to the publication peer
+count; no source/build/native/admission assertions or workloads are added again.
+The seven actual publication files total 3,584,105 bytes; canonical 5,695,070,
+proof 8,539 / all 27 artifacts. Complete module tokens, exact Runtime grouping,
+eleven packages/165 files and five actual process loader closures are bound.
+CommonJS source-null remains disk-only; no fresh JS AST parse or performance
+measurement is claimed.
+
+Four complete definition fences remain exact, and twelve actual argv arrays
+include the three real csc commands, not outer Python wrappers. The large
+unchanged fourteen-case Read definition remains inherited from fixed published
+Design `3159b5073778500cd20fb79bf0a609816f1aed95`. Temporary implementations,
+harnesses, logs and generated files remain outside the formal repository.
+
+Next execution is mandatory automatic BCL batches: at least 1,000 distinct real
+MethodDefs per batch, sharing IL/IR/Runtime/generic/dispatch/memory/host fixes,
+official/differential/independent evidence and exact per-method stage records.
+The driver saves every root result and continues the remaining queue after a
+single unsupported or failed member; shared input/source seals remain common.
+The prepared 2,048-method/1,895-IL first manifest and its source readback are
+author-only, with 0 actual workload attempts. Historical 30,762 methods/380,720
+reason edges remain documented-not-recounted because the raw graph is absent.
+Reuse completed stages by physical identity + mechanism version + stage; no
+per-simple-method full workflow or whitelist expansion. The exact Int32 Min's
+new body evidence does not retroactively change the maintained historical
+529/524 BCL evidence union; its no-repeat body-stage record is separately retained.
+After resolving any necessary minimal mechanism probe, return immediately to
+the batch.
+
+Public C03/Contracts, 75 planned candidates without implementation authority,
+graph 74/438/506/20 and maintained BCL 529/524 remain unchanged. This entry records
+completed research gates. Final formal-document review and append confirmation
+are supplied by the independent publication workflow, while actual published
+commit/tree/CI are bound in Plan receipts; none is self-invented here.
+
+### Design increment 26: final independent formal review
+
+The actual three-file Math documentation delta has passed independent formal
+review: **26,840 assertions / 2,951 unique assets**, report SHA-256
+`a76d8e701b557360d7736c566b7cf24382867241749dce20cba68ba59c67df59`.
+The complete prior README/history bytes, four exact definition fences, twelve
+actual argv arrays, physical/body/effect/dependency distinctions and all exact
+result/count/hash tables were checked against the separate independent research
+gates. Fourteen Read rows sum to 14,494 comparisons per authority per format;
+old helper None remains distinct from old whole-call Read. Assertion counts are
+not additional workloads or a repeated independent implementation proof.
+
+The final text retains actual compiler diagnostics and reader histories. It
+explicitly requires immediate return to the batch after a necessary minimal
+mechanism probe and describes 529/524 as the maintained mixed BCL evidence
+union. The formal reader's two stops were its own table-shape and equivalent-
+term matching errors; their sources and failures remain preserved, and the
+third passive read passed without product or experiment changes.
+
+The next batch must attempt at least 1,000 distinct real MethodDefs, preserve
+every root outcome, continue after individual failures and share mechanism fixes,
+seals and evidence. The 2,048-member selector remains author-only preparation
+with zero actual batch attempts. This reviewer authored that preparation and
+does not independently certify it here. Historical graph totals remain
+documented-not-recounted; unknown and generic-context work is not credited as
+executed compilation. No compiler, CLR, Producer, Verifier, Consumer, JavaScript
+parser, target, old reader main or historical suite ran during this formal review.

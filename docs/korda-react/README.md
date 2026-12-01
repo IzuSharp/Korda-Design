@@ -484,6 +484,28 @@ refusal, immutable correction, complete inputs and independent evidence remain
 recorded. Framework members are exact runtime contracts; their official bodies,
 source-backed ValueTask, broader arrays/Span/HTTP and performance retain gates.
 
+## Original official Math managed body and next BCL batch
+
+[math-min-managed-body-round4.md](math-min-managed-body-round4.md) records the
+actual original CoreLib `Math.Min(Int32, Int32)` body through Producer,
+independent Verifier, Consumer and ordinary/compact JavaScript. Nine new CLR
+rows pass 171 comparisons; each generated leaf format passes 63 definition + 63
+CLR comparisons and 96 invariants, with 9 body/0 helper entries. Each affected
+Read format passes fourteen rows totaling 14,494 comparisons per authority,
+274 invariants and 334 body/738 helper entries. Complete source/build/admission,
+publication/loader and behavior evidence is independently joined; all actual
+experimental stages passed first time. Reader corrections remain separate.
+
+The exact official source, physical selector, eight IL bytes/seven instructions,
+whole-call versus helper effects, complete definitions and twelve actual argv
+arrays are included. The required next direction is automatic batches of at
+least 1,000 real MethodDefs, sharing general mechanism fixes and evidence. The
+driver records each root and continues the remaining queue after an individual
+failure. A 2,048-method first manifest is author-prepared, including 1,895 IL bodies, with
+zero actual batch attempts; the absent historical raw graph is not reconstructed
+from its 30,762/380,720 documented totals. Public C03/Contracts, product authority
+and the maintained historical 529/524 BCL union remain unchanged.
+
 ## Mature source maps and actual experiments
 
 | Domain | Immutable source investigation | Bounded local results |
