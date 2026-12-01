@@ -3658,3 +3658,137 @@ the existing physical metadata; its original report is retained. No article
 correction, workload, parser invocation or additional acceptance follows from
 that reader-only correction. This paragraph records the completed formal
 review; it does not extend the experiment or its product authority.
+
+## Twenty-third clean-environment increment: original C10 Dispose component
+
+The [original C10 component record](c10-dispose-component-round4.md) closes the
+five-mode disposal path on the existing 66,560-byte PE
+`c55e88525dc6cdcc106fa05f28cafbaf72e4e43bec8aafe90effcfa7ac2ad43e`.
+It selects the real constructor, DisposeAsync and CanRead roots and the two
+original nested state-machine bodies: five bodies, 310 IL bytes and 115
+instructions. It neither recompiles that fixture nor executes original
+ReadAsync, HTTP or serializer work. The prior ordinary value-copy increment
+remains on its unchanged eighth core and receives no new execution credit.
+
+One new harness compilation and one CLR reference execute five constructions,
+fifteen Dispose calls, thirty-five original getters, 140 field reads and five
+explicit current-value seeds. All 902 complete comparisons pass. At source
+disposal entry the original stream is already closed and its current memory
+is default. Both pending definitions complete the second Dispose before the
+first is released; the source is called once per definition. All three fault
+modes preserve the same InvalidOperationException object and return a faulted
+ValueTask without a synchronous escape from the original async root. Native
+raw review `cf9f22eb10da1bf20c81f4e7ef4a046da58eed1a970d6ca2a07d70c68ed4c43e`
+passes 6,386 passive checks over 537 assets. This reviewer did not author the
+native harness and runs no new workload.
+
+The ninth private core retains mixed readonly/Auto/Sequential value fields,
+exact nested identities, typed struct Locations, three Ref arguments, actual
+MethodImpl relationships and the original catch ranges. Seven physical runtime
+value families and fifteen exact CoreLib runtime mappings remain explicit.
+Task, continuation and host source behavior are source-informed substitutions;
+the component does not compile their complete CoreLib implementation. Empty
+VoidTaskResult is the exact readonly Sequential/Pack0/Size1 declaration, with
+raw ClassLayout evidence. Logical empty storage does not imply a host ABI size.
+The Task reference is stored before copying the state machine into its retained
+box. Resumption invokes the original MoveNext through the exact interface slot
+and releases that box at completion. SetResult remains outside the original
+try; no synthetic outer completion catch changes that behavior.
+
+The compiler-source review finds F01–F05; a later independent discovery of
+VoidTaskResult's declared size reopens the first source pass as F06 before
+actual import. The original source/reports and all corrections remain. Protocol
+and Producer each have four source builds; Verifier has eight, including its
+retained first CS0170/CS0136 compilation failure. The final current source gate
+is `ddceafe2f3649ee255fe2b5bed082911e1a454d4c483d626ceb500f540acaee5`,
+inheriting the earlier source reviews through retained historical paths.
+
+One Producer imports two modules, 73 type records, 18 fields, 22 method headers,
+five bodies and 351 expressions. The same 48,302,603-byte canonical is used by
+three actual Verifier invocations. Verifier 1 exits 5 with INTERNAL_EXCEPTION
+while reflecting the physical special `<Module>` row; F07 validates that special
+row before omitting it from nominal types. Verifier 2 exits 3 with
+PROFILE_UNSUPPORTED/UNDECLARED_NOMINAL_DELEGATE at the old Interface fallback;
+F08 routes only exact physical runtime interfaces through their validated
+policy and complete physical checks. The third invocation accepts the
+unchanged canonical
+`59ee52cd41a6efd8f27e2b621ad9173affef0b02f6a13021f57536848455e6f5`
+with proof `70bbfe694c1d0235619f20d6fe763c559c7d06e4be587303f889f90b0cc13f5d`.
+The first import is not repeated. Independent admission review
+`8735b42d69f9b7d362e4031fd02697cdf2e965895dfd52dd15d774abb3fd43d5`
+passes 13,155 checks over 1,322 assets, joining all physical instructions,
+619 dependencies, 357 origins, 12 copy-required loads, 23 stores, two explicit
+copies and all four actual process histories. Its author did not implement
+the compiler and inherits the separate native review because it authored that
+reference harness. The two genuine failures are normal-input history, not
+malformed-control coverage.
+
+One static Consumer and separate ordinary and compact processes all succeed
+first time. Each format's five rows pass 902 definition comparisons, 902 CLR
+comparisons and 60 runtime invariants. There are 55 external entries already
+included in 72 original body entries, plus 95 helper entries, 140 typed field
+reads, 39 async events and 51 EH events. The SetStateMachine body and helper
+are present but unentered: four distinct original bodies and fourteen distinct
+mapped roles actually execute. Each pending definition captures, resumes and
+releases one typed box, with no old managed/EH frame at resumption. The complete
+43-property output agrees across formats except its Format value; cumulative
+snapshots, task/error identities, original catch activations and streamed rows
+are independently reconstructed. Final completion leaves no active async box.
+
+Generated raw review
+`3d8d71c0508dc957833d0bd44f585488c53014f1c6f955d697ed6d38922c9d64`
+passes 65,039 passive checks over 1,385 unique assets. The behavioral reviewer
+did not author Runtime, Consumer, runner or the native harness; its own Verifier
+work is certified only by the independent admission report. The publication
+reviewer did not author Runtime/Consumer but did author the runner, so that
+subreview covers publication, dependencies and loader provenance only. Root's
+runner-source review and the separate full behavior review supply independent
+runner checks. Reader-only schema/order corrections retain their original
+scripts and traces and cause no target reruns.
+
+Consumer's 1,324 input pins and each target's 1,337 pins remain unchanged.
+Each target loads five exact ESM files, six builtins and twelve resolve edges;
+the Consumer loads thirteen files, five builtins and 24 edges. Twelve Consumer
+ESM files have evaluated-source hashes; CommonJS jsesc.js has source=null and
+only disk-hash evidence. Eleven Babel packages/165 content files are a separate
+installed closure. Ordinary and compact output token fidelity is passively
+reviewed. No compiler, CLR, target, old suite or Babel parser runs in these
+independent result reviews.
+
+The passive serialization analysis partitions the accepted canonical exactly.
+Framed identity strings account for 47,455,215 bytes, or 98.245668%; 1,747
+occurrences contain seventy distinct identities. The longest constructor key
+has 225,602 payload bytes and appears sixty times. Re-encoding nested UTF-16
+hex frames explains the growth. Duplicate serialized bytes, publication sizes
+and large observation files are not allocation, memory or timing measurements.
+A smaller identity representation needs separate ordinal-identity and actual
+integration evidence. No new representation enters this already frozen result.
+
+Public Contracts, the 529-key/524-row BCL-credit union, 75 planned-candidate
+tasks, implementation_authorized=false and the 74/438/506/20 graph remain
+unchanged. Source-backed IValueTaskSource, cancellation-state distinctions,
+general context/scheduling, original ReadAsync and Memory/Span/HTTP/serializer
+closure, allocation/GC and performance remain open. The paused generic and
+screened malformed lanes remain paused. Formal documentation CI confers no
+product, merge or broad async-framework acceptance.
+
+Independent review of the complete three-file formal increment
+`98c9bc83b8ac8e28d92884ed800bab74e31d5286a13936fbd8fb020c75dc4fc4`
+passes 309 passive assertions over 127 assets with no open finding. It binds
+the final article
+`6ed664a72ac5c1094da0493fcb0ea014463b3dd098d89086c0f160183f388ffe`,
+all four complete input-definition fences, nine review seals, seventeen
+artifact-table rows, seven actual admission/publication/target argv arrays
+and the two native command vectors. All 48 printed 64-hex identities, the
+physical body/member/value inventories, old document history and unchanged
+authority/graph/BCL boundaries are joined. Earlier raw-result reviews retain
+their own independent author scopes; this formal review does not replace them.
+
+The formal findings correct eight Markdown generic/special-type spellings and
+restrict the clean async-box claim to each case's final recorded snapshot.
+During a pending case, the second Dispose can complete while the first
+operation's box remains active. The earlier draft, exact changes and a
+reader-only missing-parenthesis SyntaxError are retained outside the repository.
+That reader stopped before reading evidence; correcting it causes no compiler,
+CLR, target, parser or old-suite rerun. Document review adds no new execution
+credit or product authority.

@@ -363,6 +363,27 @@ copy/allocation counts and performance remain unmeasured, and wider values,
 async/C10 transport, the stopped malformed ideas and product acceptance retain
 their separate boundaries.
 
+The twenty-third reviewed increment executes the [original C10 Dispose
+component](c10-dispose-component-round4.md) on the unchanged retained PE. Five
+new controlled-source definitions cover inline success, pending success,
+already-faulted completion, pending fault and direct source throw. The same
+original constructor, DisposeAsync and CanRead getter pass one CLR reference,
+actual public-C03 admission and both generated formats on the ninth private
+core. Each format passes 902 definition comparisons, 902 CLR comparisons and
+60 runtime invariants, with 72 original body entries, 95 exact helper entries
+and 140 typed field reads. Pending state is copied only after the shared Task
+is stored; the original catch preserves sentinel identity and the second
+Dispose succeeds before the first pending operation is released. The first
+Producer succeeds, two real Verifier failures are retained and corrected,
+then the third Verifier accepts. Consumer and both targets each pass first
+time. Independent raw review binds actual fieldwise values, MethodImpl dispatch,
+original exception regions, complete observations, publication and loaded bytes.
+The 48,302,603-byte canonical also exposes repeated identity framing: 98.245668%
+of its bytes are framed identity strings. This is a serialization finding,
+not a performance or heap measurement. ReadAsync, source-backed ValueTask,
+general cancellation/context/scheduling and full CoreLib compilation remain
+open. Public Contracts, 529/524 BCL credit, task states and the graph are unchanged.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
