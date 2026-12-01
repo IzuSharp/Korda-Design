@@ -4056,3 +4056,105 @@ does not independently certify it here. Historical graph totals remain
 documented-not-recounted; unknown and generic-context work is not credited as
 executed compilation. No compiler, CLR, Producer, Verifier, Consumer, JavaScript
 parser, target, old reader main or historical suite ran during this formal review.
+
+
+## Design increment 27: automatic BCL mechanism batches
+
+The [complete batch article](bcl-batch-compile-round4.md) carries the completed
+Math study into automatic BCL discovery. All 10,589 eligible MethodDefs now have
+31,767 actual stage records across five batches, each at least 2,048 roots.
+The first batch is retained; the remaining 8,541 roots run once in four fresh
+scopes. The fifteen actual P/V/C workers finish with zero retry or recovery.
+Physical roots, unknown generic contexts, IL imports, original bodies, independent
+admissions, static emissions and behavior remain separate domains.
+
+There are 8,711 actual Producer import entries, 1,878 missing root contexts,
+97 imported root bodies, 43 independent Verifier admissions and 43 publications.
+The new 31 publications contain 39 managed-body instances and five bodyless
+Runtime helper declarations for gc.suppress-finalize. These helper declarations
+are not compiled official bodies or GC/finalization behavioral acceptance.
+The existing 529-key/524-row historical mixed union is unchanged.
+
+| Independent research role | Own checks / assets | Report SHA-256 |
+|---|---:|---|
+| C13 compiler source | 8,343 / 1,568 | `f9c1f708e8501d75fb0b72eb5e0dcd3f8e49194e676f6a007e94751e8b387916` |
+| Actual C13 builds | 22,629 / 1,895 | `d5469d693a4659921268602f15e1ac1cd673dc5708123d26e3bbe82aa08232ba` |
+| First-batch raw evidence | 344,123 / 13,248 | `676ec90ddede75f02581295560e2a406ce55e09a21cf8a7e58bb8de7eacb4b7e` |
+| First static publications | 188,905 / 347 | `836229f33b9ba61fdea1909a6ed3bd8fc59869fb74cf7549febf82f8b132341a` |
+| General coordinator source | 7,242 / 1,189 | `44a548053b0073baaf38236f8f1be5efeb059b38041dd508d6e85f9c745deb26` |
+| New 8,541-root raw evidence | 1,487,419 / 52,053 | `7e97a34fab7f3343abe85184bf30c26ba060babe7771ed71021897de608c883f` |
+| New 31 static publications | 386,391 / 568 | `01fcd5c53d05eb325fea32c1997131d0f775e6c45d5d6ea969631315e899a2d9` |
+| Discovery frontier/qualification/final join | 180,404 / 52,156 | `85b0b2021c123a45e417efa587537f2e8e461242cf670add4137dea12b78d955` |
+| Common behavior source | 5,615 / 929 | `07f8a0b844bb9fb35e51b37520f654d076a12427c0d68b6f941b9bdf630c15f5` |
+| Actual common harness build | 4,303 / 914 | `f8a5cee1fec4e3ccd713369bbb1ed7e0010bd393c29077e71b827213682d56b8` |
+| Native observation | 5,821 / 919 | `78b2f6a721e61d30c85d041b7515e21046ac62b93f9f8760b3cf42d0088edc96` |
+| Generated behavior/final join | 7,856 / 935 | `89a18c0252278f9488ec82c99f3226f9453643fd5d5bc99fafe71ad01f7003db` |
+
+Each authority keeps its own count. Inherited peer checks are not added again,
+and assertion records are not additional methods or experiments. The final
+execution/source readback adds 45 checks, with SHA-256
+`155fd42d8a1fb820a6f7130986214554f4fda21484d4d10c1272afecf1583b8b`.
+Seven new membership controls and the seven earlier recovery controls have
+separate actual executions and zero BCL target credit.
+
+Full first-frontier physical-member sets identify 2,572 value declaration
+ctor/cctor blockers, 2,531 scalar/enum/primitive-owner blockers, 1,592 String/ldstr
+blockers and 1,878 missing root contexts. Removing a guard alone cannot close
+layout, initialization, width, receiver, memory or VM contracts. Changed shared
+mechanisms must automatically validate their applicable physical sets, retain
+new later failures and reuse unchanged prior evidence. The downstream-only reuse
+adapter remains unimplemented and is not inferred from a scheduling proposal.
+
+All 43 published roots receive uniform physical signature/IL/attribute/initializer
+qualification. Their 29 instance and 14 static roots include only two applicable
+default-struct getters; the new 31 contribute no additional matching method.
+Initializer facts overlap other boundaries: all four Environment Boolean roots
+have actual BeforeFieldInit owners with .cctor, and 33 root rows have an owner
+initializer. Those tags are not extra roots or distinct-owner counts.
+
+The two authored getter cases run once in CLR and once per generated format.
+Each mode observes all four actual fields, preserving null, zero and false.
+Native compares the complete 78 common nodes plus two delegate identities.
+Each JS format passes 78 definition + 78 CLR comparisons and 26 runtime checks,
+with two original-body entries, zero helper entries and four field-read events.
+Each loader closes over seven files, six builtins and sixteen resolve edges.
+Native actual boxed/declared metadata and assembly snapshots remain separate
+from generated capabilities. No JIT body-entry trace, full type/API lifecycle,
+byte layout, barrier/finalization, receiver or platform semantics are claimed.
+
+The official CompletedTask_EqualsDefault source is associated with the existing
+authored case without executing xUnit/Equals or scheduling a duplicate getter
+call. Official and adapted-official execution counts remain zero. Preparation
+findings, actual build/loader warnings and passive-reader corrections remain
+recorded; they are not relabeled as product failures or workload retries.
+The article includes the complete casebook, physical selectors, all fields and
+22 actual compiler/worker/validation argument arrays. Temporary implementations,
+readers, raw reports, generated files and logs remain outside the repository.
+
+This entry records completed research authorities. The actual three-file formal
+review and exact history append confirmation are supplied by the independent
+publication workflow. All 75 tasks remain planned_candidate without implementation
+authority, graph 74/438/506/20 and public C03 0.2/Contracts 0.4.0 remain unchanged.
+
+
+### Design increment 27: independent formal review
+
+The complete three-file documentation delta passes independent formal review:
+**921 checks / 90 assets**, report SHA-256
+`919a40087203cf05fdde082ae5768821cc01c2d12bd03b868e9b4e1defe2bc60`.
+It confirms the exact prior README/history prefixes, complete two-case definition,
+22 actual command vectors, physical metadata and result tables, five actual
+batches, fourteen inherited authority reports and the staged three-file tree.
+The final direct-asset readback is stable, SHA-256
+`838b2e3420d0fcc3bc0e4008f8e0bd2ca02f05b58cfb95927f01303fcc610df6`.
+
+Two prose clarifications distinguish abstract method-owner cases from distinct
+owner types and native definition checks from its two delegate-identity checks.
+The first formal reader stopped on its own longest-path count: nineteen edges
+correspond to the documented twenty nodes. The corrected passive reader passes
+without document or research-workload changes. No compiler, CLR, generated target,
+historical reader or completed test suite runs in this formal review.
+
+The article and README remain the exact reviewed bytes. This review-result
+append has its own narrow prefix/identity confirmation before publication;
+actual commit/tree and CI remain the publication workflow's separate evidence.

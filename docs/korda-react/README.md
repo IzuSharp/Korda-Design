@@ -534,3 +534,43 @@ All implementation tasks remain planned candidates without execution authority.
 Document CI validates document/graph integrity only; ordinary Design Markdown
 selects zero checks under the existing router. No product implementation,
 historical acceptance replay or artifact upload is part of this direction.
+
+
+## Automatic BCL mechanism batches
+
+[bcl-batch-compile-round4.md](bcl-batch-compile-round4.md) records the next actual
+round after the Math publication above. A shared provider policy, durable batch
+pipeline and general discovery coordinator process all 10,589 eligible physical
+MethodDefs in five batches of 2,048 or 2,397. There are 8,711 actual import
+entries and 1,878 explicit missing-root-context results. Producer imports 97
+original root bodies; Verifier admits 43 and Consumer publishes all 43. Every
+root keeps its real result. The original first 2,048 are excluded from subsequent
+queues, and all fifteen actual workers pass once without replay or recovery.
+
+Shared first-failure sets now contain 2,572 value declaration ctor/cctor roots,
+2,531 scalar/enum/primitive-owner roots, 1,592 String/ldstr roots and 1,878 roots
+missing actual generic contexts. Each set is a real mechanism research cohort,
+not a prediction that removing one guard makes every method correct. Ordinary
+members do not gain permission through additional name/token allowlists.
+
+Full independent raw, physical/typed projection, static publication and final
+join reviews cover the complete queue. New publications contain 39 managed-body
+instances and five explicit bodyless gc.suppress-finalize helper declarations;
+the latter add no original-body or GC behavioral credit. Uniform qualification
+of all 43 roots identifies two applicable default-struct getters, both in the
+first batch, and no additional matching getter among the new 31.
+
+Those two methods pass one common typed CLR/JavaScript adapter. Each generated
+format records two original-body entries, zero helper entries and four complete
+field reads; 78 definition and 78 CLR comparisons plus 26 runtime checks pass.
+Native has the same 78 comparisons plus two delegate-identity checks. Full
+observations, source/build/runtime gates, original failures, exact cases and
+22 actual process argument arrays are preserved. Official-test source is linked
+without claiming an executed official test. Initialization, virtual receivers,
+VM memory/lifetime and platform obligations remain explicit.
+
+The next work continues with shared thousand-root mechanisms and affected batch
+validation. Downstream-only changed-stage evidence reuse remains an explicit
+unimplemented adapter, not a claimed cache capability. Public C03/Contracts,
+75 planned candidates without product authority, graph 74/438/506/20 and the
+maintained historical mixed BCL union 529/524 remain unchanged.
