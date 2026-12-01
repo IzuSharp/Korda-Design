@@ -311,7 +311,7 @@ Select, Where or ToList.
 
 | Model field | Required meaning |
 | --- | --- |
-| `OperationId` | Stable SQL operation identity from the reviewed coverage catalog |
+| `OperationId` | Stable SQL operation identity for a direct binding, or null for a receiver-selected binding |
 | `DocumentationId` | Exact method documentation ID, generic arity and declaring assembly identity |
 | `ReceiverRole` | Registered receiver kind from the full coverage catalogue: none, query, mutation, DDL command/builder, field, row, table, projection, window, aggregate, SQL-lambda handle or pure descriptor; no query-only hardcoded cutoff |
 | `ParameterRoles` | Ordered by parameter ordinal using the complete ArgumentRole table in precompile-coverage section 3, including SqlLambda and SqlChildList; value/structural/descriptor/execution roles remain distinct |
@@ -319,7 +319,8 @@ Select, Where or ToList.
 | `ResultRuleId` | Shared exact SQL/CLR/nullability/degree/conversion rule |
 | `EvaluationRecipeId` | Original capture/guard/barrier locations and permitted removals |
 | `ReplayRecipeId` | Exact public pure-structure overloads and frozen-value bridge substitutions; absent means no proved replay, not permission to call an internal builder from application code |
-| `AvailabilityId` | Reviewed profiles, renderer/lowering, source and case ownership |
+| `AvailabilityId` | Reviewed availability identity for a direct binding, or null for a receiver-selected binding |
+| `ReceiverOperations` | Present only for a receiver-selected binding. Ordered mapping from proved mutation kind to its reviewed operation and availability identities. |
 
 Catalog selection uses exact signatures; source argument order is kept separately.
 Every optimized Korda method must resolve to exactly one binding. Zero bindings
@@ -328,6 +329,32 @@ Auto, preserving the original AOT-safe source. It is a compiler coverage defect,
 not intentional dynamic C#, and fails the internal catalogue/Require gate. More
 than one binding, a wrong signature or an inconsistent catalogue is ORMPC026 and
 fails every enabled build; ambiguous semantics cannot be repaired by fallback.
+
+The fixed-degree M05 overloads of `DmlOperations.ReturningResult` (degrees
+1–22, each with a `Mutation` receiver and one `Field<T>` per result column)
+have one binding per exact overload. In its package row, both direct IDs are
+null. Append `ReceiverOperations` after `AvailabilityId`. Its entries contain
+`ReceiverKind`, `OperationId` and `AvailabilityId` in that order.
+
+| ReceiverKind | Proved shared receiver node | OperationId and AvailabilityId |
+| --- | --- | --- |
+| `delete` | `DeleteNode` | `returning.delete.fixed` |
+| `insert` | `InsertNode` | `returning.insert.fixed` |
+| `update` | `UpdateNode` | `returning.update.fixed` |
+
+Resolve the C# symbol first. For each proved receiver variant, select the entry
+from the shared mutation root and use its pair for coverage, capability checks
+and lowering. A reference upcast to `Mutation` preserves a proved origin.
+An opaque receiver follows ORMPC003. A proved legal operation without a
+reviewed binding for that receiver follows ORMPC002. Apply the existing profile
+candidate policy to the selected pair, including ORMPC009 for an unsupported
+required target. Evaluation order, capture, result degree and frozen replay
+follow the exact bound overload.
+
+Validate the three entries in the order shown against the exact M05 method
+identities and all four profile catalogues. A mixed direct/receiver-selected
+row or any missing, duplicate, unknown, misordered or mismatched entry is
+ORMPC026 at catalogue load, including entries unused by this build.
 
 ### 4.2 Compiler-only data
 
@@ -338,7 +365,7 @@ hashes and spans, never Roslyn objects or runtime request data.
 | Record | Fixed fields |
 | --- | --- |
 | `QuerySite` | SiteId, source logical path/checksum, UTF-16 TextSpan, terminal symbol ID, result symbol, policy, original IOperation root |
-| `BoundOperation` | binding ID, receiver, arguments in evaluation order, parameter-ordinal map, C# conversions, result type, original span |
+| `BoundOperation` | binding ID, selected operation/availability pair per proved receiver variant for receiver-selected bindings, receiver, arguments in evaluation order, parameter-ordinal map, C# conversions, result type, original span |
 | `CaptureSlot` | zero-based ordinal, exact closed C# type, SqlTypeDescriptor, source expression, originating operation/argument, snapshot symbol, capture guard, evaluation-step index |
 | `ExplicitParameterInput` | zero-based InputId, BindingBoundaryId, SourceKind (`Scalar`, `ListShape`, `ListElement`), compiler-local LogicalSlot, exact closed ValueType and Descriptor, original HandleOperation/HandleSourceSpan/HandleStepOrdinal, original ValuesOperation/ValuesSourceSpan/ValuesStepOrdinal, ElementIndex (`-1` for scalar/list shape), ExpectedCount (null for scalar, exact nonnegative count for a list), ResultTokenOrdinal (null only for ListShape) |
 | `BindingBoundaryPlan` | zero-based BoundaryId, Kind (`ExplicitBind`, `ExplicitRenderAndBind`, `TerminalInternalBind`), original BoundOperation and SourceSpan, ordered InputStepOrdinals, BindingStartStepOrdinal, optional ProfileInputStepOrdinal, ValuesInputStepOrdinal, ordered ExplicitInputIds, per-variant/profile ListShapeInputIds and OccurrenceTokenMap, original InvocationOriginId, RegionSpan, TerminalSiteId, OwnershipProof (`SingleUseRegion`) and RequiresValidationMarker |

@@ -707,7 +707,12 @@ transport requirement or rule ID fails before rendering. The set's CatalogHash
 and RulesVersion must match the selected semantic catalogue and `rules_version`.
 Do not return a mutable profile dictionary as a capability snapshot.
 
-OperationId and AvailabilityId are the exact stable IDs in the MethodBinding row.
+Use the exact OperationId and AvailabilityId from the direct MethodBinding or
+its selected receiver entry under compile-time-design section 4.1. The M05
+fixed-degree RETURNING source signatures retain separate INSERT, UPDATE and
+DELETE coverage for every degree and profile. Each shared C# overload resolves
+once. For example, the MariaDB 11.8 catalogue admits fixed INSERT and DELETE
+RETURNING and records fixed UPDATE RETURNING as unsupported.
 An operation can have several availability variants, for example literal versus
 parameter window offsets. Generate one ordinal per sorted `(OperationId,
 AvailabilityId)` pair. Require uses the generated closed switch/index to retrieve
