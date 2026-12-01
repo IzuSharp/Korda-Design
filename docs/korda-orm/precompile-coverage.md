@@ -430,8 +430,13 @@ Keep the arbitrary original-offset requirement attached to each applicable
 source row with disposition `required-planned`. Record the UTC-only candidate
 method identities separately. The UTC subset alone cannot accept any source
 row that also exposes an arbitrary original offset. For PostgreSQL native
-timestamptz and SQLite's declared Unix-microsecond storage, the original offset
-has no physical representation. The MySQL 8.4 and MariaDB 11.8 temporal
+timestamptz and SQLite's canonical UTC TEXT storage, the original offset
+has no physical representation. SQLite parameters, literals, stored fields and
+results of type `SqlTypes.TimestampTz` use `yyyy-MM-ddTHH:mm:ss.ffffffZ`.
+The SQLite `currentInstant()` result uses the UTC statement clock at its native
+whole-second precision and carries six zero fractional digits. Compare it with
+a stored instant and read it through the same strict provider codec. Signed
+integer microseconds are the distinct day-to-second duration representation. The MySQL 8.4 and MariaDB 11.8 temporal
 columns in the pinned profiles also lack a stored source offset. Give those
 physical original-offset paths a specific unsupported reason; keep the UTC
 path unimplemented on any profile without its verified codec and settings.
