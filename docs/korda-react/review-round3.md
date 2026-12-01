@@ -3000,3 +3000,61 @@ returned-callable failure and native cleanup/replacement are separate inputs,
 and browser, arbitrary thrown values and async boundaries remain open. Public
 contracts, BCL credit, task states, dependency graph and implementation authority
 remain unchanged.
+
+## Sixteenth clean-environment increment: generic lifetime input and import evidence
+
+[The complete input and import record](runtime-generic-lifetime-round4.md)
+combines two closed generic static owners, method-generic factories, original
+Tuple bodies and a constructor that publishes its receiver before a fault.
+Five ordered roots execute on the same fixed PE in one CLR process. All 179
+reference checks and 145 typed field reads pass. Actual reference IDs preserve
+the prior same-owner Box, the unchanged other-owner Box and Tuple.Item1's input
+alias. The filter sees the published Pair before constructor finally runs;
+the subsequent catch sees completed cleanup. Failed construction leaves the
+normal return destination null while the published partial object remains real.
+
+One old-core import refuses Tuple's implemented interfaces. A successor reads
+actual declared InterfaceImpl rows and inherited metadata, preserves class/new()
+owner facts, and checks every argument before normalizing a generic method to
+its definition. Its first import then refuses the legal comparison of two
+distinct reference stack types after source-level object casts disappear in IL.
+The common reference-equality projection repairs that rule. The second import
+produces two public modules, nineteen methods/bodies and 1,801 expressions from
+the unchanged PE. The five provider definitions include the original Tuple
+factory, constructor, getters and Object constructor; none is a host replacement.
+
+Independent passive review opens both raw PE files and checks MVIDs, nineteen
+MethodDef rows and complete IL/header/EH facts, relevant TypeDef/GenericParam/
+InterfaceImpl rows and actual constructor declarations. It also checks every
+CLR field and reference relation, the cross-row chain, all retained input pins
+and the actual C03 structure. Its 1,499 assertions over 458 assets pass; receipt
+`e3df59359888f7acbddf975767552abf02ff5886ff8482844a1579179275c21f`.
+The reader's initial F1 base-36 mistake is retained separately; fixing decimal
+length parsing changes no compiler or target and starts no execution.
+
+A further independent formal review checks the complete 7,942-byte fixture
+fence, fourteen artifact rows, actual CLR and physical metadata, both successful
+Producer builds and both new imports, and all unfinished-stage statements.
+Its 736 passive checks across 479 assets pass; receipt
+`0f3441496165a273fe7ce47ca6cbd6c6b329d6a03ccd9cfd34818a255f21f6c9`.
+The only document correction changes the diagnostic's Markdown delimiter because
+the real generic type name itself contains a backtick.
+
+This review does not accept the successor Verifier or runtime execution. The
+copied-old Protocol 5 baseline compiles, but a new metadata-checking draft fails
+with CS0119; constructor CFG, ordered tracked-this and readonly receiver flow
+are unimplemented. Available execution-service screening interrupts further
+verification work, including a narrowed legitimate-input attempt. No new
+admission or proof exists. The separate auxiliary control reader also does not
+compile, and no C03 control or reflection constraint oracle runs. Backend work
+has only two successful syntax checks. Planned 122 managed and forty provider
+calls per format remain unmeasured. The blocked operation is not moved to
+another process or replaced by a weaker baseline.
+
+Historical object/generic evidence remains valid on its named cores, and earlier
+prepared controls are not promoted to new executions. This increment adds no
+generated record or selected BCL member; the union remains 529 keys and 524 rows.
+Public contracts, all 75 planned task states, dependency graph and product
+implementation authority remain unchanged. Returned-callable provenance and
+cleanup, retained generated transport, and the broader remaining register remain
+active research obligations.

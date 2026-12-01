@@ -264,6 +264,20 @@ pre-consumer pin-reader failure is retained with zero target calls; no target or
 backend repair is needed. Failing returned callables, broader generic/reference
 lifetimes and generated Full Stack transport continue as separate work.
 
+The sixteenth reviewed increment records [closed generic lifetime inputs and
+actual import boundaries](runtime-generic-lifetime-round4.md). Five ordered roots
+on one fixed PE pass the complete pure-managed CLR reference, preserving two
+closed static owners, original Tuple aliases, partial construction and filter
+before finally. The frozen Producer refuses Tuple's declared interfaces; a
+successor preserves their real metadata and finite class/new() requirements,
+then repairs the actual distinct-reference equality refusal. Its second import
+produces nineteen public C03 bodies. Independent passive reviews check the raw
+PE, CLR and formal evidence. The successor Verifier remains unfinished after a
+draft compilation failure and execution-service screening interruption: no new
+admission, proof or generated target exists. The 122/40 planned body counts remain
+expectations, and no BCL credit is added. Returned-native-callable source admission
+and the remaining connected research continue separately.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
