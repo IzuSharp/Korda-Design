@@ -2765,3 +2765,63 @@ refusals and twenty-one unexecuted object controls retain their own identities.
 True managed search/filter/finally, native round trips, generic/reference behavior
 and generated Full Stack transport remain active work; all product tasks and
 authorization flags remain unchanged.
+
+## Thirteenth clean-environment increment: actual managed EH
+
+[The complete managed-EH record](runtime-managed-eh-round4.md) extends a separate
+research core from frozen source, preserving the old core's two actual EH import
+refusals. Actual PE clauses become existing public C03 regions, independently
+checked against physical IL and emitted as static JavaScript functions. Public
+contracts and product authorization do not change.
+
+The final original-eight and independent-eighteen inputs pass both static formats.
+The 26 new definitions comprise eighteen synchronous EH/initializer paths and
+eight unsigned comparisons. Per format they execute 26 roots, 166 actual managed
+bodies, 216 diagnostic host field reads and 360 EH events. The original eight use
+eight processes per format; the independent eighteen share one process per format.
+Both fixtures were compiled once. Final proof/emission/target replay does not rerun
+the fixed PE's CLR reference. Root field reads are never added to body counts.
+
+The independent eighteen-input result review reconstructs all complete rows and
+all 218 EH events per format, including dynamic recursive instances, filter-local
+cleanup, replacement handlers, enclosing rethrow reference, explicit throw,
+parent cleanup transfers and initializer wrapping. It checks 432 stable assets
+and all 224 final execution pins. The reviewer authored the backend but not these
+independently prepared inputs; this is independent result checking, not a second
+runtime implementation. Its final receipt is
+`07884366155f8ba556c46a7318cd0e82e90ab4ccd23b14c2ad4cf91f6b8521ba`.
+
+Three malicious, hash-refreshed C03 definitions were actually admitted before
+repair: a disconnected catch entry local, delayed InitLocals stores and a deleted
+physical conditional. The first two were discovered and repaired before the
+third was added. Identical input bytes now refuse at their respective semantic
+gates. All final 27 controls exit 4 without canonical/proof publication; wrongly
+admitted historical artifacts never execute as generated targets. A separate
+CoreLib physical-body loading regression caused five real pretarget refusals
+before exact loaded-CoreLib resolution repaired them without bypassing hash,
+MVID, MethodDef or IL checks. Final controls and eight legal publications share
+Verifier `b13d52fecb4fde61a058911eca084c5cc367f2cddf29b739b1d900477becd88c`.
+
+The Producer's real .cctor classification error remains a preserved CCTOR_OWNER
+refusal. The consumer's missing exact trusted build-script roles remains a
+preserved emission-only failure. Reader-only corrections for the PROFILE prefix
+and CommonJS disk-only loader observation retain their failed review records.
+No target result or input expectation is silently corrected to pass.
+
+All six affected existing publications are freshly imported, admitted and emitted.
+Twenty-two target processes pass 86 existing records per format, 248 actual bodies
+and thirteen callback-entry attempts per format. Thirty-three records compare
+with retained CLR observations; 53 foreign records compare with retained validated
+generated observations and unchanged definitions. This is affected execution,
+not new definitions or fresh native/CLR reference execution. The target receipt is
+`75c5f2ece78775d20c570268f6601a0c9caa07cdd3fb053f1c181f408937cd43`.
+
+The finite initializer result proves one wrapper/inner-type access. It has no
+initializer cleanup and no cached-failure re-entry. Authored FilterCalls zero
+still permits an entered C03 filter arm whose isinst rejects the wrapper; the same
+distinction applies to the initial overflow filter case. No full CLR message,
+HResult or stack comparison is claimed for the independent eighteen inputs.
+BCL credit remains 529 keys/524 rows; the twenty-one older object controls remain
+unexecuted. Continue managed-origin native round trips, initializer combinations,
+precise generic/reference behavior and generated Full Stack transport. Task states,
+Plan graph, public contracts and implementation authority remain unchanged.

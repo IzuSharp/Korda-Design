@@ -258,6 +258,16 @@ acceptance tests. A bounded source port or semantic model does not mark an entir
 capability family implemented. [Round-two review](review-round2.md) records the
 independent corrections and the research/product boundary.
 
+The thirteenth reviewed increment connects [real managed exception search and
+cleanup to public C03](runtime-managed-eh-round4.md). Two fixed PE fixtures supply
+26 new inputs: eighteen synchronous EH/initializer paths and eight unsigned
+comparisons. Both static formats pass, with final proofs after three preserved
+false-admission repairs and a CoreLib loading correction. All 27 hash-refreshed
+malformed inputs are refused, and 86 existing records per format pass the affected
+replay. Exact dynamic activations, filter barriers, replacement exceptions and
+pending transfers are observed; async/fault handlers, broader exception APIs and
+managed-origin native round trips remain separate work.
+
 ## Start with the target and architecture
 
 | Document | What it decides |
