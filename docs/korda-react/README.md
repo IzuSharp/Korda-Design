@@ -473,6 +473,17 @@ all original behavior/physical scope while reducing actual canonical bytes from
 existing product-authority boundary remain unchanged. This is representation
 and affected-disposal evidence; original ReadAsync retains its separate gates.
 
+## Original buffered ReadAsync component
+
+[c10-readasync-component-round4.md](c10-readasync-component-round4.md) carries the
+fixed original PE through the Memory ReadAsync entry, generic typed tasks,
+physical control-flow loops and shared Byte windows. Fourteen original inputs
+pass 14,494 definition and 14,494 CLR comparisons in each generated format;
+the necessary five-row Dispose regression also passes. The first real Verifier
+refusal, immutable correction, complete inputs and independent evidence remain
+recorded. Framework members are exact runtime contracts; their official bodies,
+source-backed ValueTask, broader arrays/Span/HTTP and performance retain gates.
+
 ## Mature source maps and actual experiments
 
 | Domain | Immutable source investigation | Bounded local results |

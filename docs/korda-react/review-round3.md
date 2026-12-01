@@ -3865,3 +3865,85 @@ its frozen report and 500 assets are unchanged. The formal reader's initial
 attempt-directory glob mistakenly also counted adjacent gate JSON files; both
 reader versions and that failure are retained. Correcting this passive reader
 causes no compiler, CLR, Producer, Verifier, Consumer, target or parser replay.
+
+
+## Design increment 25: original Memory ReadAsync and typed results
+
+[c10-readasync-component-round4.md](c10-readasync-component-round4.md) admits the
+original Memory ReadAsync root alongside constructor, DisposeAsync and CanRead.
+The exact original PE is unchanged. Eight physical bodies contain 746 IL bytes
+and 267 instructions. The new loop, guard order, class-field locations, generic
+result/cancellation behavior and shared Byte windows remain original-code driven.
+
+One new reference harness compilation and one CLR reference pass fourteen inputs,
+44 reads, 192 snapshots, 768 original-field reads and 14,494 comparisons. The
+independent native source/raw gates pass 39,739/584 and 61,206/605. Source findings
+add the omitted explicit CFG-verifier Compile item and enforce current role-specific
+review coverage before any actual admission; original drafts and findings remain.
+
+The first Producer succeeds. The first Verifier actually refuses PARAMETER_PROFILE
+because a general optional-parameter condition excludes the already physically
+verified Read cancellation parameter. The first candidate, binary and refusal
+remain immutable. A separately reviewed Verifier-02 admits that exact by-value
+CancellationToken Optional/HasDefault/null-constant shape while requiring explicit
+typed call arguments. One corrected build and second Verifier succeed on the same
+5,645,217-byte canonical 1081b25865ae5ad68f9d7448a21cbabba2a92c24369f0ee3756cb9c42bffa911.
+The 8,404-byte proof binds 27 artifacts. Independent complete admission passes
+59,672 assertions over 2,286 assets, including all physical projection and proofs.
+
+First Consumer, ordinary Read, compact Read and necessary ordinary Dispose all
+pass with unchanged input seals. Each Read format compares 14,494 definition
+values and 14,494 CLR values plus 274 runtime invariants. Complete raw values of
+all 39 non-Format top-level properties are byte-identical across the two formats.
+Five retained Dispose inputs compare 902 definitions, 902 CLR values and seventy
+invariants; all three added Read bodies and all 23 added helper roles stay unentered.
+No old CLR, old compact or unrelated historical workload is replayed.
+
+Read actually enters 300 managed bodies and 772 mapped helpers; all 49 observed
+EH activation frame IDs match the independent expected call order. There is no
+separate raw enter/leave trace for all 1,072 calls. Dispose has 72 + 95 = 167 entries
+and seventeen matched EH activation frame IDs. All complete 99/149 Read and 39/51
+Dispose async/EH event arrays, nineteen/eight Task records, field/window/context
+snapshots and final box/continuation states are independently compared.
+
+Independent generated behavior passes 168,053/2,345 and publication/loader
+264,045/330. Final provenance join
+d0d49a2dc3de8c439ae20bd5708c06e1b3c5a47c95fb5a35004684b795c8ee20
+adds 23,800 assertions to those 432,098 peer records and binds 2,388 unique assets.
+The 455,898 total does not count inherited source/native/admission assertions again
+and does not mean additional definitions or executions. The root implementation
+author inherits independent semantic reviews when assembling this final join.
+
+Both complete module token streams correspond across formats. Runtime differs
+only by seven individually reviewed redundant parenthesis pairs; all eleven Babel
+packages/165 files and actual loader records are joined. Consumer has twelve ESM
+returned-source matches plus one CommonJS disk-only file; each target has five ESM
+matches. Seven publication files occupy 3,540,619 bytes. Scope grows, so these sizes
+are no optimization or memory/performance measurements.
+
+The original passive reader failures and corrections remain retained. Frozen
+Verifier-02 source/build reports contain 11,504/9,803 passing records while their
+early stored scalars say 11,499/9,801; the explicit readback preserves both values
+and all hashes. This correction causes no compiler, CLR, P/V, target or parser replay.
+
+Public C03 0.2/Contracts 0.4.0, the 75 planned candidates without implementation
+authority, graph 74/438/506/20 and BCL union 529/524 remain unchanged. Official
+framework bodies, source-backed ValueTask, broad Memory/Span/array/HTTP/serializer
+closure, scheduling/context and allocation/GC/performance retain separate gates.
+No product/main/merge/deploy/package authority is added.
+
+
+Independent final review of this complete three-file formal increment
+`2916f788bc2b19cba2d2bb4819f9a95355e5085f66e2016ebdb5cfe963008503`
+passes 10,943 passive checks over 2,428 assets with no open finding. It binds
+article `ae56ced901d030a9caeb687890161aa09c888b4b2a2b9e7da7a447f8e8869e1c`,
+seventeen review seals, eighteen exact artifact rows, thirteen actual command
+vectors, three complete business/input fences, 23 helper mappings and eight
+retained upstream-source links. All 2,388 final generated-join assets remain
+byte-stable. The first formal reader invocation passed without a new finding.
+
+The complete prior document prefix, authority/graph/BCL boundaries, frame-order
+evidence distinction and the two frozen scalar-count readbacks are verified.
+The reviewer inherits separate independent compiler and native gates for its
+own earlier implementations. This document review invokes no compiler, CLR,
+Producer, Verifier, Consumer, generated target, parser or historical suite.
