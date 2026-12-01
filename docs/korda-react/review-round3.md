@@ -3386,3 +3386,157 @@ separation, response-file reference syntax, a numeric empty-context field and
 the digest inventory are corrected with their original failures retained.
 No formal-content finding remains, and no experiment, compiler or target is
 rerun by this review.
+
+## Twenty-first clean-environment increment: saved field state and value locations
+
+[The field-state record](switch-state-flow-round4.md) joins one new fixed PE,
+the existing public Location/copy records, independent physical admission and
+actual ordinary/compact JavaScript. It follows the concrete field-to-local
+before-try pattern in the retained C10 state machine while keeping broader
+async and field-layout requirements open. Its private bundle/proof use
+8-switch-state-flow and profile switch-state-flow-01-values; public C03 remains
+0.2 and the 807-type Contracts assembly is unchanged.
+
+One fixture compilation, one separately compiled ordinary CLR harness and one
+reused passive metadata-reader invocation produce the original input/reference
+evidence. Six CLR roots pass 60 checks with 48 own-field reads. The fixed PE is
+`9bf3e6437a1e04a2e9ec41658a4dff9f288a13142e3de976abaef519561e323f`,
+MVID `d7951433-1914-445f-91eb-e27a885fe933`. Dispatch reads State at IL 13,
+saves local 0 at 18, enters try at 19, writes Shadow to State at 26, and loads
+that saved local at 31 before the switch at 32. Four ordinal slots retain
+55/81/81/110 and immediate default 53. Run's real `ldloca.s 0` receiver origins
+72 and 95 feed its two exact Dispatch calls at 74 and 97.
+
+Producer and Verifier separately inspect the actual type, layout and complete
+field declarations. The finite value shape is nongeneric, nonnested, mutable
+Sequential/Pack 0 with no declared size and a nonempty sequence of ordinary
+mutable Int32 instance fields. Exact CoreLib ValueType is a metadata-only
+partial Class with Object base, not a new executable BCL member. All relevant
+owners, types, physical/synthetic locals and copies carry direct Struct
+TypeShape and complete field Signature dependencies.
+
+The importer keeps Struct This/ldloca as exact-referent Locations, requires
+writable instance receivers and represents initobj as TypeOperationExpression
+with Operation=Default followed by Store. Ordinary Struct reads and capture
+stores/loads require the public CopyRequired bit. The accepted input contains
+four such Loads and four Stores; neither body contains a CopyExpression.
+By-value Struct parameter/return copies are source-implemented but unexercised
+by these definitions, and the observations do not distinguish every possible
+copy-versus-alias mutation scenario.
+
+The new independent physical proof recovers stack heights and matches the
+finite value body's typed operations and executable occurrences in exact
+physical order. Actual local/argument/field/call identities and prior address
+origins are retained. The saved selector has one physical local store from the
+earlier field read; its unique normal path crosses only matched protected
+entries. Existing switch ordinal/default/BreakTarget and EH leave/finally
+checks remain in force. Forward flow, finally-only handlers and empty physical
+block boundaries are explicit limits of this new projection, not general
+control/dataflow completeness.
+
+Runtime stores opaque Struct carriers in a private ArrayBuffer/DataView map,
+derives four-byte field slots from the verified finite order, and performs
+actual copied load/store boundaries. It uses the existing type and location
+registries. A field location reads the current parent cell; a copied Struct
+Value can provide a field read but not a mutable receiver. Both actual calls
+operate through the same original local storage. Static Babel output supplies
+the managed functions; the host supplies only installation, typed calls and
+observations, with no PE/IL interpreter or handwritten Dispatch substitute.
+
+Three first core compiler invocations and the first Producer/Verifier each
+exit zero. The successful Producer build retains two CS1701 warnings and one
+CS9236 informational diagnostic. Independent build/publication readback
+`6b86fcaf4de0371204a712cd859cd067bbd5d29437c6ec9509e1f9d852900c66`
+passes 4,579 passive assertions over 599 assets. Its actual source/reference
+closures, 23 proof artifacts, module/dependency hashes and original physical
+input joins agree. Accepted canonical
+`df6e70538a1264b6163b56215d9f2e21d75bae6f55b390e957e8a11c5c31d1f7`
+and proof `228c261c63f08f01fb960855b3379cbffa58a88a0aee2f94549e02f7193b7e1b`
+remain unchanged during the generated stage.
+
+One consumer and two fresh Node processes each execute the six rows in order.
+Each format has 18 managed-body entries, 48 typed field reads, 48 EH events and
+132 owner comparisons. All complete returns/fields match the retained same-PE
+CLR observations. Every root has two distinct Dispatch activations and two
+owned leave cleanups, with all contexts empty. Zero registered Runtime-member
+entries is not zero private copy/location/EH work or allocation. The runner
+saves an after-action snapshot and its in-process after-read equality assertion,
+not a second complete raw after-read snapshot.
+
+Independent generated-result review
+`e3c673b4cd3b7edd176cad1280480c2f8cfbfe936d981b8b8aa5bc9bead1cf5f`
+passes on its first reader execution: 9,503 passive assertions over 754 original
+assets, then 756 in the final seal after adding its first report and notes.
+It joins complete rows, every event field, full publication descriptors,
+actual returned ESM bytes, package closure and recipe identities. No workload
+is rerun. The reviewer authored Producer/Protocol and earlier inherited work,
+but not the new Runtime/consumer or generated driver; its own Producer is
+covered by the separately owned source/build reviews. The Verifier/initial
+article author does not claim independent review of that Verifier.
+
+A separate legal affected replay reuses the eight original switch definitions,
+fixed PE and retained CLR observations. Its fresh scope is
+switch-eh-affected-core8-01; no old canonical-byte equality or suffix
+normalization is claimed. The new Producer output is accepted unchanged by
+the same Verifier and uses the complete shared runtime recipe
+`d269287b7f34e6d8a09565ba1afd268de6011211378fe7ef7c74596922b45a8b`.
+One Producer, one Verifier, one consumer and two fresh Node processes pass on
+their first invocation. Each format records eight roots, 23 managed bodies,
+104 typed reads, 98 EH events and 192 owner checks. The old PE/reference are
+not rerun or recompiled and these are zero new definitions. The exact
+698-preparation / 702-execution / 751-final pin inventories remain distinct.
+
+Affected independent result review
+`dd7decabdd3ec86ffcbabdf8633591d9e47062123fa58551269e5d03a01e722e`
+passes its first numbered reader: 11,461 passive checks over 761 assets,
+then 763 including that report and notes. It checks every retained semantic
+column, complete generated rows, all typed reads and EH fields, full scoped
+publication/recipe identities, returned ESM bytes and exact dependency edges.
+Two earlier inline inventory reader assumptions are retained separately and
+are not workload failures. Its reviewer is independent of the affected
+driver/executor and new Runtime/consumer, with own Producer/Protocol and
+inherited-code authorship disclosed. The same after-read raw-snapshot and
+registered-runtime-counter boundaries apply. No target is repeated by review.
+
+Across the two batches this is two legal imports/admissions, two consumers and
+four Node processes: twelve executions of the six new definitions and sixteen
+executions of the eight old definitions. It is fourteen distinct definitions,
+only six new; not twenty-eight new inputs.
+
+Two Producer source refinements close raw-access fidelity and direct layout
+dependencies for synthetic values. Two Runtime/consumer guards close excluded
+Struct generic arguments and non-null Struct Declare initializers. All four
+precede the first core build; none is a measured false admission or target repair.
+Loader-source and retained-native-asset preparation corrections, a prebuild
+review-schema reader error, passive locator mistakes and summary-only public
+record-name corrections retain their earlier evidence without replaying a
+compiler or target. The current owner summary is GENERATED-RESULT-02,
+`05e67c52b251dc9bc47211abd4e04ae65f91976f7d67527f3271a16e805ea418`;
+the earlier native RESULT and first generated checkpoint remain preserved.
+
+Four new malformed-control ideas were stopped by platform screening before
+candidate creation or control Verifier execution. That activity stays stopped
+and supplies no negative semantic evidence. This increment does not resume the
+separate generic constructor/constraint lane, complete broader value storage,
+async builder/awaiter continuations or generated C10 transport/read/cleanup,
+or add BCL-member credit. The 529-key/524-row union, ordinary buffered-client
+policy, 75 planned-candidate tasks, 74/438/506/20 graph and product authority
+remain unchanged. A separate ordinary by-value C# follow-on belongs to later
+work and earns no execution credit in this record.
+
+A final independent review of the complete three-file formal difference passes
+2,917 passive assertions over 528 directly read assets, with 544 assets in its
+final seal and twelve separately described manual mechanism reviews. Report
+`9fcd4d8c4d48a2852cef1b4d647cd7439ed79399ac5872120df32817595a2424`
+joins all four complete source/configuration fences, 76 artifact-table rows,
+17 actual stage commands, three build-driver commands and their complete
+source/reference closures, 84 printed SHA identities and five local links.
+The sole formal finding corrects the article's author-readback asset count
+from 755 to the actual 754; the original evidence and prior text are retained.
+Three reader-only schema or exact-format corrections are preserved separately
+and do not represent failed experiments. The reviewer authored the affected
+driver, so its independent execution authority remains the separately owned
+`dd7decabdd3ec86ffcbabdf8633591d9e47062123fa58551269e5d03a01e722e`
+review. Earlier README and review text is fully preserved. No formal finding
+remains, and no compiler, native reference, Producer, Verifier, consumer or
+target is rerun by this review.

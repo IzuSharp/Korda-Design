@@ -332,6 +332,22 @@ recovery evidence, with explicit empty-entry/residual and selector-shape limits;
 it does not add historical switch/BCL credit or accept the remaining C10
 field-to-local provenance, async continuation and generated transport work.
 
+The twenty-first reviewed increment restores [saved field state and writable
+value receivers](switch-state-flow-round4.md) in the shared research path.
+Six new fixed-PE rows pass the ordinary CLR reference and both generated
+formats: a Struct saves an Int32 field before try entry, overwrites that field,
+then switches on the saved local; two calls use the same writable local storage.
+The finite Sequential Int32 layout uses actual byte copies and typed Locations.
+The unchanged eight earlier switch rows also pass a separately recorded legal
+current-core replay; they add no new definitions or CLR-reference executions.
+Independent reviews distinguish source gates, actual build/admission and full
+target observations. The new input has four copy-required Loads and four Stores,
+with no CopyExpression or by-value Struct argument/return execution. Four
+proposed malformed controls remain stopped with zero candidates or control
+Verifier calls. Wider value layouts, the separately paused generic-constructor
+work, C10 async/transport and product acceptance remain incomplete; BCL credit,
+public Contracts, planned task states and the dependency graph are unchanged.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
