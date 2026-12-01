@@ -3058,3 +3058,80 @@ Public contracts, all 75 planned task states, dependency graph and product
 implementation authority remain unchanged. Returned-callable provenance and
 cleanup, retained generated transport, and the broader remaining register remain
 active research obligations.
+
+## Seventeenth clean-environment increment: returned native cleanup and source provenance
+
+[The complete source, admission and result record](runtime-returned-native-failures-round4.md)
+adds two authored definitions with actual checked TypeScript emission, direct
+selected-function identity, real bodyless binding/header PE, fixed managed PE,
+independent C03 proof and four static-JavaScript target processes. No npm failure
+is fabricated. Native registration removal before an Error is separated from
+runtime subscription-root release after a successful return and conversion.
+The failure filter runs before the inner finally and observes its counter at
+zero; the same managed wrapper and exact private raw cause survive the catch
+and retry. Explicit strong roots are released once; host retention precludes a
+collection claim.
+
+The independent source review checks separately implemented Producer and
+Verifier source-kind gates and the consumer's recursive compiler/source/output
+inventory. The input reader reopens raw PE tables and compares C07, C06, six
+fixture bodies, four EH clauses, 444 expressions, twenty proof artifacts and
+540 import-stage pins. Its 3,260 passive checks across 547 assets pass; receipt
+`2aeee1917b12325a5e57c8ad49bdc150f2c1e5b4656e4f9ecd86a485228f0c2d`.
+A separate 119-check physical-plan review passes over eighteen assets; receipt
+`be64b0fe390b412264183fa51f9b0bc76e65d2380a6429b4b2b67dfb6caa9098`.
+
+Coordinator review reconstructs the complete own-field, strict identity,
+nominal-error, call/helper/native and cleanup requirements from the source and
+reads all four observations without target or author-model execution. It checks
+nine actual returned source files per process and independently recomputes the
+source-inclusive native recipe aggregate. Its 7,586 assertions over 763 assets
+pass; receipt
+`344188d0daee93a8b867261bc93cdb2cf0500963eee2bf1830e70703442440d5`.
+The coordinator authored the new provenance verifier and consumer-inventory
+changes; the separate independent source/input/formal reviews preserve that
+authorship distinction. The first coordinator reader's four default-slot
+assertions were wrong and are retained: initial typed reads materialize nine
+zero and two null slots without additional generated work.
+
+A targeted current-core replay then reuses all four associated-error definitions
+and their exact old sources, PEs and references. One new import, independent
+admission and consumer precede eight fresh target processes. No input/reference
+compile or native/CLR oracle is repeated. The complete structured comparison
+accounts for 55 canonical leaves, recomputes all changed derived hashes and
+joins 27 dependencies; only two complete callback keys change among the recorded
+identity domains. Complete state, call maps and all EH/interop/foreign event
+arrays match. Per format the four rows retain 65 body entries, 87 helpers,
+sixteen native calls/callbacks, 311/210/18 events and 128 final own-field reads.
+
+The first actual target succeeds but an initial loader reader expects a path
+where Node reports a file URL. The corrected reader checks that exact URL,
+passively accepts the retained A01 observation, then runs only the remaining
+seven targets. Consumer and A01 are not rerun. The first/continuation records
+preserve 620 input pins, eleven publication pins and the distinct 640-then-641
+continuation phases. The final execution receipt is
+`c987b25844d6cf80669af5fde40c975f3c2d8b129ebc245a7e554dba0af6e9db`.
+Independent coordinator comparison of thirteen complete observation components
+passes 12,445 assertions over 672 assets; receipt
+`501b79dc9191c2968820238d3d06f133c4c7bd47c86e9d8885afd02c08958a15`.
+Its own first pin-phase pairing mistake is retained and corrected explicitly,
+without target execution or a relaxed semantic comparison.
+
+The same final tools therefore have two new and four inherited definitions per
+format, with two distinct admitted/publication identities and twelve actual
+fresh target processes. Earlier 118-record and BCL results retain their earlier
+cores and scope. Public contracts, 529 exact BCL keys/524 rows, all 75 planned
+states, dependency topology and product authority remain unchanged. The paused
+generic Verifier and ongoing retained C10/HTTP composition are not accepted by
+this increment. Only maintained formal documents are added; all prototypes,
+generated output and raw observations remain outside the repositories.
+
+A final independent formal review checks the complete three-file change, three
+verbatim source fences, actual input/proof/result identities, eight compatibility
+observations and all final pin phases. Its 1,078 passive checks over 738 assets
+pass; receipt
+`994005be05e862fb9d73cae220e9202ddf191812a00c8334dfb7afb8944213e3`.
+It finds and corrects two documentation errors: the new README paragraph belongs
+in Round-three, and the 27 changed dependency references comprise 24 RuntimeAbi
+and three PublicAbi entries. The previous prose and research records remain
+unchanged, and no workload is executed during this review.

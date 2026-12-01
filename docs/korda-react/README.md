@@ -278,6 +278,20 @@ admission, proof or generated target exists. The 122/40 planned body counts rema
 expectations, and no BCL credit is added. Returned-native-callable source admission
 and the remaining connected research continue separately.
 
+The seventeenth reviewed increment records [returned native cleanup failure,
+source provenance and retry](runtime-returned-native-failures-round4.md). Two new
+explicitly authored TypeScript inputs pass both static formats in four fresh
+processes: native failure reaches the managed filter before inner cleanup,
+retains two subscription roots, and a successful same-handle retry releases
+once. Actual checked Emit, physical bodyless headers, independent C03 admission
+and returned-source bytes are joined. A narrow source-origin successor retains
+the preceding runtime bytes; four existing Zustand definitions also pass eight
+fresh affected targets on it. Their complete fields, identities and events are
+compared under two exact structured callback-key changes. Reader-origin failures
+and first-read default-slot materialization remain explicit. Neither the six
+current-core definitions nor the audit counts add a BCL member or accept broader
+host, generic, async or Full Stack behavior.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
