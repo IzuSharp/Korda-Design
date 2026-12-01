@@ -463,6 +463,16 @@ in JS-C08. These inference/callback shapes were actually compiled; a raw method
 group plus new() and a Lambda assigned directly through JsOptional failed and
 were not retained as competing API examples.
 
+## Typed identity and the affected original component
+
+[identity-tree-round4.md](identity-tree-round4.md) records the typed canonical
+identity tree, complete positive definitions and exact component request,
+independent original-input admission and both generated formats. It preserves
+all original behavior/physical scope while reducing actual canonical bytes from
+48,302,603 to 2,338,627. Public record shapes, full-identity checking and the
+existing product-authority boundary remain unchanged. This is representation
+and affected-disposal evidence; original ReadAsync retains its separate gates.
+
 ## Mature source maps and actual experiments
 
 | Domain | Immutable source investigation | Bounded local results |

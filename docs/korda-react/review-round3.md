@@ -3792,3 +3792,76 @@ reader-only missing-parenthesis SyntaxError are retained outside the repository.
 That reader stopped before reading evidence; correcting it causes no compiler,
 CLR, target, parser or old-suite rerun. Document review adds no new execution
 credit or product authority.
+
+
+## Design increment 24: typed complete identities and affected original C10
+
+[identity-tree-round4.md](identity-tree-round4.md) replaces recursive F1 escaping
+in the isolated research core with an explicit typed tree. Text and structural
+child positions are selected by the identity schema, never by a string prefix.
+UTF-16 code units, complete equality, ordinal ordering and complete canonical
+hash checks are preserved. Public C03 0.2/Contracts 0.4.0 record shapes stay fixed.
+
+The 27-vector standalone prototype passes 784 assertions in each of one CLR and
+one JS process. Independent source review is 1,818/500; raw review is 40,117/532.
+The original PE is neither rebuilt nor executed in that prototype. Integration
+source/build review binds 3,605/618 and 3,279/717. Each of the three component
+builds exits zero once; two Producer warnings and one informational diagnostic
+remain recorded. F01 adds the exact missing Protocol codec file to Consumer's
+trusted proof whitelist before its first execution, preserving all source checks.
+
+First Producer and first Verifier accept the same original PE/root set with a
+2,338,627-byte canonical artifact and 7,893-byte proof. Independent admission
+`3dbb9646745c6fc07bfad515486448d9c9f2f18cd8b896bc9ba1fd26fed502ad`
+passes 13,043 checks over 1,636 assets. All 1,747 key occurrences, seventy unique
+complete trees and fifteen runtime contexts are reconstructed. Both legacy-fold
+and schema-rebuilt typed-tree equality are checked. Exactly 529 scalar changes
+are independently explained; five original bodies/310 IL/115 instructions,
+73 types/22 methods/18 fields/357 origins/619 dependencies and static copy
+12/23/2 stay corresponding. No old C03 is transformed to manufacture this result.
+
+First Consumer, ordinary and compact all pass. Each format retains five rows,
+902 definition comparisons, 902 original CLR comparisons and sixty runtime
+invariants, with complete field/snapshot/error/task/context traces. All 42 raw
+top-level values other than Format agree exactly. Final generated join
+`dd93e3e2873348594f6676db1aa770790ac87815fa1206f392f94671a2ec57cd`
+binds 1,714 unique assets. Behavior/publication/serialization subreviews contain
+158,999 assertion records; the independent join adds 5,652, without recounting
+nested source gates or author analysis. These are not new business definitions.
+The five old CLR definitions are inherited without replay. SetStateMachine
+remains present but unentered. Only final per-case snapshots are box-clean.
+
+The independent byte review uses actual raw UTF-8 tokens: canonical decreases
+from 48,302,603 to 2,338,627 bytes (95.158383%), and seven publication files from
+72,732,569 to 1,726,383 (97.626396%). Identity duplication remains visible:
+1,491,200 identity-token bytes and 1,439,403 after-first duplicate bytes. Runtime,
+identity utility and proof increases are included. No memory, allocation, GC,
+latency, throughput, compression or speed result follows from these file sizes.
+
+Actual source loading, full dependency closure, lexical format equivalence and
+complete publication inventories are passively reviewed. CommonJS jsesc has
+disk-hash evidence only. No Babel/parser, compiler, target or old-suite process
+runs in the independent result reviews. Passive reader corrections retain old
+source/error records and do not modify evidence or cause workload reruns.
+
+The 75 planned-candidate tasks, implementation_authorized=false, 74/438/506/20
+graph and 529-key/524-row BCL union remain unchanged. Original ReadAsync, generic
+result/cancellation distinctions, source-backed ValueTask, broader context,
+Memory/Span/array/HTTP/serializer closure and performance retain their gates.
+No product implementation, main merge, deployment or package release is enabled.
+
+
+Independent review of this complete three-file formal increment
+`28232e84fcb249b51a4564360fb531b73979a08f3164369109ac890fba6a0ca4`
+passes 1,048 passive checks over 157 assets with no open finding. It binds article
+`418958dfe970655b821d8712667431c39dd7ba29cc9ba15b7c63b98f352397c0`,
+all eleven actual command vectors, eleven independent review seals, fourteen
+artifact-table rows and three complete input-definition/business-source fences.
+The old review prefix, physical scope, 529 explained scalar changes, raw size
+accounting and unchanged authority/BCL/graph are independently joined.
+
+F01 corrects the standalone source review's actual assertion count to 1,818;
+its frozen report and 500 assets are unchanged. The formal reader's initial
+attempt-directory glob mistakenly also counted adjacent gate JSON files; both
+reader versions and that failure are retained. Correcting this passive reader
+causes no compiler, CLR, Producer, Verifier, Consumer, target or parser replay.
