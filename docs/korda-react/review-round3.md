@@ -2933,3 +2933,70 @@ acceptance. Structural views still validate only an object carrier; property
 execution, broader structural typing, async/promise and broad exception APIs
 remain separate work. BCL credit, all 75 task states, dependency graph, public
 contract versions and product implementation authority remain unchanged.
+
+
+## Fifteenth clean-environment increment: associated native error identities
+
+[The complete associated-error record](runtime-associated-native-errors-round4.md)
+adds four new definitions on the frozen managed/native core and retained native
+header/provider closure. A real generated callback calls original mergeState
+again with a faulting registered view. The inner native failure becomes a plain
+System.Exception wrapper; the callback then rethrows, consumes or replaces it.
+A01/A02 preserve the strongly retained wrapper across raw-cause export and a
+second import. A02 additionally restores the exact host-retained raw Error after
+outer cleanup. A04 retains that first wrapper while a new actual DivideByZero
+exception passes through the callback and outer arithmetic filter/catch.
+
+The fixture is compiled once. A separate CLR harness invokes only its Divide
+method with three and zero; two original-package processes observe native
+rethrow/swallow and the already-committed outer state. Neither reference lane
+implements the complete managed/native root. Producer imports the real fixed PE
+once. The frozen final Verifier accepts once, preserving the actual canonical
+bytes and nineteen proof artifacts; 247 admission pins remain unchanged. No TS
+extraction, binding/core build or historical target corpus is repeated.
+
+The first actual consumer and all eight target processes pass. Each format has
+four records, eight roots, sixteen callback bodies, 65 managed-body entries,
+87 helpers, sixteen native calls, 311 EH events, 210 interop events and eighteen
+foreign-error events. Full source-derived scalar fields, guarded actual-reference
+witnesses and the pre-emission actual-C03 event model agree. Main state remains
+the fresh object committed by the outer merge; the failed inner merge delivers
+no additional callback. The original off succeeds once in every outer finally,
+and all explicit roots and dynamic execution stacks drain.
+
+Independent root review reconstructs calls, all fields, exact nominal types,
+private-cause associations, foreign routing and relative search/cleanup order
+without executing the author event model or any target. It checks the exact
+returned source closure, all before/after pins, original function identity and
+unchanged snapshots across post-action reads. All 1,612 assertions across 495
+assets pass. The receipt is
+`8d5c53b9e7cdc4b20512089e9f2f543404c46b9e6beb5feb52d437b9a21c5862`;
+the actual target receipt is
+`a72a2b4704a281cb1007977d37bf34091c3dc0f8a5939b7867e10cc96fca946e`.
+
+Each target reads PreparedCallbacks once before Run and 31 fields after the
+action. The final 128 reads per format include the four earlier reads; the
+immediate-action count of four is not the final observation count. All other
+snapshot data remains unchanged by observation. Twelve returned files per target
+are verified, with a real runtime-to-node:util/types import edge. The consumer's
+separate jsesc disk-only load is not represented as returned source. All 453 input
+and eleven publication/specification pins are stable.
+
+The real initial harness failure treats an upstream pin-record array as a map.
+It occurs before candidate creation, consumer or target execution. Preserved
+script bytes, the actual command/exit and an explicitly labeled traceback
+transcription record the failure. The correction reads the real array schema
+and pins the failure archive; it does not change fixture, semantic expectation,
+backend, runtime or target action. The later target calls are their first actual
+executions, with no hidden retry.
+
+The runtime's host-export code location precedes the root frame's final pop;
+actual event prefixes place it after outer EH/interop cleanup and release, while
+final snapshots prove the drained state. Strong FirstWrapper retention is
+explicit, so WeakRef collection and cross-runtime identity are not inferred.
+Intermediate native hops are actual runtime event identities joined to the
+private retained-cause witness; A02 also supplies direct host equality. Native
+returned-callable failure and native cleanup/replacement are separate inputs,
+and browser, arbitrary thrown values and async boundaries remain open. Public
+contracts, BCL credit, task states, dependency graph and implementation authority
+remain unchanged.

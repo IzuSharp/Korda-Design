@@ -227,6 +227,43 @@ the single same-PE CLR body reference and actual generated execution retain
 separate meanings. No compiler stage, fixture compilation or old suite is
 repeated. True managed EH and the remaining register continue on a separate core.
 
+The thirteenth reviewed increment connects [real managed exception search and
+cleanup to public C03](runtime-managed-eh-round4.md). Two fixed PE fixtures supply
+26 new inputs: eighteen synchronous EH/initializer paths and eight unsigned
+comparisons. Both static formats pass, with final proofs after three preserved
+false-admission repairs and a CoreLib loading correction. All 27 hash-refreshed
+malformed inputs are refused, and 86 existing records per format pass the affected
+replay. Exact dynamic activations, filter barriers, replacement exceptions and
+pending transfers are observed; async/fault handlers, broader exception APIs and
+managed-origin native round trips remain separate work.
+
+The fourteenth reviewed increment connects [managed/native exception round trips
+and initializer cleanup](runtime-managed-native-eh-round4.md). Two initializer
+inputs first pass the frozen core; four new managed/native inputs pass a separate
+core in both static formats. Actual callback cleanup precedes outer managed
+search, the original managed exception retains its identity, and finite native
+Error/TypeError imports use an exact System.Exception descriptor with a private
+native cause. The real C07 selection and bodyless helper declarations are
+independently admitted. One hash-refreshed carrier-type false admission is
+preserved and repaired. Nine affected publications pass 114 records per format,
+including explicit new binding compatibility for the unchanged old user PE.
+This remains a Linux Node profile; associated-wrapper
+re-export, failing release and browser-host behavior retain separate gates.
+
+The fifteenth reviewed increment exercises [associated native errors through
+nested generated callbacks](runtime-associated-native-errors-round4.md) on the
+same frozen core. Four new definitions pass both formats: callback rethrow and
+same-wrapper reimport, outer rethrow restoring the original host Error, callback
+swallow, and replacement with a distinct managed arithmetic exception. One new
+fixed PE, one independent proof and the unchanged native dependency closure lead
+to eight fresh target processes. Each format executes 65 managed bodies and
+preserves exact state, cleanup and reference relations. The narrow Divide CLR
+reference and original-package probes remain separate from generated execution.
+Independent raw-result review passes 1,612 assertions across 495 assets. A
+pre-consumer pin-reader failure is retained with zero target calls; no target or
+backend repair is needed. Failing returned callables, broader generic/reference
+lifetimes and generated Full Stack transport continue as separate work.
+
 | Area | New actual evidence and decisions |
 | --- | --- |
 | Language and runtime | [Generated raw-NaN repair, cleanup, TypedReference, arrays/constrained calls, pinned clearing, field/expression timing, dynamic invocation, live byte views, primitive/default-value hashes and public C03 constraint admission](language-validation-round3.md); checkpoint eight's combined core passes 8,547 request executions per output across 63 publications. The later [physical-size, finite-discovery and on-demand generic-layout increment](language-validation-round3.md#30-physical-size-finite-discovery-and-on-demand-closed-layouts) has separate real-C# regressions, native layout probes and a new source publication. Earlier publications retain their own core. The 181 generated-associated history rows and 23 supplement associations remain distinct from full-feature acceptance |
@@ -257,29 +294,6 @@ Unimplemented product branches retain explicit owners, source algorithms and
 acceptance tests. A bounded source port or semantic model does not mark an entire
 capability family implemented. [Round-two review](review-round2.md) records the
 independent corrections and the research/product boundary.
-
-The fourteenth reviewed increment connects [managed/native exception round trips
-and initializer cleanup](runtime-managed-native-eh-round4.md). Two initializer
-inputs first pass the frozen core; four new managed/native inputs pass a separate
-core in both static formats. Actual callback cleanup precedes outer managed
-search, the original managed exception retains its identity, and finite native
-Error/TypeError imports use an exact System.Exception descriptor with a private
-native cause. The real C07 selection and bodyless helper declarations are
-independently admitted. One hash-refreshed carrier-type false admission is
-preserved and repaired. Nine affected publications pass 114 records per format,
-including explicit new binding compatibility for the unchanged old user PE.
-This remains a Linux Node profile; associated-wrapper
-re-export, failing release and browser-host behavior retain separate gates.
-
-The thirteenth reviewed increment connects [real managed exception search and
-cleanup to public C03](runtime-managed-eh-round4.md). Two fixed PE fixtures supply
-26 new inputs: eighteen synchronous EH/initializer paths and eight unsigned
-comparisons. Both static formats pass, with final proofs after three preserved
-false-admission repairs and a CoreLib loading correction. All 27 hash-refreshed
-malformed inputs are refused, and 86 existing records per format pass the affected
-replay. Exact dynamic activations, filter barriers, replacement exceptions and
-pending transfers are observed; async/fault handlers, broader exception APIs and
-managed-origin native round trips remain separate work.
 
 ## Start with the target and architecture
 
