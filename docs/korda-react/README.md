@@ -258,6 +258,19 @@ acceptance tests. A bounded source port or semantic model does not mark an entir
 capability family implemented. [Round-two review](review-round2.md) records the
 independent corrections and the research/product boundary.
 
+The fourteenth reviewed increment connects [managed/native exception round trips
+and initializer cleanup](runtime-managed-native-eh-round4.md). Two initializer
+inputs first pass the frozen core; four new managed/native inputs pass a separate
+core in both static formats. Actual callback cleanup precedes outer managed
+search, the original managed exception retains its identity, and finite native
+Error/TypeError imports use an exact System.Exception descriptor with a private
+native cause. The real C07 selection and bodyless helper declarations are
+independently admitted. One hash-refreshed carrier-type false admission is
+preserved and repaired. Nine affected publications pass 114 records per format,
+including explicit new binding compatibility for the unchanged old user PE.
+This remains a Linux Node profile; associated-wrapper
+re-export, failing release and browser-host behavior retain separate gates.
+
 The thirteenth reviewed increment connects [real managed exception search and
 cleanup to public C03](runtime-managed-eh-round4.md). Two fixed PE fixtures supply
 26 new inputs: eighteen synchronous EH/initializer paths and eight unsigned

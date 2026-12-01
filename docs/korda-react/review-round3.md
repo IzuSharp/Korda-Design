@@ -2825,3 +2825,111 @@ BCL credit remains 529 keys/524 rows; the twenty-one older object controls remai
 unexecuted. Continue managed-origin native round trips, initializer combinations,
 precise generic/reference behavior and generated Full Stack transport. Task states,
 Plan graph, public contracts and implementation authority remain unchanged.
+
+
+## Fourteenth clean-environment increment: managed/native EH and initializer cleanup
+
+[The complete native-EH record](runtime-managed-native-eh-round4.md) adds six new
+input definitions with explicit reference boundaries. Two initializer inputs pass
+the frozen managed-EH core first: cached failed initialization with a finally, and
+an initializer finally that replaces DZ with Overflow before TIE wrapping. The
+complete same-fixed-PE CLR rows match both static formats, including diagnostic
+values and nullable actual-reference comparisons. Observation reads only the 17
+Fixture-owned fields and cannot trigger a failing class's initializer again.
+
+A separate source-only core connects actual generated Install/Run/Observe bodies,
+a TS-checked full-state merge alias and the original Zustand functions. Four new
+definitions execute eight generated roots and 42 managed bodies per format.
+M01 preserves Original === Filtered === Caught after callback cleanup and two
+foreign-barrier exits. N01 reaches original Object.assign with a revoked proxy;
+N02 preserves the exact host-retained raw Error despite its misleading managed
+name. Both use the exact System.Exception wrapper and miss ArithmeticException.
+A private native association is not the managed InnerException chain.
+
+The C07 consumer validates actual source fingerprints, identities and the exact
+narrow assignments, with four refreshed semantic mutations refused. It is not a
+second TypeScript checker. The separately generated runtime alias has explicit
+provenance and checks both original function identities; emitted provider copies
+never replace the original store. Three new real MethodDefs supply reverse view,
+error wrap and error restore through existing C05 policy dependencies.
+
+The Verifier initially admits one real malformed state carrier after its C06/C03
+hashes are refreshed. The rejected boundary was missing a resolved plain-object
+carrier check. That rule is repaired; exactly the same attack bytes now refuse,
+and all 27 native controls refuse without canonical/proof publication. The
+wrongly admitted proof and binaries remain archived locally and were never used
+for a generated target. Mutation-writer serialization preparation failure remains
+a separate zero-Verifier, zero-target record.
+
+The first actual new native publication and all eight targets pass without an
+implementation or expected-result repair. Per format there are 196 EH events,
+136 interop events, seven foreign-error events, 52 helper calls, twelve native
+invocations and 66 explicit host field reads. All 431 input pins and eleven
+publication files are unchanged. Every target loads the actual returned source
+bytes; the Node builtin edge is attributed to emitted runtime.mjs and the pinned
+Node executable. Disk-only CommonJS evidence is not counted as returned source.
+
+The coordinator independently reviews all eight native and four initializer
+observations: 2,708 assertions across 1,503 assets, with no target execution or
+fixture compilation. The review checks exact counts, field owners, real strict
+reference observers, complete CLR initializer rows, event order and current pins.
+Its receipt is `9661b6b4ebd82d02e6d3ac125003a1f4f23a870f7c6436378e21c07491bff190`.
+The native execution receipt is
+`ec424c06d81a03fce5fa14ab7a58a88fc3a7ea9f11475e98208052c8373248c4`.
+The CLR native lane executes only the real callback subpath; native-only reference
+probes do not implement managed EH. N01 has no independent creation-point raw
+error identity witness; N02 does. Associated-wrapper export/reimport, failing
+returned release and native swallow/replacement/finally remain unexecuted here.
+
+A separate C07 reviewer recomputes the domain/UTF-16 graph hashes and rechecks all
+88 source inputs, selected-value/module identities, real MethodDefs and projection
+lineage: 1,854 assertions and 341 assets pass with zero subprocesses. The initial new-input stage has
+one actual TS Program, two positive C07 admissions and four negative admissions.
+Its receipt is `1c4c3948de5646f9118648d4c66cef898752d241500721c059dfa2a99b91c1aa`.
+The extraction stage lacks a returned-byte loader witness for TS/Node; the later
+generated target loads are not substituted for that earlier provenance.
+
+Nine final-core affected publications execute 44 fresh targets and pass 114
+records per format: 61 pure-managed and 53 compatible native records. Pure results
+retain the fixed CLR/reference boundaries; all new foreign helpers remain idle.
+The old native fixture PE is unchanged, while a genuinely new binding dependency
+preserves five types, sixteen original methods and three real MemberRef joins.
+Its four added MethodDefs and new header/ABI/provider closure are explicit.
+Only two sealed complete callback-key pairs are translated for comparison; no
+identity suffix is ignored. The old native schedules require exactly five new
+restore calls and five callback-error-export events per format, with wrap/unwrap/
+merge calls zero. All other old semantic values, counters and interop events agree.
+
+The 27 older EH controls are adapted only for bundle/module profile and empty
+ABI identity, and all hit their prior semantic refusal rules. They are distinct
+from the 27 new native controls replayed with identical complete bytes. A single
+old-wire fence is reported separately. All nine fresh legal inputs use the same
+final Verifier; the old 615-file core remains byte-for-byte frozen.
+
+The first compatible targets all pass. The pretarget C01 contract prose error
+is corrected in a separately pinned addendum: raw Error, not TypeError. The old
+contract and exact retained expectation remain unchanged; this is not a target
+failure or outcome repair. The compatibility receipt is
+`d37453a4a5f8ed0d63909ab941439b35eb8670942007f9e64c2c998bb039db04`.
+The pure receipt is
+`ac8db74b9ba82b62300dbbd40f8676c54d5e6079d5e922eb7d62cc24a38c76f7`.
+The two new initializer definitions are already in the 114 affected records;
+adding four new native definitions gives 118 distinct current-core records per
+format, with 478 actual managed bodies. Repeated definitions are not added again.
+
+A second coordinator review reads all 44 affected raw observations independently:
+3,167 assertions and 44,720 semantic leaf comparisons across 754 assets pass with
+zero target calls. It verifies the exact pre-target pin sets, all retained old
+semantic fields, two complete-key substitutions, per-step restore increments and
+actual source closures. Its receipt is
+`02425c7a147502c0e3a0b44eafd32bac6278d634add16eb637b17b459a692b47`.
+Two failed reader attempts are retained: mixed-stage pin-set comparison/missing
+old snapshot assumptions, then an incorrect uniform loader-file count. Correcting
+the reader changes no input, core, proof, target or expected semantic result.
+
+Node's non-reentrant native-error brand test and current-realm direct
+Error/TypeError prototypes define this host profile. This is not browser-host
+acceptance. Structural views still validate only an object carrier; property
+execution, broader structural typing, async/promise and broad exception APIs
+remain separate work. BCL credit, all 75 task states, dependency graph, public
+contract versions and product implementation authority remain unchanged.
