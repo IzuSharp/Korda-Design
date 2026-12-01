@@ -5,6 +5,13 @@ This study selects and tests mechanisms; it does not claim a production compiler
 or authorize product implementation. The independent [contract index](contracts.md)
 is the normative cross-module map.
 
+The [platform BCL feasibility decision](platform-bcl-feasibility-round4.md)
+selects shared official algorithms plus a JS platform layer and compatible IL
+providers. A real ordinary-assembly/shared-source/static-JS experiment supports
+that route. The decision preserves this compiler architecture; the narrow C13
+framework-only batch profile is not the full product architecture or a mandate
+to import every CoreCLR implementation body.
+
 ## 1. Product target
 
 Kotlin/JS plus Kotlin Wrappers is the minimum complete product reference:

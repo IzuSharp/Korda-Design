@@ -5,7 +5,8 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: round-three research active; complete research acceptance remains open.
+Status: architecture feasibility adjudicated; this feasibility campaign is stopped.
+Complete product acceptance remains open.
 The complete compiled declarations are candidate 0.4.0 in
 [public-contracts.md](public-contracts.md), with implementation owners and acceptance
 gates in the matching Plan. The first-round review is retained as historical evidence.
@@ -23,7 +24,22 @@ An inventory entry, a proposed acceptance case and an input-permutation assertio
 are never counted as separate implemented features. Source compilation, algorithm
 ports, manual models and unverified rows keep distinct evidence states.
 
-## Round-three active increments
+## Current feasibility decision
+
+The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
+official algorithms, a JS platform runtime and the same static IL/IR route for
+libraries and ordinary C# assemblies. Whole-component LINQ source recompilation
+and an independently checked ordinary-assembly/official-Stack/static-JS experiment
+support a scalable route. The latter has ten roots and 4,104 equal CLR/JS calls;
+neither result establishes complete BCL coverage or canonical compiler integration.
+
+The current user instruction ends research at this sufficiently evidenced route
+decision. Do not resume individual-member investigation, all 75 implementation-task
+studies, React/npm or Full Stack work to close this round. The historical increments
+below retain their original evidence and limitations; their continuation wording
+does not override this stop. Product implementation remains a separate decision.
+
+## Retained research increments
 
 The clean-environment continuation inherits the ninth checkpoint without
 replaying its closed suites. It adds [automatic reference-to-implementation and

@@ -2,6 +2,12 @@
 
 Round-three continuation: [bcl-implementation-round3.md](bcl-implementation-round3.md). The earlier evidence below retains its recorded compiler/helper revision.
 
+Current route selection: [platform BCL feasibility adjudication](platform-bcl-feasibility-round4.md).
+Prefer whole shared-source components with explicit JS platform contracts; retain
+compatible IL input through the same compiler. Generate ordinary member routes
+from provider artifacts instead of extending handwritten per-member admission
+rules. Earlier bounded algorithm ports remain evidence for their original scope.
+
 ## Boundary and source policy
 
 This is an implementation-level continuation of JS-C05, not a second runtime or an additional public C# API. [bcl-members.md](bcl-members.md) retains exact declared overloads; [bcl-validation.md](bcl-validation.md) distinguishes metadata, isolated algorithm ports and actual generated C# callers. Runtime references default to **dotnet/runtime v11.0.0, `deae2e32bf0e018e09d64597b7c59b62b73bb3ce`, MIT**, with applicable third-party notices. Other providers, including unorm, Unicode, ICU and ICU4N, have their own explicit revision and license in the relevant section. Reused code and data retain their actual licenses and notices.
