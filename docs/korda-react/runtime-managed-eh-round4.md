@@ -60,7 +60,7 @@ contract version are separate facts.
 | `producer/Body.cs`, `BodyBuilder` | Infer entry stacks, construct root-owned typed storage, nested public regions and complete leave paths, and lower actual operations with physical origins and effects. |
 | `producer/ExceptionContext.cs`, `Importer.cs` | Close exact exception type/runtime dependencies, require actual initializers and classify constructor metadata. |
 | `verifier/EhVerifier.cs` and existing checks | Independently reopen the pinned physical method; check region ownership, clauses, labels, entries, transfers, dependencies and effects against IL. |
-| `consumer.mjs` | Accept the independently verified public C03/proof; emit root-owned local storage shared by static region/block closures. |
+| `consumer.mjs` | Accept the independently verified public C03/proof; emit root-owned local storage shared by static method/region closures. |
 | `runtime-template.mjs` | Maintain dynamic activation/search/cleanup state and exact managed exception references for the emitted region closures. |
 
 The offline build scripts compile the actual enumerated source files against the
