@@ -787,3 +787,45 @@ address-producing operations retain their own original obligations. This contrac
 does not permit uninitialized CLR observations, general Unsafe operations, native
 addresses, Vector storage or arbitrary byte reinterpretation. Public C03 0.2 and
 all other borrow, escape, readonly and lifetime rules remain unchanged.
+
+
+### Live owned byte views and raw floating storage
+
+Profile31 uses the existing public C03 TypeIds, managed references, calls, loads,
+stores and runtime catalogs. Exact pinned As, byref ReadUnaligned/WriteUnaligned
+and Vector.SetElementUnsafe definitions retain their full physical signatures,
+generic metadata, original IL and readonly/scoped facts. Catalog authority,
+version1, ABI0.3, null public bodies and Runtime invocation census remain distinct
+from generated original managed bodies. Pointer overloads are not admitted.
+
+As preserves identity and the actual InlineArray element projection. Additional
+raw codecs are the thirteen admitted scalar descriptors excluding Boolean, and
+the exact sixteen-byte software Vector<T> over its twelve supported scalar
+arguments. Actual generic formals use the same closed Runtime guard; arbitrary
+open aggregates and GC-bearing values are not byte layouts. The original Vector
+readonly UInt64 field order, no ClassLayout row and null physical offsets remain
+metadata facts. Software offsets0/8 and little-endian extent16 are target policy.
+Known Vector storage uses require TypeShape and both field Signature dependencies
+at the actual original IL operation, not merely somewhere in the method.
+
+Views retain original storage ownership, live accessors, cell width, exact byte
+coordinates, extent, readonly rights and lifetime. Formation performs no load;
+actual access checks full extent. Add scales by access width, array origins by
+original element width. Partial stores prepare all cells before mutation and
+preserve untouched bytes; full-cell replacement does not observe old bits.
+The exact setter separately checks its sixteen-byte window and actual writable
+capability before original In adaptation. Readonly AsRef grants ABI binding only;
+real write requirements propagate through ordinary wrappers. Readable readonly
+field addresses do not grant writes. Constructor permissions require exact owner
+and matching static/instance identity.
+
+Raw Single/Double width/bits carriers preserve original bit patterns through
+managed transfers and unary sign-bit negation. Numeric operations decode
+explicitly; newly computed numeric NaN has no raw-payload authority. A later raw
+observation rejects FLOAT_NUMERIC_NAN_BITS_PROFILE, including a partial write
+that needs unknown previous bits, before any mutation. Full replacement is
+permitted without reading old bits. No general NaN-arithmetic payload parity,
+arbitrary struct layout, generic sizeof or native address contract follows.
+Original Vector constructors, GetElement, indices, CopyTo and scalar loops remain
+managed IL. The bounded evidence and actual next generic-size frontier are in
+[the profile31 integration](platform-bcl-integration-round4.md#27-live-owned-byte-views-software-vector-storage-and-raw-floating-values).

@@ -68,7 +68,18 @@ Both outputs pass 13/13 cases and 147 integer observations: 21 generated bodies,
 Four rehashed Verifier controls and three separate Producer readonly-permission
 refusals pass; the affected array/typed-null gate passes 21/21. The unchanged
 1,084-root retry advances through SkipInit to WriteUnaligned<Vector<T>> in original
-Vector<T>.CopyTo. Live byte views, Vector storage and generic sizeof remain open.
+Vector<T>.CopyTo. Profile31 now integrates live owned byte views, exact software
+Vector storage and raw floating-bit carriers. Both outputs match primitive38 and
+Vector14 cases, totaling 3,389 integer observations; the corpora separately record
+38/38 and 136/52 generated/invoked methods. Four rehashed semantic controls and
+five ordinary readonly-write permission refusals pass. Six affected groups cover
+446 cases per output, with explicit byte-identical final-Producer reuse and a
+fresh floating344 rerun after a static-slot generic-owner metadata repair.
+A separate four-scenario numeric-NaN storage boundary passes seven calls per
+output, including three exact profile refusals and eighteen integer observations;
+it adds no CLR NaN-payload differential or canonical-control credit.
+The unchanged 1,084-root retry now reaches original generic sizeof in
+SpanHelpers.Fill<T>; general closed layout and generic sizeof remain open.
 No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

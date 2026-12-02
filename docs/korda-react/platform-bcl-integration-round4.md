@@ -2275,3 +2275,279 @@ execution, method-count or acceptance credit.
 | `checks/skip-init-stage/readonly-summary-control-001/result.json` | `ba947c69cb9e99955b0288b2ffecda1877956a17be66b619a9acfe3cc1716c92` |
 | `checks/static-abstract-stage/whole-source-closure/profile30-retry/result.json` | `0afd5133d52589ff3b6e8fa4a12eac3a0b627ef84fa3f96a60f88582172c7c8a` |
 | `checks/accepted-skip-init-v30-source/manifest.json` | `3c4eda4d178dd122380e99d608325534077363efbc850e57ac34fde0d690b332` |
+
+
+## 27. Live owned byte views, software Vector storage and raw floating values
+
+Profile31 continues the retained Producer, independent Verifier, Consumer/Babel
+and common Runtime through public C03 0.2. It integrates the live typed byte-view
+algorithm already specified in runtime semantics and R3-L18, while preserving
+the distinction between historical research and the newly executed compiler.
+The old private RawFloat implementation was not recovered; its old 359-input and
+nineteen-publication counts are not assigned to this integration.
+
+The original CoreLib remains SHA256
+`44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974`, MVID
+`c12b3b25-0721-492f-92ae-ae6f3dce20c4`. The immutable physical report reads its
+MethodDef, Param, GenericParam, CustomAttribute, FieldDef and layout tables.
+
+### Exact storage contracts and original managed algorithms
+
+| Exact physical definition | Original token | Admitted role / parameter fact |
+| --- | --- | --- |
+| Unsafe.As<TFrom,TTo>(ref TFrom) | 06008267 | borrow.as; Ref input and Ref result |
+| Unsafe.ReadUnaligned<T>(scoped ref readonly Byte) | 0600827e | borrow.read-unaligned; RefReadOnly plus physical scoped marker |
+| Unsafe.WriteUnaligned<T>(ref Byte,T) | 06008280 | borrow.write-unaligned; Ref destination, not Out |
+| Vector.SetElementUnsafe<T>(in Vector<T>,Int32,T) | 0600ab54 | vector.set-element-unsafe; original In ABI and actual writable capability |
+
+The three Unsafe definitions retain flags0096/Impl0100, actual method-owned
+formals with flags32/no constraints, complete raw signatures and exact original
+throwing placeholder IL. Their pointer overloads are different definitions and
+remain excluded. The setter retains flags0093/Impl0100, its unconstrained
+flags0 formal, readonly parameter metadata and original AsRef/As/Add/store IL.
+Independent physical matching also checks the real attribute constructor
+identities. These catalog entries use the existing platform authority, version1,
+ABI0.3 and conservative effects; their public bodies are null and their
+invocations are Runtime calls, never generated-original-body credit.
+
+Original Vector constructors, Create loops, indices, GetElementUnsafe, indexers,
+WithElement, CopyTo and scalar algorithms remain in the ordinary managed-body
+queue. The setter is a low-level storage operation, not an algorithm port or a
+hardware-branch deletion. No additional compiler, selected-root trimming or
+synthetic per-method JavaScript algorithm is introduced.
+
+A closed byte codec admits exactly SByte, Byte, Int16, UInt16, Int32, UInt32,
+Int64, UInt64, NativeInt, NativeUInt, Char, Single and Double. Boolean remains a
+logical scalar and is not a raw-byte codec. Exact software Vector<T> uses the
+existing twelve supported scalar elements, excluding Char and Boolean. The
+existing identical-type As and exact InlineArray-element projection still work.
+An actual generic formal is guarded by the same finite closed Runtime domain;
+an arbitrary Foo<T> does not acquire byte-layout permission because it is open.
+References, GC-bearing payloads, arbitrary aggregates and physical addresses
+are not granted by this contract.
+
+Vector<T> retains original TypeDef02000acf, readonly Sequential metadata, no
+initializer, and exactly two readonly UInt64 fields: _00/04002308 and
+_01/04002309. The original PE has no ClassLayout row or explicit FieldLayout
+offsets. Public C03 therefore retains null offsets. Offsets0/8, extent16 and
+little-endian order are explicit software-target codec policy, independently
+of host hardware. Every original operation with a known Vector storage type
+retains TypeShape and both field Signature dependencies at its original IL site;
+a method-header edge does not substitute for that site.
+
+### Live storage, permissions and raw floating bits
+
+A view retains the original owner, typed cell getter/setter, byte coordinate,
+owned extent, access type, rights and frame lifetime. An array origin uses its
+actual element index times the original element width. Later Add operations use
+the current access width with exact BigInt arithmetic. Repeated casts normalize
+to the same owner and coordinate. Locals, fields, boxes, arrays and InlineArray
+cells remain live when ordinary managed code later replaces their values.
+There is no authoritative detached byte buffer.
+
+Formation performs no referent read and does not reject a valid null or one-past
+handle merely because the requested access width is larger. Actual access checks
+the complete owned extent and liveness. A scalar field cannot cross into its
+neighbor; array and InlineArray views use their admitted contiguous extent.
+The setter additionally bounds its selected sixteen-byte Vector window even
+when that view lies inside a larger array. Invalid unsafe extents are explicit
+profile refusals, not fabricated range checks attributed to the release PE.
+
+Each load encodes current intersecting cells and decodes the requested bytes.
+Each store validates its incoming value, prepares all affected cells, preserves
+untouched bytes, and only then commits writes. A fully replaced cell need not
+read its previous bit pattern. The original address and call evaluation order,
+static initialization, exceptions and finally paths remain in managed IL.
+
+Readonly AsRef grants Ref ABI binding only. WriteUnaligned separately requires
+actual writable storage, and the exact setter checks its caller's capability
+before forming the original In ABI view. Producer and independent Verifier
+propagate these requirements through ordinary Ref wrappers. A readonly field
+address may be read, but its provenance remains readonly. The only constructor
+exception requires both the exact owning type and matching static/instance
+identity. A reference-free byte codec has no embedded-borrow-state delta;
+that fact does not remove the real write-permission obligation.
+
+Single and Double retain ordinary numeric values plus immutable private
+width/bits carriers for raw constants and byte loads. Raw transfers, local and
+field storage, arrays, argument/return copies and boxes preserve signed zero,
+infinity, and signed quiet/signalling NaN payloads without a Number roundtrip.
+Unary negation flips only the raw sign bit. Numeric comparisons, arithmetic and
+conversions decode explicitly; ordinary numeric NaN results have no invented
+payload authority. A later byte observation of such a numeric NaN refuses with
+FLOAT_NUMERIC_NAN_BITS_PROFILE. Partial writes needing unknown old NaN bits
+must refuse before any mutation; a full-cell overwrite does not need old bits.
+This is not a general arithmetic-NaN bit-parity claim.
+
+### Actual executable evidence and distinct controls
+
+Both ordinary two-DLL fixtures have expected complete records written before
+compilation. Primitive CLR calibration executes 38 cases; software Vector CLR
+calibration executes 14 cases with DOTNET_EnableHWIntrinsic=0 and observes the
+sixteen-byte/false policy for all twelve supported elements. Ordinary and compact
+JavaScript independently match every full expected and CLR record.
+
+| Corpus | Cases / Int32 observations per output | Generated / invoked MethodDefs | Invoked closed contexts |
+| --- | --- | --- | --- |
+| Owned primitive views and RawFloat | 38 / 1,043 | 38 / 38 | 88 |
+| Software Vector storage and original algorithms | 14 / 2,346 | 136 / 52 | 316 |
+
+The two corpora total 52 cases and 3,389 integer observations per output. Their
+method/context columns are separate corpus counts, not a deduplicated union.
+The 84 uninvoked Vector-closure bodies remain present and receive no execution
+credit. Primitive cases include live array/local/field/box views, original-cell
+versus access-width arithmetic, cross-cell unaligned and partial writes,
+readonly reads, null/one-past formation, and raw Single/Double copies,
+classification, negation, partial mutation and later ordinary finite writes.
+Vector cases retain original constructors and loops, three CopyTo forms,
+independent copies/boxing, parent-array replacement and bounds observations.
+
+Five additional ordinary PE controls are rejected by actual Producer runs with
+MANAGED_MEMORY/BORROW_PROVENANCE: direct readonly WriteUnaligned; a cross-DLL
+Ref wrapper; an ordinary readonly instance field; a foreign-owner static
+initializer writing a readonly static field; and a same-owner static initializer
+writing an instance readonly field. All retain the actual AsRef/As/Write call
+chain. There are five request/Producer attempts, zero Verifier, CLR or invalid
+target executions. These permission refusals are distinct from canonical controls.
+
+| Independently rehashed C03 mutation | Actual Verifier rule |
+| --- | --- |
+| Remove ReadUnaligned parameter Scoped metadata, including its catalog signature | PHYSICAL_PARAMETER_SIGNATURE |
+| Forge Vector _01 physical ByteOffset as 8 instead of null | VALUE_EXACT_FIELD_ORDER_AND_METADATA |
+| Replace CopyTo IL36's _01 Signature dependency origin with the method header | BYTE_VIEW_VECTOR_LAYOUT_SITE_DEPENDENCY |
+| Relabel the exact WriteUnaligned helper as SkipInit | PLATFORM_MEMBER_SOURCE |
+
+All four semantic controls reject in one Verifier attempt each, with four actual
+canonicalizations and zero target executions. A separate first Vector control
+runner failed before canonicalization because it incorrectly expected binary
+origins for type/field metadata. That driver failure has zero semantic credit;
+its logs remain immutable and the corrected runner verifies exact provider
+bindings for the real non-binary metadata origins.
+
+### Numeric-NaN storage boundary, separately executed
+
+A third ordinary two-DLL fixture produces an unknown-payload numeric NaN through
+original `ldarg.0; ldarg.0; div; ret`, with its expectations frozen before
+compilation. It is a Runtime-domain test, not a CLR NaN-payload differential.
+Its four roots and four scenarios make seven generated-entry calls per output:
+three exact profile refusals, three subsequent managed Observe calls, and one
+successful full-cell overwrite. Each ordinary/compact output records eighteen
+Int32 observations, twelve generated and twelve invoked MethodDefs, and twelve
+invoked closed contexts. Both output variants pass with clean frame/EH state.
+
+| Scenario | Actual required outcome |
+| --- | --- |
+| ReadUnaligned after As formation over numeric NaN | Exact non-managed FLOAT_NUMERIC_NAN_BITS_PROFILE; Phase10 proves formation completed |
+| Original indirect UInt64 load after As formation | Same exact refusal; Phase11 proves formation completed |
+| Four-byte write at byte6 of two Double cells | Refuse before committing either cell; subsequent managed Observe retains first-cell bits 3ff0000000000000 and numeric NaN in the second |
+| Eight-byte full replacement of the second Double | Succeed without reading unknown old bits; the earlier live view reads exact 7ff8123456789abc and the first cell remains unchanged |
+
+The harness installs only the verified publication and invokes generated managed
+entries. It does not call a codec directly or inject storage. Each refusal must
+occur before the entry returns and must be an ordinary profile error, not a
+managed CLR exception. Runtime call deltas and four original arithmetic-NaN body
+calls per output are checked. There are zero CLR runs, zero arithmetic-NaN
+payload-equivalence claims and zero additional canonical semantic controls.
+
+Both Roslyn compilations succeeded once. The first pure-Python PE audit then
+encountered an empty Field table that its old shared reader assumed existed.
+That actual KeyError and its frozen source/DLL/logs remain retained. A separate
+v2 reader treats the absent table as zero rows and completes the static audit;
+there is no recompilation or compiler/target credit for that bookkeeping repair.
+
+### Actual repairs, unchanged-input reuse and whole-source frontier
+
+Initial source001 and deployed001 remain frozen. Primitive gate001 stopped at
+the old Producer blanket readonly-field-address guard; Vector gate001 passed
+admission/emission but its first ordinary target call exposed use of a legacy
+module-pin field in the new Vector guard. Source002 admits readonly addresses
+under existing borrow proofs, tightens the two independent readonly constructor
+checks, and reads exact physical contributors from the current component module
+descriptor. Both complete positive gates then pass on build002.
+
+Five affected regression groups pass: SkipInit13, array/typed-null21,
+Boolean-indirect24, Vector-query22 and initialization22. The 344-case floating
+regression exposes a separate existing metadata asymmetry: a static interface
+slot declaration loses an actual Boolean generic argument owner while ordinary
+RequireMethod retains it. Source003 invokes the same receiver-metadata helper
+before opening a slot definition; it does not promote a slot to an executable
+body or weaken the independent check. Floating344 then passes a fresh full chain.
+All six groups total 446 cases per output; their original PE/cases/CLR are reused.
+
+Between deployed002 and003 only producer/Importer.cs and Producer.dll change.
+Seven new Producer runs use the two positive and five successful regression
+requests unchanged. Every new canonical input is byte-identical to its original
+input and the independent proof's InputSha256. All 741 selected proof, Consumer,
+Runtime, host, Node/Babel, generated-module and observation pins remain unchanged.
+Their previous downstream evidence is therefore reused with zero new target
+executions. The two primitive semantic controls and two readonly parameter
+refusals retain their actual build002 provenance; they are not relabelled new
+build003 executions. Other new controls retain their actual build003 provenance.
+
+The actual profile31 whole-source retry keeps all 1,084 roots, 184 PEs, five
+families and 564 frozen pins unchanged. Producer runs 30.642 seconds and reaches
+IR_TYPE_VALUE/SIZEOF_SCALAR_PROFILE: source ICollectionToArray0600012b IL20 →
+source CopyTo060002e4 IL22 → CoreLib Span<T>.Fill06001f67 IL14 →
+SpanHelpers.Fill<T>06001fa2 IL20, at original generic sizeof. There is no later
+stage, target execution or combined publication. The last complete partitioned
+campaign remains profile23/campaign014: 1,078 eligible original/source-generated
+LINQ MethodDefs plus six separately classified resource adapters. No profile31
+whole-source method credit is added.
+
+### Frozen acceptance and independent evidence
+
+The accepted retained-core checkpoint is
+`checks/accepted-live-byte-views-v31-source/manifest.json`: 140 files, seventeen
+explicit evidence pins, and exactly the final deployed003 source/tool bytes.
+Its acceptance is bounded to the positive storage gates, independently checked
+controls, affected regressions and explicit unchanged-input reuse above. The
+failed combined closure remains a failed combined closure.
+
+The independent artifact audit re-reads original PEs, complete C03 inputs,
+proofs, registrations and execution records. It matches all 272 primitive and
+391 Vector call sites to actual original instructions and exact generic arguments,
+including 31 ordinary Unsafe sites and 10 Unsafe/32 Vector sites respectively.
+All thirteen known Vector storage sites retain their original type and both-field
+dependencies. Twelve element contexts and original constructor/Create/CopyTo/
+WithElement/GetElementUnsafe paths are matched. The 84 uninvoked Vector methods
+are exactly three ThrowHelpers and 81 SR getters retained through the original
+resource switch. Original GetElementUnsafe executes 840 times per Vector output;
+the exact setter instead executes as a bodyless Runtime leaf 82 times.
+
+A separate source review covers live ownership, byte coordinates, all-cell write
+preparation, exact Vector windows, permission propagation and RawFloat lowering.
+It records the static setter-window and readonly-constructor findings separately
+from actual failed gates and the later static-slot metadata repair. The reviewer
+also independently compares the seven Producer output pairs and 741 retained
+pins. The dedicated NaN artifact audit independently checks every one of its
+fourteen generated-entry observations across both outputs. None of these audits
+adds compiler or target executions.
+
+Two additional audit bookkeeping failures remain explicit: the first positive
+artifact reader treated an integer EH event count as a list, and the first NaN
+audit reader expected a command field instead of the new coordinator's argv
+field. Corrected read-only readers rerun only their artifact checks. These are
+not compiler failures, target failures or semantic controls.
+
+| Decisive retained evidence | SHA256 |
+| --- | --- |
+| accepted31 source/tool manifest | ba6d2cf3d6315ca6478284ceb699546ba5842642fee984f485fe9749f9d98d91 |
+| primitive complete gate002 | 76a6d4f0b6ad30e1c5fee370e32e83d3386c13b598df3e83775e37d27ec68300 |
+| Vector complete gate002 | c2c3d2bcff511db143011c0d32a9e7228f907b3f5613a43098d584c166d57a84 |
+| independent original/publication/execution audit | 738168833a9531758e1233866d83aeec54d235141a09efac6d07a66718a17d81 |
+| independent source review JSON | f40fee6922362d84f59ec49261942e92daa4cd436829c8a4f0ba5cd80388d8e3 |
+| seven Producer runs and unchanged downstream pins | 1f7246f1f86257e55e12d3b3d2dd63ea152a1c93bacd645528c4d8c8bdcc0813 |
+| six affected regression groups, explicit reuse | dd6798935e043f2a36209b661483dc956879880928dcbd453b496c6fdf522159 |
+| four distinct canonical controls | 180a703dc353d2c2530506d19004b54f983dec1a5c81b02985ef0927ad592812 |
+| two readonly parameter controls | 6958bda3a91cdc66f87504e909ff6198626f02b2376685c301c38d7a3bace375 |
+| three readonly field controls | 9e426a812d7835734b525e99cf86a00c2d1c57cf94a4c94da24304e1204ad045 |
+| NaN boundary complete gate | 5139a36a0399c8f23a0928d2410a5d0d34d5b666b36c7922e2287ce40868d4b1 |
+| NaN boundary independent artifact audit | f131d046d94b75a036ddc82ca8cefdbc6cb7b68d2e2e814c6ce9d452b9f95fa4 |
+| unchanged whole-source retry result | d13f3aec3d7e6da554c47a238d9aa82b568118cd73ceec2ab232605510c844e8 |
+| exact next whole-source failure | aacee1b7afa3824a23850243b643856b5c78f63441a9d9a895498e3776dce5d1 |
+
+The next step is an independently bounded generic sizeof contract tied to the
+original type operand and exact closed descriptor. Scalar size, raw-byte codec,
+reference storage and general aggregate layout are separate permissions. Do not
+prune the original branch or infer arbitrary layout from the generic formal.
+All compiler, CLR and JavaScript executions use checks/offline/no-network.
