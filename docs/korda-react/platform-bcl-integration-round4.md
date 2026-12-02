@@ -592,3 +592,173 @@ construction boundary (NEW_OBJECT_PROFILE) before completing its observations.
 That failed publication is retained. Intermediate-override and inherited/runtime
 implicit equality cases are being calibrated with a 28-case CLR oracle; they
 receive no generated success credit until a fresh complete chain passes.
+
+## 11. Demanded dispatch, platform configuration and the third scale campaign
+
+The pending integration in section 10 is now accepted. Component transport and
+proof revision 16 still carry public C03 0.2 through the same compiler. Producer
+and independent Verifier each close original Entry/BodyRoot IL, direct calls,
+constructors, delegates, initializers and demanded virtual/interface slots to a
+fixed point. Every declared receiver remains a conservative candidate. Physical
+base/interface/instance-field metadata stays complete; only demanded executable
+MethodImpl rows are emitted. The verifier requires the exact independently
+reconstructed original-body set, including Runtime equality and async demands.
+Dynamic subtype installation requires relinking and verification.
+
+The ordinary SDK-reference fixture and separate library now match **28/28 CLR
+observations in each output**: 25 generated bodies, 24 invoked MethodDefs and 53
+closed contexts. It covers three-level overrides, intermediate declarations,
+generic virtual methods with distinct method/type contexts, struct copies with
+shared references, inherited Object.Equals and a derived explicit IEquatable
+reimplementation. The first actual revision matched 23/28: Runtime selected
+IEquatable by static T and directly called its implementation. The correction
+retains the verified declaration/context and uses ordinary dynamic callVirtual;
+all five failing derived-receiver cases now match. This is separate from the
+earlier new Object() construction failure. No BCL-source count is added.
+
+Four rehashed controls remove required intermediate-GVM, IEquatable or inherited
+Object.Equals rows, or replace the concrete IEquatable target. They reject with
+DISPATCH_REQUIRED_SLOT_COUNT or DISPATCH_EXACT_PHYSICAL_SLOT_ROW. An unused
+virtual method containing a real P/Invoke stays outside the original executable
+closure and gains no credit. Requesting that exact method as a BodyRoot reaches
+PINVOKE_BODY_BOUNDARY; its target is never executed.
+
+Official LINQ initialization also requires AppContext.TryGetSwitch. The platform
+now supplies exact CoreLib TryGetSwitch(string, out bool) and SetSwitch(string,
+bool) contracts over a per-Runtime, initially empty managed boolean registry.
+Names use ordinal UTF-16 equality; missing values return false and write false;
+null/empty validation precedes out writes. Ordinary LINQ cctors and feature-switch
+branches remain original IL. Host data, runtimeconfig and environment-property
+integration are outside this bounded configuration profile. The ordinary C#
+fixture and separate library match **19/19 per output**, with eight generated
+and invoked methods. Cross-assembly updates, missing values, case-sensitive and
+isolated-surrogate keys, whitespace, exception types/parameter names and
+unchanged out values after invalid names are observed. Removing the original
+caller's error dependencies rejects with MISSING_DEPENDENCY.
+
+The third complete campaign, `scale-prep/campaign-004`, uses one frozen compiler
+revision for all 1,436 original IL definitions in the same 128 deterministic
+partitions. **34 partitions are admitted/generated and 94 fail.** The exact
+physical union is 244 bodies: 239 from the source PE comprise **233 eligible
+official-source or original compiler-generated bodies and six excluded resource
+adapters**. There are 226 accepted requested roots. An independent auditor joins
+full logical identities, PE/MVID/MethodDef provenance, requests, proofs,
+canonical bodies and 196 ordinary/compact JS module files. Target executions
+remain zero. Counts from earlier compiler revisions are not added to this union.
+**The thousand-method gate remains open.**
+
+First partition failures are storage shapes 32, inline-array declarations 17,
+constrained dispatch 12, primitive member owners 11, managed-reference locals 9,
+other profile guards 6, byref-like declarations 3, and one each for runtime type
+role, sizeof, exact platform signature and virtual delegate target. These are
+first failures per partition, not failure counts for individual methods or
+predictions of the next pass count. They prioritize shared type/location/runtime
+mechanisms. A failed partition may stop before attempting all requested roots.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/virtual-closure-stage/admission-003/canonical.c03.json` | `db81bdcb190f7167431ae261278efcad08e823473323c93632057189f92da401` |
+| `checks/virtual-closure-stage/publication-003/manifest.json` | `be59c3dd8ff31da69eab34cefb59cb376bb3883a90fcc55f8c421cd35168deac` |
+| `checks/virtual-closure-stage/js-003/summary.json` | `2db09c22e51c8c3468b5302be6bfdfeb4aad6c3b73d67a0fb3646e76b829e0d7` |
+| `checks/virtual-closure-negatives-001/result.json` | `135193a6d8e6cac4493c0697bc3ab5fb5ec25eb5cd592416d1e36173db88f56f` |
+| `checks/appcontext-stage/admission-001/canonical.c03.json` | `ef36fea8d0b3f82fd67124cd055916881ac6d248b6ed4d7424893f2424f546f6` |
+| `checks/appcontext-stage/js-001/summary.json` | `18c7b5a51436eb3bcfdb136e33b0a74ca8bf8c3103c8fd5916244480ee58c255` |
+| `scale-prep/campaign-004/campaign.json` | `08649082b3b2d44b0bfd094862fe00fc99a56541201e6929f475bfd231d71bee` |
+| `scale-prep/campaign-004/summary.json` | `d26603b2bef66d9ed3f4b7854b4fc980a9a5185e1c42ab88ff8ef9f6c25475e1` |
+| Selected dispatch/configuration compiler checkpoint | `602a3f3723e10689fef3823353eb811823f213c9637fb7022453793d846d491b` |
+
+The selected checkpoint preserves source, deployed tools and these observations;
+it is neither another maintained compiler nor a complete SDK/OS environment.
+Subsequent source changes require fresh requests and independent admission.
+The batch coordinator now pins deployed managed dependencies, installed Babel
+files and runtime loader files. Optional deterministic partition refinement may
+reuse immutable accepted results while splitting every semantic failure by the
+same rule; it is implemented but was not used for this campaign.
+
+## 12. Invariant resources and actual LINQ composition
+
+The next actual source closure reaches List<T>.Enumerator.MoveNext, its original
+ThrowHelper/SR chain and CoreLib's native resource boundary. This is a legitimate
+conservative dependency of the original LINQ List branches; an iterator input
+does not prove that those List branches executed. No branch is deleted to avoid
+the dependency. The precise platform seam is the pinned private static
+System.SR.InternalGetResourceString(string), role `resource.corelib-lookup`.
+Original SR getters, GetResourceString, switch handling and the type initializer
+remain managed bodies. Only the original bottom lookup is replaced.
+
+The Runtime's invariant string table is extracted from the pinned CoreLib PE's
+embedded System.Private.CoreLib.Strings.resources. All **1,459** string pairs
+also equal the official source resx at the retained runtime commit: zero missing,
+extra or changed pairs. Independently, the Verifier reads the PE ManifestResource
+row, bounds and raw resource data, rejects non-string values, and compares the
+entire Runtime table with exact ordinal UTF-16 keys and values. It does not trust
+the exporter's JSON. The Runtime source hash binds this data; no second resource
+transport or private IR is introduced. The original SR initializer and its
+dependency edges remain required. MissingManifestResourceException has only the
+nominal type contract needed by the original catch. This does not implement
+ResourceManager, culture/satellite loading or native resource APIs.
+
+An ordinary SDK-reference List fixture and separate library exercise capacity
+errors, insertion, enumeration and actual version-invalidation exceptions.
+Each JS output matches **15/15** CLR observations, with 111 generated and 29
+invoked MethodDefs. It adds no source-component MethodDef credit. Removing the
+original SR initializer dependency rejects with MISSING_DEPENDENCY. Changing a
+real resource value, then regenerating the request, Producer catalog and hashes,
+rejects with RESOURCE_EXACT_UTF16_KEY_VALUE; the control is not a hash mismatch.
+The behavioral oracle compares values, exception types and parameter names;
+complete table fidelity is separately established by the PE comparison.
+
+The unchanged ordinary composition fixture has three roots and 780 actual CLR
+observations. ArrayPipeline reaches a real ReadOnlySpan<T> local in the original
+Enumerable.Aggregate body and remains unadmitted. The other two whole roots are
+selected without altering their source: an ordinary yield iterator with a
+value type containing a shared reference, Where/Select/Skip/Take, repeat
+enumeration, callback effects and disposal; and an exception from the third
+selector with observable cleanup. Their 520 CLR inputs include the full range
+-128 through 127 and Int32 edge values.
+
+The first resource-enabled publication emitted 249 bodies but the complete JS
+run exceeded its 300-second gate. It receives no complete-execution credit.
+Eight diagnostic inputs subsequently matched, and a two-input CPU profile found
+repeated canonical identity construction in defined/assignable: 2.32 seconds of
+self samples within 2.95 seconds of managed-root samples. Setup and hashing are
+excluded from that attribution. A generic descriptor cache retains definition,
+arity and brand checks, and a relation-string cache retains the actual
+assignability algorithm. No source method, output observation or identity format
+is changed, and assignability results are not cached.
+
+A fresh request, Producer run, independent admission and publication now match
+**520/520 complete observations in each output**, with zero mismatches or leaked
+execution state. The publication generates 249 managed bodies and invokes 49 in
+59 closed contexts. Exact PE/MVID/MethodDef provenance identifies **126 eligible
+official LINQ bodies generated, 32 invoked and 42 source closed contexts**. The
+94 uninvoked source bodies remain explicit. Both variants together take 167.579
+seconds in this instrumented gate; this is not a product benchmark or a speedup
+claim. These 126 bodies are not added to the separate campaign's 233-body union.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/resource-consumer-stage/admission-001/canonical.c03.json` | `c1f96974dce038783bc66628091c22ebfad44a90ceb2cf2ce1f43ab567be8a91` |
+| `checks/resource-consumer-stage/js-001/summary.json` | `8b0849f86ebdaacf87278f520406cdbd1445b03568387598e5fc80792b57f100` |
+| `checks/resource-data-negative-001/result.json` | `efbdcb93bdbff06dc151c73c5392ba2a8576e6d9b35683311b84928866201a6e` |
+| `checks/linq-composition-stage/request-005.json` | `940f8386ccd6da85ee7586bdd125ff4bf1fe1dd0963afb3795c9fd1814a2e634` |
+| `checks/linq-composition-stage/admission-005/canonical.c03.json` | `5b4752d56c1a8ecee971e2722648d677a68fa209fa7ee94a33de6c8cde8d0f22` |
+| `checks/linq-composition-stage/publication-005/manifest.json` | `235fe64cec80c72e9d98020dbc2c55f493d7a8940881f98c2f6525b508d6ea27` |
+| `checks/linq-composition-stage/js-005/summary.json` | `c53b50ec8c5e3e34625f80cb51bce1d14b7d62ddf3c85b2baf5bc3f6fee57c60` |
+| `checks/linq-composition-stage/source-origin-join-005.json` | `6395300db3831f4ca6325bd92194e3bbce4c98c280634f811522db9de61271f8` |
+| Accepted cached Runtime source | `c6082c58ce82272d5c7b9ebdb2b792b8f7f15a9f2a523012de4d7948b8f1fac1` |
+
+Selected v16 sources and deployed binaries are preserved under
+`checks/resource-v16-source`, including the earlier resource Runtime and the
+exact cached Runtime override. New v17 working changes cannot consume old proofs.
+The public [managed-reference amendment](public-contracts.md#9-managed-reference-slot-and-borrow-binding-amendment)
+specifies refslot rebinding, referent access, independent origin/rights analysis,
+cross-call return and writeback summaries including exceptional exits, and real
+InlineArray N-element copying. It is an implementation obligation, not accepted
+support. The existing Span fixture has eight ordinary roots and **26/26 CLR-only
+observations** for cross-DLL borrows, overlapping copies, alias/copy distinctions,
+empty windows, bounds and covariance. Generated execution and semantic escape,
+readonly and layout rejection gates remain pending. Integrate these mechanisms
+in the same compiler, then repeat the full physical source inventory. No
+thousand-method result, complete LINQ component or new product authority follows
+from this increment.

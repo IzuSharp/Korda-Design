@@ -348,3 +348,105 @@ the closed variant check. Preserve an explicit legacy reader where old closed
 artifacts are supported. Regenerate the graph and its canonical fingerprints for
 0.3; do not guess unused binders from the target, printed type text or a provider
 object ID. C03 wire 0.2 and C10 wire 0.3 are not renumbered by this amendment.
+
+## 9. Managed-reference slot and borrow binding amendment
+
+This defines the next component research profile's admission contract. It is a
+design decision, not completed implementation or Span acceptance. It reuses C03
+0.2 records and the already validated ref-slot convention in
+[language validation section 15.1](language-validation-round3.md#151-independent-type-consistency-counterexamples-and-repaired-producer).
+There is no second semantic IR, fabricated helper MethodDef or new expression
+variant. A reader must require the profile/proof version carrying these rules;
+an older profile does not gain managed-reference permission merely because its
+record union can deserialize the nodes.
+
+### Storage, reference values and target access
+
+An ordinary location identifies a storage cell. A reference slot is a cell whose
+type is `ReferenceShape(T, Kind, Lifetime)`. Loading that slot returns a managed
+reference to T; it does not read or copy T. The result uses the referent TypeId
+and `ValueCategory.ManagedRef`, preserving the prior C03 convention.
+
+| Operation | Operand categories/types | Result and copy rule |
+| --- | --- | --- |
+| Reference-slot address | Local/field location of ReferenceShape(T) | Location of the slot; not a transferable T&& |
+| Load reference slot | Location of ReferenceShape(T) | ManagedRef of T; CopyRequired=false |
+| Rebind reference slot | Slot location, ManagedRef of T | ManagedRef of T; CopyRequired=false |
+| Read referent | ManagedRef of T | Value of T; apply T's actual value-copy requirement |
+| Write referent | ManagedRef of T, Value of T | Value of T; apply T's actual value-copy requirement |
+| ref/ref-readonly return | ReturnType=T plus exact ReturnRefKind | ManagedRef of T; never copy the referent as a return value |
+
+Physical `stloc`, `starg` and reference-field `stfld` must remain distinguishable
+from `stind`/`stobj` writes. Rebinding a ref formal through `starg` changes the
+callee's argument slot, not the caller's ref variable. Ordinary ref parameters
+may retain the existing typed-location view where no rebinding is required;
+that view and ManagedRef still need the same owner, rights and lifetime checks.
+Return/parameter modifiers, RefKind and Scoped facts must come from exact
+physical metadata. Unknown custom modifiers remain a rejection.
+
+### DeclarationBorrow is not a lifetime proof
+
+For this profile, `LifetimeScopeId(0)` is explicitly named **DeclarationBorrow**
+and is reserved for an uninstantiated ReferenceShape in a declaration. It is not
+a body region, heap lifetime, active frame or permission to outlive anything.
+The slot's own `LocalDefinition.Lifetime` remains a real positive lifetime owned
+by its method/body. A reference stored inside the slot has independently derived
+ownership; copying or rebinding it never changes its backing owner's lifetime.
+
+The independent verifier reconstructs origins from complete original IL and
+checks the corresponding C03 CFG. Its finite origin sets distinguish typed null,
+heap/static storage, caller ref/receiver or embedded-borrow paths, current-frame
+locals, byvalue-argument cells and temporaries, and unknown origins. Field/element
+projection retains the actual backing root and path. CFG merges union possible
+origins and intersect rights. Backedges require a fixed point; test traces and
+Producer summaries are not evidence of safety.
+
+Interprocedural summaries include return values and embedded-reference writes
+through ref/out/receiver arguments, including writes visible on exceptional
+exit. Substitute actual caller origins into callee summaries and solve the
+reachable call/dispatch graph to a fixed point. A value parameter may carry an
+existing caller/heap reference without allowing the address of the callee's own
+parameter cell to escape. Returning, storing or forwarding a current-frame or
+unknown address to longer-lived storage rejects. Scoped restrictions also apply
+when a backing owner would otherwise live long enough. Unmodeled platform or
+Unsafe borrowing contracts reject rather than supplying an unknown-safe origin.
+An EscapeAnalysis entry alone is not an authority for these conclusions.
+
+At runtime, a typed reference retains backing identity/path, access rights and
+any owning activation. Calls borrow existing owners; returning from a callee
+invalidates its own frame only. Every dereference checks that frame-owned storage
+remains live. Runtime checks supplement independent admission and do not replace
+the static refusal of forbidden local escapes, heap captures, boxing, array or
+static storage, or suspension of ref/ref-like values.
+
+### Readonly, inline arrays and borrowed views
+
+Slot mutability and referent writability are separate permissions. A readonly
+field may prohibit rebinding while storing a writable reference (`readonly ref
+T`); a readonly reference restricts target writes (`ref readonly T`). Ordinary
+field addresses inherit holder readonly. Loading an embedded ref field obtains
+the stored handle's rights instead: an `in Span<T>` descriptor is readonly while
+its elements may remain writable. Calls, merges and copies must preserve this
+distinction without upgrading permissions.
+
+Copying a Span or another ref-containing value copies its handles and scalar
+fields while sharing backing storage. Copying an InlineArray copies all N
+elements by their actual value/reference semantics. The original single FieldDef,
+InlineArray attribute and `TypeLayout.InlineArrayLength` remain the layout
+authority; do not invent N metadata fields or infer native byte offsets from the
+logical element count. A field/element borrow must still address the current
+parent cell after an entire struct value is replaced.
+
+Borrow creation and dereference are distinct. Explicitly contracted array or
+InlineArray operations may form typed null or one-past references for empty
+windows without reading an element. Actual loads/stores then enforce bounds,
+liveness, element type and rights. Original IL `ldelema` keeps its own immediate
+checks. Writable span covariance checks, readonly views, overlap-safe copying,
+uninitialized reference slots and null references remain distinct conditions.
+
+The acceptance gate must exercise actual ordinary assemblies, original Span
+bodies and generic backing operations, plus malformed IL and rehashed C03
+controls for rebind-versus-store confusion, local/byvalue-cell escape, readonly
+upgrades, invalid DeclarationBorrow authorization, forbidden capture/boxing and
+wrong InlineArray length/copy. CLR positive fixtures are only the oracle until
+the same retained compiler independently admits, emits and runs them.

@@ -35,6 +35,16 @@ reuse through the same pipeline. Product work and mobile research remain outside
 this phase. The feasibility campaign's stop below is historical; it does not stop
 this newly authorized research integration.
 
+The latest complete source campaign independently admits/emits 233 eligible
+official LINQ MethodDefs; the thousand-method gate remains open. Demanded
+dispatch and AppContext gates pass 28/28 and 19/19 observations per JS output.
+An exact invariant-resource platform seam retains original managed wrappers;
+the resulting ordinary LINQ composition matches 520/520 per output, generating
+126 official source bodies and invoking 32. These are separate count axes, not
+an additive source-method union. Managed borrows, Span and InlineArray are the
+next integrated common mechanisms; their public amendment is not execution
+acceptance. The integration record preserves actual failures and exact pins.
+
 The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
 official algorithms, a JS platform runtime and the same static IL/IR route for
 libraries and ordinary C# assemblies. Whole-component LINQ source recompilation
