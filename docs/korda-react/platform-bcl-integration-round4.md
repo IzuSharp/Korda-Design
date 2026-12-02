@@ -1004,3 +1004,614 @@ files; it does not merely trust the harness's matched flags.
 | `checks/campaign-006-independent-audit.json` | `9dceea40effb609d8d4b47b8372c659ea112c31c54ba4ec55d591a818eea2f34` |
 | `checks/array-allocation-stage/c03-negatives-001/result.json` | `5a7af9d45ad815727a53ffadd8f8913eb6107eeca83c14bea6225ed090369cdb` |
 | `checks/array-allocation-stage/independent-evidence-audit-001.json` | `097dff99e81e95e63c801d52b6cef790df7879bfaf40fbf68c577fa8d1313452` |
+
+
+## 16. Primitive ownership and platform array pooling
+
+Profiles 20 and 21 continue the same compiler and C03 0.2. Primitive owners keep
+one PrimitiveShape and their actual Method collections; original static managed
+bodies retain physical provenance. IntPtr/UIntPtr.Size import their actual
+ldc.i4 8;ret bodies. Integral clt.un uses the original operand width and unsigned
+interpretation. Four ordinary roots pass 221/221 observations per JS output,
+invoking all 20 generated bodies. Four rehashed owner/initializer/opcode/width
+controls reject. The initial Consumer version-guard refusal is retained; fresh
+admission/publication002 uses the pinned Producer001 result. This gate does not
+establish primitive instance fields or general scalar interface dispatch.
+
+The platform pool seam has three exact roles: ArrayPool<T>.Shared and the actual
+SharedArrayPool<T>.Rent/Return overrides. Only SharedArrayPool<T> is opaque;
+ordinary subclasses, the base constructor/internal wrapper and actual dispatch
+relationships remain managed. Actual virtual/GetBaseDefinition relationships
+produce C03 MethodImplementation rows; they are not claimed to be literal raw
+MethodImpl-table rows. Demand closure includes the created Shared<T> type, every
+concrete target, RuntimeAbi/TypeShape/error dependencies and finite borrow
+summaries. Abstract base slots do not intercept ordinary overrides.
+
+The host-independent Runtime keeps shared identity per Runtime and exact closed
+T, typed buffers, distinct simultaneous nonempty leases and bounded optional
+retention. Clearing before retention uses the existing typed defaults. Empty
+arrays have an explicit reusable-empty rule. Foreign, wrong-T and known duplicate
+nonempty returns remain unsupported inputs; stale aliases after rerental cannot
+all be detected. Exact nonempty capacities/reuse, Create/Configurable, trimming,
+threads, huge allocation and host-OOM parity are not established.
+
+Nine ordinary SDK-reference roots pass 28/28 observations per output, invoking
+all 18 generated bodies in 29 contexts. Coverage includes sizes through 1,025,
+closed-type identity, reference-bearing value copies and clearing, negative/null
+exceptions, and a separate ordinary CountingPool<T> subclass. The subclass's
+original constructor/Rent/Return execute for int and reference T; no replacement
+algorithm is inserted. Six rehashed dispatch, binder, created-type and error-ABI
+controls reject independently. The evidence audit checks complete CLR/JS values
+rather than trusting the runner's matched flags.
+
+### Original ToArray and SegmentedArrayBuilder integration
+
+Three ordinary consumers use original Enumerable.ToArray and the original
+SegmentedArrayBuilder algorithm for integers, reference-bearing structs and a
+throwing iterator. The unchanged 27 cases cover lengths 0, 1, 8, 9, 31, 32, 129,
+1,025 and 4,097. Round003 passes all 27 complete observations in each output:
+48,276 integer slots compared, 77 managed bodies generated and 61 invoked. The
+independent physical join gives 21 eligible source bodies generated, 15 invoked
+in 29 source contexts; six source bodies remain uninvoked.
+
+Two real failures are retained. Round001 exposed the exact default
+OutOfMemoryException constructor; its pinned normal-construction Message and
+HResult are now represented by the existing exception ABI, without simulating
+memory exhaustion. Round002 reached a 30-second JS invocation timeout on the
+4,097-element case. One CPU profile of the unchanged 1,025-element case identified
+repeated field-plan identity work. A generic per-Runtime cache stores immutable
+plans by actual field definition and closed owner descriptor. Location, receiver,
+value, rights, liveness and copy checks are not cached or weakened. Round003 uses
+the original 30-second limit and passes; this instrumented result is not a
+product performance benchmark.
+
+The independent audit checks 236 proof artifacts and ten generated module files.
+For each output it observes Shared/Rent/Return totals of 125/75/50. Each of the
+three roots invokes Expand 25 times. Both normal roots invoke builder Dispose
+nine times and ReturnArrays six times; the throwing root invokes neither.
+Original ToArray has no builder-cleanup finally for source failure. The throwing
+cases establish the source iterator's finally and exact exception/trace, not
+pool Return coverage. The runner has aggregate helper counters, not per-case
+helper deltas; method invocation counts do not establish every branch.
+
+Campaign008 then completes all 1,436 original IL roots in the same 128 partitions:
+47 accepted and 81 failed, with 344 accepted requested roots. The independently
+verified physical union is 562 bodies, including 393 source-PE bodies: **387
+eligible official-source methods and six excluded resource getters**. All 270
+emitted module files are checked; this batch executes no targets. The increase
+from 307 to 387 is real, but the thousand-method gate remains open. The separately
+prepared campaign007 never executed and receives no credit. First failures now
+cluster around comparer creation, static-interface dispatch, unsigned division/
+remainder, Object/value fallback and unproved byte/layout operations. Failed
+partition counts are not individual method failure counts or forecasts.
+
+| Exact evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/primitive-static-stage/js-002/summary.json` | `6d60e03b995c11c863a3290dcda59bbf78f3981be38a8569a0493dd23b727982` |
+| `checks/primitive-static-stage/negatives-001/result.json` | `9e10e6d84e3728955d4bc4a4acaabc0da6dd9a3304b6b12f9d4ceb22da650914` |
+| `checks/array-pool-stage/independent-acceptance-audit-001.json` | `ea43b35adf018fe520475d2188726abe7c882a66494bae17c1f356f5460872af` |
+| `checks/linq-array-pool-stage/independent-accepted-003-audit.json` | `c9048974624088ae0f413e90f4205ee933a74c52aad70a3459a9ada451781a03` |
+| `scale-prep/campaign-008/summary.json` | `9049f152a055bb9c56983ad46fab50f33906462f692dd5dc8f89ae477ce7a7aa` |
+| `checks/campaign-008-independent-audit.json` | `04218b7da396aa499df2388c6b140a9d3334aff43bba3b741a424a30cdb06acb` |
+| `checks/accepted-toarray-v21-source/manifest.json` | `52367c09b080b2cb88235f09f5920c66fa38ce37100c31d03378cf952fe2bfd3` |
+
+
+## 17. Fixed-64-bit native integers
+
+Profile22 integrates the existing fixed-64-bit target contract into the same
+Producer, independent Verifier, Consumer and Runtime. NativeInt/NativeUInt use
+BigInt while retaining nominal identities distinct from Int64/UInt64. UIntPtr
+storage identity remains distinct from the CLI native stack's IntPtr category.
+Original checked/unchecked conversion, unsigned arithmetic and overflow effects
+are reconstructed from actual IL. Array and borrowed coordinates keep their
+original I4/native width; exact bounds precede conversion to a host array index.
+
+C# native shifts exposed original sizeof instructions. Existing public
+TypeOperation.SizeOf now supports the 14 admitted scalar kinds, with native width
+eight and an Int32 result. Its TypeShape edge binds the unique actual CoreLib
+PrimitiveShape owner, not an arbitrary caller-local use or a new DefinedShape.
+Metadata-only sizeof neither imports nor executes a physical cctor; executable
+primitive members retain their initialization restriction. Only IntPtr/UIntPtr
+sizeof execute in this gate. Arbitrary struct/enum/generic byte layouts, raw
+pointers, floating/native conversions and huge-allocation parity remain outside
+this evidence.
+
+The unchanged ordinary SDK-reference fixture and separate library pass **863/863**
+complete CLR/JS comparisons in each output; all 26 generated bodies execute in
+29 closed contexts. Cases cover signed/unsigned edges beyond 2^53, comparisons,
+wrap/checked operations, generic identity, nominal boxing/unboxing, field/array
+storage and value copies. Three-element arrays receive full-width indexes,
+including 2^32, so incorrect pre-bounds truncation cannot hide behind small
+positive indexes. Small and negative native allocation lengths are also tested.
+The first CLR oracle matched 860/863: three unsigned-index expectations missed
+the original conv.u8;conv.ovf.i.un OverflowException before array access. The
+original failed oracle is retained; only those expectations were corrected from
+the unchanged IL, and the fresh CLR oracle matches all 863 before JS comparison.
+The first sizeof-opcode refusal and subsequent missing primitive-owner TypeShape
+refusal are retained. Neither failure was addressed by changing fixture IL or
+weakening independent dependency checks.
+
+A separate unchanged raw-IL PE has 26 mixed I4/native probes. Both generated
+outputs match all 26 CLR observations and invoke all 27 bodies, including the C#
+wrapper. CLR calibration exposed two incorrect initial expectations: unsigned
+checked arithmetic and unsigned branches zero-extend I4, whereas div.un/rem.un/
+cgt.un/clt.un sign-extend before unsigned reinterpretation. The corrected
+expectations preserve the same PE and the original failed calibration. There
+are 26 distinct probes, not 52. The raw PE's actual CoreLib base identity required
+SDK Runtime references for its wrapper after a retained refpack CS0012 failure;
+this metadata probe is separate from the ordinary refpack compatibility gate.
+
+Nine distinct rehashed Native mutations reject independently: constant width,
+index/length narrowing, checked arithmetic width, conversion mode/Throw/error
+ABI, and sizeof value/owner dependency. Four separate mixed-opcode extension
+mutations also reject. A mutation-construction assertion is preserved and has no
+Verifier credit; only the six remaining controls were subsequently executed.
+No malformed target ran. The unaffected mechanisms were not broadly replayed.
+Instead, 13 original Span, nine InlineArray and four ToArray cases were selected
+with exact original-case/CLR pins. All pass both outputs, including overlapping
+moves, typed null/one-past boundaries, readonly/reference-bearing copies, nested
+inline storage, exceptional iteration and the 4,097-element ToArray case under
+the original 30-second limit. These 26 are reused cases, not new case definitions.
+
+None of the 863 ordinary observations, 26 IL probes, execution contexts or
+separate source publications is added to the LINQ physical-method union.
+
+| Exact evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/native64-stage/manifest-003.json` | `b055f8ea627de89cfe310a9f8ff11a2ed39ae9b6be916484740fec311bca2c7e` |
+| `checks/native64-stage/admission-003/canonical.c03.json` | `47eb7972a1b7b496e5876f93fcf4987a30049e882a7f21d350018dffd8cb8047` |
+| `checks/native64-stage/js-003/summary.json` | `3bb6a08b3e584aa8a56ea6adf17d63562b9fc2660b477f081c451a492a7afbd0` |
+| `checks/native64-stage/mixed-calibration/entry-stage/js-001/summary.json` | `c2502d4676fca0c9b9423e5c94ff80b0c60c6aa90219620200e92c6975320543` |
+| `checks/native64-stage/native-negatives-summary.json` | `de5ba6e4e025d6f64cb426828efb736af66e6733ee19aa5e93cadf25dafe4538` |
+| `checks/native64-stage/mixed-negatives-001/result.json` | `e0a7dc701f1fd09f59a3b03f81b8a338df74d7670b639b66be1371c4dc264116` |
+| `checks/native64-stage/affected-regressions/execution-001.json` | `d8cfbfa785392312d7d72e026119e05c87e04f43fdd3bb676ee64cfc3f8b2f98` |
+| `checks/native64-stage/independent-accepted-gates-audit-001.json` | `7d9cc46205c0d189ccda3a1f0195493fed29fee4f5337fcf46d283890d568b05` |
+| `checks/accepted-native-v22-source/manifest.json` | `625d408c5bed6fef9bf8c511d847250a0fc88bb3dd656b1dbfb0804e6f70342b` |
+
+## 18. Uniform partition refinement and delegate metadata dependencies
+
+The completed profile22 campaign009 repeats the entire original inventory and
+independently retains the same 387 eligible source-body union. Full-width native
+semantics are accepted by execution, but those changes alone did not increase
+this grouped compilation count. Generic/layout operations, raw constant data,
+static interfaces, comparer construction and Object fallback remain real edges.
+
+Campaign010 deterministically bisects **every** failed multi-root partition,
+retains every one of the 1,436 roots exactly once, and reuses immutable accepted
+units under identical frozen tools. It does not remove roots or change source
+IL. All 209 resulting partitions finish: 79 accept, 130 fail, and 510 requested
+roots accept. The independent physical union is 731 bodies, of which 562 belong
+to the source PE: **556 eligible source methods and six excluded resource
+getters**. The audit checks all 454 emitted module files. This increase measures
+previously hidden supported roots under the same compiler, not 169 newly
+implemented methods. No batch target executes; counts from parent/child runs
+are never added together.
+
+Nineteen smaller partitions expose a previously hidden descriptor dependency
+omission. Their 27 unreferenced helper rows are all actual delegate.invoke
+members of owned delegate TypeDefs; all have zero dependency edges, and none of
+these 19 artifacts has a DelegateExpression. Deleting the declarations would be
+wrong: Consumer emits each delegate descriptor using its actual Invoke signature,
+and Runtime uses that descriptor for construction and invocation ABI checks.
+The type itself is therefore a semantic consumer even without a call expression.
+
+The Producer now records the exact delegate TypeDef-to-Invoke Signature and
+RuntimeAbi edges with type metadata origins. The independent Verifier reconstructs
+the pinned physical delegate and unique Runtime Invoke, validates ownership and
+catalog role, and requires both edges and their metadata origin. The existing
+unreferenced-helper rejection is unchanged. Runtime and Consumer bytes are
+unchanged; no fictitious call or original managed body is added.
+
+A fresh publication of the original four ordinary delegate roots still matches
+all 36 CLR observations in both outputs: 29 bodies generated, 28 invoked, zero
+LINQ-source credit. A fresh version of the original failed partition134 retains
+all 16 original roots and now admits/emits all of them, with 30 total bodies and
+zero target executions. Two rehashed controls independently remove the type's
+Signature or RuntimeAbi edge while retaining four actual Invoke calls and eight
+call-site dependencies; both reject specifically for the missing delegate
+metadata obligation. Incidental calls cannot substitute for the type edge.
+
+Prepared campaign011 was stopped before any unit execution after this common
+omission was identified; it receives no coverage credit. Campaign012 freshly
+processes all 1,436 original roots on the repaired frozen compiler, using 409
+uniform deterministic partitions of at most four roots. All finish: 250 accept,
+159 fail and 851 requested roots accept. Independent physical joining yields
+1,105 original bodies, including 921 from the source PE: **915 eligible official
+source bodies and six excluded SR adapters**. All 1,466 emitted module files
+and the original complete inventory pass the independent audit. No batch target
+executes. This is one frozen publication union, not a sum of earlier campaigns,
+separate execution gates, duplicated generic instantiations or public BCL APIs.
+
+An independent original-PE complexity join shows 801 non-accessors, 118 methods
+with backward branches, 98 with EH regions, 94 with delegate Invoke and 176 with
+interface calls. There are 39,047 original IL bytes / 16,363 instructions; 274
+methods have at most five instructions, with a median of ten and maximum 278.
+The features overlap and include real compiler-generated iterator/closure bodies.
+They establish nontrivial static source coverage, not actual invocation, dynamic
+branch coverage or support for every future generic instantiation.
+
+The complete failures contain no recurrence of the unreferenced-delegate helper
+error. Their first rejection stages are 154 Producer and five Verifier outcomes.
+Original constrained/static calls, primitive/Object contracts, CoreCLR pointer
+closures, static RVA data and non-scalar layout remain concrete boundaries.
+One actual Verifier failure also identifies a missing `unmanaged` generic flag:
+raw `struct,new()` flags alone cannot distinguish a real IsUnmanagedAttribute
+from Nullable<T>'s otherwise matching flags. A source/metadata-verified repair
+is staged for the next profile; the current admitted artifacts are unchanged.
+
+Campaign013 uniformly bisects all 154 failed multi-root units, producing 308
+fresh children and reusing 255 unchanged outcomes (250 accepted and five failed
+singletons). Every original root still occurs exactly once. All 563 partitions
+finish: 327 accept, 236 fail and 991 requested roots accept. Independent physical
+joining yields 1,216 bodies, including 1,029 from the source PE: **1,023 eligible
+official-source MethodDefs and six excluded SR adapters**. Every one of the
+1,920 emitted module files passes the independent audit. **The thousand-method
+compilation gate is met.** This increase of 108 over the parent uses unchanged
+frozen tools and original IL, revealing supported roots hidden by partition
+failures rather than adding 108 individual implementations.
+
+The final original-PE classification finds 907 non-accessors, 131 methods with
+backward branches, 122 with EH regions, 108 with delegate Invoke and 206 with
+interface calls. It comprises 43,696 IL bytes / 18,396 instructions; 290 methods
+have at most five instructions, with median ten and maximum 278. Feature axes
+overlap; 391 methods or owners carry an actual CompilerGenerated attribute.
+Neither these static features nor the 1,023 count imply executed branches,
+complete LINQ, a single accepted whole-LINQ bundle or 1,023 public target APIs.
+The full candidate inventory includes 1,430 eligible source definitions, so the
+remaining original roots and their concrete first failures remain explicit.
+
+Core22 is retained as accepted frozen evidence. Static-interface changes now
+enter profile23 integration, reusing the same compiler and public C03. The
+ordinary CLR30 and original InfiniteSequence CLR24 fixtures are precompiled
+oracle evidence only until real Korda gates pass. NativeAOT-backed comparer
+construction and RVA-backed readonly spans remain unimplemented proposals.
+
+| Exact evidence under the research root | SHA-256 |
+| --- | --- |
+| `scale-prep/campaign-009/summary.json` | `0b6fd3a0eca401667bbdeefde7576c801b2018a5dd7d98d9adab740906fa4bae` |
+| `checks/campaign-009-independent-audit.json` | `bea5e95804b4f13c154d65c2d2cf1782ad2164d538e0555ccf5992ee84eca3d0` |
+| `scale-prep/campaign-010/summary.json` | `c0d25f4ba9424bfb91c377671fcae6c35cb3636ce2d8356272e52433f5bd2ab1` |
+| `checks/campaign-010-independent-audit.json` | `c7bed5a37019612671a344256b9c3867b89b16541679afe907602d390a18ee86` |
+| `checks/delegate-catalog-stage/audit-001.json` | `a2578c99d9842f588639d0a3408843adef5d007e7f0547bb7ed08af835cb1297` |
+| `checks/delegate-catalog-stage/js-001/summary.json` | `291deba73c497c593f2a1bdfb3878a7ed2e682590b3a64d55a46f1ceaac24aa7` |
+| `checks/delegate-catalog-stage/representative-001/units/0134/result.json` | `30a8647c51fca8476a289841d53c7d36196ae7775ea914c5c279b021ca898fc9` |
+| `checks/delegate-catalog-stage/negatives-001/result.json` | `3f1eaeb9e8a29685969e40da893836e37fde59826d6f0c97bef88193ce2b1f03` |
+| `scale-prep/campaign-012/summary.json` | `64dfc51e9fa9ed0d08be8099e9809c1719ec47c78088a351f04a393f81c07de0` |
+| `checks/campaign-012-independent-audit.json` | `35544c8d73c7d9e7f9914efaeae25c84948f38b136ebf1b2cd25ce8d251c9b12` |
+| `checks/source-complexity-stage/campaign-012.json` | `b53436bbebf8bbdfb649e53acc4bbab4b38e4a382c7574bb580ab0ce02cda769` |
+| `checks/accepted-delegate-metadata-v22-source/manifest.json` | `f188c9b45e8a5229e980e85b3e721a1548e7b2ed5a0423847ad504500d660671` |
+| `scale-prep/campaign-013/summary.json` | `8e4f15c083d4b696871c1b1a04fe5596b41a544f88ee1eb28d10271250e96456` |
+| `checks/campaign-013-independent-audit.json` | `1cee8406b252ddd361db55bb39f0930eaefe18f88ef3aba407aa3caec7ea3e98` |
+| `checks/source-complexity-stage/campaign-013.json` | `8b971c2af4ef8f54d1e1e898ac314a9986aef76162e06d1c6ba98325b2937612` |
+
+
+## 19. Static interface dispatch through the same compiler
+
+Profile23 extends the retained constrained-call path, demanded-slot fixed point,
+primitive metadata ownership and common Runtime; public C03 remains 0.2. Original
+constrained-prefix/static-call IL keeps its exact interface MethodDef and type
+context with a null Receiver. Actual static/static MethodImpl rows select original
+managed target bodies. No operator-name substitute or second compiler is added.
+Primitive owners keep PrimitiveShape while exposing their actual interface graph
+for metadata selection. This does not allow raw scalars as interface object values
+or implement primitive instance fields. Method arguments bind by ordinal to the
+target's own MVAR identity; required cctors and every target's write/borrow
+summaries remain in the same independently reconstructed closure.
+
+The initial supported domain requires a unique selected raw implementation row
+whose complete owner view equals the constrained type. Selected inherited bodies,
+missing/ambiguous rows, unproved ref-like/ref-return domains and default-interface
+fallback explicitly refuse. An independently imported default declaration body
+cannot become a fallback. Open generic acceptance is limited to the verified
+linked type domain; future types require relinking/reverification.
+
+The newly exposed generic metadata omission is also repaired. Original
+IBinaryIntegerParseAndFormatInfo<TSelf> has raw flags 24 and an actual CoreLib
+IsUnmanagedAttribute; Nullable<T> has the same raw flags but no such attribute.
+Producer now projects the flag from exact attribute identity, and Verifier's
+previous FullName-only attribute recognition is tightened to the same actual
+CoreLib identity independently. No struct/new-to-unmanaged inference is made.
+
+### Actual ordinary and original-source execution
+
+Both fresh gates pass on the same deployed profile23 tools on their first
+canonical attempt. Their expected observations were written before CLR execution;
+the prior compiled PEs, cases and CLR results remain unchanged.
+
+| Same-chain gate, per ordinary/compact output | Complete CLR matches | Generated / invoked methods | Source generated / invoked / contexts |
+| --- | ---: | ---: | ---: |
+| Ordinary static interface, two SDK-reference assemblies | 30/30 | 30 / 26 | 0 / 0 / 0 |
+| Original InfiniteSequence, int/long/ordinary struct | 24/24 | 20 / 15 | 9 / 7 / 21 |
+
+The ordinary gate covers explicit implementations with same-named decoys,
+reference and value implementing types, method generic parameters, shared nested
+references with value copies, separate PerType<int/long> static state and cctors,
+original Int32/Int64 operators, and exception/call/finally order. Its 138 Int32
+observations and original case order are independently compared end to end.
+
+The original source gate keeps the complete InfiniteSequence/local factory/
+iterator path. It enumerates the same source twice and covers zero, single and
+multiple items, zero/negative steps, Int32/Int64 wraparound, values beyond 2^53,
+and struct Current copies. All 488 Int32 observations match. Original Int32,
+Int64 and ordinary First addition bodies are each invoked 50 times per output.
+The seven invoked source MethodDefs are the public entry, local factory, iterator
+constructor, Dispose, MoveNext, generic Current and generic GetEnumerator, each
+in three closed contexts. The two original ThrowHelper methods are generated but
+uninvoked; null branches are preserved. This is not full IEnumerator family or
+9/9 source execution coverage.
+
+Independent auditing rereads fixed PE metadata and IL: 17 ordinary-publication
+and five source-publication static implementation projections, plus four and one
+original prefix/call sites, have exact owner and VAR/MVAR identities. Canonical,
+proof, publication hashes, physical provenance and complete expected/CLR/both-JS
+observations agree. No target is rerun by the audit.
+
+A separate composition check merges all 28 original entries from these two
+positive gates and the Native64/instance-constrained regressions into one request.
+It retains 189 distinct PE inputs and all five source-family rules; duplicate
+input paths are deduplicated only after exact byte checks. Producer, Verifier
+and Consumer all pass on the same frozen core, generating 96 distinct physical
+methods (nine source methods), ten modules and twenty JS files. No entry or
+declared type is removed to pass. This establishes combined compilation in one
+declaration domain; it executes no target and does not rerun or claim 945 combined
+behavioral cases. The separate whole-source attempt preserves the complete
+accepted source set from campaign014; its result is recorded below.
+
+Twelve freshly rehashed semantic mutations all reject: ignored prefix, forged
+receiver, same-named wrong implementation, missing primitive row, wrong method
+or owner generic context, forged primitive interface view, missing target cctor,
+missing target body or slot signature dependency, and removed/forged Unmanaged
+metadata. These are semantic failures, not invalid hashes or protocol guards.
+
+Affected Native64 and instance-constrained gates reuse their exact original
+PEs/cases/oracles and freshly pass all five stages: 863/863 and 28/28 in each
+output. Generated/invoked bodies remain 26/26 and 23/23, with 29 contexts each.
+Full values, exceptions and order match; there is no new CLR run or BCL-source
+credit. No unrelated full historical suite is repeated.
+
+### A real next boundary: generic numeric conversions
+
+A further ordinary selector-Sum fixture passes all 16 CLR expectations, including
+checked positive/negative overflow, selector exception order, cleanup and null
+source/selector. Its one canonical attempt stops in Producer, with no Verifier
+or JS credit. The exact chain reaches original source Sum (0x06000114), generic
+Sum (0x06000119), actual Int32.CreateChecked (0x06001813) and
+Int32.TryConvertFromChecked (0x0600182d) at IL41. Pinned original PE bytes show
+unbox.any System.Double followed by conv.ovf.i4 in that complete 379-byte body.
+Static interface dispatch has reached the real numeric target; checked
+floating-to-integral conversion is the next unsupported common operation.
+An int-to-int test input does not authorize deleting other original generic
+conversion branches. Later branches were not admitted or executed, so fixing
+this first failure alone would not establish Sum support.
+
+### Fresh thousand-method replay and the composition boundary
+
+Campaign014 completes all 563 unchanged partitions and all 1,436 original roots
+on profile23, with zero reused outcomes. Producer, Verifier and Consumer accept
+353 partitions; 210 retain their actual first failure. The independent join
+finds 1,309 physical bodies, including 1,084 source bodies: **1,078 eligible
+official-source/compiler-generated methods plus six resource adapters**. It
+checks all 2,076 emitted module files and 1,043 accepted requested roots.
+Compared with campaign013, 55 source bodies are added and none lost; 26 previously
+failed partitions accept, and none of the old accepted partitions regresses.
+
+The original-IL complexity join finds 959 non-accessors, 149 methods with
+backward branches, 137 with EH regions, 116 with delegate Invoke calls, 222 with
+interface calls and 189 with byref opcodes. The bodies total 47,751 IL bytes and
+19,957 instructions; 320 contain at most five instructions. These figures describe
+the exact admitted source union, not runtime coverage, public API counts or a
+complete LINQ bundle. Batch target executions remain zero.
+
+A separate single-publication attempt uses all 1,084 source bodies as BodyRoots,
+including the six adapters, and keeps the original 184 PE inputs and five family
+rules. Producer stops at original Any (0600000a, IL70) reaching
+AppendPrepend1Iterator.TryGetFirst (060001e2, IL22): normal out-bool ldind.u1 is
+incorrectly rejected as observable byte reinterpretation. There is no Verifier
+or generated-output credit for that attempt. This demonstrates why partitioned
+union counts cannot substitute for combined closure integration. The original
+failure is retained while the common typed-indirect rule is repaired.
+
+| Exact evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/static-abstract-stage/deployed-001.json` | `5f77aca2c0d8cc092edec87fae0a633ff0ecf351b45060bbcc0d65569de86dc5` |
+| `checks/static-abstract-stage/js-001/summary.json` | `c7d59f172401f8357bc989a8c7a67b71d92c5252fbcaad464bd72af188bf8db8` |
+| `checks/static-abstract-stage/linq-sequence-acceptance/js-001/summary.json` | `db5b18fa796525a1fcda2982a83b1ecfbaefc233a9e14f3916fe92420b6af33c` |
+| `checks/static-abstract-stage/negatives-001/result.json` | `2cced9f9c4995960349df11d81325611d99211bb678552dfb8bb105a809b00ff` |
+| `checks/static-abstract-stage/artifact-audit-001.json` | `86a685fee4ee70c339c5d2aed54651f7aa0e4d5c5b6228e9439a893b42726217` |
+| `checks/static-abstract-stage/affected-regressions/summary.json` | `823bc6207fb2d08df5b31910269d5ddb9bef8a13183894b1f3cef2cd6ae6b353` |
+| `checks/static-abstract-stage/linq-sum-acceptance/manifest-001.json` | `07cda45ae0e078f3b0a2c24d9ca39f64365dd594a01a11f3a32867615c25a813` |
+| `checks/static-abstract-stage/linq-sum-acceptance/producer-001/producer-failure.json` | `06e09bb80854a1247bfab62a2403fe5fba4d7a31e995b1eba5004f7d39fa40b9` |
+| `checks/static-abstract-stage/linq-sum-acceptance/boundary-metadata-001.json` | `825f2e4984fd5b7b688545e653e8538e0b5c261e3b9d65df3f7968452ead9143` |
+| `checks/static-abstract-stage/joint-closure/result.json` | `51739cfbf68dcedbc33b168ca662ebc0afbd9ee79256f9a77f748e65fff4836e` |
+| `checks/static-abstract-stage/joint-closure/artifact-check.json` | `b86e1ec94f68cfec5a39c072b963949caec220f215593b119edad4b20a941f38` |
+| `checks/accepted-static-interface-v23-source/manifest.json` | `e4deb4891fbec2b95e84b95f0f237653515ba9a308921fe0327db2d35898570b` |
+
+
+## 20. Typed Boolean indirect reads and the next composition defect
+
+The first 1,084-root combined attempt exposes a Producer guard that accepted
+ldind.u1 for Byte but incorrectly refused an actual Boolean pointee. Profile24
+adds Boolean to that exact allow-set. Existing logical Load(Boolean), Read|Throw,
+borrow provenance/permissions/liveness, exception dependencies and Boolean-to-CLI
+Int32 normalization remain unchanged. The independent Verifier already checks
+that physical opcode/pointee combination. No Runtime semantic change, method-name
+mapping or observable byte view of another referent is introduced.
+
+Six ordinary roots with four Boolean combinations pass all 24 cases in both JS
+outputs, including 200 integer observations. All 18 generated ordinary bodies
+execute. They cover ref/out/in, local/field/array aliases, struct-copy isolation
+with shared reference fields, cross-DLL ref/readonly-ref returns, and writes
+visible across throw/finally/catch order. Expected observations precede CLR
+calibration; actual PE IL contains six ldind.u1 sites.
+
+A separate SDK-reference consumer calls unchanged original LINQ Any/First with
+Append/Prepend and an ordinary enumerable. All 24 cases and 768 integer
+observations match CLR in both outputs. It generates 69 bodies and invokes 32;
+source figures are 43 generated, 13 invoked, 24 closed contexts. Empty, default
+values, multiple elements and MoveNext/Current/Dispose exceptions retain complete
+observable order. Original TryGetFirst (060001e2) executes 48 times per output,
+24 with Int32 and 24 with Boolean; every case executes it twice. Independent
+artifact inspection rereads its original IL22 ldind.u1 and confirms logical
+Boolean Load(Read|Throw) followed by CLI Int32 normalization. This is actual
+source execution, not a claim that all 43 generated source bodies execute.
+
+The identical 1,084-root request then advances beyond that first refusal and
+stops at a different integration defect: MaxInteger<T> (06000094, IL82) causes
+Double.op_GreaterThanOrEqual (0600115a, IL2) to be imported. The original method
+requires T : struct, IBinaryInteger<T>; Double is not a valid candidate. Static
+demands were merged by slot MethodDef and considered matching interface rows
+without each original call site's complete generic constraints. Both Producer
+closure and independent verification require that domain correction; adding
+floating comparison support would not repair the false dependency selection.
+The failed joint attempt remains recorded separately from the accepted Boolean
+gates. No combined thousand-method publication is claimed from either attempt.
+Four independently rehashed Boolean mutations reject on pointee type, Read,
+Throw and required exception dependency. Two original-IL int/struct observable
+ldind.u1 controls still reject in Producer; no Verifier or target execution
+credit is assigned to those pre-canonical refusals.
+
+| Exact profile24 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/boolean-indirect-stage/positive-gates-001.json` | `e4d0c0243d6f6393470bca32f1162c2cbaa607296c86bf1d761885d66f8028ec` |
+| `checks/boolean-indirect-stage/linq-first-acceptance/artifact-audit-001.json` | `2e10d77244bc7d3cc5b12965a90b4ef32c4ff9f6f01e04b1a6cef66650befcda` |
+| `checks/boolean-indirect-stage/review/independent-evidence-001.json` | `f4b906183afb415e7d1570e130b7c74b891804e841d705144de61b558afb35ba` |
+| `checks/accepted-boolean-indirect-v24-source/manifest.json` | `079afa846a6cee71e7c12e5c252c6aabc7e1a5b03cc01e3203945c5c50833650` |
+
+
+## 21. Per-site static constraint domains and ordinary empty values
+
+Profile25 retains each original static constrained call site, its complete slot
+view, actual formal owner/ordinal and caller/offset. Producer and independent
+Verifier separately unify candidates with that view and check every bound formal's
+special/type constraints, including recursively bound owner/method formals.
+Call-site, receiver and slot variables have separate instantiation namespaces.
+Only proven-incompatible candidates are excluded; unresolved open relations stay
+conservative or hit an explicit finite-profile refusal. Global implementation
+rows are the union of legal site domains. Each site's borrow summaries and cctor
+dependencies retain that site's domain and original IL origin. There is no
+allocation/trace-based pruning or new dynamic generic-instantiation authority.
+
+The first new ordinary gate stops before that analysis on a real empty-struct
+metadata limitation. Its original PE remains unchanged. The common layout rule
+now admits ordinary non-runtime-owned, non-ref-like component structs with
+Sequential/Pack0/Size1, no actual instance fields and no InlineArray. Size1 is
+preserved as physical metadata; the existing zero-field logical copy is reused.
+A related static inspection identifies nominal member ownership: Type.Fields
+must include all imported owned fields, while TypeLayout.Fields contains the
+complete ordered instance layout only. Static fields keep original ownership,
+types, readonly flags and per-closed-type initialization. This does not enable
+arbitrary padding, Explicit layout, struct sizeof or byte reinterpretation.
+
+With those common fixes, the same six-root ordinary corpus passes **24/24** in
+both outputs, all 33 generated methods execute, and all 112 integer observations
+match the prior CLR. Its eight real constrained sites cover struct/class/new,
+self-referential interface bounds, owner VAR and method MVAR, cross-owner
+constraints, and a loose site that legitimately permits all eight declared user
+types. Double remains declared through an original Register<Double> MethodSpec,
+but is correctly excluded from MaxInteger's IBinaryInteger domain.
+
+An independent raw-PE/C03 audit checks each site's initializer set and original
+IL offset. A compilation-only comparison removes the loose entry while retaining
+the same PEs and declared candidate types: 27 bodies are generated, with the two
+incompatible slot implementations excluded and the six required implementations
+and cctors retained. This comparison runs no target or new CLR and does not
+prune the separate 1,084-source-root gate. Unbound owner relations explicitly
+retain conservative candidates; the audit does not claim complete existential
+generic solving.
+
+Six freshly rehashed semantic mutations reject: a removed physical generic
+constraint, a substituted VAR/MVAR owner, a required implementation row, one
+site's cctor edge while retaining another site's edge to the same initializer,
+forged Size2, and a static field forged into the instance layout. Required-field
+ownership checks remain active. Original static-interface30 and
+InfiniteSequence24 pass fresh affected gates in both outputs, using unchanged
+old PEs/cases/CLR observations and no additional source-method credit.
+
+A separate empty-value corpus passes **8/8** in both outputs, all nine generated
+methods execute, and 80 integer observations match CLR. It checks generic
+default/Echo, arrays, fields, ref stores, independent closed-generic static state,
+boxing identity, unboxing and nominal Empty<Int32>/Empty<Int64> type tests.
+
+The same 1,084 source roots, 184 PEs and five families are then attempted together.
+The old MaxInteger/Double false dependency is passed. The actual next refusal is
+source MoveNext (06000441, IL113) reaching Double.op_LessThanOrEqual (06001159,
+IL2 cgt.un). Independent PE evidence identifies the source owner as Sequence's
+DecrementingIterator, constrained by INumber<T>; Double genuinely satisfies
+that constraint. This is a floating unordered-comparison gap. Both operands'
+original interface row and operator IL are verified; neither a failed constraint
+check nor deletion of the source root can resolve it. No combined publication
+or thousand-method execution credit is assigned to this failed attempt.
+
+| Exact profile25 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/static-constraint-stage/artifact-audit-002.json` | `0d7ec2a93f13be4d7d7c010ac0722cf1d0945afb38896d6bdef8ce979e994192` |
+| `checks/static-constraint-stage/negatives-001/result.json` | `308ae043d6bf5644b7f65e42c559e466be4610d69dd2bd11a313df42614eff08` |
+| `checks/static-constraint-stage/floating-boundary-metadata-001.json` | `2422ab0a1c5466407ffdcfa33854b4396545463f0685f406ea9fb4f8b0084e7e` |
+| `checks/accepted-static-constraint-v25-source/manifest.json` | `0257865561000fed0b7d833271c7cbe164db10140d96a2dd360cbee5a601d7ae` |
+
+
+## 22. Same-width floating unordered comparisons
+
+Profile26 imports original Single/Single and Double/Double cgt.un as
+LogicalNot(LessOrEqual), and clt.un as LogicalNot(GreaterOrEqual). Existing
+public C03 comparison, Boolean negation and CLI Int32 normalization preserve
+unordered NaN behavior. Producer captures each original operand once, in order;
+Verifier independently reconstructs the opcode, exact same-width types and
+original operand lineage from pinned PE bytes. Integer/native/reference rules
+remain separate. Consumer changes only the research-profile guard; the shared
+Runtime is byte-identical to accepted profile25. Public C03 remains 0.2.
+
+The first ordinary attempt writes canonical IR but fails when its diagnostic
+physical ledger tries to serialize a boxed nonfinite floating number as strict
+JSON. That failed attempt and its exact unaccepted source are retained. All
+Single/Double ledger operands now use width plus fixed-width hexadecimal bits,
+including finite values and both zero signs. Strict JSON is retained. The ledger
+does not become verification authority: Verifier still reads original PE IL
+bytes and compares public FloatingConstant width/bits directly.
+
+The unchanged two-assembly ordinary corpus then passes **344/344** in both JS
+outputs: 169 Single pairs, 169 Double pairs and six evaluation-order cases.
+Each pair observes direct C# and generic IComparisonOperators comparisons for
+all six relational/equality operators. Values include NaN, infinities, signed
+zeros, minimum subnormals, extrema and adjacent representable values. Expected
+integer observations are fixed before CLR using the encoded IEEE ordering,
+NaN and zero rules. Each output matches all **4,152** integer observations,
+generates 38 managed bodies and actually invokes 26 in 29 closed contexts.
+
+Independent artifact review joins 26 raw floating constants to public C03 and
+the lossless ledger, eight actual static call sites, 24 physical MethodImpl rows,
+238 proof artifacts and every generated module. Twelve original Single/Double
+comparison bodies are actually invoked. Per output, Single <= and Double >=
+each execute 175 times; the other ten execute 169 times each. Every one of the
+six side-effect cases observes four comparisons with left-then-right trace12
+and exactly one evaluation per operand. This is actual generic numeric dispatch,
+not an inferred consequence of ordinary comparisons.
+
+Four fresh mutations recompute all canonical hashes and then reject semantically:
+inclusive-to-strict comparison, missing LogicalNot, swapped original captured
+operands and a Single load forged as Double. Actual rules are
+VALUE_COMPARISON_OPCODE, VALUE_FLOAT_UNORDERED_COMPLEMENT,
+VALUE_NODE_TYPE_AND_ORIGIN and LOAD_TYPE. No target executes for these controls.
+
+The identical 1,084-root, 184-PE, five-family request now advances beyond the
+original floating refusal. Producer stops after 33.420 seconds at
+CONSTRAINED_INSTANCE_PROFILE: original IntersectByIterator.MoveNext (060004cf,
+IL108) reaches CoreLib HashSet<T>.Remove (0600a3cd), whose constrained Object
+call requires the still-excluded boxing fallback. This is a new recorded
+combined-closure frontier, not a successful publication. Verifier/Consumer and
+targets do not run for that request. Reuse the already retained Object-constrained
+and primitive-instance research for the next integration; keep all source roots.
+
+Mixed raw floating widths, observable NaN payload identity, checked floating
+conversions and complete floating arithmetic remain outside this gate. The
+separate selector-Sum failure is not resolved by comparison support. No new
+eligible LINQ MethodDef count is assigned: campaign014 remains the last completed
+and independently audited batch, with 1,078 eligible definitions.
+
+| Exact profile26 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/floating-comparison-stage/gate-002/result.json` | `09cc5e8d38bf7ed1279b1b58772ad8da8be1276d911b0201d1aeadbb72c2cdf1` |
+| `checks/floating-comparison-stage/artifact-audit-002.json` | `eb417bc2faa3038364a04c593b9651277414e7e404a2a11bbc2756111e74ffa4` |
+| `checks/floating-comparison-stage/negatives-001/result.json` | `1703984baa258058c2911dc23b2bbddc17b19582655874f251b8c273866db581` |
+| `checks/static-abstract-stage/whole-source-closure/profile26-retry/result.json` | `30a3b9ee8eeb02e860c913630263eb49d186bd7d1b1771e3e7706f0a0a8d6d07` |
+| `checks/accepted-float-comparison-v26-source/manifest.json` | `5e7235c04d7464af2e412f4b541889dec01ea6515e46bc2e87496823224701d3` |

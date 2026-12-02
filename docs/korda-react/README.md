@@ -35,20 +35,33 @@ reuse through the same pipeline. Product work and mobile research remain outside
 this phase. The feasibility campaign's stop below is historical; it does not stop
 this newly authorized research integration.
 
-The latest audited source campaign independently admits/emits 307 eligible
-official LINQ MethodDefs; the thousand-method gate remains open. Original Span
-and InlineArray bodies pass 26/26 and 23/23 observations per JS output. Exact
-reference adaptation, boxed receiver summaries and physical abstract declarations
-now allow all 780 unchanged ordinary LINQ composition observations to match:
-128 official source bodies are generated and 41 invoked. A separate 15-case
-direct array/List Aggregate gate observes the real Span fast paths. Bounded
-constrained instance calls and platform generic allocation/typed-null references
-also pass 28/28 and 21/21 through the same compiler. These measurements are
-separate axes, not an additive source-method union. The fresh complete campaign
-retains the same 307-method union and exposes the next common dependencies:
-platform array pooling, primitive static ownership, static-abstract calls and
-fixed-64-bit native arithmetic. The
-integration record preserves actual failures, negative controls and exact pins.
+The latest complete profile23 batch independently admits/emits **1,078** eligible
+official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
+563 partitions run freshly with zero reused outcomes; independent auditing checks
+2,076 emitted module files. This is a partitioned same-compiler union. The further
+single-publication check retains all 1,084 source roots together. Shared repairs
+now cover typed Boolean indirect reads, per-site complete generic constraints,
+ordinary empty values and same-width IEEE unordered comparisons. Their ordinary
+and source execution gates pass independently. The unchanged-root profile26
+retry reaches the existing constrained Object/boxing-fallback boundary in original
+HashSet<T>.Remove. No combined publication, complete-LINQ or thousand-method
+execution claim follows.
+Original Span/InlineArray and the 780-case ordinary LINQ
+composition retain their precise prior execution scope. Platform array pooling
+now allows unchanged original ToArray to pass 27/27 observations per JS output,
+with 21 source bodies generated and 15 invoked. Fixed-64-bit native integers
+pass 863/863 ordinary observations, plus a separate 26/26 mixed-width raw-IL
+calibration, independent semantic controls and affected regression gates.
+A missing delegate type-to-Invoke metadata dependency is repaired in the common
+Producer and Verifier, preserving the unreferenced-helper rule. These are
+separate measurements, not an additive source-method total. Static-interface execution now passes 30 ordinary and 24 original InfiniteSequence
+observations per output, with twelve independent semantic controls. The source
+gate generates nine and invokes seven source methods in 21 contexts. Complete
+profile23 replay is complete, adds 55 distinct source bodies and loses none
+against the same prior partitions. Selector Sum has a real next boundary at
+checked floating-to-integral conversion. Comparer-factory
+and RVA integration remain open. The integration record preserves failures,
+exact pins, explicit closed domains and unexecuted work.
 
 The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
 official algorithms, a JS platform runtime and the same static IL/IR route for

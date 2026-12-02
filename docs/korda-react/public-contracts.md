@@ -526,3 +526,138 @@ owner. Unsafe.IsNullRef<T>(ref readonly T) observes whether it is null without
 dereferencing or upgrading rights. Their full physical generic signatures and
 modifiers remain authoritative. Zero-offset typed addition may retain null;
 nonzero raw-address arithmetic and invalid dereferences receive no new domain.
+
+### Primitive ownership, platform pools and fixed-width native integers
+
+Profiles 20–22 retain public C03 0.2. A scalar keeps one PrimitiveShape value
+identity. Original static managed members use its actual Method collection and
+physical CoreLib owner; they do not create a parallel DefinedShape. A TypeShape
+dependency on a scalar owner resolves to the unique pinned CoreLib TypeDef-owned
+PrimitiveShape, never an arbitrary caller-local scalar use. Metadata-only sizeof
+does not execute a physical cctor; executable primitive members retain the
+separate initialization restrictions. Primitive instance fields and static
+interface dispatch are not implied by this ownership contract.
+
+ArrayPool's finite platform roles are the exact Shared getter and actual
+SharedArrayPool Rent/Return overrides. The nominal created Shared<T> type joins
+the same demand closure with exact TypeShape/RuntimeAbi and error dependencies.
+Ordinary subclasses and their original overrides remain managed; an abstract
+base slot is not a global interception point. Finite write/borrow summaries are
+required for every concrete target. Pools retain exact closed-T identity, typed
+defaults/copies, distinct simultaneous nonempty leases and optional clearing
+before retention. Foreign/wrong-T/known duplicate nonempty returns are excluded;
+all stale aliases after rerental cannot be detected. Empty buffers have an
+explicit reusable-empty rule. Exact nonempty reuse/capacity, host threads,
+trimming and large-allocation/OOM behavior are not guaranteed.
+
+NativeInt and NativeUInt have fixed 64-bit BigInt carriers and remain nominally
+distinct from Int64/UInt64. UIntPtr storage identity is preserved while CLI native
+stack values normalize to IntPtr. The independent projection checks original
+conversion width, signedness, checked mode, Throw effects and overflow contracts.
+For mixed I4/native operands, unsigned checked arithmetic and unsigned branches
+zero-extend I4; unsigned division/remainder and cgt.un/clt.un sign-extend I4 before
+unsigned reinterpretation, as calibrated against the pinned CLR. Array and
+borrowed coordinates keep their full width through bounds checking before the
+host index conversion. Narrowing them to Int32 before the check is invalid.
+
+Existing TypeOperation.SizeOf returns Int32 for admitted scalar primitive types,
+including eight-byte native integers, with the exact scalar-owner dependency.
+Arbitrary struct/enum/open-generic byte layout and raw pointers remain excluded.
+The integrated execution, rehashed semantic controls and affected regression
+scope are recorded in [the integration evidence](platform-bcl-integration-round4.md);
+these contracts do not turn unexecuted type families into measured capabilities.
+
+A declared delegate type consumes its unique physical Runtime Invoke signature
+when its descriptor is emitted, including when no DelegateExpression or Invoke
+call appears in the selected method bodies. That actual TypeDef must have exact
+Signature and RuntimeAbi dependencies on the actual Invoke MethodDef, with its
+type MetadataImport origin. The independent Verifier reconstructs the pinned
+delegate metadata and requires both edges. Existing call-site edges do not
+replace this descriptor obligation, and unreferenced helpers remain rejected.
+
+### Static interface slots and exact generic metadata
+
+Component transport/proof 23 retains public C03 0.2. A real adjacent
+constrained-prefix/static-call pair uses Constrained dispatch, its exact
+ConstrainedReceiverType and the original static interface MethodDef. Receiver
+is null; only explicit arguments are evaluated. Producer and independent
+Verifier check original prefix/call entry and EH boundaries, full physical
+signature and exact generic contexts. An implementation relationship uses the
+actual MethodImpl row, with Static declaration/body references and no receiver.
+Matching an operator name is insufficient.
+
+All compatible declared type views, including actual primitive interface
+metadata, participate in the existing demanded-target fixed point. Required
+original bodies, constructor/initializer dependencies and all borrow/write
+summaries remain complete. The Runtime selects the proven physical row through
+verified interface/base graphs and binds method arguments to the target's own
+MVAR owner. Primitive values retain their one PrimitiveShape identity; querying
+their metadata does not permit raw scalar values to act as interface objects.
+
+The initial profile requires the selected implementation's complete owner view
+to equal the actual constrained type. Selected inherited implementations,
+missing/ambiguous rows, default-interface fallback, unsupported ref-like/ref
+returns and an empty compatible closed domain are explicit refusals. A default
+declaration body independently requested elsewhere does not become a fallback.
+Open generic body acceptance is bounded to the verified linked type domain;
+new runtime types require relinking/reverification, not guessed targets.
+
+Generic parameter projection retains real raw flags, constraints and metadata
+attributes. Unmanaged additionally requires the exact pinned CoreLib
+IsUnmanagedAttribute identity in both Producer and Verifier. ValueType plus
+DefaultConstructor flags alone do not imply Unmanaged; the real Nullable<T>
+metadata is a counterexample. Recording this fact grants no generic byte-layout
+or native-memory permission. The actual ordinary/source execution and twelve
+rehashed semantic controls are recorded in the integration evidence.
+
+
+### Typed Boolean indirect reads
+
+Original ldind.u1 on an exact Boolean or Byte referent uses the existing typed
+C03 Load. Boolean retains its logical type, Read|Throw, original borrow origin,
+write/read permissions, liveness and exception dependencies, then normalizes to
+the CLI Int32 stack through the existing conversion. Producer and independent
+Verifier must agree with the original physical opcode and pointee identity.
+This does not authorize byte reinterpretation of other referents, noncanonical
+Boolean storage or native layout. The strictly adjacent discarded-byte-read
+probe remains a separate unchanged contract.
+
+
+### Static constraint domains and empty logical values
+
+Static constrained candidates retain the original physical call site, full slot
+view and generic formal owner/ordinal. Independently substitute the candidate
+into all known bounds, recursively check other bound formals, and distinguish
+call-site/receiver/slot instantiation namespaces. Remove only candidates proved
+incompatible; unknown open relations stay conservative or explicitly unsupported.
+Required implementation rows form the union across sites, while target bodies,
+borrow requirements and initializer dependencies retain each site's domain.
+Initializer origins include the exact caller and IL offset. Another call site's
+edge to the same initializer does not discharge the current site's obligation.
+This is static closed-bundle analysis, not arbitrary dynamic generic construction.
+
+An ordinary component struct may retain original Sequential/Pack0/Size1 metadata
+when it has zero actual instance fields and is neither runtime-owned, byref-like
+nor InlineArray. Use the existing nominal zero-field value representation and
+closed-generic identity. Type.Fields owns every imported real instance/static
+field; TypeLayout.Fields independently describes the complete original ordered
+instance layout. Static fields never become copied instance storage. The exact
+VoidTaskResult policy remains separate. Other declared sizes, packing, Explicit
+layout, native byte views and general struct sizeof remain outside this extension.
+
+
+### Same-width unordered floating comparisons
+
+Original cgt.un/clt.un on two Single or two Double operands may project through
+the existing Boolean complement of the corresponding ordered inclusive C03
+comparison. Match physical opcode, width and original captured operand identity
+and order independently; do not re-evaluate either operand. Preserve the existing
+Boolean-to-CLI-Int32 normalization and no-effect comparison/negation nodes.
+This uses public C03 0.2 without a private executable floating opcode. Mixed raw
+widths and unrelated checked conversion rules remain separate capabilities.
+
+Original ldc.r4/ldc.r8 constants retain exact width and hexadecimal IL bits in
+public FloatingConstant. Diagnostic ledger records use the same lossless bit
+representation for every floating operand, including finite values, signed zeros,
+NaN and infinities. Strict JSON is unchanged. A diagnostic ledger never replaces
+independent decoding of the pinned original PE as verification authority.
