@@ -5,7 +5,7 @@ Kotlin/JS plus Kotlin Wrappers is the minimum product capability reference;
 C# language scope is independently inventoried. React has one strongly typed,
 declarative Props authoring model.
 
-Status: architecture feasibility adjudicated; this feasibility campaign is stopped.
+Status: architecture feasibility accepted; canonical integration research is active.
 Complete product acceptance remains open.
 The complete compiled declarations are candidate 0.4.0 in
 [public-contracts.md](public-contracts.md), with implementation owners and acceptance
@@ -26,6 +26,15 @@ ports, manual models and unverified rows keep distinct evidence states.
 
 ## Current feasibility decision
 
+The user has accepted this architecture and separately requested
+[actual integration into the existing compiler and runtime](platform-bcl-integration-round4.md).
+The first complete Stack/Enumerator component now passes that retained pipeline:
+35/35 source-closure methods execute, and ordinary and compact output each match
+all 113 CLR observations. Continue to real thousand-method LINQ/Collections
+reuse through the same pipeline. Product work and mobile research remain outside
+this phase. The feasibility campaign's stop below is historical; it does not stop
+this newly authorized research integration.
+
 The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
 official algorithms, a JS platform runtime and the same static IL/IR route for
 libraries and ordinary C# assemblies. Whole-component LINQ source recompilation
@@ -33,11 +42,11 @@ and an independently checked ordinary-assembly/official-Stack/static-JS experime
 support a scalable route. The latter has ten roots and 4,104 equal CLR/JS calls;
 neither result establishes complete BCL coverage or canonical compiler integration.
 
-The current user instruction ends research at this sufficiently evidenced route
-decision. Do not resume individual-member investigation, all 75 implementation-task
-studies, React/npm or Full Stack work to close this round. The historical increments
-below retain their original evidence and limitations; their continuation wording
-does not override this stop. Product implementation remains a separate decision.
+The previous instruction ended the feasibility campaign at that route decision.
+The subsequent instruction resumes canonical integration and then remaining
+research; it does not authorize product implementation. Historical increments
+below retain their original evidence and limitations. Individual-member porting
+is not the scaling strategy.
 
 ## Retained research increments
 
