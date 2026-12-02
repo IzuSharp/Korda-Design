@@ -839,7 +839,7 @@ independent Verifier retain the original instruction, generic owner/ordinal,
 flags and constraints; an equal ordinal on another owner is not interchangeable.
 Closed Runtime substitution determines the actual descriptor before measuring it.
 
-The admitted size domain is fourteen scalars, eight enum underlying widths,
+The admitted size domain is fourteen scalars, eight enum underlying types,
 eight-byte managed reference slots, and the exact sixteen-byte software Vector
 layout over its twelve supported elements. Boolean size1 and Char size2 do not
 grant Boolean byte access or Vector<Char> storage. Reference-slot size is not
@@ -859,9 +859,45 @@ required original-site edges. Physical field offsets remain unchanged.
 Exact pinned Unsafe.SizeOf<T>06008265 retains its original seven-byte
 `sizeof !!0; ret` body. Independent matching checks the CoreLib identity, owner,
 complete signature, flags, original IL, actual method-owned flags32 formal and
-physical attribute constructor identities. Only this proven portable definition
-passes the former unmapped-Unsafe guard. It uses ordinary body import, generated
-managed execution and MethodBody dependencies; there is no SizeOf platform leaf.
-Other Unsafe definitions retain their own boundaries. These rules do not accept
-BitCast, arbitrary byte layout or the full combined source closure. See the
+physical attribute constructor identities. In Profile32, only this proven portable
+definition passes the former unmapped-Unsafe guard. It uses ordinary body import,
+generated managed execution and MethodBody dependencies; there is no SizeOf platform leaf.
+Other Unsafe definitions retain their own boundaries. The Profile32 rules do not
+accept BitCast, arbitrary byte layout or the full combined source closure. See the
 [profile32 evidence](platform-bcl-integration-round4.md#28-closed-generic-size-queries-and-original-managed-sizeof).
+
+### Portable managed intrinsic bodies and value bit transfers
+
+An Intrinsic annotation does not by itself classify a method as a platform leaf.
+Profile33 uses a shared physical classification mechanism, independently
+implemented by Producer and Verifier, with original SizeOf and BitCast as two
+evidence entries. Normalize a constructed MethodSpec to its real MethodDef for
+recognition while preserving all actual caller type arguments. Match the pinned
+module/owner, complete raw signature, method flags, original IL/body header,
+generic owners/ordinals/flags/constraints, parameters, return and exact annotation
+constructors/values. Keep ordinary physical-header, instruction, dependency and
+borrow verification after this classification. Other unmodeled Unsafe entries
+retain their explicit boundaries; neither a method name nor an annotation
+grants portable-body or raw-storage permission.
+
+Original BitCast0600826e remains managed IL with a real body. Its two sizeof
+operations use its own different formals in the original order. After both original
+size queries succeed, unequal sizes or reference arguments follow its original
+NotSupportedException path before byte access. The private by-value source cell is
+then addressed and passed to existing exact As and ReadUnaligned leaves. The returned value owns its copy;
+no caller location or callee-frame address escapes. Readonly caller storage
+can be loaded by value without granting write permission to that location.
+
+The existing owned-byte domain and raw floating-bit authority remain in force.
+Known Boolean or enum size does not grant a codec, and an identity BitCast does
+not bypass the original read path or the numeric-NaN boundary. Exact software
+Vector value copies retain independent storage. Count/support/lane policy,
+general aggregate layout and fixed-width intrinsic-vector layouts remain
+separate contracts. Default exception Message behavior is not accepted by a
+typed catch. Physical GetTypeFromHandle call sites retain their existing TypeOf
+projection identity rather than acquiring fictitious callee-body execution.
+
+There is no BitCast Runtime catalog entry, special algorithm lowering or public
+C03 schema change. Generated/invoked BitCast bodies, closed type pairs and
+Runtime storage-leaf invocations are counted separately. See the
+[profile33 evidence](platform-bcl-integration-round4.md#29-portable-managed-intrinsic-bodies-and-value-bit-transfers).

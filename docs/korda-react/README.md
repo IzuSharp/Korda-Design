@@ -86,8 +86,16 @@ closed contexts, including 571 original SizeOf calls over forty closed types.
 Four rehashed semantic controls, 74 affected regression cases and a separate
 six-domain Runtime layout-refusal gate pass. The final unchanged 1,084-root retry
 advances through generic sizeof to original Unsafe.BitCast<T,Byte>. That helper
-has a real managed fallback; its integration and general aggregate sizes remain
-open.
+has a real managed fallback. At the Profile32 checkpoint its integration was the
+next step; general aggregate sizes remain open. Profile33 now uses one physical
+managed-body classification for original SizeOf and BitCast, with independent
+Producer/Verifier matching and unchanged
+Runtime bytes. Its 91-case gate matches 6,516 integers per output, with 116
+generated bodies, 25 invoked bodies and 409 closed contexts. Original BitCast
+executes 357 times over 84 closed type pairs; four rehashed controls and the
+41-case SizeOf regression pass. Its unchanged whole-source retry advances to
+the declared layout of Vector128<Byte> at Fill IL323. The exact bounded domain
+and remaining storage refusals are recorded in the integration evidence.
 No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

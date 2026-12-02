@@ -2759,3 +2759,241 @@ restoring files grant no execution or semantic credit.
 | Runtime boundary independent audit | b6d9316203dbcd07218dc4156e23f204385db4018d1c1ee67b94c39cc604d248 |
 | final002 whole-source retry | 233010d1ef494e9c31659a2d4485fdbfac98db2f19988b2c59ca567dbe9f4b27 |
 | final002 exact whole-source failure | 90fe2031f821fa3b3426a0837f7aad2cb4b9eaf26005bfebebba6343bd891727 |
+
+
+## 29. Portable managed intrinsic bodies and value bit transfers
+
+Profile33 introduces one common physical classification for portable managed
+Unsafe bodies. SizeOf and BitCast are two evidence records in that classifier,
+independently implemented by Producer and Verifier. This removes an architectural
+coupling between the Unsafe owner and mandatory platform substitution while
+retaining precise guards for its JIT placeholders and unmodeled definitions.
+Original bodies still pass ordinary import, physical/instruction verification,
+generic dependency reconstruction and borrow checks. Public C03 remains 0.2;
+the research bundle/proof policy is 33-managed-bitcast.
+
+### Shared physical classification and unchanged Runtime
+
+The classifier normalizes MethodSpec to the actual MethodDef, then checks the
+fixed CoreLib module and owner, raw signature, static/generic flags, complete
+IL, stack/local/EH facts, actual formal owners/ordinals/flags/constraints,
+parameters, return and exact annotation constructors/values. It does not infer
+portability from a method name, Intrinsic annotation or a generic signature.
+The two entries supply data to the same matching logic; neither supplies an
+algorithm implementation. The Verifier uses its own table and matching code.
+
+Original SizeOf's size and dependency algorithms remain byte-identical to
+accepted32. Its classification now also matches the real tiny-body max-stack8
+and NullableContext(2) annotation. Original BitCast has the following facts:
+
+| Physical fact | Original evidence |
+| --- | --- |
+| Owner / method | Unsafe0200079f / BitCast0600826e |
+| Signature and flags | 1002011e011e00; method0096 / implementation0100 |
+| Source parameter | Param0800dd00, by-value TFrom, flags0, no modifiers/default/scoped marker |
+| Actual formals | 2a001183 TFrom ordinal0 and 2a001184 TTo ordinal1; both flags32, no constraints, Nullable(2) |
+| Body | 66 IL bytes, sixteen instructions, seven original call instructions; max stack2, no locals/InitLocals/EH sections |
+| Original IL SHA256 | 2c43a8acbe85ad78e6ceae40ca68ce8687db297fab0378d5cd1b1ab5b2af087a |
+
+BitCast first measures !!0 at IL0 and !!1 at IL6. It compares those sizes, tests
+the required value-type conditions, and calls original ThrowNotSupportedException
+at IL48 for the rejected branch. The successful branch addresses its private
+by-value argument at IL53, calls exact As<TFrom,Byte> at IL55 and exact
+ReadUnaligned<TTo> at IL60, then returns the value. The helper does not call
+Unsafe.SizeOf; its two size instructions use the existing common C03 operation.
+
+The Runtime and its byte codecs remain exactly accepted32 SHA256
+c6ce505c9ac8d486f296e5cc945e9a24fee18334cacbd47437f5d308a22c02e1.
+Consumer changes only its two research bundle/proof identifiers. Across the
+retained source there are six modified files and two added classifiers. No
+BitCast leaf, high-level algorithm lowering, identity-return shortcut or new
+raw codec is introduced. The ordinary call ABI owns its copied argument cell;
+the returned value cannot expose that cell or a caller address.
+
+A raw-PE census reads all 46 Unsafe MethodDefs. Other genuine fallback wrappers
+still require address-order, AddByteOffset or native-pointer contracts. Their
+original bytes are retained as future inputs to this same classification,
+without broadening admission or starting separate per-method compiler paths.
+
+### Full ordinary execution and physical attribution
+
+The two-DLL fixture freezes all complete expectations before its first two
+Roslyn compilations. Both succeed once. A single CLR process explicitly sets
+DOTNET_EnableHWIntrinsic=0 and matches all 91 cases. Every software Vector case
+observes sixteen-byte width, false hardware acceleration and its actual Count.
+Ordinary and compact JS independently match all complete expected/CLR records.
+
+| Corpus, per output | Cases | Complete Int32 observations |
+| --- | ---: | ---: |
+| All thirteen scalar codecs, 47 ordered equal-width type pairs | 47 | 2,510 |
+| Single/Double signed quiet/signalling NaN, zero and infinity | 16 | 1,056 |
+| Twelve software Vector element domains | 12 | 2,808 |
+| Original unequal-size/reference guards with typed catch/finally | 14 | 126 |
+| Exactly-once argument evaluation and argument-first throw | 2 | 16 |
+| Total | 91 | 6,516 |
+
+The scalar width classes are 2x2 byte types, 3x3 two-byte types, 3x3 four-byte
+types and 5x5 eight-byte types. They retain direct, cross-DLL, readonly-by-value
+and roundtrip calls with full byte observations. Subsequent independent changes
+to source and result distinguish value copies from aliases. Vector cases retain
+original constructors and query paths, T-to-Byte and Byte-to-T copies, array and
+box copies, and later independent mutations. Readonly wrapper IL1 is an actual
+ldobj TFrom before the value call; no caller write capability is granted.
+
+Raw floating cases preserve sign and payload through ordinary transfers,
+BitCast, boxing, arrays and unary sign-bit negation. They do not claim a payload
+for newly computed arithmetic NaN. Boolean/enum inputs in the primary gate have
+unequal finite sizes and take the original managed guard; they receive no
+raw-codec acceptance. No default exception Message is read.
+
+Each output generates 116 managed bodies, invokes 25 MethodDefs in 409 closed
+contexts and calls original BitCast 357 times in 84 closed TFrom/TTo pairs.
+There are zero BitCast Runtime-leaf calls. Existing Runtime As and ReadUnaligned
+leaves instead account for 1,152 and 474 calls. Fourteen guard cases execute the
+original ThrowNotSupportedException body 28 times through direct/cross-DLL paths.
+All 325 EH events and final frame/EH state pass their complete observations.
+
+The original fixture contains 26 MethodDefs: 22 IL bodies and four runtime
+delegate declarations. Of 245 original ordinary call sites, 244 join selected
+C03 bodies; the unused Marker constructor site remains unselected. The seven
+ordinary BitCast sites retain their actual physical arguments. BitCast's own
+seven original call instructions correspond to five C03 CallExpressions and two
+existing TypeOf projections for GetTypeFromHandle at IL19/36. These projections
+do not create generated or invoked callee bodies.
+
+The independent audit enumerates all 91 generated-but-uninvoked bodies: four
+ThrowHelpers, 83 SR getters and four SR bodies (GetResourceString,
+UsingResourceKeys, .cctor and GetUsingResourceKeysSwitchValue). They remain in
+the original Vector array-argument failure closure. No uninvoked body is counted
+as executed and no eligible LINQ source count is added by this ordinary corpus.
+The audit re-reads PEs, C03, proofs, tool/module pins, complete records and actual
+invocation contexts, with zero new compiler, CLR or target executions.
+
+### Independent controls, affected regression and explicit support boundaries
+
+Four controls use the actual accepted ordinary input, preserve original PE
+bytes, recompute canonical/dependency/catalog hashes and each reject in one
+independent Verifier run. Their selector preparation has zero toolchain/target
+executions; the four actual attempts require four canonicalizations, no new
+Producer, no invalid publication and no target execution.
+
+| Mutation | Actual semantic rule |
+| --- | --- |
+| Swap original BitCast IL0/IL6 sizeof operands between its actual MVAR0/MVAR1 | VALUE_SIZEOF_PHYSICAL_OPERAND |
+| Remove destination formal flags32 in both public occurrences | PHYSICAL_GENERIC_PARAMETER |
+| Move the Vector _01 Signature edge from Operations.VectorCopy06000012 IL101 to its method header | GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY |
+| Reclassify original BitCast as bodyless Runtime code, preserving its physical caller demands and signature | DISPATCH_REQUIRED_ORIGINAL_BODY |
+
+The Vector control uses the real call BitCast<Vector<!!0>,Vector<Byte>>.
+It does not invent a nonexistent nongeneric Vector<Int32>-to-Vector<Byte> site.
+No platform role or catalog entry is fabricated in the bodyless control; the
+Verifier independently reconstructs the original body's demand from caller IL.
+
+The affected SizeOf corpus passes a fresh full profile33 chain against its
+unchanged PE, cases and earlier CLR records: 41 cases, 630 integers, ten generated
+and invoked bodies and 321 closed contexts per output. Only its shared entry
+classification changed. The Runtime, size algorithms and other old inputs are
+unchanged; unrelated historical gates retain their actual earlier provenance.
+
+A separate two-DLL boundary fixture freezes eleven scenarios before two first-
+attempt Roslyn compilations. No CLR error or NaN-payload oracle runs. It uses two
+generated roots, Probe and Observe, in 22 alternating calls per output. Both
+ordinary and compact executions pass all eleven exact Runtime profile refusals
+and all 66 complete Int32 observations:
+
+| Legitimate closed input | Scenarios | Actual Runtime refusal |
+| --- | ---: | --- |
+| Boolean and ByteEnum source, destination and identity transfers | 6 | EXACT_SOFTWARE_VECTOR_BYTE_LAYOUT |
+| Arithmetic Single/Double NaN to integer bits or the same floating type | 4 | FLOAT_NUMERIC_NAN_BITS_PROFILE |
+| Initialized ordinary SmallStruct to Byte | 1 | SIZEOF_CLOSED_LAYOUT_PROFILE |
+
+The first diagnostic is the existing byte-domain guard name; it does not classify
+Boolean or enum as Vector. Identity transfers still execute the original read
+path. Arithmetic NaNs come from actual subtraction and division, and no engine's
+payload is adopted as an expected value. SmallStruct refuses at the first
+original sizeof, before IsValueType or byte access. None of these refusals is a
+managed exception or canonical semantic control.
+
+The ordinary cross-DLL Bridge increments Attempts and records its input/entry
+phase before original BitCast at IL28; its Completed and normal-return phase
+writes follow the call. Each subsequent Observe returns the full state. Every
+case preserves the earlier side effects and leaves Completed zero; only the
+four arithmetic-NaN cases set NanFlag. Each output generates five managed bodies,
+invokes four MethodDefs in 24 contexts, and executes original BitCast and Bridge
+eleven times in eleven exact closed pairs each. Runtime As, ReadUnaligned and
+IsValueType counts are 10, 6 and 20. Original ThrowNotSupportedException remains
+generated but uninvoked; BitCast Runtime-leaf calls are zero. All frame/EH state
+is clean after every refusal and observation.
+
+The first host attempt stopped before importing generated Runtime or executing
+a target: its authority check incorrectly compared two complete published
+Runtime files whose embedded request/recipe fingerprints differ. The correction
+preserves the original 39 fixture pins, expectations and failed log. It verifies
+both proofs' common Runtime template and independently reconstructs each complete
+file using the actual Consumer recipe substitutions and pinned Babel formatter.
+Only the three recipe-data lines differ. One 6.219-second JS-only recovery then
+uses the already successful request, Producer, Verifier and Consumer artifacts;
+none of those stages or Roslyn/CLR is rerun. The joined gate preserves all actual
+attempts and 720 frozen pins. Independent harness review confirms the target
+execution loop and semantic expectations are unchanged.
+
+The independent artifact audit re-reads the original PE, all twelve ordinary
+call sites, the five BitCast C03 calls/two TypeOf projections/two sizeof binders,
+both publications' complete Runtime authority and every actual observation and
+per-call counter/context delta. It confirms the four original subtraction/division
+paths and the uninvoked ThrowHelper body. Its first static attempt had an overly
+narrow stack-selector assumption: destination byte-domain refusal occurs in
+ReadUnaligned's ownedByteLocation target-width check before ownedByteRange.
+The corrected audit follows that actual source order, preserves the failed
+static attempt, and passes without repeating any compiler or target execution.
+
+### Whole-source frontier and frozen acceptance
+
+One Producer-only retry uses all original 1,084 roots, 184 PEs and five provider
+families, with 835 frozen file paths. Only Scope and MechanismRevision change
+in the request; the Runtime pin is unchanged. It runs 30.058 seconds and stops
+at UNKNOWN/PROFILE_REFUSED: ICollectionToArray0600012b IL20 → source
+CopyTo060002e4 IL22 → Span.Fill06001f67 IL14 → SpanHelpers.Fill06001fa2 IL323 →
+BitCast<T,Vector128<Byte>>0600826e. The refusal is in concrete value-type signature
+validation for Vector128's declared size. The diagnostic mentions the existing
+Size1 empty-value exception; original Vector128 actually declares size16.
+There is no later stage, target execution or accepted combined publication.
+
+The next investigation treats Vector64/128/256/512 as one fixed-layout family,
+retaining exact original declared sizes, recursive typed fields and separate
+size/storage/lane/hardware permissions. Full source branches remain present.
+The profile23/campaign014 complete partitioned result remains 1,078 eligible
+original/source-generated LINQ MethodDefs plus six resource adapters. This
+whole-source attempt adds no method or execution credit and is not rerun merely
+because later gates on the same unchanged candidate finish.
+
+The accepted33 snapshot contains 144 source/deployed files and 29 evidence pins.
+Every file is byte-identical to final deployed001; its 109-file source candidate
+is the same source revision used for all successful gates and the one whole-root
+retry. The manifest status is
+ACCEPTED_BOUNDED_PROFILE33_WITH_EXPLICIT_BYTE_DOMAIN_REFUSALS. Freezing performs
+no new compiler, CLR, Verifier, JavaScript or target execution. Later fixed-vector
+drafts do not contribute to this acceptance. Runtime bytes remain accepted32;
+source/proof identities still distinguish this portable-body classifier revision
+from earlier profiles.
+
+| Decisive retained evidence | SHA256 |
+| --- | --- |
+| Original BitCast physical contract | f0d5211b532dce6627ff01358f0399039c3d4b0d0ea999960edc8af9db90d0ba |
+| Portable-body implementation receipt | bd85105caaa0f5bd18460758cc4d31e67e7b9092379c57f2aedf19dd1f41671f |
+| Original Unsafe body census | cc4c733081d06a3cce37829f84c836b2d6d971abf416e67e7124af827b1fec2c |
+| Source candidate001 manifest, 109 files | 40a0afe052cce9527c21092006c15eb2e62f35c3c6646a3003ee2a7251f35f28 |
+| Deployed001 manifest, 144 files | ed4d735dfa87289ed6ead959446607dce8d2e0051a2fc6fd8b85fb5e6a159e34 |
+| Accepted33 manifest, 144 files / 29 evidence pins | 14537ad0b88eafebffb0bc33754847b83906ddb5bad79dfe9df82f3ae0d3f4cb |
+| Positive complete gate001 | 82e72482881ec0d0cf4964e2b38c6b6d5b31e88f5139320c2660abf1aeac1cfd |
+| Independent positive artifact audit | 38010c9523d5fddb6e2ec79e78e0d8b513e17a4a761715fed044c49e2f4a4218 |
+| Four canonical semantic controls | ccb925bd6ce8f51c2f784f514be51bc9d0815c3427f17e9f642077ededef3db4 |
+| Fresh SizeOf regression gate | ccddb949033522104f8bc1c0cb990c23fa3c765a4387a71b0bf3fe08347d91ee |
+| Positive/regression pin-preservation join | 8f0ca3a67a01adb918ae9eb6eb908448ec9427a62fd1a80ff177e788bf0128fb |
+| Boundary retained-chain gate join | 39334cc2fd1905cca950f4b59d7b725dc2c5bfd355b49b0fd8e26c0b5eb9fcda |
+| Boundary actual generated execution | e199be6825a6b33999a329df8ebb804130c649c85de6e27e6870bb507496ae8d |
+| Exact Runtime recipe reconstruction | bbde2cbe5f57297958ae8ea9b03b9c046cb5dba73e7967d5afbd186d1b002ba9 |
+| Independent corrected-harness review | 744d1bc8e0f16c8cadcd64bd6519ef7bf7ad38f355337710329d85180eccc713 |
+| Independent boundary artifact audit | c96f4ea90ffca9b8cf59c431c8e78bd866aaa197e7e9c9f2d38cb0e56bcde52e |
+| Whole-source profile33 retry | e8f2aa09abf3c5998da7b3747d3b7318abb1a1e2aed537b7ecf52624d1bf1781 |
+| Actual declared-layout frontier | 974f093da25d3e0a9e82ae49dd41f399a063612db080b65666f184de7070d6f5 |
