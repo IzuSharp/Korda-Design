@@ -661,3 +661,34 @@ public FloatingConstant. Diagnostic ledger records use the same lossless bit
 representation for every floating operand, including finite values, signed zeros,
 NaN and infinities. Strict JSON is unchanged. A diagnostic ledger never replaces
 independent decoding of the pinned original PE as verification authority.
+
+### Primitive instance receivers and exact Object hash slots
+
+Profile27 retains public C03 0.2. An actual CoreLib scalar primitive instance
+receives This as ManagedRef of its single PrimitiveShape identity. Its original
+MethodDef, indirect operations, readonly rights and physical initialization
+obligations remain authoritative. This receiver classification does not change
+value-copy/layout rules or authorize raw primitive fields. Original top-level
+generic receiver arguments, concrete constrained operands and box tokens require
+actual scalar owner metadata; ordinary scalar values alone do not. Complete
+direct interfaces, exact demanded slot rows and owner dependencies are checked
+independently from original metadata.
+
+The exact Object.GetHashCode slot may select a real value/scalar override, which
+keeps the original managed location, or a reference target, which receives the
+loaded original object. Existing boxes supply their payload location only to a
+value-owned target; a reference-owned target receives the box carrier. Preserve
+original defensive copies and all target borrow/write/exception summaries. A
+same-name hidden method is not an override. New implicit value-to-base boxing,
+default ValueType/Enum/String hashing and Nullable/ref-like receiver domains need
+their own proved contracts and remain outside this gate.
+
+Keep Object.GetHashCode's original managed body. The exact static
+RuntimeHelpers.GetHashCode(Object) MethodDef uses the existing Runtime catalog
+mechanism with role `korda.platform.bcl/runtime.identity-hash/1`, ABI 0.3, full
+physical signature, source pin, effects and RuntimeAbi dependency. Its stable
+per-Runtime branded-carrier identity hash returns zero for null and invokes no
+virtual override. It promises neither cross-process numeric equality nor unique
+hashes. Array interface routing applies only to an actual interface owner and
+must not intercept this Object-owned managed fallback. The actual scalar hash
+bodies remain original IL; identity lookup does not replace their algorithms.

@@ -1618,3 +1618,151 @@ and independently audited batch, with 1,078 eligible definitions.
 | `checks/floating-comparison-stage/negatives-001/result.json` | `1703984baa258058c2911dc23b2bbddc17b19582655874f251b8c273866db581` |
 | `checks/static-abstract-stage/whole-source-closure/profile26-retry/result.json` | `30a3b9ee8eeb02e860c913630263eb49d186bd7d1b1771e3e7706f0a0a8d6d07` |
 | `checks/accepted-float-comparison-v26-source/manifest.json` | `5e7235c04d7464af2e412f4b541889dec01ea6515e46bc2e87496823224701d3` |
+
+## 23. Primitive instance storage and actual Object hash dispatch
+
+Profile27 continues the same Producer, independent Verifier, public C03 0.2
+Consumer and shared Runtime. A scalar remains the original CoreLib-owned
+PrimitiveShape; it does not acquire a second DefinedShape or a raw-field layout.
+Original instance IL receives a ManagedRef of that exact scalar. The original
+Int32, Int64 and Char GetHashCode bodies therefore execute through ordinary typed
+indirect reads and integer operations, without method-specific hash replacements.
+Their actual instance bodies contain one, two and two indirect reads respectively.
+
+Receiver representation is independent of value-copy/layout classification.
+Producer uses the managed-instance category in original stack inference, This,
+direct calls and borrow summaries. Verifier separately checks the physical
+IsValueType receiver, public node category/type, original operand lineage and
+complete target write summaries. Consumer emits the exact primitive metadata
+even for direct-only instance declarations. Runtime obtains readonly and slot
+facts through the same metadata lookup used for ordinary values; its normal
+location rights, liveness and call-frame rules remain active.
+
+Owned scalar metadata is required for actual primitive receiver evidence in
+original MethodSpec/TypeSpec top-level arguments, concrete constrained operands
+and box tokens. Producer and Verifier reconstruct this requirement separately.
+An ordinary scalar parameter, return value or temporary does not itself assert
+an instance receiver. Actual direct interfaces and demanded physical MethodImpl
+or GetBaseDefinition rows remain complete. Static and instance rows share the
+existing closure and dependencies; no execution-trace pruning is introduced.
+
+The newly admitted Object declaration is the exact original GetHashCode slot.
+Resolve its actual target before adapting storage:
+
+| Resolved receiver/target | Required representation |
+| --- | --- |
+| Reference T | Load the object from its original typed cell, then perform callvirt's null check on that object. |
+| Actual value/scalar override | Pass its original managed location; preserve original readonly restrictions and IL defensive copies. |
+| Existing box, actual value override | Pass the original box payload location, retaining the box's identity and isolation from the pre-box value. |
+| Existing reference/box, reference-owned base target | Pass the original carrier, not its payload location. |
+| Unboxed value requiring a base fallback | Still requires a separate proved copy/allocation and default-value-hash contract; this profile does not supply it. |
+
+The original Object.GetHashCode managed body remains in the closure. Its actual
+RuntimeHelpers.GetHashCode(Object) MethodDef maps to the precise
+`korda.platform.bcl/runtime.identity-hash/1` platform role through the ordinary
+RuntimeAbi, full signature, effects and source pin checks. A per-Runtime WeakMap
+assigns stable Int32 values to branded managed reference/box carriers; null returns
+zero. It does not invoke a virtual override or hash object fields. Cross-process
+numeric equality and collision freedom are not part of this contract. Primitive
+semantic hashes continue through their original managed methods.
+
+### Ordinary execution, independent controls and retained boundaries
+
+The unchanged SDK-reference two-DLL corpus has 13 roots and **45/45 complete
+CLR observations per JS output**, comprising 268 integer observations. All
+**35 generated MethodDefs execute**, in 47 closed contexts. Each output invokes
+Int32.GetHashCode 22 times, Int64 and Char GetHashCode 18 times each, and the
+original Object body four times. The identity leaf executes twenty times.
+Mutable value, base-class and derived overrides execute 26, three and five times;
+the hidden same-name method is not emitted as a slot implementation.
+
+The reproducible input groups are:
+
+| Ordinary entry group | Inputs | Decisive observation |
+| --- | --- | --- |
+| MutableRef, ReadonlyValue, BoxedObject, BoxedInterface | Each uses seeds -7, 0, 11 | Value override adds three, increments a shared reference counter and records trace digit 3. Original ref writes back; in-T uses the original ldobj/local defensive copy; a box changes its payload but not the pre-box value. |
+| ClassDispatch | Modes 0, 1, 2 | Derived override adds five and returns value+200; base override adds two and returns value+100. A hidden method adding 1000 and returning -700 is never the Object slot. |
+| NullAndThrowOrder | Modes 0–3 | Receiver/argument evaluations append 1/2 exactly once; override, finally and catch append 3/4/5-or-6. Expected traces are 1245, 1234, 12346 and 12346. |
+| MutableFailure | Success/failure | Preserve mutation and the shared reference write before an actual thrown exception; finally precedes catch. |
+| PrimitiveInt32 | MinValue, -1, 0, 1, MaxValue, 0x89abcdef | Direct, constrained and existing-box calls return the original signed Int32 value. |
+| PrimitiveInt64 | MinValue, MaxValue, 0x0020000000000001, 0x1234567887654321, -0x0020000000000001, 0 | Direct, constrained and boxed original methods fold the exact two 32-bit words; values above 2^53 remain exact. |
+| PrimitiveChar | 0, 0x41, 0x7fff, 0x8000, 0xffff, 0xd800 | Original repeated-word hash, original Char storage and boxed nominal identity agree. |
+| PrimitiveLocations | Seeds -9, 5 | Array-element alias and in/ref scalar calls preserve the actual current cell value. |
+| IdentityStability, IdentityBypassesOverride | Each uses seeds -2, 7 | Compare same-carrier hash relationships and null zero; identity lookup performs no virtual mutation before the explicit ordinary override call. |
+
+Independent Runtime review found that an existing array-interface whitelist also
+intercepted an Object-owned virtual fallback. Restrict that whitelist to an actual
+interface owner. A separate unchanged two-DLL array gate then passes **2/2**
+observations in both outputs, fourteen integers, with all three generated bodies
+invoked. It observes empty/nonempty arrays, aliases, unchanged contents, the
+original Object body and the identity leaf. Neither gate is added to the LINQ
+source-method union.
+
+The independent artifact audit joins pinned raw PE bodies, seven exact Object
+slot rows, three physical constrained sites, primitive typed This/indirect reads,
+all emitted modules and every complete CLR/JS record. It reexecutes no target.
+The first audit script incorrectly counted scalar temporary reloads sharing an
+IL origin as additional indirect reads; that failed audit and its source are
+retained. The corrected audit selects the actual ManagedRef operand and verifies
+the original 1/2/2 reads. Compiler, fixture and execution artifacts did not change.
+
+Five newly rehashed controls reject semantically: primitive This changed to Value
+(`THIS_TYPE`), omitted primitive owner-to-override body dependency
+(`STATIC_DISPATCH_MISSING_DEPENDENCY`), an override row changed to the original
+Object base (`DISPATCH_EXACT_PHYSICAL_SLOT_ROW`), omitted identity-leaf RuntimeAbi
+(`MISSING_DEPENDENCY`) and removed in-T ldobj copy (`LOAD_TYPE`). No invalid target
+executes and no hash/profile failure earns semantic credit.
+
+Affected original instance-constrained **28/28** and primitive-static **221/221**
+cases pass both outputs using their unchanged PEs, cases and CLR observations.
+The first static-regression request omitted its original second DLL and failed
+provider resolution; round002 restores that exact input. This is retained
+orchestration failure, not a changed compiler or an old-result reuse claim.
+
+Two further ordinary two-DLL gates retain explicit current failures. Default
+value/hidden-value/nested-copy cases match their six CLR expectations, but Producer
+refuses the actual ValueType.GetHashCode body. Boolean's two CLR cases likewise
+remain refused because its real primitive initializer contract is not integrated.
+Their Verifier, Consumer and JS stages do not run. String, Enum, Nullable/ref-like
+hash domains, arbitrary scalar fields and implicit boxed base fallback also remain
+outside this accepted gate. Do not describe identity hashing as default value
+hashing or the three primitive bodies as complete primitive support.
+
+### Unchanged combined request and continuation
+
+The original **1,084 source roots, 184 PEs and five families** are retried with
+profile27. After 32.360 seconds Producer refuses `SIZEOF_SCALAR_PROFILE` at
+CoreLib System.Numerics.Vector<T>.get_Count, MethodDef 0600abc9, IL5. The original
+chain is source ToArray0600012a IL18 → iterator ToArray060002c1 IL25 →
+FillIncrementing060000e0 IL21 → Vector<T>.Count. The pinned getter IL is
+`284d15002bfe1cbf09001bfe1c0400001b5b2a`, including two original sizeof operands.
+This passes the prior blanket Object-constrained scan boundary; it does not
+establish a successful HashSet closure, complete dispatch fixed point or combined
+publication. Verifier, Consumer and target execution do not run for this request.
+The last completed audited batch is still campaign014/profile23, with 1,078
+eligible source bodies; no new batch count is inferred.
+
+Continue by resolving the exact Vector/sizeof platform contract, the preserved
+default-value layout/boxing work and primitive initialization. Existing checked
+floating conversion, comparer construction and RVA gates remain separate.
+Use the retained physical inputs and mature source rules; do not delete source
+roots, fabricate a SIMD width or develop a second compiler.
+
+The accepted source/deployed-tool checkpoint selects 133 files under
+`checks/accepted-scalar-instance-v27-source`. It is the same maintained compiler,
+not another implementation. Reproduction uses `checks/rebuild-tools.py`, the
+ordinary two-DLL fixtures under `checks/constrained-object-stage/fixture`, and
+`checks/run-gate.py`; actual execution retains `checks/offline/no-network`.
+The five-control script is `run-semantic-negatives.py` in that stage. The exact
+unchanged-root coordinator is under `whole-source-closure/profile27-retry`.
+External SDK, Node and Babel dependencies retain their prior fixed versions.
+
+| Exact profile27 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/constrained-object-stage/gate-001/result.json` | `03d518d391688d6bcebe0821db4dc2fbeda8f077806d2dda03ded3481fc37323` |
+| `checks/constrained-object-stage/array-acceptance/gate-001/result.json` | `7a98bec32e9cbb7a5bd676fb49b8bbd8c7a11570b553032af9d7035ce10dafaa` |
+| `checks/constrained-object-stage/fixture/artifact-audit-main-002.json` | `6b78dd7de55ab19274fc433defa48d8876bd0fc95590d7cc66bb5095700a3005` |
+| `checks/constrained-object-stage/fixture/artifact-audit-array-001.json` | `9510bdf20c7ba17eefec92af7a91a33abf9476b2b7efc7813d14e9888f041c00` |
+| `checks/constrained-object-stage/negatives-001/result.json` | `4fb26269859d7739e5ae4cc9fde5bb427dd5a8b15c1df3ecfe2641c1b555485b` |
+| `checks/static-abstract-stage/whole-source-closure/profile27-retry/result.json` | `23819e027fc368db6b5cc0c798fb4b82c5ca54448a0271d0e88ff98c5ef78d2f` |
+| `checks/accepted-scalar-instance-v27-source/manifest.json` | `32cf2427f2c19156c1e71a7b17600601f6e912bca1da719a43f0c089ed66dac9` |

@@ -42,10 +42,16 @@ official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
 single-publication check retains all 1,084 source roots together. Shared repairs
 now cover typed Boolean indirect reads, per-site complete generic constraints,
 ordinary empty values and same-width IEEE unordered comparisons. Their ordinary
-and source execution gates pass independently. The unchanged-root profile26
-retry reaches the existing constrained Object/boxing-fallback boundary in original
-HashSet<T>.Remove. No combined publication, complete-LINQ or thousand-method
-execution claim follows.
+and source execution gates pass independently. Profile27 now executes original
+Int32/Int64/Char instance hash bodies through typed managed This, exact Object
+slot selection and the original Object body with a precise identity-hash leaf.
+The two-DLL receiver corpus passes 45/45 and a separate array corpus 2/2 per
+output; independent original-PE/output auditing and five rehashed controls pass.
+Affected constrained28 and primitive-static221 also pass. Default value hashing
+and Boolean's real initializer retain actual separate Producer refusals.
+The unchanged 1,084-root retry advances to sizeof in original
+System.Numerics.Vector<T>.Count, reached by LINQ FillIncrementing. No combined
+publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling
 now allows unchanged original ToArray to pass 27/27 observations per JS output,
