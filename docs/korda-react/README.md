@@ -55,8 +55,14 @@ outputs. Exact exception observation and ordinal String leaves pass separate
 4-case and 12-case gates; seven independent semantic controls reject. Affected
 receiver45, constrained28 and static-interface30 also pass on the final revision.
 Default/null exception messages remain actual Runtime refusals; default value
-hashing remains open. The unchanged 1,084-root retry still stops at sizeof in
-original System.Numerics.Vector<T>.Count, reached by LINQ FillIncrementing. No combined
+hashing remains open. Profile29 fixes an explicit pure-JS software Vector query
+policy: 16-byte width, hardware acceleration false and fixed native64. Exact Count
+and hardware platform leaves pass 22/22 cases and 462 integer observations per
+output, while both original IsSupported bodies execute. All nine generated managed
+bodies execute in 135 contexts; the two platform leaves are counted separately.
+Four distinct rehashed semantic controls and independent original-PE/output/resource
+audits pass. The unchanged 1,084-root retry advances to Unsafe.SkipInit inside
+original Vector<T>.Indices. Vector storage and generic sizeof remain open. No combined
 publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

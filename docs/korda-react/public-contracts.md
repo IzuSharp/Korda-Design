@@ -732,3 +732,31 @@ to null-aware UTF16 content equality; original String.op_Equality stays managed 
 StringComparison, culture, normalization, other overloads and raw String fields
 are not implied. These bounded mappings retain full independent MethodDef,
 signature, effects, source-pin and RuntimeAbi checks.
+
+### Software Vector size and capability queries
+
+Profile29 declares a pure-JS Vector query policy: 16-byte width, hardware
+acceleration false and 64-bit NativeInt/NativeUInt. The policy participates in the
+compiler/profile and Runtime implementation hashes. It never derives its width
+from the host CPU. Exact `vector.count` and `vector.hardware-accelerated` catalog
+roles use `korda.platform.bcl`, version 1, ABI 0.3 and the existing conservative
+platform effects. Their original physical signatures, flags, tokens, IL provenance
+and actual owner generic binder are independently checked. The pinned Vector<T>
+formal is unconstrained; do not invent a struct restriction or reject legal
+reference arguments before execution.
+
+Count divides the declared width by the existing scalar size for precisely Byte,
+SByte, Int16, UInt16, Int32, UInt32, Int64, UInt64, NativeInt, NativeUInt, Single
+and Double. Other legal admitted T throws managed NotSupportedException. Each
+original Count call retains the exception's TypeShape and RuntimeAbi edges at
+that exact caller/IL offset; a header-origin edge does not satisfy the obligation.
+The exact physical Count declaration also triggers independent verification of
+the pinned CoreLib resource table used for its invariant unsupported-type message,
+even when the SR lookup body is absent. This adds no SR initialization or body.
+
+Count/HW declarations have null public bodies and generate Runtime wrappers. Their
+original PE ManagedIl code-kind and IL bytes are provenance, not generated managed
+body credit. Vector<T>.IsSupported and Scalar<T>.IsSupported remain original IL.
+Public C03 0.2 and the general sizeof rule are unchanged. Vector value storage,
+lane/byte views, bitcasts, arithmetic and arbitrary open-generic/struct sizes require
+their own contracts and acceptance.

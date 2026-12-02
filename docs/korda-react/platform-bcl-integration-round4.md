@@ -1961,3 +1961,158 @@ and the stage's semantic-control runner. Every compiler/target execution uses
 | `checks/initialization-stage/semantic-controls-index-002-003.json` | `e30d8c17179d00e9822ee3b6e9332c4520ad571c80fd3e158e4285b838f78be3` |
 | `checks/static-abstract-stage/whole-source-closure/profile28-retry/result.json` | `712f629963866fc8ea6b218903b8dd606a07d6b49c77ed6e031fed0a496f8e71` |
 | `checks/accepted-initialization-v28-source/manifest.json` | `7c9e44d4f2a12a3bef7de573be5d32d49f87fc3b8f1ae2a1306287635e25774e` |
+
+## 25. Explicit software Vector size and capability queries
+
+Profile29 resolves the preceding Count frontier with an explicit platform size
+contract, preserving the same compiler and public C03 0.2. The chosen pure-JS
+policy is **16-byte Vector width, hardware acceleration false, fixed native64**.
+This is a named target choice included in the profile/Runtime hashes; it is not
+an inference from one Linux CPU or permission for general struct/generic sizeof.
+
+Two exact original CoreLib MethodDefs supply the low-level seams:
+
+| Physical query | Exact signature / source body | Execution policy |
+| --- | --- | --- |
+| Vector.get_IsHardwareAccelerated, 0600aa3f, owner 02000ac6 | `000002`; self-call placeholder `283faa00062a` | `vector.hardware-accelerated` returns false. |
+| Vector<T>.get_Count, 0600abc9, owner 02000acf | `000008`; original supported-domain check and two sizeof operands | `vector.count` returns 16 divided by the admitted element width, or throws NotSupportedException. |
+
+Both are public static SpecialName/HideBySig getters, flags 0x896, ImplFlags 0,
+with no parameters or return modifiers. Their owners are BFI and have no `.cctor`.
+Vector<T>'s actual owner formal, GenericParam 2a000406, has ordinal 0, flags 0 and no
+constraints. The compiled ordinary wrappers therefore impose no extra struct
+constraint; String/Object are legal static invocations whose Count rejects at
+Runtime. Producer and independent Verifier reconstruct the complete physical
+identity, signature, owner binder and flags separately. Verifier additionally
+checks the exact pinned getter IL. A same-named method or different binder cannot
+acquire the role.
+
+The two version 1 roles use the existing `korda.platform.bcl` catalog and ABI 0.3,
+with conservative platform effects, source/implementation pins and RuntimeAbi
+dependencies. Count supports precisely Byte/SByte, Int16/UInt16, Int32/UInt32,
+Int64/UInt64, NativeInt/NativeUInt, Single/Double. Boolean/Char have scalar sizes
+but are outside the Vector element domain. The actual original Count callers
+carry NotSupportedException TypeShape and RuntimeAbi at each original IL site;
+an otherwise correct method-header edge does not discharge that obligation.
+The existing scalar `sizeOf` function and Producer/Verifier sizeof admission stay
+unchanged. Original Vector<T>.IsSupported (0600abcb) and Scalar<T>.IsSupported (06004a78)
+remain managed IL, including Scalar's real twelve-type short-circuit algorithm.
+
+### Calibrated CLR configurations and unchanged ordinary inputs
+
+One ordinary two-DLL fixture contains seven physical MethodDefs and two roots.
+Its 22 fixed cases have **462 complete Int32 observations**, written before CLR
+execution. Twelve cases cover every supported scalar type. Ten retain Boolean,
+Char, Half, Int128, UInt128, Decimal, enum, ordinary struct, String and Object.
+Each case observes support and hardware queries before/after four Count calls:
+direct and cross-DLL, each first/repeat, with explicit catch and finally traces.
+
+Two fresh CLR processes use the same PEs and independent prewritten rules:
+
+| Configuration | Actual observation | Oracle role |
+| --- | --- | --- |
+| Default environment | 32-byte Vector, hardware=true; all 22 type/exception/order invariants pass | Record the host-specific width; do not make it the JS constant. |
+| DOTNET_EnableHWIntrinsic=0 | 16-byte Vector, hardware=false; all 22 complete literal expectations pass | Exact comparison oracle for the software target. |
+
+The configuration evidence is pinned to official Runtime commit
+`deae2e32bf0e018e09d64597b7c59b62b73bb3ce`: CLRConfig reads the DOTNET-prefixed
+setting, EEConfig tests EnableHWIntrinsic against zero, and JitHost consumes that
+same configuration. The complete selected source files and Git blob hashes are
+retained with the fixture. These are 44 CLR root executions across two processes,
+not 44 software-target cases or a claim about every hardware configuration.
+
+The final round002 canonical gate passes **22/22 in each ordinary and compact JS
+output**. All **9 generated managed MethodDefs execute**, in **135 closed contexts**.
+Seven bodies are the ordinary fixture/library; two are the original IsSupported
+bodies. Count and hardware each execute 88 times as Runtime members, with
+`hasManagedBody=false`. The original PE ManagedIl header and ledger indication
+that physical IL exists do not make either platform leaf a generated original
+body. Both original IsSupported bodies also execute 88 times per output; their
+type-equality leaf executes 792 times, matching the original short-circuit order.
+
+Per output, Count has 48 successful queries and 40 captured NotSupportedExceptions.
+All 88 finally traces are complete: 48 success traces 1235 and 40 rejection traces 1245.
+Every case's complete array of 21 integers matches its CLR oracle. Runtime finishes
+ready, with no active call/EH frame, barrier, handler or pending transfer and zero
+host operations. Its 728 EH events are events, not an exception count. Method,
+context, query, case and integer-observation totals remain separate measurements.
+
+### Independent verification and corrected research attempts
+
+The independent artifact audit reads the fixed PE, both ordinary PEs, actual
+C03, physical bindings, every emitted output and complete records. It verifies
+both bodyless platform members, the two retained original bodies, all 24 Scalar
+typeof operations and 12 type-equality calls, generic namespace/ordinal bindings,
+and Count's two actual caller sites: Operations.Count IL 0 and Capture IL 15.
+The corresponding exception TypeShape/RuntimeAbi origins match those exact sites.
+No target is reexecuted by this audit.
+
+Static review found one candidate001 gap before the main Vector gate: Count uses
+`Arg_TypeNotSupported`, but the resource-table verifier initially ran only when
+SR.InternalGetResourceString appeared in the bundle. Final build002 also triggers
+that verifier from the independently identified physical Count member. It does
+not trust a transported role name, add a phantom SR body, or change original SR
+initialization. The independent audit parses the original embedded resource
+payload directly: **200,636 bytes and 1,459 String entries**, all exactly equal to
+the Runtime source and published Runtime tables. This gate contains no SR lookup
+method. The verified control-flow/source pins establish the hook path; there is
+no claim of a separate dynamic hook-hit counter.
+
+The complete 137-file source/deployed checkpoint for candidate001 is preserved before this
+correction. Its affected initialization gate with 22 cases passed both outputs; build002
+changes only the Verifier resource trigger. That earlier gate is not described
+as a fresh execution under the final Verifier binary.
+
+Four distinct rehashed semantic controls reject: Count's open owner formal changed
+to Int32 (PLATFORM_OPEN_TYPE_BINDER); missing Count RuntimeAbi (MISSING_DEPENDENCY);
+exception edges moved to a header (PLATFORM_VECTOR_EXCEPTION_SITE_DEPENDENCY); and
+a managed body attached to the Count platform declaration
+(PLATFORM_MEMBER_PHYSICAL_DEFINITION). They total **five Verifier attempts**, with
+three accepted controls from negatives-001 and the fourth from negatives-002. The
+first driver's fourth expectation named a later Dispatch rule, so it retained
+INCOMPLETE despite a real earlier physical-definition semantic rejection. Only
+that expected rule/comment changed. The fourth canonical mutation is byte-identical
+on retry; the previous three controls and the compiler are not rerun or altered.
+
+A separate resource-mutation preparation receives **zero semantic credit**.
+Its isolated Runtime copy conflicts with the existing trusted Runtime path
+requirement. After static confirmation, no canonicalizer, Verifier, Consumer or
+target is run for it; its mutation is explicitly unhashed. Neither the fixed
+Runtime nor the guard is modified, and no unobserved rejection is claimed.
+
+### Actual next closure frontier and recovery
+
+The unchanged **1,084 BodyRoots, 184 PEs and five families** are retried on final
+profile29, with 560 frozen pin records. Producer advances beyond Count and stops
+after 30.603 seconds at MANAGED_MEMORY/BORROW_INTRINSIC_BOUNDARY:
+ToArray (0600012a) IL 18 → iterator ToArray (060002c1) IL 25 → FillIncrementing (060000e0)
+IL 34 → Vector<T>.get_Indices (0600abca) IL 7 → Unsafe.SkipInit (06008289). No Verifier,
+Consumer or target executes for this combined request. No root or branch is
+removed, including the vector branch guarded by hardware=false.
+
+The next work is the exact SkipInit intrinsic's storage-preserving out contract,
+followed by owned Vector storage and controlled lane/byte views. The fixed
+SkipInit PE IL is `730f1d00067a`, an allocation/throw placeholder, not a portable
+no-op body to import. Its signature is `10010101101e00`. Count acceptance grants
+no general Unsafe, RawFloat, bitcast, arithmetic or layout capability. The last
+complete audited batch remains campaign014/profile23 with 1,078 eligible source
+MethodDefs plus six separately classified resource adapters and zero batch target
+executions. No new source-method count or combined publication is assigned.
+
+The accepted checkpoint `checks/accepted-vector-size-v29-source` contains 137 exact
+source/deployed files. Reuse the original software cases/CLR oracle and both DLLs
+under `checks/vector-size-stage/fixture`; `checks/run-gate.py` uses round002.
+The stage's negative runner, immutable per-attempt copies and combined index retain
+the actual rule order. The whole-root coordinator is under profile29-retry.
+All compiler and target execution remains within `checks/offline/no-network`.
+
+| Exact profile29 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/vector-size-stage/fixture/handoff-001.json` | `121da17e02021062e0e56b2a5645c6aad45cc742014d053c329e1d2a5cc0a2b2` |
+| `checks/vector-size-stage/gate-002/result.json` | `ed40526af9e1c12488081f896e2b46d84ddef0f5692897c21ee45affc6e01413` |
+| `checks/vector-size-stage/fixture/artifact-audit-002.json` | `9d9c594f41109a883aa9a9d6c29ff399a27512fd3f0855470243814a29e758fb` |
+| `checks/vector-size-stage/independent-core-review-002.json` | `7690792c1fbcce50697859638670a700c1ecb4566b41a9aae4b874ed44de7a0c` |
+| `checks/vector-size-stage/semantic-controls-index-001-002.json` | `89e0a2e5558654000e7816f37bf47ff8702a64939489478ea90dff3b94221b5e` |
+| `checks/vector-size-stage/resource-negative-001/result.json` | `4ee665d92a13e18e7b3a959b51d1c532cdb45664dbe883b5ce921d386e15a097` |
+| `checks/static-abstract-stage/whole-source-closure/profile29-retry/result.json` | `60a04e2f9e43016d8e1d431d3efcfa823a80e51823372056aeefe8e2d841faed` |
+| `checks/accepted-vector-size-v29-source/manifest.json` | `5d44e865d45a1f95562d4376d9939d333a234494d99eb6a6017a7646c0f3435a` |
