@@ -848,3 +848,159 @@ obligations. No observable byte value or synthetic helper MethodDef is invented.
 These are integration obligations until fresh gates run. Complete these common
 mechanisms, reintegrate affected proven contracts, and rerun the full original
 source inventory toward the thousand-method gate. Product authority is unchanged.
+
+## 14. InlineArray, complete ordinary LINQ composition and audited scale
+
+Component transport/proof 18 implements the finite reference-adaptation contract
+in public-contracts.md, using the same public C03 0.2 and retained compiler.
+Ref ABI binding does not grant write rights; per-origin access/scoped transforms
+survive actual-argument substitution, merges and exceptional/virtual writeback.
+Exact byref As permits only identical types or the element of a physical
+InlineArray; open generic bodies retain a runtime relation check. Object As
+preserves valid reference identity. Original Span constructors and algorithms
+remain imported. The discarded-read probe verifies original ldind.u1;pop and
+read/throw dependencies without inventing a byte value or copying the referent.
+
+| Actual retained-chain gate | CLR/JS observations per output | Generated / invoked MethodDefs | Boundary |
+| --- | ---: | ---: | --- |
+| InlineArray, round003 | 23/23 | 40 / 33 | Int/string/reference-bearing structs, nested buffers, all-element copies, live aliases and overlap; 54 contexts |
+| Full unchanged LINQ composition, round009 | 780/780 | 267 / 70 | 128 eligible official source bodies generated, 41 invoked in 70 source contexts; 87 source bodies uninvoked |
+| Direct array/List/struct Aggregate, round001 | 15/15 | 144 / 31 | Actual Span fast paths; four source bodies generated, two invoked |
+| Affected boxed Stack enumeration regression | 12/12 | 24 / 23 | Selected unchanged prior CLR inputs; not a new full Stack replay |
+
+Both ordinary and compact outputs have zero mismatches. The full composition
+covers actual ordinary yield/cleanup, value-with-reference copies, query
+composition, callbacks, repeated enumeration and throwing selectors. Its
+ArrayPipeline aggregates an iterator query; it does not itself prove TryGetSpan's
+true branch. The separate direct gate closes that gap: exact method counters
+observe TryGetSpan 15 times, CollectionsMarshal.AsSpan five times, readonly-span
+get_Item 51 times, and the actual reference adaptation/array-data/addition roles.
+Counters establish invocation of these paths, not complete dynamic branch
+coverage. Neither these source subsets nor contexts are added to the batch union.
+
+The actual failed rounds remain retained. After exact adaptation, Producer007
+rejected List<T>.Enumerator.MoveNext's boxed receiver during summary substitution.
+The fix retains the actual boxed value cell for every concrete target. Producer008
+then succeeded, but Verifier008 incorrectly demanded an executable borrow summary
+for the physically abstract source Iterator<T>.MoveNext row. Only physically
+verified abstract declarations are excluded from executable summaries; all
+concrete targets remain required. Admission009 reuses the pinned Producer008
+artifact and performs fresh verification, publication and all 780 comparisons.
+Its 274.4-second instrumented JS stage is not a product benchmark.
+
+Thirty-six original-IL borrow controls produce 12 safe admissions and 24 Producer
+refusals. The independent Verifier admits all 12 safe inputs; no independent
+negative credit is inferred for the other 24. Six rehashed InlineArray C03
+mutations all reject: length, required copy, read effect/type/result and exact
+RefReadOnly signature. No invalid target executes.
+
+Campaign005 applies the final v18 core to all 1,436 original IL MethodDefs in the
+same 128 deterministic partitions. Forty partitions are independently admitted
+and emitted, 88 fail, and none is pending. The exact physical union contains
+465 bodies: 313 from the source PE, of which **307 are eligible official source
+and six are excluded generated resource getters**. There are 270 accepted requested
+roots. An independent audit verifies the complete partition inventory and all
+228 emitted module files. Target executions are zero; this is not 1,000 accepted
+source methods. The 128 bodies in composition009 are a separate publication.
+
+First failures include 24 constrained-prefix partitions, 19 sizeof partitions
+(16 reach the same CoreCLR allocation body), 15 primitive-member-owner partitions
+(all first reach IntPtr.Size), five typed-null boundaries and five observable-byte
+reinterpretations. These counts identify common mechanisms, not predicted passing
+methods. Exact original-PE classification splits the 24 constrained failures into
+12 static-abstract, four static-virtual-default and eight instance calls. Default
+interface conversion fallbacks remain distinct from instance constrained dispatch.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/inline-array-stage/js-003/summary.json` | `6707f44db5501694a35f6fbe37a21474ffffe9eaf48e70fb3f39fe457aa5b778` |
+| `checks/inline-array-stage/c03-negatives-001/result.json` | `5d5c1cac23edb29859371ca3225b7afef0e7a72060083c4dc7287530bfb71f8e` |
+| `checks/linq-composition-stage/admission-009/canonical.c03.json` | `f5c17b94bc3d0cb533cf9c2ef4a138e6327a2976751f508c021f2cec55ee1d9f` |
+| `checks/linq-composition-stage/js-009/summary.json` | `40ad51d64846949d4a1d294ec67c3847ef226703d1de257e1a42231451ba11ef` |
+| `checks/linq-composition-stage/source-origin-join-009.json` | `3ab1ffc3d8311b89e0dfcf0859193d4a86b59fbfc19ad2f8767106706fbeb253` |
+| `checks/aggregate-span-stage/fast-path-observations-001.json` | `d8d0dfbb14ed70c4372dbf7711fffeea89a5de84f9a4f3831dc473694940d3a3` |
+| `scale-prep/campaign-005/summary.json` | `f9967e8ce1da093af6fde47bf16710bcdbed7016eea7bd9984770d9f75fc05b1` |
+| `checks/campaign-005-independent-audit.json` | `1d0bd013cdfd44420c504e26d07dbba16f37726f74158af1ab216617fc504d0d` |
+| `checks/accepted-components-v18-source/manifest.json` | `f0338f897de39ca150f66076964cc4b7498928fabe78523a02adc317a63461ff` |
+
+The v18 delta preserves changed files against the exact v17 checkpoint, with
+per-file hashes. It is a revision of the same compiler, not another compiler.
+Historical initial-v18 controls and final-v18 publications retain their own pins.
+
+## 15. Constrained instances, platform allocation and typed nulls
+
+Component transport/proof 19 uses existing C03 Constrained dispatch and an exact
+ManagedRef receiver. Original prefix/callvirt, stack, EH and MethodImpl rows are
+independently checked. Value receivers retain their cell, reference receivers
+read the reference cell, and boxed interface receivers retain the original box.
+Original defensive-copy IL remains required. Ten ordinary roots pass **28/28**
+complete observations in each output, invoking all 23 generated bodies in 29
+contexts: mutable structs/classes, readonly defensive copies, array-element
+references, explicit interface implementations with a same-name decoy, boxing,
+null receivers and normal/exceptional disposal. Five rehashed controls reject
+wrong constraint/category/dispatch/copy/physical target. Static-abstract calls,
+primitive/ref-like receivers and unproved Object/default-interface fallback are
+not covered by this instance gate.
+
+The exact GC.AllocateUninitializedArray<T>(int,bool) platform entry uses existing
+typed allocation for pinned=false. The pinned official CoreCLR source already
+allows normal zero-initialized arrays; skipping zeroing is optional. Selecting
+this platform seam avoids importing CoreCLR allocation machinery. Reference and
+reference-bearing value defaults remain required. Tests initialize all primitive
+slots before reads, make no claim about unspecified initial contents, and keep
+pinned=true outside the accepted domain. Exact Unsafe.NullRef/IsNullRef roles
+preserve a typed null location and observe nullness without dereference.
+
+Six ordinary roots pass **21/21** complete CLR/JS observations per output, invoking
+all 12 generated bodies in 18 contexts. Cases include lengths through 2,049,
+reference identity and mutation, struct-copy versus shared-reference effects,
+three negative-length OverflowExceptions, typed null plus zero offset and live
+reference rebinding. The initial C# fixture required scoped ref locals before
+CLR calibration; no failed compile receives execution credit. Producer001 then
+exposed a genuine duplicate GC type policy from the existing async catalog and
+new platform owner. Catalog construction now applies the existing unique-owner
+rule while retaining SuppressFinalize; Verifier policy checks were not relaxed.
+A fresh full gate002 is accepted. These ordinary gates add no LINQ-source credit.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/constrained-stage/admission-001/canonical.c03.json` | `7f49f4aceebfcd0693acd17567658ef6e251dfc1e189a18da112182dcc052ec5` |
+| `checks/constrained-stage/js-001/summary.json` | `65befb8b63793d8f9166317808681ef74e0d7da0f33d1cc094df203d1eef98cc` |
+| `checks/constrained-stage/c03-negatives-001/result.json` | `8bc22648f3b70627471b2d8177d984ea1fa9f56372c2f8547dd665c98f404f63` |
+| `checks/array-allocation-stage/admission-002/canonical.c03.json` | `4f9774027f2dd73300c9cf6687256cc1419aa23994a7bb868952bdb2c9ba47e1` |
+| `checks/array-allocation-stage/js-002/summary.json` | `c94806a80fa3314bb7bbae5b4c41350331fb7f07556bca397599e233b529929b` |
+| `checks/accepted-common-v19-source/manifest.json` | `f8f41ba9fdf0c220c58eba7874cc1c991286194c5beb3b61e08fca06b8639939` |
+
+The v19 checkpoint records 97 selected files, with 26 changed files stored against
+the v17 base. Constrained001 predates the unrelated Producer GC-owner correction;
+its Verifier/Runtime pins are unchanged. Allocation002 includes that correction.
+Campaign006 completes the same full 1,436-root/128-partition inventory with the
+v19 core: 40 accepted, 88 failed, 270 accepted requested roots, 465 physical bodies
+and the same 307 eligible source MethodDefs plus six excluded resource getters.
+The independent audit again checks 228 emitted module files; target execution
+remains zero. There is no count increase or regression. The newly reached
+dependencies are decisive: 18 partitions now share ArrayPool.Shared and its
+thread-specific Container storage; 15 first reach primitive static ownership.
+The next common gates are a JS platform pooling seam, original static primitive
+members, integral unsigned comparison, static abstract/default-interface calls
+and the retained fixed-64-bit native contract.
+Public primitive ownership already uses PrimitiveShape plus Method collections;
+IntPtr/UIntPtr.Size have actual ldc.i4 8;ret bodies and need no named helper.
+Current safe-Number NativeInt arithmetic is still not the fixed-64-bit contract.
+General native layout, observable byte reinterpretation, broader platform domains,
+full component execution and thousand-method admission remain explicit gaps.
+
+Four rehashed allocation/null controls also reject independently: an open generic
+allocation signature changed to Int32, the original pinned=false argument changed
+to true, a wrong NullRef referent and both required OverflowException dependency
+kinds removed. The pinned mutation proves original-IL argument fidelity, not
+pinned=true execution support. An independent evidence audit compares complete
+case/CLR/JS values and exceptions and checks 233 proof artifacts and ten output
+files; it does not merely trust the harness's matched flags.
+
+| Final v19 evidence | SHA-256 |
+| --- | --- |
+| `scale-prep/campaign-006/summary.json` | `40be17f0bb60f6d4cf763d29016025d1a391e969ae81b40bb757fcd51a61f189` |
+| `checks/campaign-006-independent-audit.json` | `9dceea40effb609d8d4b47b8372c659ea112c31c54ba4ec55d591a818eea2f34` |
+| `checks/array-allocation-stage/c03-negatives-001/result.json` | `5a7af9d45ad815727a53ffadd8f8913eb6107eeca83c14bea6225ed090369cdb` |
+| `checks/array-allocation-stage/independent-evidence-audit-001.json` | `097dff99e81e95e63c801d52b6cef790df7879bfaf40fbf68c577fa8d1313452` |

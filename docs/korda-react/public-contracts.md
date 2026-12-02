@@ -452,10 +452,10 @@ upgrades, invalid DeclarationBorrow authorization, forbidden capture/boxing and
 wrong InlineArray length/copy. CLR positive fixtures are only the oracle until
 the same retained compiler independently admits, emits and runs them.
 
-### Exact reference adaptation in the next profile
+### Exact reference adaptation
 
-Component transport/proof 18 adds a finite adaptation contract; its implementation
-and execution gates remain separate from the v17 evidence above. Ref ABI binding
+Component transport/proof 18 adds a finite adaptation contract, now exercised by
+the actual InlineArray and full LINQ gates in the integration record. Ref ABI binding
 and actual pointee writability are independent capabilities. The exact physical
 CoreLib AsRef<T>(scoped ref readonly T) role may grant binding to Ref parameters
 or a Ref return while preserving actual rights. It may undo only its own In
@@ -489,10 +489,40 @@ claim that the CLR intrinsic ordinarily performs a checked cast.
 
 The public intrinsic `korda.il/borrow-read-probe/1` has a ManagedRef ValueOperand
 and its exact referent TypeOperand, empty metadata, Void/Value result and Read|Throw
-effects. It may represent only the original adjacent ldind.u1;pop pair with no
-additional branch/EH entry or instruction prefix into that pair. The captured
+effects. It may represent only the original adjacent ldind.u1;pop pair in one EH
+arm, without an instruction prefix or an entry into the removed pop. Entry into
+the original ldind remains legal and enters the resulting probe. The captured
 reference is checked for a legal read without copying T or producing a fake byte
 value. Producer and Verifier each confirm the original IL pair and required
 exception dependencies. An observable byte read remains a separate unsupported
 operation. This reuses the public IntrinsicExpression union and creates no
 synthetic physical MethodDef.
+
+### Constrained instances and exact allocation primitives
+
+Component transport/proof 19 retains public C03 0.2. An original constrained
+instance call uses the existing Constrained dispatch and ConstrainedReceiverType,
+with a ManagedRef receiver of that exact type. Producer and Verifier separately
+check the pinned adjacent prefix/callvirt, typed stack, EH arm, branch entries,
+physical slot and all concrete MethodImpl alternatives. A closed value receiver
+uses the original cell; a closed reference receiver reads its reference cell;
+an interface holding a boxed value retains that box. Defensive copies require
+the actual original IL copy. All concrete callee write/borrow/exception summaries
+remain mandatory. Static-abstract calls, primitive/ref-like constrained receivers,
+borrowed returns and unproved Object/default-interface fallback are outside this
+bounded acceptance; this contract does not grant them implicit support.
+
+The exact pinned GC.AllocateUninitializedArray<T>(int,bool) platform role uses
+the existing typed array allocator for admitted heap element types and
+pinned=false. Skipping zero initialization is optional in the upstream contract;
+tests initialize primitive slots before reading them. Reference-containing values
+retain managed defaults and ordinary value/reference copy rules. Pinned allocation
+is an explicit unsupported domain, not silently ignored. Negative lengths use
+the existing newarr OverflowException contract. TypeShape and RuntimeAbi
+dependencies remain required; GC.SuppressFinalize's existing mapping is separate.
+
+Exact Unsafe.NullRef<T>() creates a typed null managed location without a frame
+owner. Unsafe.IsNullRef<T>(ref readonly T) observes whether it is null without
+dereferencing or upgrading rights. Their full physical generic signatures and
+modifiers remain authoritative. Zero-offset typed addition may retain null;
+nonzero raw-address arithmetic and invalid dereferences receive no new domain.

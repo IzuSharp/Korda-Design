@@ -35,17 +35,20 @@ reuse through the same pipeline. Product work and mobile research remain outside
 this phase. The feasibility campaign's stop below is historical; it does not stop
 this newly authorized research integration.
 
-The latest complete source campaign independently admits/emits 233 eligible
-official LINQ MethodDefs; the thousand-method gate remains open. Demanded
-dispatch and AppContext gates pass 28/28 and 19/19 observations per JS output.
-An exact invariant-resource platform seam retains original managed wrappers;
-the resulting ordinary LINQ composition matches 520/520 per output, generating
-126 official source bodies and invoking 32. These are separate count axes, not
-an additive source-method union. Managed borrows and original Span bodies now
-pass 26/26 observations per output, with all 41 generated methods invoked and
-independent semantic controls. InlineArray and exact reference adaptation are
-the next common mechanisms; their current CLR oracles are not JS acceptance.
-The integration record preserves actual failures and exact pins.
+The latest audited source campaign independently admits/emits 307 eligible
+official LINQ MethodDefs; the thousand-method gate remains open. Original Span
+and InlineArray bodies pass 26/26 and 23/23 observations per JS output. Exact
+reference adaptation, boxed receiver summaries and physical abstract declarations
+now allow all 780 unchanged ordinary LINQ composition observations to match:
+128 official source bodies are generated and 41 invoked. A separate 15-case
+direct array/List Aggregate gate observes the real Span fast paths. Bounded
+constrained instance calls and platform generic allocation/typed-null references
+also pass 28/28 and 21/21 through the same compiler. These measurements are
+separate axes, not an additive source-method union. The fresh complete campaign
+retains the same 307-method union and exposes the next common dependencies:
+platform array pooling, primitive static ownership, static-abstract calls and
+fixed-64-bit native arithmetic. The
+integration record preserves actual failures, negative controls and exact pins.
 
 The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
 official algorithms, a JS platform runtime and the same static IL/IR route for
