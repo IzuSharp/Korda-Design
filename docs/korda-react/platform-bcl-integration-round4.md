@@ -422,3 +422,173 @@ pin with a four-field request pin; that attempt has no campaign result credit.
 The corrected full campaign above checks the exact path/hash projection and the
 independent full admission pin. Raw artifacts and source snapshots remain outside
 the documentation repositories.
+
+
+## 9. Integrated dispatch, exceptional cleanup and checked arithmetic
+
+The next ordinary-assembly gates use the same Producer, independent Verifier,
+public C03 Consumer and Runtime. They add no source-body credit to the LINQ count.
+
+| Gate | Complete CLR/JS observations per output | Generated / invoked MethodDefs | Invoked closed contexts |
+| --- | ---: | ---: | ---: |
+| Nested iterator fault, throwing cleanup and ordered filters | 8/8 | 15 / 11 | 11 |
+| Abstract/base/interface dispatch, generic virtual methods and newslot | 17/17 | 27 / 26 | 45 |
+| Checked signed/unsigned 32/64-bit add, subtract and multiply | 1,452/1,452 | 6 / 6 | 6 |
+
+All three pass ordinary and compact output with zero observation differences or
+leaked Runtime execution state. Inputs are ordinary SDK-reference C# assemblies;
+the dispatch fixture also calls a separately compiled ordinary library. The
+checked matrix combines four integer kinds, three operators and 11 by 11 edge
+pairs per kind. Python exact integers supply independent expected results;
+actual CLR execution supplies the comparison oracle. Overflow is compared as
+System.OverflowException. Large 64-bit values are preserved beyond JavaScript
+Number's exact integer range. This does not cover checked conversions, native
+pointer arithmetic, floating-point overflow or SIMD reduction order.
+
+The importer now distinguishes abstract instance virtual slot declarations from
+concrete implementation bodies and queues executable demand before recursive
+owner declaration. Inherited reflection members are canonicalized through their
+actual declaring TypeDef, preserving exact physical MethodDef identity. A real
+first JS run of the dispatch fixture failed 14 normal cases at premature generic
+method-parameter binding; its three null-receiver cases passed. The correction
+selects the exact virtual slot before resolving that invocation's method generic
+arguments, with declaration and implementation retaining their own parameter
+owners. The failed run is retained; only the fresh publication receives a pass.
+
+Exception control flow admits an empty-stack physical fallthrough into a nested
+protected region's exact start; arbitrary cross-region branches remain rejected.
+A valid throw may discard lower evaluation-stack values after preserving their
+already-required effects. Filter search, rejected/throwing filters, iterator fault
+cleanup, a replacement exception from cleanup and a local cleanup catch now have
+complete CLR/JS traces. Checked arithmetic uses the existing C03 Checked and Throw
+contracts, explicit unsigned stack normalization, and one bounded exact-integer
+Runtime operation before narrowing.
+
+Two filter, three dispatch and two decisive checked-arithmetic semantic mutations
+are rejected after dependency/catalog hash recomputation. One preliminary
+checked-dependency mutation removed only one of three equivalent required edges;
+the verifier correctly accepted the still-complete graph. The corrected control
+removes all three and receives MISSING_DEPENDENCY. The insufficient preliminary
+mutation is retained and is not counted as a rejected control or verifier defect.
+
+| Accepted artifact | SHA-256 |
+| --- | --- |
+| Fault canonical | `feb8fd107b3d7a8d5156f4b51dfdd3bae0d9443a3ca1be84b49e83207aedbaff` |
+| Fault publication | `58cefc21078c4cf510af7adf756598ca9e5a315264e4d0309618d27e683783ef` |
+| Corrected dispatch canonical | `ef1840100f503216efa5f3f06b444fff6e8895811e98ba7da1729dcf1605f605` |
+| Corrected dispatch publication | `33eed669079a0ec88d20c12c8155027336cd50fd810afeee0ac741bc487b98ec` |
+| Checked publication | `39cbc2b2eaf0ed48bcc5ccfca9f65df8ea495d5e36ae60ea0815c6791bcc8959` |
+
+Reproduction/evidence directories under the research root are
+`checks/fault-stage`, `tests/abstract-stage/out` and `checks/checked-stage`.
+Decisive negative records are `checks/fault-negatives-001/result.json`,
+`checks/abstract-negatives-001/result.json` and
+`checks/checked-negative-summary.json`. Their selected frozen snapshots preserve
+historical accepted revisions, not a second compiler. The checked snapshot
+predates the corrected second negative and does not contain that final aggregate.
+Current changed working sources cannot consume the old proof as fresh acceptance.
+
+### Second complete LINQ campaign
+
+Campaign `scale-prep/campaign-003` completes all 128 partitions after abstract,
+generic-virtual and exceptional-control-flow integration: 18 accepted and 110
+failed. Its exact physical union is 120 managed bodies, including 117 from the
+source PE: **111 eligible official-source bodies and six excluded resource
+getters**. It accepts 108 requested body roots; transitive dependencies explain
+why the deduplicated union differs. Target executions remain zero. The
+thousand-method gate remains open. The checked and platform-field revisions
+are later changes and receive no extrapolated campaign count.
+
+No abstract-body first failure remains. The largest next first blocker is the
+same actual readonly CoreLib field, SZGenericArrayEnumerator<T>.Empty, in 33
+partitions. Other first failures include 20 unsupported storage shapes, 13
+checked arithmetic operations, ten managed-location CFG transfers, eight sizeof
+operations, five static-abstract slot boundaries, five constrained calls, five
+byref-like declarations and five inline-array declarations. These are partition
+first failures, not independently attempted-method counts. ScratchBuffer is an
+ordinary struct with InlineArray(8); its outer SegmentedArrayBuilder is byref-like.
+Do not classify the two as the same mechanism. The per-root observation defect
+from the earlier campaign is repaired; no inference of causal dependency from a
+stale first-root label is retained.
+
+The second campaign manifest SHA-256 is
+`7ca8eecaea86a2fdd424e14fd339967a90c41f31e1bf970de8e89c232661f4b7`;
+summary SHA-256 is
+`b34fa8247543378c8bb7168f645716c618122e80fc70b96f5a982df86a8c803b`.
+An independent audit joins all accepted physical definitions and checks 100
+ordinary/compact generated JS files. It does not execute target bodies.
+
+The next platform-field gate binds a real FieldDefinition to a typed readonly
+Runtime read helper, not an invented getter MethodDef. Only the independently
+classified physical field may waive its CoreCLR initializer; ordinary static
+fields still require their actual initializer and dependency edges. Source
+profiles, precise executable dependency closure, managed references, Span and
+inline arrays remain the next common-mechanism frontier. No future pass count
+is inferred from a first-blocker histogram.
+
+## 10. Real platform readonly fields and ordinary initialization
+
+The platform catalog now binds the actual pinned CoreLib FieldDef
+SZGenericArrayEnumerator<T>.Empty. Public C03 retains FieldDefinition,
+FieldExpression and LoadExpression; the helper's MethodSignature describes a
+read ABI and does not invent a managed getter MethodDef. The independent verifier
+checks original FieldDef identity, exact static/readonly header and field type,
+open generic binder, closed return type, helper source hash and effects, and
+Signature/RuntimeAbi/owner-TypeShape dependencies. Only this exact field waives
+its CoreCLR initializer. Ordinary static field reads, writes and addresses still
+require their actual original initializer and dependency edges.
+
+The runtime uses a readonly typed location and the existing per-closed-T empty
+array-enumerator cache. Address escape and stores are rejected. Field reads have
+separate counters and never become MethodDef or method-call credit. The positive
+gate invokes the real private field through an explicitly labeled metadata test
+probe, called by ordinary C# source compiled against the pinned installed SDK
+runtime assemblies. It adds no public-reference-pack compatibility credit and no
+BCL source-body credit. The probe's CLR visibility opt-out is test-only; the
+compiler and verifier admit only the precise field contract. A fixture-emitter
+nil custom-attribute constructor token and a verifier partial-class static
+initialization ordering defect were corrected before acceptance; neither failed
+attempt receives positive credit.
+
+Four roots exercise Int32, String and a user struct containing a reference,
+repeat reads and cross-type singleton identity, empty enumerator Current errors,
+MoveNext/Reset/Dispose, and ordinary one-time static initialization. Each of
+ordinary and compact output matches **18/18 CLR observations**, with eight
+generated and eight invoked MethodDefs in 12 closed method contexts. One real
+platform field is read 198 times across three closed field contexts. There are
+zero source-component MethodDefs, differences or leaked execution states.
+
+Five rehashed semantic controls reject: removed readonly header
+(PLATFORM_FIELD_HEADER), changed helper effects (PLATFORM_FIELD_GETTER_ABI),
+removed reader-to-field RuntimeAbi edges (MISSING_DEPENDENCY), removed ordinary
+reader-to-cctor edges (MISSING_DEPENDENCY), and removed ordinary type initializer
+header (FRAMEWORK_REQUIRED_PHYSICAL_INITIALIZER). Two additional actual metadata
+probe methods containing ldsflda or stsfld are rejected by the Producer and are
+never executed. The positive probe alone contains ldsfld; a platform array
+interface fallback is not substituted as evidence of that instruction.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/platform-field-stage/probe-008/Korda.PlatformField.Probe.dll` | `aa183cb9f9e4a217aae42dc36be29995afd1c27e865421528868ba0fed2c49a3` |
+| `checks/platform-field-stage/admission-002/canonical.c03.json` | `a51ea09eb34837da703927323bc64bd5ffa22ade395a2a3597df7a61e32c8a8f` |
+| `checks/platform-field-stage/publication-001/manifest.json` | `c055d97084e39c6adfdf37aa6080d66c4c02715419cd3939bc2bd49d5113829a` |
+| `checks/platform-field-stage/js-001/summary.json` | `66711f2418a93427e3982715f90e55fc38a8453cdfa2c7bf81449506663aef07` |
+| `checks/platform-field-negatives-001/result.json` | `c23cbd55112f61e2b4f7127aa025100a4a4d0330966363fe4db063106d7f518c` |
+| Selected same-compiler field checkpoint | `09ab339a291933a78cb867c7e1c1b4b2b0515f15b893896c01ec282475490920` |
+
+The original LINQ Iterator partition now proceeds beyond the field and reaches
+an actual Span signature. It is not yet an accepted partition. No count is
+extrapolated from the 33 earlier field-blocked partitions. The next combined
+batch follows independently verified demand-driven virtual/interface closure,
+so a type declaration does not unnecessarily import all unrelated interface
+implementation bodies. The first policy conservatively considers every declared
+receiver type, retains every Entry/BodyRoot's original IL and all required
+concrete implementations, and includes exact runtime equality/state-machine
+implicit demands. It is a new profile/proof revision over the same public C03,
+not test-coverage pruning or a second compiler. This integration remains pending.
+
+A new ordinary dispatch fixture also exposes an actual new Object() runtime
+construction boundary (NEW_OBJECT_PROFILE) before completing its observations.
+That failed publication is retained. Intermediate-override and inherited/runtime
+implicit equality cases are being calibrated with a 28-case CLR oracle; they
+receive no generated success credit until a fresh complete chain passes.
