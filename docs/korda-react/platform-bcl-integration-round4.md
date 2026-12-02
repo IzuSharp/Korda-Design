@@ -1,7 +1,8 @@
 # Platform BCL integration into the canonical compiler
 
 Status: **first complete component accepted through the retained canonical
-compiler; larger component integration in progress**, following acceptance of the
+compiler; ordinary delegates and the first unchanged LINQ closure also accepted;
+whole-component scale integration in progress**, following acceptance of the
 [platform BCL feasibility decision](platform-bcl-feasibility-round4.md).
 Scope remains Linux x64 research, experiments, design and implementation planning.
 The product repository is read-only. No product implementation, merge, deployment
@@ -206,7 +207,7 @@ External SDK and Babel inputs are separately pinned. The publication recipe is
 Babel parser 8.1.3/generator 8.1.4 contents are included in that recipe.
 
 Reproduction entry points are `tests/build.py`, `tests/build-request.py`, the
-Producer component command, Verifier `--component`, `batch-consumer.mjs` and
+Producer component command, Verifier `--component`, `consumer.mjs` and
 `tests/run-component-js.mjs`. The runner consumes the publication, exact proof,
 `tests/cases.json`, ordinary SDK CLR oracle and physical component inventory.
 The semantic-negative aggregate is `checks/negative-summary.json`; the independent
@@ -230,9 +231,10 @@ inventory points to shared delegates, generic variance, managed references,
 Span, constrained/static-abstract calls, nullable and numeric behavior. Their
 counts overlap and are not predicted pass counts.
 
-First join ordinary delegates and public-only provider contracts without mapping
-private implementation layouts onto unrelated SDK private types. Then extend
-the same canonical machinery across real source methods and dependencies.
+Ordinary delegates, generic variance and public-only provider contracts are now
+joined as recorded below. Private implementation layouts retain physical source
+identities. Extend the same canonical machinery across real source methods and
+dependencies.
 At least 1,000 distinct original managed MethodDefs must be admitted and emitted
 to establish thousand-method compilation; executed methods remain a separate
 count. A runtime feature flag alone does not remove unsupported physical IL.
@@ -240,3 +242,183 @@ Any target-specific feature specialization must have independently verified
 selection semantics and a matching CLR oracle. Complete async/Task integration,
 wider memory, reflection, host and performance questions remain open and resume
 after the unified component-scale gate, as the user requested.
+
+
+## 7. Ordinary delegates and the first original LINQ closure
+
+The same compiler now accepts ordinary SDK-reference delegates, captured state,
+bound instance methods, closed generic methods and reference-only generic
+variance. The consumer emits the existing managed delegate carrier and calls the
+shared dispatch runtime. No second closure runtime or JS-specific C# fixture
+annotation is introduced. Physical delegate constructor/Invoke headers, target
+signatures, ordered `ldftn`/construction effects and bound receivers are checked
+independently. Invariant value-type arguments do not gain reference variance;
+ambiguous variant interface resolution remains a rejection.
+
+| Actual integrated publication | Ordinary output | Compact output |
+| --- | ---: | ---: |
+| Delegate/variance roots and complete observations | 4 roots; 36/36 equal | 4 roots; 36/36 equal |
+| Delegate publication generated / invoked MethodDefs | 29 / 28 | 29 / 28 |
+| Delegate publication invoked closed contexts | 29 | 29 |
+| LINQ roots and complete observations | 3 roots; 15/15 equal | 3 roots; 15/15 equal |
+| LINQ publication generated / invoked MethodDefs | 34 / 26 | 34 / 26 |
+| Original LINQ-source generated / invoked MethodDefs | 14 / 11 | 14 / 11 |
+| Differences or leaked execution/EH state | 0 | 0 |
+
+These are separate publications and their method sets are not added together.
+The delegate-only publication has zero LINQ source bodies. The LINQ fixture
+exercises original Zip/ZipIterator through two traced lazy inputs, captured
+selectors, normal and early disposal, selector exceptions and exact null-argument
+errors. The SDK-reference fixture, separate ordinary library and original source
+provider are unchanged between the CLR oracle and generated runs. No LINQ
+algorithm is implemented in the Runtime. The three generated source bodies not
+invoked are the iterator's nongeneric GetEnumerator, nongeneric Current and Reset;
+their compilation is not described as execution coverage. None of the 14 bodies
+is a generated SR resource getter. This is a real LINQ closure, not acceptance of
+the complete LINQ assembly or a thousand-method result.
+
+The integration reuses existing public C03 mechanisms for:
+
+- Constant array data: independently check the pinned FieldRVA bytes and the
+  exact adjacent allocation/InitializeArray IL sequence, then use typed
+  NewArray initializers. Arbitrary RuntimeFieldHandle or structure layouts are
+  not invented.
+- Enums: preserve nominal type identity and the actual `value__` storage field,
+  while using its underlying CLI scalar for stack operations. Dependencies carry
+  both nominal type and storage-field authority.
+- Iterator cleanup: project actual fault clauses to C03 FaultBody and use the
+  existing two-pass managed EH runtime. Cleanup executes only on exceptional
+  unwinding; original filter search precedes cleanup.
+- Managed thread identity: provide a stable positive Int32 per Runtime instance
+  from an explicit single-thread profile, without reading Node process state.
+- String.Empty: admit only the exact pinned CoreLib readonly String field as an
+  empty interned UTF-16 literal. This is not arbitrary static-field evaluation.
+
+Three delegate semantic mutations and four LINQ mechanism mutations all reject
+with refreshed content/dependency hashes. The latter independently reject changed
+RVA data, enum storage, fault-to-finally substitution and the empty-string
+constant. A separate actual CLR/current-Runtime matrix passes 722 unbox/managed
+address cases: enum/underlying aliases require the exact underlying storage kind,
+preserve nominal box identity and share address writes. That matrix is direct
+Runtime evidence, not additional canonical methods. Open-instance/multicast
+and value-type receiver delegates, full Span and general unsafe memory remain
+outside these accepted runs.
+
+### Current evidence identifiers
+
+All paths below are relative to the research root recorded in section 6. These
+artifacts use the same C03 0.2 contract. The LINQ/body-root transport is revision
+15; the earlier Stack and delegate proofs use revision 14 and remain separate
+evidence checkpoints.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Delegate canonical bytes | `94b0ebd905ed6391076cc9576bdb33a88cb79681e99cea5f046f28a8baa69e9f` |
+| Delegate publication manifest | `36fa05de5443daa8ce88c7e2b4373bf712d1a2690552d19e40312a67bb7f3eb9` |
+| Delegate differential summary | `df1161135914996e6fbf2c66a13fea2e32fbdc74987af30a25059abf2ccb984d` |
+| LINQ request `tests/linq-stage/out/requests/linq-002.json` | `435ce2fa20a71844a5e8d1c519356cc61df9ed7f71a35c37f98a324c46bb7dba` |
+| LINQ admitted canonical bytes | `c9d046d31be05b66d638daf4d655c18972a30d7ff48bb96f783920f61bbb554e` |
+| LINQ proof `tests/linq-stage/out/admission-linq-004/proof.json` | `ada05309dc1d3fe58445f07d917979f38ebed60f8dcbe719c2ffe2b954ea95c3` |
+| LINQ publication manifest | `5212ad31d3cdceec8e06432dddaca448ccfb6c98f153748871abe8c4488f5a41` |
+| LINQ differential summary | `0881b9880f1ae37bae637aa18b6a65d24703c83c18b30e906b4e3b76b6eb18e2` |
+| Shared Runtime for this LINQ publication | `a9bbed5ad9e07da1c80d7402f2be3cddeff30e6facde04420b129dfac4135de2` |
+| Frozen selected LINQ checkpoint | `11e49dcc0b94af0a16f2be367e6412e550b43d87d58213c4d0bfe5146bce17de` |
+
+The snapshot preserves selected source, binaries and evidence for this same
+compiler, not a complete external dependency installation. Reproduction uses
+`tests/linq-stage/build-request.py`, Producer `--component`, Verifier
+`--component`, `consumer.mjs` and `tests/linq-stage/run-js.mjs`. The accepted
+request, admitted output and publication are required together. Semantic
+negatives are `checks/delegate-negatives-001/result.json` and
+`checks/linq-negatives-001/result.json`; enum comparison is
+`checks/enum-calibration/js-001/result.json`.
+
+## 8. Scale admission and next mechanism priority
+
+Library compilation now has explicit original-body roots in addition to
+executable entry roots. Both use the retained importer and public C03. A body
+root selects an actual original IL MethodDef by PE/MVID/token, including open
+generic or instance definitions; it does not invent a closed invocation, expose
+an executable entry or add an entry-initializer edge. The independent verifier
+checks the raw metadata/IL identity and requires that exact physical body to be
+present in the final bundle. Ordinary IL calls and initialization triggers retain
+their existing obligations. Three independent controls reject duplicate selectors,
+missing requested original bodies and an SDK selector whose provider substitutes
+a different physical source body.
+
+The automatic campaign partitions every original IL method by actual TypeDef and
+MethodDef order, with at most 32 requested roots per unit. Its 128 partitions cover
+1,436 definitions. Source compilation provenance identifies 1,430 official-source
+or actual Roslyn-generated bodies and six generated SR resource getters; the six
+getters are excluded from the thousand-official-source threshold. No source-line
+mapping is inferred without a PDB join. Failed units grant no admitted/generated
+credit and do not prove that every requested method was attempted.
+
+Compilation counts require the exact admission, canonical bytes, proof and
+ordinary/compact generated module hashes, joined through complete logical module
+and symbol identities to distinct physical PE/MVID/MethodDefs. Dependencies are
+deduplicated across partitions. Runtime invocations and closed contexts are never
+used as distinct-method compilation counts. The batch performs no target
+executions; representative ordinary-assembly differential gates remain separate.
+
+
+### First complete deterministic campaign
+
+The first full campaign completes all 128 partitions. Sixteen partitions are
+independently admitted and generated; 112 stop at a recorded producer or verifier
+failure. The successful physical union contains 104 methods across all inputs:
+101 from the source-component PE, comprising **95 eligible official-source bodies
+and six resource getters**, plus three dependency bodies. There are zero target
+executions in this compilation campaign. The thousand-method gate is **not met**.
+Requested roots in failed partitions are not individually labeled attempted or
+failed, and their later dependency failures are not yet known.
+
+| First recorded blocker per failed partition | Partitions |
+| --- | ---: |
+| Abstract class dispatch slot incorrectly required as an IL body | 65 |
+| Span or other unmanaged/byref-like storage gate | 11 |
+| Opaque runtime reference static-field storage | 11 |
+| Managed location transfer across CFG/EH entry | 9 |
+| Checked arithmetic opcode not joined to this profile | 7 |
+| Constrained dispatch not joined to this profile | 4 |
+| Valid throw with additional stack values rejected | 2 |
+| Byref-like value declaration | 1 |
+| Independent Runtime type-role rejection | 1 |
+| Independent exact platform-signature rejection | 1 |
+
+These are partition-first-failure counts, not independent method counts or a
+complete dependency census. A diagnostic provenance defect also became visible:
+while declaring multiple body roots, the current diagnostic root can remain the
+first selected root. It does not invalidate actual rejection or accepted physical
+joins, but precise root-to-header causal attribution must wait for a per-root
+observation repair. Do not infer that Aggregate itself introduces a Decimal parse
+slot merely because both occur in one partition's diagnostic chain.
+
+The strongest immediate multiplier is the abstract class slot/body distinction.
+Actual abstract declarations and MethodImpl rows must be retained without a
+fabricated body; concrete implementations still require original IL and verified
+virtual/interface reachability. Dropping overrides or unsupported dependencies to
+inflate method counts is not permitted. A separate ordinary inheritance fixture
+will exercise class and interface dispatch. Existing checked arithmetic,
+constrained-call and managed-location contracts should be joined before inventing
+new semantics. Source selection and JS platform families remain the boundary for
+CoreCLR-specific dependencies.
+
+The independent verifier correctly refuses a producer's broad opaque treatment
+of arbitrary Exception subclasses, and an unsupported exact platform constructor
+signature. Those defenses remain failures until the implementation and precise
+contract agree; neither is fixed by weakening the verifier or a per-method pass
+list. Nested try entry and filter/fault composition are being joined with a new
+ordinary C# fixture whose eight CLR traces are already recorded. It has not yet
+received generated execution credit at this checkpoint.
+
+Campaign `scale-prep/campaign-002/campaign.json` SHA-256:
+`59ef3f960291f35e5955c96a38d7fec592f5b5e1ea6bfc3db0148860225b873d`;
+summary SHA-256:
+`0a19b1a722cbfd11e8f4e484490f510ca9ea2f628fe42aadeb2f8c8f7c9133e2`.
+The coordinator only invokes the retained compiler/verifier/consumer commands.
+Its first infrastructure attempt incorrectly compared a two-field publication
+pin with a four-field request pin; that attempt has no campaign result credit.
+The corrected full campaign above checks the exact path/hash projection and the
+independent full admission pin. Raw artifacts and source snapshots remain outside
+the documentation repositories.
