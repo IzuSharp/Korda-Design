@@ -1596,9 +1596,12 @@ VALUE_NODE_TYPE_AND_ORIGIN and LOAD_TYPE. No target executes for these controls.
 The identical 1,084-root, 184-PE, five-family request now advances beyond the
 original floating refusal. Producer stops after 33.420 seconds at
 CONSTRAINED_INSTANCE_PROFILE: original IntersectByIterator.MoveNext (060004cf,
-IL108) reaches CoreLib HashSet<T>.Remove (0600a3cd), whose constrained Object
-call requires the still-excluded boxing fallback. This is a new recorded
-combined-closure frontier, not a successful publication. Verifier/Consumer and
+IL108) reaches CoreLib HashSet<T>.Remove (0600a3cd). Its IL71 constrained VAR0 /
+IL77 Object.GetHashCode call hits the current blanket Object-fallback guard.
+That guard does not prove every closed receiver needs boxing: an actual value
+override must receive its original location, a reference receiver its loaded
+object, and only a selected base fallback a copied box carrier. This is a new
+recorded combined-closure frontier, not a successful publication. Verifier/Consumer and
 targets do not run for that request. Reuse the already retained Object-constrained
 and primitive-instance research for the next integration; keep all source roots.
 
