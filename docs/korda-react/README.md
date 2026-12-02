@@ -96,6 +96,22 @@ executes 357 times over 84 closed type pairs; four rehashed controls and the
 41-case SizeOf regression pass. Its unchanged whole-source retry advances to
 the declared layout of Vector128<Byte> at Fill IL323. The exact bounded domain
 and remaining storage refusals are recorded in the integration evidence.
+Profile34 now certifies the exact recursive layouts of Vector64/128/256/512 and
+the existing sixteen-byte software Vector. It separates fixed UInt64 storage
+from lane support, retains original Count/Create/element/half algorithms and
+uses common owned byte views with actual writable permissions. Both outputs
+pass 137 cases and 12,771 integer observations, with 178 generated / 94 invoked
+managed bodies and 706 closed contexts. Four rehashed semantic controls, five
+ordinary readonly refusals and four affected corpora totaling 168 cases pass.
+The versioned BitCast boundary retains all eleven storage refusals; the SizeOf
+boundary retains four ordinary-layout refusals and now returns sixteen for
+Vector<Boolean> and Vector<Char>. Independent original-PE and complete-output
+audits pass. The original full C03 first reaches the Verifier time budget;
+an exact full-identity dependency membership index then passes that same C03
+at the unchanged budget, with the failed attempt retained. The final frozen
+145-file core advances all unchanged 1,084 roots to original Fill IL469 calling
+Unsafe.AddByteOffset<Byte>(Byte&, UIntPtr). That common byte-address mechanism
+remains the next unimplemented frontier in this snapshot.
 No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

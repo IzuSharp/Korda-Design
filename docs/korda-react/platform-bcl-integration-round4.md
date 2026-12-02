@@ -2997,3 +2997,322 @@ from earlier profiles.
 | Independent boundary artifact audit | c96f4ea90ffca9b8cf59c431c8e78bd866aaa197e7e9c9f2d38cb0e56bcde52e |
 | Whole-source profile33 retry | e8f2aa09abf3c5998da7b3747d3b7318abb1a1e2aed537b7ecf52624d1bf1781 |
 | Actual declared-layout frontier | 974f093da25d3e0a9e82ae49dd41f399a063612db080b65666f184de7070d6f5 |
+
+## 30. Certified fixed and software vector layouts
+
+Profile34 connects the four original fixed-width Vector families and the existing
+software Vector through one physical layout certificate. It retains original
+managed algorithms, public C03 0.2, the common value-copy machinery and the same
+owned byte locations. The private bundle/proof policy is
+34-certified-vector-layout. This closes the declared-layout frontier above;
+the unchanged whole-source roots subsequently reach a separate byte-address
+operation. Neither result accepts the complete combined LINQ publication.
+
+### Physical certificates, storage and original algorithms
+
+The fixed CoreLib remains SHA256
+44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974,
+MVID c12b3b25-0721-492f-92ae-ae6f3dce20c4. The physical investigation reads
+original TypeDefs, ClassLayout, generic formals, field signatures, attributes,
+method signatures and complete IL. Eight pinned upstream Vector files and the
+two corresponding CoreCLR layout files retain their verified Git blob identities.
+The physical certificate is independently reconstructed by Producer and Verifier;
+Consumer additionally validates the complete physical identity before Runtime use.
+
+| Family | TypeDef | Original ClassLayout | Actual instance fields |
+| --- | --- | --- | --- |
+| Vector64<T> | 02000537 | Row65, size8, packing0 | 040010d3 _00:UInt64 |
+| Vector128<T> | 0200051c | Row62, size16, packing0 | 040010ca/040010cb _lower/_upper:Vector64<!0> |
+| Vector256<T> | 02000525 | Row63, size32, packing0 | 040010cd/040010ce _lower/_upper:Vector128<!0> |
+| Vector512<T> | 0200052e | Row64, size64, packing0 | 040010d0/040010d1 _lower/_upper:Vector256<!0> |
+| Numerics.Vector<T> | 02000acf | No ClassLayout row; explicit software-target size16 | 04002308/04002309 _00/_01:UInt64 |
+
+These types are public sealed Sequential readonly values with BeforeFieldInit,
+no type initializer and no physical FieldLayout offsets. Their field flags and
+recursive signatures remain original facts. The actual generic formals have
+flags0 and no constraints; no synthetic struct restriction is added. Numerics
+width16 is a declared software-target policy, not a claim about every host CLR.
+
+Each certificate flattens the actual recursive fields to UInt64 leaves and
+derives little-endian byte positions0,8,... within its fixed extent. Original
+C03 field offsets remain null. The existing value-plan logical field index is
+not a physical byte offset. All five families retain their complete closed
+nominal identity, including actual T, even when their payload layout is equal.
+Runtime caches the complete closed certificate under its descriptor and module
+scope; matching size alone never grants another descriptor the same authority.
+
+Storage and sizeof are independent of Count, IsSupported and lane operations.
+Legal admitted phantom arguments such as Boolean, Char, an enum, Object and a
+value type containing an Object field do not change these UInt64 payloads. Their
+Vector storage can therefore use the certificate without granting raw storage
+for the argument itself. Scalar Boolean, enum and managed-reference byte codecs
+remain outside the accepted domain. Pointer, byref, void and ref-like arguments
+do not gain permission. Ordinary aggregate and InlineArray physical sizes retain
+their existing limitations.
+
+Known layout operations and original generic calls retain the exact TypeShape
+and real field Signature dependencies at their original consuming IL offset.
+The closure recursively includes each child Vector and its fields, together
+with the ordinary dependencies of the actual T. UInt64 leaves use the existing
+primitive contract plus their physical field signatures; no fictitious scalar
+TypeDef is invented. A dependency somewhere else in the method is insufficient.
+
+The common value plan continues to own copies, field traversal and storage.
+There is no second authoritative byte buffer. Byte views retain their original
+owner, cell width, accessors, permissions and lifetime. Views created before
+whole-cell replacement observe the replacement. Partial stores preflight every
+affected cell before mutation, preserve surrounding bytes and keep the existing
+raw-floating authority rules.
+
+The exact vector.set-element-unsafe role now covers all five families. Six
+physical SetLowerUnsafe/SetUpperUnsafe definitions introduce the two common
+vector.set-lower-unsafe and vector.set-upper-unsafe roles for the three larger
+fixed families. Their child descriptor comes from the actual parameter and the
+recursive certificate, not an externally supplied size. They require writable
+caller storage before adapting to the original In ABI. RequiredWrites continues
+through ordinary wrappers; a readonly address or readonly field does not acquire
+write permission. Part setters accept legal phantom T independently of lane support; element
+setters still require one of the twelve supported numeric lane types.
+The two 128-bit setters retain implementation flags0100; the four 256/512-bit
+setters retain flags0000 rather than copying the first pair's metadata.
+
+Exact fixed Vector128/256/512 hardware getters reuse
+vector.hardware-accelerated. The exact Avx.IsSupported060054f9 getter uses the
+common hardware.is-supported role and returns false for this software target.
+Its real owner is public abstract BeforeFieldInit with Sse42 as base, not a
+sealed class. The original Vector64 hardware getter060050df remains its two-byte
+managed body. Numerics hardware and Count retain their existing exact contracts.
+All mappings keep platform authority korda.platform.bcl, version1, ABI0.3,
+physical provenance and existing effect obligations.
+
+Fixed Count, IsSupported, Create, Get/WithElement, Get/WithLower/Upper, AsVector
+and the source Fill algorithms remain original managed IL. Twelve numeric lane
+types are supported, including native64 and both floating widths; Char is not
+a lane type. Original unsupported branches reach the original ThrowHelper,
+resource lookup and explicit NotSupportedException(String). The complete
+31-character message is observed without accepting unknown default Message.
+Original branch bodies are retained even when hardware is false. The actual
+Vector128 two-half Create has a literal-false branch in this PE, not an AdvSimd
+call. Vector256's actual Avx branch and the original Vector512 construction paths
+remain present. Fill's ten original BitCast sites are not pruned or replaced.
+
+### Actual build history and exact dependency membership
+
+The first full build stops with a C# local-name collision in the new managed-
+borrow verifier block. It creates no candidate gate or target result. Renaming
+that local and its two references to vectorReceiver permits the second uniform
+build to pass in 18.645 seconds. The original source001, failed build and the
+three-line correction remain preserved separately from source002/deployed002.
+
+The first real request and Producer pass in 0.666 and 17.384 seconds. Their complete
+42,242,613-byte C03 contains 213 methods, 178 managed bodies and 9,267 dependency
+rows. The independent Verifier then stops at its unchanged 120-second budget
+(120.437 observed seconds), before Consumer or target execution. This is an
+infrastructure time limit, not a semantic rejection or an accepted gate.
+
+One generic Verifier change builds a lazy per-ModuleIndex membership set of
+the complete canonical consumer key, provider key and dependency kind. It retains
+the same ordinal string/tuple equality and publishes the set only after complete
+construction. All 9,267 original dependency rows still undergo their ordinary
+hash, key, origin and semantic verification. There are 3,861 distinct membership
+tuples: 446 ordinary, 85 entry and 3,330 CoreLib. RequireSizeSite, the separate
+value-layout requirements and all physical-origin checks are unchanged. The
+index does not cache acceptance, replace complete identities with hashes or
+relax malformed-edge handling.
+
+An independent source review finds no semantic blocker. A Verifier-only build
+passes in 6.156 seconds; Producer, Protocol and request/canonical helpers are not
+rebuilt. The same request, Producer output and original CLR record are reused.
+The new Verifier passes in 57.466 seconds at the same budget, followed by Consumer
+in 5.181 seconds and both JavaScript formats in 16.475 seconds. This is one actual
+observation on this complete candidate, not a general benchmark, a measured
+speedup factor or proof that dependency lookup was the only costly operation.
+
+The final revision changes nineteen source files and adds one shared Producer
+layout classifier relative to accepted33. Its source003 snapshot has 110 files;
+deployed003 has 145. Protocol is identical across all five deployed copies.
+The final Producer is 7f72011b01ee1c3752da26c834c2209255e41bf12aa3bb1979d3aee71d038d4d;
+the final Verifier is f19ae2fd2cddc4acdfdc1a1ae5c0a724be86edb4e9be5bbe9cc59167e083e9e5.
+The actual accepted join uses request/Producer001 and Verifier/Consumer/JS002;
+it does not relabel the second gate as another Producer or CLR execution.
+
+### Complete ordinary fixture and independent attribution
+
+Two ordinary SDK DLLs freeze all complete expectations before their first two
+compilations. One hardware-disabled CLR execution matches every row. Both
+generated formats independently match all original expected and CLR records.
+The fixture has five roots and preserves all 31 ordinary MethodDefs/bodies and
+478 original ordinary call sites. Copy checks modify caller storage after a
+cross-DLL return, then observe the returned copy independently.
+
+| Corpus, per output | Cases | Complete Int32 observations |
+| --- | ---: | ---: |
+| Five families, twelve lanes plus five legal phantom arguments | 85 | 1,710 |
+| Full storage/copy/array/box/field and live-view observations | 35 | 8,211 |
+| Original element algorithms for Byte and bit-preserved Double | 10 | 1,248 |
+| Original 128/256/512 half/quarter construction and replacement | 6 | 1,592 |
+| Exact software capabilities and measured widths | 1 | 10 |
+| Total | 137 | 12,771 |
+
+Each output generates 178 managed bodies, invokes 94 MethodDefs in 706 closed
+contexts, and preserves 897 observed EH events with clean final frame/EH state.
+Storage covers 35 closed family/argument contexts; sizeof covers 88 contexts,
+including all 85 family/argument combinations. The query rows include 60 supported
+and 25 typed unsupported cases. These counts do not establish all-lane arithmetic
+or official full-suite execution.
+
+The independent physical audit joins all 72 preselected CoreLib definitions:
+55 original managed bodies and 17 exact leaves. It matches 832 C03 Call/New
+instructions, 122 existing TypeOf projections, and 166 layout-site obligations at
+131 distinct original IL sites. Several sites consume more than one layout
+argument; 166 is not a count of distinct calls. Four original five-way switches
+retain every branch. This preservation gives zero branch-execution credit.
+
+All 213 generated registrations are physically attributed: 178 managed bodies
+and 35 Runtime declarations, of which 34 leaves are actually invoked. The 84
+generated-but-uninvoked managed bodies are 82 SR getters, original
+ThrowNotSupportedException0600257f and Vector128.ToVector256Unsafe06004bdf in the
+retained hardware branch. The fourteen byte-view definitions are As/Read/Write,
+five element setters and six part setters. Capabilities and managed-body calls
+remain separate from these storage leaves. No eligible LINQ source-body union
+credit is added by this ordinary fixture.
+
+The first static audit attempt used the wrong spelling for the C03 Readonly
+enum. The corrected audit reads the actual spelling and passes; it changes no
+fixture, compiler or publication and performs no new target execution. Both
+scripts and the failed attempt remain retained.
+
+### Semantic controls and affected execution
+
+Four distinct canonical mutations each preserve the original PEs, recompute
+the necessary hashes and reject in one independent Verifier attempt. Their
+preparation is read-only; actual execution is four canonicalizations and four
+Verifier calls, with no Producer, CLR, Consumer or invalid target execution.
+
+| Mutation | Exact semantic refusal |
+| --- | --- |
+| Change original Vector128 ClassLayout size16 to8 | VALUE_EXACT_LAYOUT |
+| Move the deepest Vector64._00 Signature edge for the original PartsVector512 IL20 call to that method's header | GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY |
+| Change the original Vector128 SetElementUnsafe In receiver to Ref in both public occurrences | PHYSICAL_PARAMETER_SIGNATURE |
+| Give the unchanged Avx getter the vector.hardware-accelerated role | PLATFORM_MEMBER_SOURCE |
+
+The recursive-layout control preserves all 44 other same-method edges to that
+leaf, all parent/child metadata and the real consuming generic call. The ABI
+control checks original physical signature fidelity; it is not substituted for
+an actual ordinary readonly-address test. Five existing ordinary readonly controls
+separately reach BORROW_PROVENANCE in five fresh Producer attempts, covering
+direct/cross-wrapper writes and three field/initializer permission cases.
+They do not directly invoke the private part setters. No invalid target runs.
+
+Four risk-selected prior positive corpora run fresh full retained chains against
+their unchanged original PEs, cases and earlier CLR records. No CLR is replayed.
+
+| Affected corpus, per output | Cases / Int32 observations | Generated / invoked / closed contexts |
+| --- | --- | --- |
+| Original managed BitCast | 91 / 6,516 | 116 / 25 / 409 |
+| Original managed SizeOf | 41 / 630 | 10 / 10 / 321 |
+| Existing software Vector algorithms | 14 / 2,346 | 136 / 52 / 316 |
+| Existing Vector query policy | 22 / 462 | 9 / 9 / 135 |
+| Complete observations across the four independent corpora | 168 / 9,954 | Not an additive MethodDef union |
+
+The last corpus retains Half, Int128, UInt128, Decimal and String unsupported
+queries absent from the new 137-case corpus. The unchanged typed-this, static
+dispatch, raw floating arithmetic/comparison/conversion and two-phase scalar
+write branches do not trigger unrelated historical replays. The required raw
+NaN/storage limits remain observed in the following actual boundary gate.
+
+Two versioned boundary gates use their unchanged original DLLs and current
+Profile34 tools. Both fresh request/Producer/Verifier/Consumer/JS chains pass
+on the first attempt. Their independent artifact audit performs no new compiler
+or target execution and joins original IL, actual binders, current proofs,
+generated modules, complete records and per-call/context deltas.
+
+| Boundary, per output | Generated root calls | Profile refusals / normal managed returns | Int32 observations | Generated / invoked / contexts |
+| --- | ---: | --- | ---: | --- |
+| Eleven original BitCast storage scenarios | 22 | 11 / 11 | 66 | 5 / 4 / 24 |
+| Six original SizeOf domains under Profile34 | 12 | 4 / 8 | 32 | 4 / 4 / 14 |
+
+BitCast retains six Boolean/enum byte-codec refusals, four arithmetic-NaN raw-bit
+refusals and one SmallStruct size refusal. Original BitCast executes eleven
+times in eleven contexts, Runtime As/ReadUnaligned/IsValueType counts remain
+10/6/20, and original ThrowNotSupported remains generated but uninvoked. Its
+summary is byte-identical to Profile33; current proof/module/full-result joins
+independently establish that these are actual new Profile34 executions.
+
+The SizeOf version transition preserves the first four unsupported ordinary
+layout domains. Vector<Boolean> and Vector<Char> now each return 16 through the
+original managed SizeOf body. Their complete Observe records are respectively
+[4,99,5,1,4] and [5,99,6,2,5], including the successful completion/phase writes.
+The old six-refusal expectations remain immutable historical evidence; new
+versioned expectations explicitly account for four refusals and two successful
+probes. All six original SizeOf calls and contexts remain observed. Neither
+boundary introduces a BitCast or SizeOf Runtime leaf, general aggregate layout
+or a raw Boolean/reference codec.
+
+The BitCast host reconstructs the complete historical Profile33 Runtime and both current
+Profile34 Runtime files from their exact templates, recipe inputs and pinned Babel
+formatter. Historical mutable paths resolve to exact accepted33 snapshot files.
+Current template/tool pins match the primary Profile34 publication. The three expected
+request/recipe-data substitutions are validated by complete file reconstruction,
+not header stripping or cross-profile algorithm-equivalence assumptions.
+Independent Python review recomputes the recipe/aggregate identities without
+rerunning Babel. One earlier freeze-selector attempt confused a descriptive
+profile prefix with the real manifest identifier; its correction precedes all
+actual gate commands and has zero pipeline/target executions.
+
+### Whole-source frontier and immutable accepted core
+
+The one whole-source retry keeps all 1,084 original roots, 184 PEs and five
+provider families, with 838 frozen file pins. Scope, MechanismRevision and the
+RuntimeSource pin are the only changed request fields. Producer runs 28.601
+seconds, advances past the previous Fill IL323 layout failure, then stops at
+MANAGED_MEMORY/BORROW_INTRINSIC_BOUNDARY:
+
+ICollectionToArray0600012b IL20 → source CopyTo060002e4 IL22 →
+Span.Fill06001f67 IL14 → SpanHelpers.Fill06001fa2 IL469 →
+Unsafe.AddByteOffset<Byte>(Byte ByRef, UIntPtr)0600826c.
+
+The exact Unsafe definition has neither an admitted Runtime contract nor a
+classified portable body in Profile34. No Verifier, Consumer, CLR, JavaScript,
+target or combined publication follows. The retained roots are not reduced,
+and the unchanged revision is not retried. The next common mechanism is owned
+byte-address arithmetic, with original provenance, lifetime, write permissions
+and native64 signed/unsigned semantics. It remains unimplemented in this accepted
+snapshot; it is not another BCL algorithm port.
+
+The profile23/campaign014 partitioned baseline remains 1,078 eligible original
+or Roslyn-generated LINQ MethodDefs plus six resource adapters. This attempt
+adds no accepted source MethodDef or whole-component execution credit.
+
+The accepted34 snapshot contains 145 source/deployed files and 52 evidence pins.
+Every file equals the final tested deployed003 revision; the 110 source files,
+all original candidate snapshots and the 144-file accepted33 predecessor are
+also verified. Its status is
+ACCEPTED_BOUNDED_PROFILE34_CERTIFIED_VECTOR_LAYOUT_WITH_EXPLICIT_STORAGE_LIMITS.
+The evidence pins retain the failed build and first gate, successful corrected
+results, the distinct request/Producer001 and downstream002 join, all boundary
+reviews and the actual next frontier. Freezing executes no compiler or target.
+Later byte-address research contributes no acceptance to this snapshot.
+
+| Decisive retained evidence | SHA256 |
+| --- | --- |
+| Original fixed/software layout handoff | 64addd1854face01fd84fae442560ef126354e7bcd311c5dc1f7919b9d536320 |
+| Original physical layouts and methods | d17d31ce975c61c131ac6d4c5258e02a3536107d4a4aa98738131aa3d03d89be |
+| Independent Producer/Verifier source review | 416fc7999e6256180c067c688d9f33b0a0310f89a162e59bb42577430a0f33b8 |
+| Independent Runtime/Consumer source review | 6429a4357a1f276a69eed49f7a8ab9892ace9616b1525578dc6a17046a5bef3b |
+| Source003 manifest,110 files | 5b04ae5a16715716a03e7e37fd553f0899d4acc3ae99f914893055da733c896b |
+| Deployed003 manifest,145 files | 9d3edbf9fa3e3dac535782f8a518a125c2b02b00ad080d0c088d693217e179c8 |
+| Independent dependency-index review | 383ce779021907ff57290521a7ef87969bbd2dd77b66861839c724e06f59a0b2 |
+| Frozen ordinary fixture handoff | adca1012de59383de9c15da402273c92d3351d1cb4bee5b63a1a5a5cdc116d53 |
+| First request/Producer and actual Verifier time limit | e89057b7b75bb065433929118d31b0e6badd558ad2028581c37ff77d18c656ff |
+| Successful Verifier/Consumer/JS gate002 | d6c90e0a399174b8725ba20ec71d8bb8f72766e2119683bcceb9c6bfb82019f8 |
+| Independent complete primary artifact audit | 62808cc7bd4eec0a5faa18bdf188428bee0aa04db41251f2a25f8ec74a9b1f82 |
+| Four rehashed semantic controls | cb247f5a1738abb11d53be651ed220eef8332b5d5b6e8b70d3440c20f6e6c17c |
+| Independent semantic-control audit | d477d620e752a91a13f3e001a6506555e50c894943dcd4e407c6439db3c99f02 |
+| Four affected positive gates | 3d5daaf0294985f144eddffc08bfb4276b3fcbce45722887d2a158c9b9e3bcd6 |
+| Five ordinary readonly refusals | d9d703b9b68d47d2d781a96eda101dc1287486c8ea2f3eeb3e81557d74592b8e |
+| Both actual versioned boundary gates | 0cd05012f9c85577e2df285a99f373eef876c49a763db20ee31867a5d79bdfc7 |
+| Independent actual boundary artifact audit | 897299665316b8a28e7a3862a6620546d40c28b7abea4ea6e2f67541eef70e0e |
+| Whole-source profile34 retry | e14a08ebf0ba95533c7850905a095157245307d7d31782d4d32800a089af2633 |
+| Actual AddByteOffset frontier | 6f7c5a468c3f5f45c546b2467d9a98a65ea40ea07f72dbfc54aeaaed2f0c763f |
+| Accepted34 manifest,145 files/52 evidence pins | 8c775a10b8fd63ea0e83cfa2b9f2faf0683073ef51c0a594dfb866742623c63a |

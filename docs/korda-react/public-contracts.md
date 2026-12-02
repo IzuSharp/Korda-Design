@@ -901,3 +901,57 @@ There is no BitCast Runtime catalog entry, special algorithm lowering or public
 C03 schema change. Generated/invoked BitCast bodies, closed type pairs and
 Runtime storage-leaf invocations are counted separately. See the
 [profile33 evidence](platform-bcl-integration-round4.md#29-portable-managed-intrinsic-bodies-and-value-bit-transfers).
+
+### Certified fixed and software Vector layouts
+
+Profile34 uses one exact physical layout certificate for Vector64<T>,
+Vector128<T>, Vector256<T>, Vector512<T> and Numerics.Vector<T>. Producer and
+independent Verifier match the original module, TypeDefs, unconstrained actual
+generic formals, flags, attributes, ClassLayout and recursive field signatures.
+Consumer validates the same complete identity before Runtime use. Public C03
+remains 0.2; its existing declarations, calls, references and dependency records
+carry this policy without new public record shapes.
+
+Fixed vectors retain original declared sizes 8/16/32/64. Numerics.Vector has
+no original ClassLayout row and keeps the explicit software-target size16.
+Recursive fields flatten to actual UInt64 leaves; derived little-endian byte
+offsets do not replace the original null physical FieldLayout offsets. Runtime
+caches the complete closed nominal certificate, including T and module scope.
+Equal byte sizes never make different closed descriptors interchangeable.
+
+The certificate grants storage and sizeof independently of Count, IsSupported
+or lane algorithms. Legal admitted Boolean, Char, enum, reference and reference-
+containing value arguments can remain phantom parameters of these fixed UInt64
+payloads. This does not grant raw codecs for those scalar/aggregate arguments,
+relax generic admissibility or implement arbitrary struct/InlineArray layouts.
+Lane support retains the twelve original numeric types and excludes Char.
+
+Original consuming IL sites retain TypeShape and exact FieldSignature edges
+recursively through every child vector, alongside ordinary actual-argument
+dependencies. Header-origin or unrelated same-method edges cannot satisfy a
+required consuming-site obligation. Ordinary value plans still own copies,
+fields and storage. Live byte views follow whole-cell replacement and retain
+ownership, extent, exact coordinates, readonly rights and lifetime; partial
+writes prepare all affected cells before mutation. No detached byte buffer or
+logical-field-index-to-byte-offset shortcut is authoritative.
+
+The exact vector.set-element-unsafe role extends to all five families. Exact
+vector.set-lower-unsafe and vector.set-upper-unsafe roles cover the six original
+fixed-vector part setters and derive their child descriptor from the actual
+parameter and certificate. Actual caller writability is checked before adapting
+to the original In ABI, and required-write permission propagates through ordinary
+wrappers. Original readonly field and initializer rules remain unchanged.
+
+Fixed Vector128/256/512 hardware getters reuse vector.hardware-accelerated.
+The exact original Avx.IsSupported getter uses hardware.is-supported. Both are
+false in this software policy. The original Vector64 hardware getter, fixed
+Count/IsSupported, constructors and element/half algorithms remain managed IL,
+including unexecuted hardware branches. Catalog authority, version1, ABI0.3,
+source matching and conservative effects are unchanged. Original explicit
+unsupported-type message paths do not grant unknown default Exception.Message.
+
+The finite evidence establishes these certified layouts and exact contracts;
+it does not accept address-order/byte-offset operations or the combined source
+closure. The actual remaining AddByteOffset frontier, versioned support-domain
+transition and separate generated/invoked/context counts are retained in
+[the profile34 integration](platform-bcl-integration-round4.md#30-certified-fixed-and-software-vector-layouts).
