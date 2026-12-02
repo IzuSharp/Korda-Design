@@ -351,9 +351,10 @@ object ID. C03 wire 0.2 and C10 wire 0.3 are not renumbered by this amendment.
 
 ## 9. Managed-reference slot and borrow binding amendment
 
-This defines the next component research profile's admission contract. It is a
-design decision, not completed implementation or Span acceptance. It reuses C03
-0.2 records and the already validated ref-slot convention in
+This defines the component research profile's admission contract. Bounded v17
+Span integration is recorded in [the integration evidence](platform-bcl-integration-round4.md#13-actual-managed-borrows-and-original-span-bodies);
+that gate does not accept every borrowing operation. It reuses C03 0.2 records
+and the already validated ref-slot convention in
 [language validation section 15.1](language-validation-round3.md#151-independent-type-consistency-counterexamples-and-repaired-producer).
 There is no second semantic IR, fabricated helper MethodDef or new expression
 variant. A reader must require the profile/proof version carrying these rules;
@@ -450,3 +451,48 @@ controls for rebind-versus-store confusion, local/byvalue-cell escape, readonly
 upgrades, invalid DeclarationBorrow authorization, forbidden capture/boxing and
 wrong InlineArray length/copy. CLR positive fixtures are only the oracle until
 the same retained compiler independently admits, emits and runs them.
+
+### Exact reference adaptation in the next profile
+
+Component transport/proof 18 adds a finite adaptation contract; its implementation
+and execution gates remain separate from the v17 evidence above. Ref ABI binding
+and actual pointee writability are independent capabilities. The exact physical
+CoreLib AsRef<T>(scoped ref readonly T) role may grant binding to Ref parameters
+or a Ref return while preserving actual rights. It may undo only its own In
+parameter adaptation. An input already readonly remains readonly. A subsequent
+ordinary In/ref-readonly/readonly-field boundary restricts access and clears the
+old binding grant; another exact intrinsic is required to grant it again.
+
+Every possible origin retains its own access and scoped transform. Joins retain
+all edges; a writable edge or one intrinsic call cannot upgrade another source.
+Transforms are composed through actual-argument substitution in callee summaries,
+not represented by clearing a global Scoped flag. A scoped intrinsic transform
+never changes local, byvalue-argument-cell, temporary or unknown ownership into
+caller/heap ownership. Those origins still cannot escape.
+
+Independent fixed-point summaries must include all actual pointee-write
+requirements, including scalar indirect stores, initobj, field writes, memmove
+destinations and mutable receivers, across exceptional exits and every possible
+concrete virtual target. A readonly reference with Ref binding may travel through
+a verified nonwriting callee; it must fail when substituted into a genuine write
+requirement. Unknown platform or delegate behavior receives no exemption. Runtime
+store operations still enforce actual writability and owner liveness.
+
+The exact byref As<TFrom,TTo> role allows identical types or a physical InlineArray
+whose unique declared field type is exactly TTo. Open generic bodies retain their
+original generic parameters and one C03 body; the runtime checks the relation
+when closed. No arbitrary reinterpretation, invented byte layout or per-helper
+specialization is permitted. The distinct object-reference As<T>(object) role
+preserves null/reference identity only when actual reference assignment to T is
+valid. Invalid reinterpretation is an explicit unsupported profile domain, not a
+claim that the CLR intrinsic ordinarily performs a checked cast.
+
+The public intrinsic `korda.il/borrow-read-probe/1` has a ManagedRef ValueOperand
+and its exact referent TypeOperand, empty metadata, Void/Value result and Read|Throw
+effects. It may represent only the original adjacent ldind.u1;pop pair with no
+additional branch/EH entry or instruction prefix into that pair. The captured
+reference is checked for a legal read without copying T or producing a fake byte
+value. Producer and Verifier each confirm the original IL pair and required
+exception dependencies. An observable byte read remains a separate unsupported
+operation. This reuses the public IntrinsicExpression union and creates no
+synthetic physical MethodDef.

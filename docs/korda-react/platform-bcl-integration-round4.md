@@ -750,15 +750,101 @@ claim. These 126 bodies are not added to the separate campaign's 233-body union.
 
 Selected v16 sources and deployed binaries are preserved under
 `checks/resource-v16-source`, including the earlier resource Runtime and the
-exact cached Runtime override. New v17 working changes cannot consume old proofs.
-The public [managed-reference amendment](public-contracts.md#9-managed-reference-slot-and-borrow-binding-amendment)
-specifies refslot rebinding, referent access, independent origin/rights analysis,
-cross-call return and writeback summaries including exceptional exits, and real
-InlineArray N-element copying. It is an implementation obligation, not accepted
-support. The existing Span fixture has eight ordinary roots and **26/26 CLR-only
-observations** for cross-DLL borrows, overlapping copies, alias/copy distinctions,
-empty windows, bounds and covariance. Generated execution and semantic escape,
-readonly and layout rejection gates remain pending. Integrate these mechanisms
-in the same compiler, then repeat the full physical source inventory. No
-thousand-method result, complete LINQ component or new product authority follows
-from this increment.
+exact cached Runtime override. Changed v17/v18 sources cannot consume old proofs.
+The following gate provides new bounded managed-reference evidence. The scale
+campaign remains 233 eligible source methods until a fresh campaign is admitted;
+no cross-publication sum is permitted.
+
+## 13. Actual managed borrows and original Span bodies
+
+Component transport/proof 17 implements the public managed-reference amendment
+inside the retained compiler and Runtime. Public C03 stays 0.2. Reference-slot
+load/rebinding and referent read/write are distinct. DeclarationBorrow lifetime
+zero is an uninstantiated declaration shape, never an outlives authorization.
+Producer and Verifier independently reconstruct original-IL fixed points,
+including returned borrows, ref-bearing values and ref/out/receiver writeback on
+normal and exceptional paths. Concrete virtual alternatives are joined; one
+alternative's default write cannot erase another alternative's local origin.
+Unknown or unmodeled borrowing remains a refusal.
+
+An ordinary SDK-reference fixture and separate ordinary library now pass the
+whole retained request/Producer/Verifier/Consumer/Runtime chain. Eight roots give
+**26/26 complete CLR/JS observations in each of ordinary and compact output**,
+zero mismatches and zero leaked execution state. All **41 generated managed
+MethodDefs are invoked in 75 closed contexts**. This is not source-LINQ MethodDef
+credit. Original Span/ReadOnlySpan algorithms remain imported IL; the four new
+platform roles are array-data reference, typed reference addition, typed memmove
+and the runtime type's IsValueType predicate.
+
+The cases exercise cross-DLL ref/ref-readonly/in and ref-slot rebinding, live
+readonly views, int/string/struct arrays, value copies with shared reference
+fields, whole-parent replacement while a borrow remains live, forward/backward/
+self overlap, empty/default/null/one-past windows, unchanged destinations after
+failed TryCopyTo, CopyTo errors, bounds and covariance. Thirteen normal vectors
+compare 139 scalar observations and thirteen exceptional outcomes compare the
+original managed observations. No native pointer or stackalloc claim is made.
+
+The independent admission controls preserve their distinct evidential scope:
+
+| Control | Actual result | Boundary |
+| --- | --- | --- |
+| Original-PE/IL controls | 7 admitted, 15 rejected by Producer | No invalid body executed; negative Verifier credit is not inferred |
+| Independent admission of the seven safe controls | 7/7 accepted | 11 body records, not distinct source-BCL credit |
+| C03 mutations with recomputed hashes | 8/8 rejected by independent Verifier | Slot load/rebind/copy, lifetime, signature, field metadata, read effects and exception dependencies |
+| Direct CLR primitive calibration | 10/10 expected | Null/empty/one-past reference formation only; no invalid dereference or JS credit |
+
+The original-IL cases include local/byvalue-cell escapes, forwarded and
+exceptional writeback, readonly merges/fields, scoped escape, ref-like boxing,
+uninitialized ref slots and virtual writeback joins. The first C03 negative run
+exposed two genuine Verifier gaps: ordinary indirect reads could omit the
+NullReferenceException or IndexOutOfRangeException dependencies. The repaired
+Verifier requires both edges; the final eight-control run and fresh 26-case
+positive chain pass. The earlier six rejections/two wrong admissions are retained
+as failures, not silently relabeled. A separate wildcard-origin propagation issue
+was found by source review and fixed; it has no executed-counterexample claim.
+
+| Artifact under the research root | SHA-256 |
+| --- | --- |
+| `checks/span-stage/admission-004/canonical.c03.json` | `555bcec36c1b60b7399cecbfbda8558dbdb026d12af2fa3e513cf970671508d6` |
+| `checks/span-stage/admission-004/proof.json` | `a248096e037b7e0527384092232693af79c86edccb35df5c3a5746212112adeb` |
+| `checks/span-stage/publication-004/manifest.json` | `bbc37ecc90402bf74fbbd990cc7ae586b8b3242740a8118d715c6adfa35c6fd0` |
+| `checks/span-stage/js-004/summary.json` | `748e599e552aa60c2272ebbfd57014ff77b5af53c898c569bcf36c89b149b5ca` |
+| `checks/borrow-negative-stage/producer-controls-002/summary.json` | `16c8b97ef7387fbb150936aac985814a62ad70f687c88179c92f7cfc371b57c6` |
+| `checks/borrow-negative-stage/verifier-controls-002/summary.json` | `cdc39d6c6017c6422b455808af7f195070d3e773d9bae608aa15c83cbd72bef7` |
+| `checks/borrow-negative-stage/c03-negatives-002/result.json` | `34cc64eb8ba427f37edbf8208f68f3f17755791cc7ba8d4969e2ea267e33e020` |
+| `checks/accepted-borrow-v17-source/manifest.json` | `c68ffd7490256c4f1a4f176cc7702c4328b2ef9bfe508b572c08cd47ee7cea5e` |
+
+The selected 94-file v17 checkpoint contains sources, deployed tools and exact
+evidence pins. It is a preserved revision of the same compiler, not a second
+compiler or a complete SDK/OS image. NativeInt/NativeUInt are still bounded to
+safe Number integers in this component Runtime; the earlier fixed-64-bit contract
+must be reintegrated before claiming general native-integer semantics.
+
+### Actual next blockers and finite adaptation contract
+
+The complete unchanged LINQ composition was attempted again as round 006. It
+passes the earlier Span boundary but stops at the exact CoreLib object-reference
+Unsafe.As<T>(object) intrinsic. There is no admission, emission or 780-case JS
+credit for that attempt. Original placeholder IL for an unmodeled intrinsic is
+explicitly rejected; it cannot be counted as a portable managed implementation.
+
+The new ordinary InlineArray fixture has eight roots and **23/23 CLR oracle
+observations only**. It covers all elements of int, string, struct-with-reference
+and nested buffers; copies, parent replacement, readonly live views, cross-DLL
+borrows, bounds and overlap. Actual generated IL exposes a general boundary:
+Unsafe.As<TBuffer,TElement>, AsRef, original CreateSpan/CreateReadOnlySpan bodies
+and a discarded ldind.u1/pop read probe. Physical inspection, not a helper-name
+list, determines these requirements.
+
+The next profile separates Ref ABI binding from actual write permission, retains
+per-origin access/scoped transforms across summaries and requires every pointee
+write, including scalar and exceptional/virtual writes. Exact byref As admits
+only identical types or an actual InlineArray's unique element relation, with a
+mandatory runtime guard for open generics. Exact object As admits null and actual
+reference-assignable values; other reinterpretation remains outside this profile.
+An adjacent discarded read probe can use the existing C03 IntrinsicExpression
+only with independent original-IL entry/adjacency checks and retained read/throw
+obligations. No observable byte value or synthetic helper MethodDef is invented.
+These are integration obligations until fresh gates run. Complete these common
+mechanisms, reintegrate affected proven contracts, and rerun the full original
+source inventory toward the thousand-method gate. Product authority is unchanged.
