@@ -692,3 +692,43 @@ virtual override. It promises neither cross-process numeric equality nor unique
 hashes. Array interface routing applies only to an actual interface owner and
 must not intercept this Object-owned managed fallback. The actual scalar hash
 bodies remain original IL; identity lookup does not replace their algorithms.
+
+### Owned scalar initialization and actual invocation triggers
+
+Profile28 retains public C03 0.2 and one PrimitiveShape identity. A physical scalar
+owner may declare its actual static fields and original managed static constructor.
+Independently verify every FieldDef's owner, token order, complete signature,
+modifiers, flags and provenance, the exact initializer link, and field/caller
+TypeShape dependencies. This grants no primitive instance-field or byte-layout
+access. Original Boolean readonly stores remain ordinary managed IL.
+
+For a strict owner, static calls, actual instance constructors and value-instance
+methods require its initializer before the selected body. Derive actual value
+dispatch targets from the physical slot rows; the declaration's owner is not a
+substitute for the selected target owner. Preserve each original caller/IL-offset
+initializer edge and the existing exception dependencies. BFI initialization stays
+lazy at an actual ordinary static field access. Forming a static field address is
+itself such an access, including a ref passed to a callee that never dereferences
+it. Public effects retain TypeInitialization and Throw at that original site.
+No automatic base/interface traversal or default-value construction trigger is
+introduced. Direct base constructor calls carry their own owner obligation.
+
+Runtime state is keyed by the exact closed owner and reuses the running/ready/failed
+state machine, readonly initializer writes and exception-search boundary. Same-owner
+reentry observes current storage. A managed failure completes initializer cleanup,
+then caches the TypeInitializationException with its original inner exception;
+later accesses reuse that failed state. The gate is single-Runtime synchronous
+execution and does not establish concurrent or cross-Worker initialization.
+
+Three exact existing Runtime catalog mappings support the observations:
+`exception.inner-exception`, `exception.message` and `string.equals-ordinal`, each
+under `korda.platform.bcl`, role version 1 and ABI 0.3. The first two map only the
+physical base Exception getters. Message returns the actual supplied nonnull
+managed String carrier or an explicitly constructed Runtime message. Unknown
+default/null messages fail `EXCEPTION_MESSAGE_DEFAULT_PROFILE`; the prior empty
+diagnostic placeholder is not a managed default. True derived overrides retain
+their actual slots. The ordinal role maps only static String.Equals(String,String)
+to null-aware UTF16 content equality; original String.op_Equality stays managed IL.
+StringComparison, culture, normalization, other overloads and raw String fields
+are not implied. These bounded mappings retain full independent MethodDef,
+signature, effects, source-pin and RuntimeAbi checks.

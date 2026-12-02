@@ -47,10 +47,16 @@ Int32/Int64/Char instance hash bodies through typed managed This, exact Object
 slot selection and the original Object body with a precise identity-hash leaf.
 The two-DLL receiver corpus passes 45/45 and a separate array corpus 2/2 per
 output; independent original-PE/output auditing and five rehashed controls pass.
-Affected constrained28 and primitive-static221 also pass. Default value hashing
-and Boolean's real initializer retain actual separate Producer refusals.
-The unchanged 1,084-root retry advances to sizeof in original
-System.Numerics.Vector<T>.Count, reached by LINQ FillIncrementing. No combined
+Affected constrained28 and primitive-static221 also pass. Profile28 now retains
+original scalar static fields and initializers, strict value-instance/constructor
+triggers, and initialization at ordinary static field address formation. Its main
+22-case, reverse Boolean 2-case and original Boolean hash 2-case gates pass both
+outputs. Exact exception observation and ordinal String leaves pass separate
+4-case and 12-case gates; seven independent semantic controls reject. Affected
+receiver45, constrained28 and static-interface30 also pass on the final revision.
+Default/null exception messages remain actual Runtime refusals; default value
+hashing remains open. The unchanged 1,084-root retry still stops at sizeof in
+original System.Numerics.Vector<T>.Count, reached by LINQ FillIncrementing. No combined
 publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

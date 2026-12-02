@@ -1766,3 +1766,198 @@ External SDK, Node and Babel dependencies retain their prior fixed versions.
 | `checks/constrained-object-stage/negatives-001/result.json` | `4fb26269859d7739e5ae4cc9fde5bb427dd5a8b15c1df3ecfe2641c1b555485b` |
 | `checks/static-abstract-stage/whole-source-closure/profile27-retry/result.json` | `23819e027fc368db6b5cc0c798fb4b82c5ca54448a0271d0e88ff98c5ef78d2f` |
 | `checks/accepted-scalar-instance-v27-source/manifest.json` | `32cf2427f2c19156c1e71a7b17600601f6e912bca1da719a43f0c089ed66dac9` |
+
+## 24. Owned scalar fields and actual type-initialization triggers
+
+Profile28 continues the retained compiler and public C03 0.2. It integrates the
+preserved Boolean-initializer boundary from section 23 and three related common
+obligations: strict value-instance invocation, direct instance constructors and
+ordinary static field address formation. These reuse the existing initializer
+state machine and original IL; no per-fixture initialization helper is introduced.
+
+### Physical ownership, dependencies and execution order
+
+An exact CoreLib-owned PrimitiveShape may now own its actual static FieldDefs and
+managed `.cctor`. Producer imports original static field signatures and flags,
+sorts them by physical token, and emits field-to-owner and caller-to-owner
+TypeShape edges. Verifier separately reconstructs those facts, BeforeFieldInit,
+the unique original static constructor and its owner link. Scalar instance fields
+and constructors remain outside this extension; admitting a static field does not
+establish a primitive byte layout. Boolean.TrueString/FalseString are initialized
+by their original two readonly stores, not by platform field literals.
+
+The shared initialization predicate and Runtime entry points apply these rules:
+
+| Original operation | Initialization obligation |
+| --- | --- |
+| Static method, actual instance constructor or value-instance method on a strict owner | Initialize the exact selected method owner before its body. |
+| Virtual/constrained call selecting a value-owned target | Retain the real slot target and its own strict initializer dependency at the original caller/IL site. |
+| Ordinary static field read/write/address | Initialize its exact closed owner at field address formation, including `ldsflda` whose resulting ref is never read. |
+| BFI method call without a static field access | Retain the chosen lazy policy; the call alone does not initialize that owner. |
+| Reference instance method or mere default value construction | Do not invent a strict initialization trigger. |
+
+Producer's `ComponentInitialization` centralizes the invocation predicate.
+`ComponentDispatchContext` closes actual instance-target initializer edges using
+original metadata. Verifier's `ComponentInstanceInitialization` independently
+derives that target set from physical MethodImpl/GetBaseDefinition rows. Its
+per-site framework check rejects a header-origin dependency even when the correct
+initializer body exists elsewhere. Ordinary component callvirt retains conservative
+TypeInitialization effects; direct value calls and ordinary static field locations
+retain their actual initialization/Throw obligations. The original readonly-store,
+borrow, liveness and exceptional-cleanup checks remain active. Legacy profile13
+rules are not broadened by the component-only effect amendment.
+
+The shared Runtime calls `ensureInitialized` for the actual strict owner before
+the selected body, and for ordinary static fields in `fieldLocation`, rather than
+waiting for a later load/store. Closed generic owners have separate storage and
+initialization state. Existing running/ready/failed states handle same-owner
+reentry, successful single execution and cached failure. A managed initializer
+failure finishes its cleanup before exposing a TypeInitializationException with
+the original inner exception. Repeated access reuses that failed exception state.
+No automatic base/interface traversal is added: a real base `.ctor` call triggers
+that base's own obligation. This gate does not validate threads, Workers or
+cross-Runtime shared initialization.
+
+### Exact observation leaves and retained failure domains
+
+The first main gate genuinely stops at original Exception.get_InnerException,
+MethodDef 0600051d IL1, because its `_innerException` field is platform-owned.
+That Producer failure is retained. Two exact base Exception getter mappings expose
+the existing managed exception model through `exception.inner-exception` and
+`exception.message`. They require the original owner, MethodDef, full signature,
+modifiers and flags independently in Producer and Verifier. A derived override
+remains a real managed slot target, not a same-name platform mapping.
+
+The private exception record retains an authoritative managed String carrier.
+A nonnull constructor message preserves its original reference, including empty
+strings. Runtime-created exceptions retain the explicitly constructed message.
+Both getters perform their original null-receiver check. Unknown parameterless or
+explicit-null default messages remain undefined in this bounded model; their
+getter fails `EXCEPTION_MESSAGE_DEFAULT_PROFILE` instead of returning the prior
+empty diagnostic placeholder. This is an outstanding valid-input domain, not a
+semantic rejection control or complete Exception.Message acceptance.
+
+Static inspection also joins original String.op_Equality060008d1 to
+String.Equals060008cf, EqualsHelper060008b2 and GetRawStringDataAsUInt80600090b,
+whose subsequent chain needs raw String storage. This is a physical dependency
+inspection, not another claimed executed failure. Only exact static
+String.Equals(String,String) receives the `string.equals-ordinal` platform role.
+The branded UTF16 representation provides null-aware ordinal content equality,
+including embedded NUL and unpaired surrogates, without normalization or case
+folding. The original operator remains managed IL and retains its exact RuntimeAbi
+dependency. Instance, Object and StringComparison overloads receive no new grant.
+All three roles use the existing catalog and ABI 0.3; public C03 is unchanged.
+
+### Frozen ordinary cases and independent observations
+
+The main ordinary two-DLL fixture has seven roots and expected integer observations
+written before its CLR run. A single Runtime per output retains state across the
+ordered cases, matching the original CLR process. Reverse Boolean order is a
+separate fresh Runtime. The main corpus preserves the following explicit groups:
+
+| Group | Cases | Decisive observations |
+| --- | ---: | --- |
+| BooleanState | 2 | Original readonly String fields, original typed Boolean hash and repeat state. |
+| StrictInstance | 6 | Concrete constrained, generic constrained and existing-box calls, each first/repeat. |
+| StrictDirect | 2 | Actual nonvirtual value-instance call before any static field read. |
+| StaticAddress | 4 | Normal and throwing initializer, first/repeat; Ignore(ref field) never reads the referent. |
+| FailedInitialization | 2 | Cached outer/inner identity and initializer cleanup on repeated accesses. |
+| ReentrantOwners | 4 | A-first/B-first cycles in different closed types, plus repeats. |
+| ClosedGenericState | 2 | Separate exact closed-owner state. |
+
+Final revision002 passes the following gates in **both ordinary and compact JS**.
+These are separate corpora, not an additive MethodDef or branch-coverage claim.
+
+| Gate | Complete matching cases | Integer observations | Generated / invoked managed MethodDefs |
+| --- | ---: | ---: | ---: |
+| Main initialization | 22 | 196 | 30 / 29 |
+| Reverse Boolean state | 2 | 46 | 5 / 5 |
+| Unchanged prior Boolean hash fixture | 2 | 10 | 4 / 3 |
+| Exception observation | 4 | 200 | 6 / 6 |
+| Ordinal equality and constructor order | 12 | 209 | 10 / 10 |
+
+Main execution reaches 39 closed contexts and exactly fourteen `.cctor` invocations:
+Boolean once, StrictValue across four closed owners, one normal address owner,
+one throwing address owner, one failing state owner, two each of CycleA/CycleB,
+and two generic-state owners. Original Object.GetHashCode is the sole generated
+main body not invoked. The independent raw-PE/artifact audit checks all 32 physical
+fixture MethodDefs, both constrained sites, actual static fields and original
+initializer stores, per-IL initializer edges, every output module and full CLR/JS
+records. No target is rerun by that audit.
+
+The four exception cases preserve dynamic TypeInitializationException message
+content and reference identity through `new Exception(text, inner)`, repeated
+getters, explicit empty messages and null-receiver cleanup. The twelve supplement
+cases include null/null, null/empty, case, NUL, unpaired-surrogate and composed/
+decomposed comparisons; an equal dynamic/literal String pair with different
+references; and constructor order. The latter observes Derived initializer 1,
+Base initializer 2, Base body 3 and Derived body 4, then only trace34 on repeat.
+Original newobj and base-constructor call sites remain in the generated bodies.
+
+Two additional valid-input gates preserve actual limitations. Parameterless and
+explicit-null Exception.Message each have one complete 50-integer CLR oracle.
+Producer, Verifier and Consumer pass, then **each JS variant executes the one case
+and fails** with `EXCEPTION_MESSAGE_DEFAULT_PROFILE`. The mismatch and hostFailure
+records remain; neither gate is counted as accepted or as zero target execution.
+
+Affected original receiver45, constrained28 and static-interface30 pass both
+outputs on this exact final revision, using unchanged prior PEs, cases and CLR
+oracles. Their generated/invoked MethodDef counts are respectively 35/35, 23/23
+and 30/26. These selected regressions cover the changed invocation/initializer
+paths without replaying unrelated historical campaigns.
+
+Seven distinct rehashed controls reject semantically: missing BFI field initializer
+edge (MISSING_DEPENDENCY); actual value target edge moved to a method header
+(FRAMEWORK_SITE_INITIALIZER_DEPENDENCY); removed direct-call initialization effect
+(VALUE_PHYSICAL_CALL_EFFECTS); removed static-address initialization/Throw effects
+(VALUE_STATIC_FIELD_INITIALIZATION_EFFECTS); forged primitive BFI metadata
+(PRIMITIVE_MEMBER_OWNER_METADATA); initializer link changed to a real instance
+method (FRAMEWORK_REQUIRED_PHYSICAL_INITIALIZER); and removed ordinal-leaf RuntimeAbi
+(MISSING_DEPENDENCY). They use eight Verifier attempts and execute no invalid target.
+
+Preserved research failures remain separate from compiler acceptance. Fixture001
+incorrectly expected a direct hash call where Roslyn emitted constrained callvirt;
+fixture002 adds a real nonvirtual call without dropping the earlier cases. The
+initial artifact-audit paths for reverse/hash did not match their actual directories;
+corrected audits read unchanged target artifacts. Negative driver002 expected a
+later rule for control six and stopped INCOMPLETE after the real earlier semantic
+rejection. Driver003 corrects only that expectation and runs controls six/seven;
+control six's canonical bytes are identical across both attempts. The combined
+index records each original failure, mutation, hash, phase, rule and contribution.
+
+### Unchanged scale frontier and recovery
+
+The same **1,084 roots, 184 PEs and five families** are retried on final profile28.
+Producer stops after 28.666 seconds at the same SIZEOF_SCALAR_PROFILE in original
+Vector<T>.get_Count0600abc9 IL5, through ToArray0600012a IL18 → iterator
+ToArray060002c1 IL25 → FillIncrementing060000e0 IL21. No later stage or target
+executes, and no root is removed. Campaign014/profile23 remains the last completed
+audited batch: **1,078 eligible source MethodDefs plus six separately classified
+resource adapters**, with zero batch target executions. This initialization
+increment grants no new combined-publication or source-count claim.
+
+The next shared work retains the pinned original Vector/Scalar/Span algorithms
+and needs an explicit platform size/storage contract, exact hardware capability
+and bounded live byte views. A proposed software width is not an observed CLR
+width or an accepted generic sizeof rule. Default value hashing, wider layout,
+checked floating conversions, comparer construction, RVA and default exception
+messages remain distinct open work.
+
+The accepted source/deployed-tool snapshot is
+`checks/accepted-initialization-v28-source`, selecting 135 files from the same
+maintained implementation. Its manifest joins final revision002 gates and their
+independent audits. Reproduction retains `checks/rebuild-tools.py`, the original
+two-DLL inputs under `checks/initialization-stage/fixture`, `checks/run-gate.py`
+and the stage's semantic-control runner. Every compiler/target execution uses
+`checks/offline/no-network`; external SDK, Node and Babel pins are unchanged.
+
+| Exact profile28 evidence under the research root | SHA-256 |
+| --- | --- |
+| `checks/initialization-stage/gate-002/result.json` | `86f5bc90a65afd6dcc95c11b73b5d29c51622fd7ca67dff5b6b1871ef64de289` |
+| `checks/initialization-stage/fixture/artifact-audit-main-002.json` | `ed018a0642808df970758da7a6accb88a11bc67e57fc215a1a9946907c5987f8` |
+| `checks/initialization-stage/exception-observation/gate-002/result.json` | `5bf7f77f4ad06352964b7574677d93a560eee11e96af2bd97c128d89ffa85dfe` |
+| `checks/initialization-stage/supplement/gate-002/result.json` | `8f08718f552eca9dd9ad8a811804a971436cf38142b26362e457c6e93df9cec4` |
+| `checks/initialization-stage/fixture/artifact-audit-additional-002.json` | `5aa777b1968e2f27691e88325d478d62220dfb6df99f8e0b127656971fe830d6` |
+| `checks/initialization-stage/semantic-controls-index-002-003.json` | `e30d8c17179d00e9822ee3b6e9332c4520ad571c80fd3e158e4285b838f78be3` |
+| `checks/static-abstract-stage/whole-source-closure/profile28-retry/result.json` | `712f629963866fc8ea6b218903b8dd606a07d6b49c77ed6e031fed0a496f8e71` |
+| `checks/accepted-initialization-v28-source/manifest.json` | `7c9e44d4f2a12a3bef7de573be5d32d49f87fc3b8f1ae2a1306287635e25774e` |
