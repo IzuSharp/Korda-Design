@@ -78,8 +78,16 @@ fresh floating344 rerun after a static-slot generic-owner metadata repair.
 A separate four-scenario numeric-NaN storage boundary passes seven calls per
 output, including three exact profile refusals and eighteen integer observations;
 it adds no CLR NaN-payload differential or canonical-control credit.
-The unchanged 1,084-root retry now reaches original generic sizeof in
-SpanHelpers.Fill<T>; general closed layout and generic sizeof remain open.
+Profile32 admits the existing sizeof operation over exact closed scalar, enum,
+reference-slot and software Vector descriptors, including original
+Unsafe.SizeOf<T> as a generated managed body. Its two-DLL gate passes 41 cases
+and 630 integer observations per output: ten generated/invoked bodies and 321
+closed contexts, including 571 original SizeOf calls over forty closed types.
+Four rehashed semantic controls, 74 affected regression cases and a separate
+six-domain Runtime layout-refusal gate pass. The final unchanged 1,084-root retry
+advances through generic sizeof to original Unsafe.BitCast<T,Byte>. That helper
+has a real managed fallback; its integration and general aggregate sizes remain
+open.
 No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

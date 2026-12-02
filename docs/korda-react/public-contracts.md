@@ -829,3 +829,39 @@ arbitrary struct layout, generic sizeof or native address contract follows.
 Original Vector constructors, GetElement, indices, CopyTo and scalar loops remain
 managed IL. The bounded evidence and actual next generic-size frontier are in
 [the profile31 integration](platform-bcl-integration-round4.md#27-live-owned-byte-views-software-vector-storage-and-raw-floating-values).
+
+### Closed generic size queries and original managed SizeOf
+
+Profile32 retains public C03 0.2 and the existing SizeOf type operation, with an
+Int32 result, unchecked numeric mode and no effects. Its operand is the exact
+original physical type or actual owner-qualified generic formal. Producer and
+independent Verifier retain the original instruction, generic owner/ordinal,
+flags and constraints; an equal ordinal on another owner is not interchangeable.
+Closed Runtime substitution determines the actual descriptor before measuring it.
+
+The admitted size domain is fourteen scalars, eight enum underlying widths,
+eight-byte managed reference slots, and the exact sixteen-byte software Vector
+layout over its twelve supported elements. Boolean size1 and Char size2 do not
+grant Boolean byte access or Vector<Char> storage. Reference-slot size is not
+object size and grants no raw reference codec. A size query neither constructs a
+value nor triggers its type initializer. A legal closed generic actual outside
+the implemented domain refuses SIZEOF_CLOSED_LAYOUT_PROFILE at the operation;
+arbitrary structs, Nullable, ref-like values and InlineArray physical sizes remain
+unimplemented rather than being inferred from an open formal.
+
+Known enum operands retain TypeShape and the actual value__ field Signature;
+known Vector operands retain TypeShape and both original field Signatures. These
+are dependencies at the real sizeof or generic-call IL site. Independent
+verification resolves every original generic call/newobj argument and checks the
+same existing declaration/layout closure. Header-origin edges cannot replace
+required original-site edges. Physical field offsets remain unchanged.
+
+Exact pinned Unsafe.SizeOf<T>06008265 retains its original seven-byte
+`sizeof !!0; ret` body. Independent matching checks the CoreLib identity, owner,
+complete signature, flags, original IL, actual method-owned flags32 formal and
+physical attribute constructor identities. Only this proven portable definition
+passes the former unmapped-Unsafe guard. It uses ordinary body import, generated
+managed execution and MethodBody dependencies; there is no SizeOf platform leaf.
+Other Unsafe definitions retain their own boundaries. These rules do not accept
+BitCast, arbitrary byte layout or the full combined source closure. See the
+[profile32 evidence](platform-bcl-integration-round4.md#28-closed-generic-size-queries-and-original-managed-sizeof).

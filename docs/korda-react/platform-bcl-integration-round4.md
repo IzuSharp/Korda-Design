@@ -2551,3 +2551,211 @@ original type operand and exact closed descriptor. Scalar size, raw-byte codec,
 reference storage and general aggregate layout are separate permissions. Do not
 prune the original branch or infer arbitrary layout from the generic formal.
 All compiler, CLR and JavaScript executions use checks/offline/no-network.
+
+
+## 28. Closed generic size queries and original managed SizeOf
+
+Profile32 continues the same retained compiler and public C03 0.2. It resolves
+the actual generic sizeof frontier without deleting the original hardware branch
+or granting every closed type a physical layout. Size queries, byte codecs,
+reference slots and object layouts remain separate permissions.
+
+### Original instructions and the finite closed domain
+
+The pinned CoreLib identity is unchanged. Original SpanHelpers.Fill<T>06001fa2
+contains 862 IL bytes and 345 instructions, including twelve sizeof operations
+at IL20/36/58/71/98/129/205/281/303/372/422/456. Each uses original
+TypeSpec1b00002d, raw signature1e00, the actual method's MVAR0. Its scalar
+fallback starts at IL565. The software hardware-acceleration result is false,
+but full import must still retain the other original branches and dependencies.
+
+Original Unsafe.SizeOf<T>06008265 is a portable seven-byte managed body:
+FE1C2D00001B2A, or sizeof !!0 followed by ret. Its IL SHA256 is
+c1743996b611f409b2013df3a32cd1b7dafcc7e328a4426d5f5fc4d273cdae1c.
+It has signature10010008, flags0096/Impl0100, an Int32 result, no parameters,
+and actual method-owned GenericParam2a001179, ordinal0, flags32, no constraints.
+The independent physical checks retain owner0200079f and attrs00100181,
+the original Intrinsic/NonVersionable constructor identities and complete
+parameter/modifier facts. This is neither a throwing placeholder nor a new
+platform catalog entry: its original body is generated and executed.
+
+The existing C03 SizeOf type operation returns Int32 under unchecked numeric
+mode with no effects. The Producer binds its original physical type operand;
+the Verifier independently resolves that operand and the actual generic owner.
+Runtime substitution supplies the closed descriptor. Equal ordinal numbers do
+not make a type-owned VAR and a method-owned MVAR interchangeable.
+
+| Closed descriptor | Size policy | Separate permission retained |
+| --- | --- | --- |
+| Fourteen scalars | Fixed existing scalar width, including Boolean1, Char2 and native64 | Boolean size grants no raw Boolean codec |
+| Eight enum underlying kinds | Exact underlying scalar width | Nominal enum TypeShape and actual value__ Signature remain required |
+| Managed reference slot | Eight bytes | No object sizing, object allocation or raw reference-byte permission |
+| Exact software Vector<T> over twelve supported elements | Sixteen bytes | Original TypeShape/two-field metadata and the existing bounded storage policy |
+| Other legal closed generic actuals | SIZEOF_CLOSED_LAYOUT_PROFILE at the actual operation | No inferred arbitrary struct, Nullable, InlineArray or ref-like layout |
+
+A size query does not initialize its queried type. It does not materialize an
+object, visit its fields or grant a byte view. Known enum and Vector operands
+retain their original layout dependencies at the actual sizeof instruction.
+Generic call/newobj operands independently retain the same existing declaration
+and storage metadata closure at their real IL sites. This also preserves layout
+evidence when a closed type reaches sizeof through an ordinary generic wrapper.
+Method-header dependencies cannot replace the required operation-site edges.
+An open actual formal itself is not fabricated as a TypeDef.
+
+### Ordinary two-DLL execution and independent original-body audit
+
+The positive fixture freezes its source, complete expected records and cases
+before two Roslyn compilations. One CLR calibration process executes all 41 cases
+with DOTNET_EnableHWIntrinsic=0. Both ordinary and compact outputs match every
+complete CLR and expected record through the final002 retained toolchain.
+
+| Positive corpus, per output | Actual count |
+| --- | --- |
+| Cases / Int32 observations | 41 / 630 |
+| Generated / invoked managed MethodDefs | 10 / 10 |
+| Invoked managed closed contexts | 321 |
+| Closed SizeOf types | 40: fourteen scalars, eight enums, six references, twelve Vectors |
+| Original Unsafe.SizeOf managed calls | 571 |
+| SizeOf Runtime-leaf calls | 0 |
+
+The forty domains use direct, repeated, cross-DLL and type-owner/method-owner
+generic calls. A type-owned VAR0 and method-owned MVAR0 are tested with different
+closed actuals. The extra Concrete case has genuine sizeof Vector<Int32> at
+Entry.Concrete06000004 IL13. Its eight concrete C# enum sizes are folded constants,
+not eight extra sizeof instructions; the original generic SizeOf<Enum> call
+sites provide the enum evidence. The strict reference-type observation remains
+0 before and after the first size query, then becomes1 after Touch and remains1
+after another Touch/size query. SizeOf does not trigger the initializer.
+
+The independent artifact audit reads original PE metadata and instructions,
+C03, proofs, generated registrations and both complete execution records.
+There are fourteen fixture MethodDefs: ten with IL and four runtime delegate
+declarations. Nine fixture bodies plus the original CoreLib SizeOf body are
+selected. Original PE instructions contain 72 call sites; 71 belong to selected
+bodies, including sixteen physical Unsafe.SizeOf sites. The unused default
+StrictReference instance constructor, original06000006 IL1 → Object..ctor,
+is not selected and receives no generated or execution credit.
+
+The audit independently checks Concrete IL13's Vector TypeShape/two field
+Signatures and Concrete IL61's SizeOf<EByte> MethodBody/enum TypeShape/actual
+value__ Signature. It verifies all forty closed SizeOf contexts, 571 calls,
+type/method generic-owner separation, initializer counters, two EH events and
+clean final frame/EH state. It adds no compiler or target executions.
+
+### Independent semantic controls and actual unsupported-size behavior
+
+Four independently rehashed C03 controls each reach the Verifier and reject for
+the expected semantic rule. They perform four canonicalizations, four Verifier
+runs, zero new Producer runs, zero negative publications and zero target runs.
+
+| Mutation of the accepted positive input | Actual Verifier rule |
+| --- | --- |
+| Replace original SizeOf MVAR0 with an existing Vector VAR0 of the same ordinal but another owner | VALUE_SIZEOF_PHYSICAL_OPERAND |
+| Remove actual formal flags32 consistently from public metadata | PHYSICAL_GENERIC_PARAMETER |
+| Remove the actual enum value__ Signature edge at Concrete IL61 | MISSING_DEPENDENCY |
+| Move Vector _01 Signature origin at Concrete IL13 to the method header | SIZEOF_LAYOUT_SITE_DEPENDENCY |
+
+The first selector preparation incorrectly assumed Type/Field metadata had
+binary origins. It failed before canonicalization or Verifier execution. The
+corrected selector checks exact ProviderBindings for the real metadata origins.
+That retained driver failure has zero semantic-control credit.
+
+A separate ordinary two-DLL fixture admits six legal closed inputs: a sequential
+struct, an InlineArray, Nullable<Int32>, a ref struct, Vector<Boolean> and
+Vector<Char>. It calls the same original SizeOf through an ordinary generic
+Measure wrapper. The wrapper writes its phase, attempts and input before SizeOf,
+and would write completion/Phase99 after return. Every actual size query refuses
+with the exact non-managed SIZEOF_CLOSED_LAYOUT_PROFILE. Each refusal is followed
+by a generated managed Observe call; no Runtime helper is called directly.
+
+Per ordinary/compact output this is twelve entry calls, six exact refusals,
+six Observe returns and thirty Int32 observations. Four generated bodies all
+execute in fourteen closed contexts; original SizeOf executes six times in six
+closed contexts, with zero Runtime-leaf calls. Observe is exactly
+[i,10+i,i+1,0,i], proving the pre-call mutations occurred and post-call mutations
+did not. All frames/EH state are clean, with zero EH events. The independent
+artifact audit recomputes the per-call managed/context deltas and checks all
+seven original call sites, six closed wrapper binders and real type attributes.
+There is no CLR oracle, canonical-control credit or invalid-CLR characterization
+for these legal inputs. Their physical-size implementation remains open.
+
+The two artifact audits retain their own first pure-Python failures. One assumed
+the enum value__ field had token04000001 rather than deriving the actual04000003
+after sentinel fields; the other had a bracket parse error. Corrected readers
+use the existing immutable products only. No fixture, compiler or target rerun
+is assigned to these bookkeeping repairs.
+
+### Actual repair, affected regressions and unchanged whole-source retry
+
+Initial source001/build001 implements generic size operations, but the first
+positive gate stops at the pre-existing blanket guard against unmapped Unsafe
+definitions. The physical original SizeOf body was still denied. Source002
+narrows that guard using independently implemented Producer/Verifier matching
+of the exact original portable definition above. Other Unsafe guards remain.
+Both candidate source/deployed snapshots and the actual initial failure remain
+retained; the successful positive gate uses source002/build002 throughout.
+
+Only eleven source files differ from accepted31: nine modifications and two new
+SizeOf helper files. The changes cover body import, independent value/physical
+verification, portable entry admission, protocol identity and the existing
+Consumer/Runtime size operation. Vector definition recognition is factored from
+the same pinned storage predicate. Thirteen deployed DLL/PDB files also change;
+there are no source deletions or additional compiler pipelines.
+
+Three affected groups execute freshly on final002: primitive views38, software
+Vector storage14 and Vector query22, totaling 74 cases per output. Their original
+fixtures, expected records and CLR observations are reused unchanged. Their
+separate generated/invoked/context counts remain 38/38/88, 136/52/316 and
+9/9/135. These are regressions, not additional distinct MethodDef totals.
+Unaffected prior evidence retains its actual original version.
+
+The first whole-source attempt on candidate001 runs one Producer for 26.371
+seconds and reaches MANAGED_MEMORY/BORROW_INTRINSIC_BOUNDARY at
+ICollectionToArray0600012b IL20 → source CopyTo060002e4 IL22 →
+Span.Fill06001f67 IL14 → SpanHelpers.Fill06001fa2 IL83 →
+Unsafe.BitCast<T,Byte>0600826e. The final002 retry uses the exact same request
+bytes and original path, all 1,084 roots, 184 PE inputs and five families, with
+834 distinct frozen file paths. Its one Producer runs 30.741 seconds and reaches
+the same category, code and complete physical chain. Diagnostic text and failure
+bytes are allowed to differ across the tool revisions. Both actual failures are
+preserved, with no later stage, target run or accepted combined publication.
+
+The next helper has a real 66-byte managed fallback, not a throwing placeholder.
+Its original body compares sizes and value-type classification, then uses the
+existing As and ReadUnaligned primitives. Integration must retain that body and
+all of its real failure/dependency paths. The generic guard diagnostic's broad
+placeholder wording is not evidence about this physical body. The full original
+Fill body has ten BitCast call sites, including wider Vector forms; admission of
+the first site alone cannot establish complete closure. Original source defaults
+and resource-dependent exception behavior retain their separate boundaries.
+
+The last complete partitioned campaign remains profile23/campaign014: 1,078
+eligible original/source-generated LINQ MethodDefs and six separately classified
+resource adapters. These two whole-source attempts add no source-method or
+thousand-method execution credit.
+
+### Frozen acceptance and recovery
+
+The accepted retained-core checkpoint is
+checks/accepted-generic-sizeof-v32-source/manifest.json. Its 142 files exactly
+match final deployed002. Acceptance is bounded to the positive gate, semantic
+controls, affected regressions and explicit unsupported-domain behavior above.
+Original inputs, unsuccessful attempts, source revisions, build tools and the
+next actual whole-source failure remain recoverable. Every compiler, CLR and
+JavaScript execution uses checks/offline/no-network. Snapshotting, auditing and
+restoring files grant no execution or semantic credit.
+
+| Decisive retained evidence | SHA256 |
+| --- | --- |
+| accepted32 source/tool manifest | 09fae76e6cfae842a73ed9bd94b83f66aa49f468cec8f4f3f169c289bb1ff459 |
+| original sizeof contract | e03715f0292016819cdb50957ba18dfdfdd63f0bfe62001033ed818dd73d638f |
+| exact portable SizeOf definition | 5fff4c29673655fb17251f7f5c77a66b511a28128e899312f4e291e80e1d126a |
+| exact original entry repair002 | b09674bee7807cb08b43607f31f08c19630790bdc7a3513c42c6917edd74189f |
+| positive complete gate002 | 2fdc09f0f9426e9b1b58bca85dc3e78346050d9deabe23858e3df9f5c11cb099 |
+| positive independent artifact audit | ee27167e3ba7d7a9385931576f2dcb7129a6c8b6949e2038369489c102fa1734 |
+| four canonical semantic controls | e6000eb65359a99fa6adfb0b121cb31830efe3f9bc50e7633bff617b9031622c |
+| three affected regression groups | 1df8cf0aaa0238c8783f9ab95bc3a2d25ed669a2b522d9d09ad01a18a153468f |
+| six-domain Runtime boundary gate | b10b7acc2e7044670e72edc29e5cadc27c68aae82043cae4bd0c030e07e3fd3c |
+| Runtime boundary independent audit | b6d9316203dbcd07218dc4156e23f204385db4018d1c1ee67b94c39cc604d248 |
+| final002 whole-source retry | 233010d1ef494e9c31659a2d4485fdbfac98db2f19988b2c59ca567dbe9f4b27 |
+| final002 exact whole-source failure | 90fe2031f821fa3b3426a0837f7aad2cb4b9eaf26005bfebebba6343bd891727 |
