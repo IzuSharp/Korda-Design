@@ -61,9 +61,15 @@ and hardware platform leaves pass 22/22 cases and 462 integer observations per
 output, while both original IsSupported bodies execute. All nine generated managed
 bodies execute in 135 contexts; the two platform leaves are counted separately.
 Four distinct rehashed semantic controls and independent original-PE/output/resource
-audits pass. The unchanged 1,084-root retry advances to Unsafe.SkipInit inside
-original Vector<T>.Indices. Vector storage and generic sizeof remain open. No combined
-publication, complete-LINQ or thousand-method execution claim follows.
+audits pass. Profile30 adds the exact SkipInit no-write platform contract while
+preserving typed writable/live Out checks and original argument evaluation.
+Both outputs pass 13/13 cases and 147 integer observations: 21 generated bodies,
+18 invoked bodies and 24 closed contexts; SkipInit has 44 separate Runtime calls.
+Four rehashed Verifier controls and three separate Producer readonly-permission
+refusals pass; the affected array/typed-null gate passes 21/21. The unchanged
+1,084-root retry advances through SkipInit to WriteUnaligned<Vector<T>> in original
+Vector<T>.CopyTo. Live byte views, Vector storage and generic sizeof remain open.
+No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling
 now allows unchanged original ToArray to pass 27/27 observations per JS output,

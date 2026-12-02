@@ -2116,3 +2116,162 @@ All compiler and target execution remains within `checks/offline/no-network`.
 | `checks/vector-size-stage/resource-negative-001/result.json` | `4ee665d92a13e18e7b3a959b51d1c532cdb45664dbe883b5ce921d386e15a097` |
 | `checks/static-abstract-stage/whole-source-closure/profile29-retry/result.json` | `60a04e2f9e43016d8e1d431d3efcfa823a80e51823372056aeefe8e2d841faed` |
 | `checks/accepted-vector-size-v29-source/manifest.json` | `5d44e865d45a1f95562d4376d9939d333a234494d99eb6a6017a7646c0f3435a` |
+
+## 26. Exact SkipInit no-write intrinsic
+
+Profile30 extends the same retained compiler with the exact physical
+`Unsafe.SkipInit<T>(out T)` platform role `borrow.skip-init`. Public C03 stays
+0.2; there is no replacement managed body or general Unsafe admission. The
+original caller algorithms remain ordinary IL. Existing initialized scalar,
+reference, value and admitted ref-like cells keep their values, identity and
+embedded borrows after the call.
+
+### Physical declaration and source authority
+
+The fixed CoreLib owner is Unsafe TypeDef `0200079f`, flags `00100181`, BFI with
+no initializer. SkipInit is MethodDef `06008289`, flags `0096`, implementation
+flags `0100`, raw signature `10010101101e00`. Its single parameter is the exact
+Out `!!0&`, with no default, modifiers or explicit scoped/unscoped marker. The
+method-owned generic formal `2a001197` has ordinal zero, flags 32 (allows
+ref-like types) and no constraints. Producer and independent Verifier check the
+physical owner, declaration, binder, signature and original body. Verifier also
+checks the exact Intrinsic and NonVersionable attributes.
+
+The original IL `730f1d00067a` constructs PlatformNotSupportedException and
+throws. It is a placeholder, not a portable ret body. Fixed official Unsafe.cs
+and the JIT importercalls.cpp show the actual intrinsic behavior: preserve the
+argument's evaluation effects, then return void without touching the referent.
+Both complete source blobs match the release commit deae2e32 and the VMR build
+commit 297acf930 recorded by the actual assembly. The read-only contract records
+those immutable sources and their hashes; no reconstructed managed body is used.
+
+The existing platform authority, version 1, ABI 0.3, source pin and conservative
+Read/Write/Allocate/Throw/TypeInitialization effect envelope remain. That envelope
+is an upper bound, not a claim that SkipInit writes. The original declaration
+retains its physical ManagedIl provenance but has a null public body and a Runtime
+wrapper. Its calls do not count as generated or invoked managed MethodDefs.
+
+### Address evaluation, permissions and borrow state
+
+Normal call validation requires the precise closed referent, a branded writable
+location and an active owner frame. The intrinsic then returns void. It performs
+no read, write, default initialization, value copy, escape or address retention.
+A valid typed null or existing legal one-past handle is accepted without a load.
+Address formation is still evaluated once in original order; its side effects,
+throws and strict static initializer obligations remain at their original IL
+sites. Only the intrinsic's blanket null/bounds dependencies are omitted. Its
+Signature and RuntimeAbi edges remain required.
+
+Producer records the writable-address precondition in RequiredWrites without
+adding a Writes state delta. Verifier independently reconstructs Out permission
+from original IL before its no-state-change summary. Formal/local/external cells
+and embedded Span borrows therefore survive generic cross-assembly calls. The
+existing readonly AsRef bridge grants Ref ABI binding, not writable Out access.
+Unknown, wrong-type, readonly or expired-frame handles retain their existing
+rejection rules. No unspecified CLR storage is read to demonstrate this contract.
+
+### Actual positive and negative evidence
+
+A fresh ordinary two-DLL fixture retains seven roots, fifteen physical fixture
+MethodDefs and sixteen original SkipInit call sites. Its thirteen complete
+expected records were written before compilation. One CLR process executes all
+thirteen cases and matches all 147 integer observations without changing the
+expectations. Ordinary and compact JavaScript each match the same full records.
+
+| Observation | Accepted result per JS output |
+| --- | --- |
+| Root cases / Int32 observations | 13 / 147, zero mismatches |
+| Generated / invoked managed MethodDefs | 21 / 18 |
+| Invoked closed contexts | 24 |
+| Exact SkipInit platform invocations | 44; no managed body |
+| StrictStorage / FailedStorage initializer invocations | 1 / 1 |
+| EH events | 66; all frame/EH counters return to zero |
+
+Initialized integer, Boolean, Char, wide scalar, reference/String, mixed struct
+and Span cells retain values and aliases. Returned caller-owned refs and
+array-backed Span values remain usable after their generic callee ends. Direct
+and cross-DLL address expressions preserve mutation, throwing paths and finally
+order. Static field address formation runs the initializer before the leaf;
+first and cached initializer failure are observed without reading that field.
+Typed null and one-past references are never dereferenced by these cases.
+
+The three generated bodies not invoked are the original Span ThrowHelpers for
+ArgumentOutOfRange, ArrayTypeMismatch and IndexOutOfRange. They remain in full
+closure and are not credited as executions. Independent raw-PE/output auditing
+joins all physical sites, source binders, Runtime wrappers, initialization edges,
+full records and counters. Its source/artifact review is distinct from rerunning
+the targets. The existing array-allocation/typed-null gate is republished against
+this same build and passes 21/21 per output, with twelve generated/invoked bodies.
+
+Two additional legal ordinary C# roots retain an In/readonly helper parameter,
+then pass its AsRef bridge directly to SkipInit or through the ordinary generic
+Preserve(out T) wrapper. Each actual Producer run refuses BORROW_PROVENANCE for
+a readonly reference passed to a writable parameter. A third separate root passes
+the AsRef bridge through PreserveAndReturn(ref T), whose Ref ABI can bind it,
+then pops the returned reference without dereference. That Producer run refuses
+at the interprocedural RequireWrite propagation point in ThroughRef. This
+independently exercises the callee's inner Out requirement, rather than another
+immediate Out-argument rejection. The two-root and single-root runs each retain
+151 unchanged pin records. Together they are three request/Producer attempts,
+zero Verifier/target executions and three profile permission refusals; they are
+separate from the four rehashed independent-Verifier semantic controls below.
+
+Four distinct semantic controls are each freshly canonicalized and checked by
+the independent Verifier. All four reject semantically in one attempt each:
+
+| Rehashed mutation | Actual Verifier rule |
+| --- | --- |
+| Change Out to Ref, including the catalog signature | PHYSICAL_PARAMETER_SIGNATURE |
+| Remove the physical allow-ref-like flag from the formal schema | PHYSICAL_GENERIC_PARAMETER |
+| Remove the original SkipInit call's RuntimeAbi edge | MISSING_DEPENDENCY |
+| Attach a real same-CoreLib Void donor body to the platform declaration | PLATFORM_MEMBER_PHYSICAL_DEFINITION |
+
+The runner retains the input mutation, canonical bytes, actual rejection phase
+and stack, commands and logs. All 605 frozen pin records remain unchanged. There
+are four canonicalizations and four Verifier attempts, no driver correction,
+Consumer/publication or invalid-target execution. These new controls are not
+relabelled historical Vector or readonly-Out evidence.
+
+### Whole-source frontier and recovery
+
+The actual profile30 retry keeps the exact same 1,084 roots, 184 physical PEs,
+five provider families and 560 frozen pin records. Producer runs 34.957 seconds,
+passes SkipInit and stops at another BORROW_INTRINSIC_BOUNDARY:
+ToArray `0600012a` IL18 → iterator ToArray `060002c1` IL25 →
+FillIncrementing `060000e0` IL73 → Vector<T>.CopyTo `0600abf1` IL36 →
+Unsafe.WriteUnaligned<Vector<T>> `06008280`. There is no later stage or target
+execution and no combined publication. The last complete campaign remains
+profile23/campaign014 with 1,078 eligible original/source-generated MethodDefs
+and six separately classified resource adapters; this retry adds no method credit.
+
+The next integration reuses the existing live typed byte-view design and R3-L18
+alias/access-width findings. Original storage identity, little-endian access
+width, bounds, writable rights, frame lifetime and raw floating payloads must be
+preserved before the original Vector copy path is admitted. General aggregate
+layout, arbitrary addresses and unrelated Unsafe operations remain separate.
+The exact old private implementation was not recovered in the current workspace;
+retained formal design is reusable evidence, not a claim of live integrated code.
+
+The accepted checkpoint `checks/accepted-skip-init-v30-source` contains 137 exact
+source and deployed-tool files, plus fourteen evidence pins. The original 102-file
+source candidate and 137-file built candidate are also retained. All positive,
+negative and whole-source runs use build001 without an intervening core change.
+Reproduction retains `checks/rebuild-tools.py`, the ordinary two-DLL sources under
+`checks/skip-init-stage/fixture`, `checks/run-gate.py`, the exact rehashed control
+runner and both permission-control coordinators. Every compiler/CLR/JS execution
+uses `checks/offline/no-network`. Copying or restoring this checkpoint adds no
+execution, method-count or acceptance credit.
+
+| Decisive artifact | SHA256 |
+| --- | --- |
+| `checks/skip-init-stage/read-only-contract-001.json` | `a1bd0cd8578f61fc0ff4963cc21c5adb7f93604055c676956205b43c785340f4` |
+| `checks/skip-init-stage/physical-contract-001.json` | `d30477966c3c45d5bfdaaa8de36e0a5f5c55cb0face115e0c0e991287a0ba66b` |
+| `checks/skip-init-stage/fixture/handoff-001.json` | `4999ddabd242e3f6ded566f9c860232b2120cb7d64d8997220a9c71066ddd988` |
+| `checks/skip-init-stage/gate-001/result.json` | `6b63db77490e04537c5dfd7402dacf2555f595249b3725d985def22a39f5ea22` |
+| `checks/skip-init-stage/fixture/artifact-audit-001.json` | `2b672962bd5d4880aa1aab6f94afa8c97560c9f52fb569e08818c45a26c7bc3d` |
+| `checks/skip-init-stage/independent-core-review-001.json` | `4105cfe4ce391efa12ec0ea0f185154551b6e895f9aa0d096aafdb9bac02fa5c` |
+| `checks/skip-init-stage/semantic-controls-index-001.json` | `0a203e8367ff48d1c61f49cb39859737618d5d2f6b2ec005f0a7fe939d8dc665` |
+| `checks/skip-init-stage/readonly-out-controls-001/result.json` | `4d5877625742c628394699b5fe0023a81268865b9137826839fc8f33b35add42` |
+| `checks/skip-init-stage/readonly-summary-control-001/result.json` | `ba947c69cb9e99955b0288b2ffecda1877956a17be66b619a9acfe3cc1716c92` |
+| `checks/static-abstract-stage/whole-source-closure/profile30-retry/result.json` | `0afd5133d52589ff3b6e8fa4a12eac3a0b627ef84fa3f96a60f88582172c7c8a` |
+| `checks/accepted-skip-init-v30-source/manifest.json` | `3c4eda4d178dd122380e99d608325534077363efbc850e57ac34fde0d690b332` |

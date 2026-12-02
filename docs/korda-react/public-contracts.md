@@ -760,3 +760,30 @@ body credit. Vector<T>.IsSupported and Scalar<T>.IsSupported remain original IL.
 Public C03 0.2 and the general sizeof rule are unchanged. Vector value storage,
 lane/byte views, bitcasts, arithmetic and arbitrary open-generic/struct sizes require
 their own contracts and acceptance.
+
+### Exact SkipInit no-write contract
+
+Profile30 maps only the pinned CoreLib `Unsafe.SkipInit<T>(out T)` declaration to
+`borrow.skip-init`, under the existing platform authority, version 1 and ABI 0.3.
+Retain its exact method-owned generic formal, flags32 allowing ref-like types,
+empty constraints, Out referent, modifiers, physical metadata and IL provenance.
+The original throwing placeholder is not an executable portable implementation.
+Fixed official JIT source supplies the no-write intrinsic behavior; the public
+body is null and its wrapper has Runtime execution identity.
+
+Evaluate the original address expression once, preserving its side effects,
+exception order and initialization obligations. Normal call validation retains
+exact referent identity, writable permission and owner-frame liveness. The leaf
+then returns void without reading, writing, defaulting, copying, escaping or
+retaining the referent. Legal typed-null and one-past handles are not dereferenced.
+Producer and independent Verifier preserve callable writable-address requirements
+without inventing a memory-state delta or dropping embedded ref-like borrows.
+The readonly AsRef bridge does not upgrade access to writable Out. RequiredWrites
+is a permission precondition, not evidence that a write actually happened.
+
+Keep Signature/RuntimeAbi dependencies and the existing conservative platform
+effects. Omit only this exact leaf's blanket null/bounds exception dependencies;
+address-producing operations retain their own original obligations. This contract
+does not permit uninitialized CLR observations, general Unsafe operations, native
+addresses, Vector storage or arbitrary byte reinterpretation. Public C03 0.2 and
+all other borrow, escape, readonly and lifetime rules remain unchanged.
