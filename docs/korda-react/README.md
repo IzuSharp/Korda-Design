@@ -32,60 +32,61 @@ managed BCL algorithms and ordinary assemblies use that same route. The user
 has authorized actual integration research and then the remaining research;
 product implementation remains unauthorized.
 
-The current bounded Profile38 admits exactly original CoreLib
-Object.MemberwiseClone as a general typed heap shallow-copy service. Original
-Array.Clone, Delegate.Clone, HashSet and LINQ algorithms retain their managed
-bodies. Public **C03 0.3** and its sixteen shared contract sources are unchanged.
-The original physical header stays FamilyOrAssembly/ManagedIl/None; a private
-Runtime binding neither invents InternalCall nor receives managed-body credit.
-See the [current integration evidence](platform-bcl-integration-round4.md#34-general-typed-shallow-copy-and-nominal-array-upcasts)
-and [platform contract](public-contracts.md#12-exact-managed-heap-shallow-copy-platform-member).
+The current accepted bounded Profile39 admits original constrained
+Object.ToString calls for concrete ordinary and ref-struct receivers with their
+own physically proved
+managed override. Producer and independent Verifier establish the exact original
+slot, receiver, implementation and borrow summary. Original receiver locations,
+readonly permissions, defensive copies, strict initialization and exception
+cleanup remain authoritative. Public **C03 0.3**, its sixteen shared declaration
+sources and the complete Runtime template are unchanged from accepted38. See the
+[current integration evidence](platform-bcl-integration-round4.md#35-concrete-ordinary-and-borrowed-object-slot-overrides)
+and [exact Object-slot contract](public-contracts.md#13-concrete-value-overrides-of-the-object-string-slot).
 
-| Actual Profile38 gate, per JavaScript output | Root calls / cases | Complete Int32 observations | Managed generated / invoked | Runtime clone calls |
+| Actual Profile39 gate, per ordinary or compact JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Closed contexts |
 | --- | ---: | ---: | ---: | ---: |
-| Ordinary cross-DLL clone matrix | 20 | 244 | 56 / 55 | 19 |
-| Nominal Array interface supplement | 3 | 31 | 3 / 3 | 0 |
-| Target-only direct-null/opaque boundary | 4 | 10 | 7 / 7 | 2 |
+| Ordinary mutable/in/readonly/throw, reference shadow, borrowed mutable/in/readonly/throw | 9 | 65 | 37 / 37 | 37 |
 
-Both ordinary and compact outputs match every prewritten integer and their
-recorded final Runtime snapshots agree. The two positive corpora have actual CLR
-baselines. A separately identified ordinary fixture revision fixes a literal
-Single construction path while preserving the original expected matrix; it
-does not alter the clone contract or emulate an untraced native optimization.
-The earlier implicit Array upcast and boxed-load failures, and their bounded
-shared fixes, remain explicit in the integration record.
+Both outputs match every prewritten integer and the same CLR oracle. All 37
+physical generated managed bodies execute. Eight original constrained sites,
+zero boxing instructions and two original defensive-copy paths retain their
+physical identities. Value mutations, shared ref-field referents, string
+contents, strict cctor count, catches and finally counts agree. The complete
+recorded final Runtime snapshots match with no active frame/EH state or host
+operation. The Object.ToString slot itself has no generated body and zero calls.
 
-Each main output invokes original Array.Clone thirteen times, the ordinary
-SingleFromBits wrapper four times, CopyBox once and a source-owned same-name
-lookalike once. The boundary instead reaches original Array.Clone and
-Delegate.Clone once each, observes the explicit managed null guard and one
-plain opaque-carrier refusal, and then proves continued ordinary execution.
-No boundary target runs on CLR. All frame/EH state is clean after every step.
-Seven single-cause rehashed C03 controls receive their exact independent
-semantic refusals without reaching Consumer or target execution.
+Accepted39 preserves all 155 tested implementation/tool files, sixteen unchanged
+declaration files and 26 evidence pins. The independent source and retained
+positive audit verifies 1,041 distinct pins without rerunning a compiler or
+target. Six canonical C03 controls receive their exact independent semantic
+refusals. A fourth-control coordinator enum-order
+check is corrected by reusing the original canonical bytes; the completed
+controls total six Canonicalize and six Verifier processes, with no target runs.
+A separate legal no-own-override source receives the prewritten Producer
+refusal; its Verifier and targets do not run. That bounded inherited fallback
+remains unsupported. Neither the finite gate nor static admission adds a
+complete generic/ref-like or formatting acceptance claim.
 
-Complete field/value copying, reference aliasing, actual array shape/covariance
-and existing RawFloat bit authority are preserved. Opaque receiver sidecars,
-native headers, GC/finalization and monitor behavior gain no new guarantees.
-Direct bare-Object/scalar-box/enum-box differential cases and nonzero
-multidimensional mutation remain coverage gaps. Prior
+The unchanged **1,084-root / 184-PE / five-family** whole-source request now
+passes the old constrained precheck and stops after 29.334 seconds at original
+String.FormatHelper 0600094d **IL17 localloc**, with UNKNOWN / PROFILE_REFUSED.
+The same seven-method dependency chain and all 903 pinned inputs remain intact.
+This is progression into actual instruction inference, not target execution:
+the attempt has zero Verifier, Consumer, CLR or JavaScript runs and no accepted
+combined publication. Frame-owned stack storage, the original Span constructor
+and its initialization, lifetime, typed access and unwind obligations are now
+read-only research with zero execution. Formatting callback closure and
+Span-to-string dependencies remain open.
+
+Prior [typed shallow-copy and nominal Array results](platform-bcl-integration-round4.md#34-general-typed-shallow-copy-and-nominal-array-upcasts),
 [Sqrt and original-prime executions](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
 and [readonly RVA results](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
-retain their original scope rather than becoming new Profile38 executions.
-
-The unchanged **1,084-root / 184-PE / five-family** whole-source request advances
-to String.FormatHelper's constrained ValueStringBuilder/Object.ToString call.
-The actual Producer refusal is CONSTRAINED_INSTANCE_PROFILE. Independent
-physical inspection finds a real override, so its boxing-fallback diagnostic
-does not prove boxing is required. General override dispatch, ref-struct borrow
-admission and the body's stack-storage dependencies are the next work. This
-attempt creates no accepted combined publication or target execution.
-
-The prior profile23/campaign014 partitioned inventory remains 1,078 eligible
-original/source-generated LINQ MethodDefs plus six resource adapters. It does
-not establish a single whole-source publication or thousand-method execution.
-Complete LINQ, remaining BCL/language branches, full-stack and ecosystem
-research continue after this bounded checkpoint.
+retain their original evidence and coverage limits. The profile23/campaign014
+partitioned inventory remains 1,078 eligible original/source-generated LINQ
+MethodDefs plus six resource adapters. It is not a new Profile39 whole-source
+generated result or thousand-method execution. Complete LINQ, remaining
+BCL/language branches, full-stack and ecosystem research continue after this
+bounded checkpoint.
 
 At the user's request, old archives, campaigns and unused stages were deleted.
 The current standalone research package contains explicitly listed current

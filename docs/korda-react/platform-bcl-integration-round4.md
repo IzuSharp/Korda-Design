@@ -4335,3 +4335,226 @@ successful clone returns. These audits execute no additional target or Verifier.
 | Seven canonical semantic controls | d7f45d2e0268252d0ce454f6330e404d354835ab5829cecca0bbb4a5c2a9866b |
 | Target-only boundary gate | d1b7c0bfd80d077f17af9d97f51f70d3522e259432eaffaa47b34267f23401ae |
 | Unchanged complete-root initial Profile38 retry | a56f28c0d7b16debdd1c88315e666d1d6642d63bef12e0d14c981292348251b9 |
+
+
+## 35. Concrete ordinary and borrowed Object-slot overrides
+
+Profile39 continues the retained Producer, independent Verifier, public C03
+Consumer/Babel and Runtime. It admits the original constrained Object.ToString
+call when an admitted concrete value has its own physical managed override.
+Public **C03 0.3**, all sixteen shared declaration sources and the complete
+Runtime template remain unchanged from accepted38. The new profile identity
+binds the producer/verifier semantics; it does not introduce a new public IR
+node, runtime service or high-level formatting implementation. The
+[public contract](public-contracts.md#13-concrete-value-overrides-of-the-object-string-slot)
+defines the exact receiver and slot boundary.
+
+Accepted39 freezes the exact tested source002/deployed002 candidate: **155
+implementation/tool files, sixteen unchanged C03 0.3 declaration files and 26
+evidence pins**. Its acceptance index joins the actual positive gate, six
+canonical controls, original no-own-override refusal and unchanged whole-root
+attempt. Freezing this index and snapshot starts no new compiler or target.
+These finite accepted results do not establish complete LINQ or product
+acceptance.
+
+### Physical cause and shared implementation
+
+The previous complete-root attempt stopped during prefix analysis of original
+String.FormatHelper. Its IL73 constrained ValueStringBuilder and IL79 callvirt
+Object.ToString name a real own override, ValueStringBuilder.ToString 060047ba.
+The old boxing-fallback refusal therefore described a missing compiler branch;
+it did not establish a need to box this concrete ref struct. The selected fix
+is common physical slot dispatch, preserving the original formatting algorithm.
+
+The declared target is fixed CoreLib Object TypeDef 0200006d, ToString MethodDef
+06000636, raw signature 20000e and its original public virtual managed header.
+Both admission sides separately establish the exact type/member identity. They
+accept a concrete, fully closed, nonprimitive, nonenum, nonnullable value owner
+only after its ordinary complete value/ref-field representation is admitted.
+An own target must be the unique nonabstract instance virtual managed method
+selected by physical slot ancestry, owned by that exact receiver, nongeneric,
+with String result and no explicit parameters. Names, signatures, source
+spellings and observed target calls cannot substitute for that proof.
+
+Implementation proceeds through the existing core boundaries:
+
+1. Producer ComponentClassSlots factors the prior class-slot algorithm into a
+   common resolver. Its visited ancestry follows original GetBaseDefinition
+   and actual class MethodImpl declarations; candidate deduplication uses
+   Module/MethodDef identity. ComponentObjectSlots applies the exact Object
+   slot and own-body domain. Unrelated new-slot shadows remain separate.
+2. Original prefix decoding still requires adjacent callvirt and a single
+   control/EH entry. BodyBuilder preserves the exact ManagedRef<T>, original
+   receiver evaluation, arguments, effects and call origin. The public
+   MethodReference remains DispatchKind.Constrained with its actual type.
+3. The Object declaration receives a Signature dependency at this proved own
+   call. Its own override receives a real MethodBody demand and a physical
+   dispatch row. RequireMethod upgrades a prior slot-only declaration before
+   recursive type/slot declaration; later metadata demands cannot downgrade
+   an executable root, direct call or reference facet.
+4. The independent Verifier reconstructs the original slot and complete body
+   closure from physical PEs and request roots. Its raw MethodImpl/ancestry
+   resolver is independent of Producer rows. A later executable use still
+   requires the original body; the complete body set must exactly match the
+   independent demand closure, without adding unrelated generated credit.
+5. Borrow verification chooses mutability from the selected actual override
+   and owner metadata. It requires exactly that own target and its full
+   summary, preserving initialized locations, required writes, ref-field
+   permissions and escapes. Original IL supplies defensive copies. The
+   Runtime uses the existing constrained-location dispatch with no boxing
+   or extra copy and no new frame/lifetime authority.
+
+Global declared-receiver closure remains conservative. Every demanded physical
+implementation remains present even when it exposes an unrelated later
+unsupported dependency. Concrete call-site borrow substitution excludes
+impossible base/reference targets; it does not prune global closure based on
+allocations or traces. Strict target-owner initialization remains attached to
+the original caller and IL offset. Closed generic owners satisfy the bounded
+admission predicate, but no new generic execution corpus is claimed here.
+Mixed slot-only and executable-base demand upgrades are source-reviewed; the
+finite gate is not a new complete base-body or GetType execution corpus.
+
+### Original fixture and complete differential observations
+
+Two separately compiled ordinary assemblies retain the prewritten nine-case
+matrix and the same CLR oracle. The original-PE review finds eight adjacent
+constrained Object.ToString sites, zero box instructions and two real
+ldobj/stloc/ldloca defensive-copy paths for mutable values received as in.
+Readonly value and readonly ref-struct overrides retain their original
+attributes and direct readonly locations. The reference-class shadow is an
+ordinary source method with no Object-slot override identity.
+
+The cases observe actual values and reference effects, selection counters,
+strict cctor count, returned string length/characters, catches and finally
+counts. A ref-struct defensive copy isolates its Local field while a ref field
+continues to mutate the same original referent. The throwing cases retain
+mutations performed before the exception and execute their original finally
+blocks; following cases retain clean execution state.
+
+| Corpus, per ordinary or compact JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Closed contexts |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary mutable/in/readonly/throw, ordinary shadow, borrowed mutable/in/readonly/throw | 9 | 65 | 37 / 37 | 37 |
+
+The positive001 chain passes request, Producer, independent Verifier, Consumer
+and the JavaScript runner. Both outputs match every prewritten integer and the
+same original CLR observations. All 37 generated physical managed MethodDefs
+actually execute. The exact Object.ToString declaration has public Body null,
+no runtime implementation, no generated body and zero calls. Its original PE
+still contains real IL; that physical fact is not import or execution credit.
+The ordinary-source role records zero official source-component counters.
+
+Ordinary and compact have identical recorded final Runtime snapshots, no
+active managed/EH state and no host operation. The retained runner records EH
+event counts and complete returned vectors, not per-event exception payloads
+or branch-edge coverage. These facts establish the nine finite scenarios,
+not arbitrary ref-like/generic dispatch or complete formatting.
+
+The independent source and retained-positive review checks 1,041 distinct file
+pins. It compares accepted38, frozen source002, deployed002 and live inputs;
+joins actual physical method identities to C03/publication/runtime method
+sets; matches all vectors; and checks all eight original constrained sites.
+It imports no existing review conclusion and starts no additional compiler,
+Verifier or target. The Runtime and sixteen shared source declarations are
+byte-identical to accepted38.
+
+### Original fallback refusal and canonical semantic controls
+
+A separate ordinary legal source fixture N0 has a value with no own ToString
+override. Its original constrained callvirt would need the inherited fallback.
+One CSC compile, one request construction and one Producer attempt retain the
+prewritten DISPATCH / CONSTRAINED_OBJECT_TOSTRING_OWN_OVERRIDE refusal. No
+canonical publication is produced; CLR, Verifier, Consumer and targets do not
+run for this control. The final coordinator initially searched stderr for the
+structured code and marked its summary unexpected. Independent inspection
+confirmed the exact original producer-failure.json category/code and call site,
+without changing the original receipt or rerunning anything. This is a Producer
+boundary witness, not an independent Verifier execution of the fallback case.
+
+Six single-cause mutations of the complete positive C03 pass through the
+canonicalizer and are refused at their prewritten independent Verifier rules. PEs, source, original
+origins, expected rules and complete observation vectors remain unchanged.
+Invalid canonical artifacts never reach Consumer or target execution.
+
+| Canonical mutation | Actual independent Verifier rule |
+| --- | --- |
+| Replace the concrete receiver type at one original call | CONSTRAINED_MANAGED_RECEIVER |
+| Remove the exact own dispatch row | DISPATCH_REQUIRED_SLOT_COUNT |
+| Remove the own original managed body | DISPATCH_REQUIRED_ORIGINAL_BODY |
+| Invent readonly on the selected mutable override | PHYSICAL_METHOD_EXECUTION_HEADER |
+| Duplicate receiver evaluation | CALL_EVALUATION_ORDER |
+| Remove the selected strict owner's cctor dependency | MISSING_DEPENDENCY |
+
+The first three controls completed before the coordinator rejected the fourth
+control's legal canonical enum-flag ordering. That stop was a coordinator check,
+not a Verifier verdict or a change to the mutated semantic fact. The fourth
+canonical artifact is reused byte-for-byte; only its remaining Verifier step
+and the two unfinished controls run. Across both retained attempts there are
+six Canonicalize processes and six Verifier processes, with no successful
+control rerun, core patch, expectation rewrite or target execution.
+
+A separate file-only audit reconstructs the full canonical transport and
+applicable content hashes, matches all six original rejection artifacts and
+preserves the prewritten semantic changes. The omitted-body control retains
+the original MethodBody edge digest because there is no replacement body to
+hash; physical original-body closure rejects it before digest validation.
+This does not claim a newly valid digest for the absent body. The file audit
+starts no additional canonicalizer, Verifier or target and is distinct from
+the independent agent's core/positive audit.
+
+### Actual complete-root result and next dependency
+
+One new Producer attempt preserves the exact original **1,084 BodyRoots,
+184 PEs and five provider families**, including the same 1,078 eligible
+source/generated methods and six separately classified resource adapters.
+The preparation and post-run review verify **903 pins**. Only Scope,
+MechanismRevision and the current RuntimeSource pin change; root order,
+providers, algorithms and exceptional branches do not change.
+
+After **29.334 seconds**, Producer exits 2 at **UNKNOWN / PROFILE_REFUSED**:
+original **String.FormatHelper 0600094d, IL17, opcode localloc**. The original
+seven-method chain is ICollectionToArray 0600012b → grouping ICollection.CopyTo
+0600018a → ThrowIfNegative<Int32> 06000bf1 → ThrowNegative<T> 06000be8 →
+SR.Format 06002040 → String.Format 06000944 → String.FormatHelper 0600094d.
+The prior constrained precheck now passes and inference reaches the original
+instruction flow. IL17 precedes the later constrained call in bytecode order;
+this is progression between compiler stages, not a claim that the target ran
+through IL79 or completed FormatHelper.
+
+The attempt has zero Verifier, Consumer, CLR and JavaScript executions and no
+accepted combined publication. Its failed original body has no import credit.
+The historical profile23/campaign014 partitioned 1,078-method union remains
+unchanged and is not a new Profile39 whole-source generated result.
+
+The next research concerns common frame-owned stack storage and the original
+Span constructor, preserving allocation size, initialization, bounded typed
+access, lifetime, unwind cleanup and nonescape. Current frame-storage work is
+read-only research with no execution or acceptance. Original Span-to-string
+construction, formatting callback closure and other dependencies still need
+separate admission and tests. No stack-storage rule, high-level formatter,
+platform string replacement or pruned error path follows from this result.
+
+### Evidence and reproduction boundary
+
+Current evidence lives outside the documentation repositories beneath
+checks/constrained-object-slot-stage. The original fixture source, PE reader,
+fixed expectation matrix and compiler/CLR preparation define reproduction;
+source002/deployed002 identify the actual common implementation. The existing
+run-positive coordinator executes the retained five-stage chain. The separate
+whole-source coordinator permits only one network-denied Producer and stops
+on either failure or success for review. Fresh attempts require fresh result
+paths and exact matching input/source/tool pins; unchanged successful gates
+are inherited, not rerun for documentation.
+
+| Decisive Profile39 evidence | SHA256 |
+| --- | --- |
+| Accepted39: 155 implementation/tool and 16 unchanged declaration files | 162a90433f63ce67b89588ecc9b4740c18b79e53b5ac0cf74e6383ea5c8ef219 |
+| Bounded acceptance index and actual execution joins | 13e9ae79699673dd05e5f0bfdc5d8f28deedd1cc567274b1312a036c8cb5ff97 |
+| Tested deployed002, 155 implementation/tool files and 16 unchanged declarations | e3512e23c54c8d12ea19df99381db14411014847f7d3fe1b1f12743f44d5a03d |
+| Actual complete positive chain | 713f2848870e98b9d3a6c75a455fe5650005221900d9ffb25cc44a1a8ebc1603 |
+| Complete positive physical/proof/publication/observation joins | 9b09b0ee06ba151e238b9003cfeb9e0dd1c53fcab12ce5185b9eeea552cae541 |
+| Independent core and retained-positive audit | 6babe85b7cdb7254c26da94b8556cc1777766d60a329f27096a7c9f53f98ccef |
+| Independent original no-own-override refusal review | 8d209f77c08272e58579753b5062b6ec8ad2a944e7e2d86ff8d02c61213838fa |
+| Completed three remaining controls, inheriting the original three | c204d89cd6394bae6539a3e4f62a87001188f7a39981028287570741ea533b17 |
+| Separate file-only reconstruction of all six controls | c360cbe6c036953673f0d3f038f707dffc01a4c10711401807f46d145f8f1609 |
+| Actual unchanged complete-root retry and first failure | 3ae3c3a3af140c66c5aa802b55091201422da9382a9cc8710e4005489ec4cc07 |
+| Independent unchanged whole-request/pins/failure file review | c1f84b3fa768ab694cb94109a5459a78d9690aa68da09d3c70c6dabb4388433f |

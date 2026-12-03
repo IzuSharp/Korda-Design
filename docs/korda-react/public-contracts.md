@@ -1236,3 +1236,77 @@ finite differential coverage; the tested box uses a natural temporary boxed
 struct receiver. Multidimensional cases establish default contents and shape,
 not nonzero multidimensional element mutation. These limits do not authorize
 substituting host algorithms for later managed collection behavior.
+
+## 13. Concrete value overrides of the Object string slot
+
+Profile39 retains public C03 **0.3**, all sixteen declaration sources, and the
+existing Runtime. An original adjacent `constrained. T; callvirt Object.ToString`
+can use T's original managed location when independent physical resolution proves
+that T owns the selected implementation. This is a compiler and verifier rule;
+it adds no string-conversion helper or ValueStringBuilder-specific algorithm.
+
+The declared slot is the exact pinned CoreLib Object TypeDef 0200006d and
+ToString MethodDef 06000636, signature `20000e`, Public/Virtual/HideBySig/NewSlot,
+managed IL with implementation flags zero. A source lookalike has no such
+identity. The initial receiver domain is a concrete, fully closed, nonprimitive,
+nonenum, nonnullable value type with an admitted complete representation. Ordinary
+structs and concrete ref structs share the rule. Opaque Runtime-owned values,
+data-only RVA types, open parameters and `allows ref struct` domains receive no
+new permission.
+
+Producer and independent Verifier each resolve the physical class slot through
+GetBaseDefinition and actual MethodImpl rows. They search the receiver's base
+chain in order, deduplicate physical MethodDefs and require one unambiguous,
+nonabstract, instance, virtual, nongeneric managed body whose exact owner is T,
+result is String and explicit parameter list is empty. Inherited Object/ValueType
+bodies, native/runtime implementations and nonvirtual or unrelated new-slot
+shadows do not satisfy this proof. The ordinary compiler's actual prefix,
+method/type operands, single-entry adjacency, EH region, stack lineage and
+evaluation order remain
+independently checked. Signature or method-name equality cannot replace ancestry.
+
+The public call remains `DispatchKind.Constrained`, with the exact
+ConstrainedReceiverType and ManagedRef<T> receiver. It depends on the declaration's
+Signature, even if another actual use requires that declaration's original body.
+The proven own implementation remains an original body demand with its real
+dispatch row, owner TypeShape, field layout, signature, dependencies and complete
+borrow summary. A slot-only declaration may have Body null; it is neither a
+platform mapping nor a generated or invoked method body. A root, direct call or
+independently executable reference use must still retain or upgrade the original
+base body and its MethodBody dependencies. Later slot uses cannot downgrade an
+already registered executable demand.
+
+Admission distinguishes that transported body state from physical metadata. The
+original Object method still has real IL and an unchanged managed execution
+header. A diagnostic ledger's original-body-present field does not establish
+import or generation; public C03 Body, the published body set and invocation
+counters provide those separate observations.
+
+Existing global receiver/slot closure remains conservative. Every nonidentity
+physical implementation row required by that closure is retained, including
+unrelated bodies that may reveal a later unsupported dependency. The concrete
+call's borrow substitution excludes impossible base/reference targets and must
+select precisely its physically proved own implementation. Neither execution
+traces nor the fixture's allocations prune the component's body closure.
+
+Receiver binding uses the selected physical method and owner's readonly metadata.
+All actual summary writes and Ref/RefReadOnly capabilities remain mandatory.
+The Runtime receives the original location; it creates no defensive copy and no
+box. Original IL supplies any defensive copy. Copying a ref struct isolates its
+ordinary value fields while preserving a ref field's referent identity and
+permissions. Readonly this does not itself make a writable referent readonly.
+The selected body cannot escape a frame-local receiver or an embedded borrow
+through a return, heap/static store, callback or unproved external target.
+
+Strict value-owner initialization remains attached to the actual target and the
+original caller/IL offset. Calls keep conservative effects and once-only receiver
+evaluation. Mutations completed before an exception remain observable, and the
+common frame/EH cleanup must permit subsequent roots to execute normally.
+
+The finite ordinary and ref-struct differential gate and independently rehashed
+semantic controls are recorded in the
+[integration evidence](platform-bcl-integration-round4.md#35-concrete-ordinary-and-borrowed-object-slot-overrides).
+Closed generic owners are part of the bounded admission predicate but are not a
+new directly executed generic corpus. This rule does not implement inherited
+boxing fallback, all Object slots, all ref-like dispatch, localloc, arbitrary
+native layout, complete formatting, or the complete LINQ/HashSet closure.
