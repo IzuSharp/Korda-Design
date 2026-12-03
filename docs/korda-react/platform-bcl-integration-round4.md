@@ -4119,3 +4119,219 @@ is credited to these read-only audits.
 | Independent NaN-boundary reconstruction and results | 4f54e6e7f5fdd8fb36c8c1c6ad9add692c7778868025f6ef2e37014339ceb0a8 |
 | Independent complete original-prime IL/C03/results | ffed8356c94169b7e4db0a0ae5c0698a1c2387f39f825035f063162f67d2ff73 |
 | Unchanged whole-source Sqrt retry | eb267b0c9625533fa7868021929d15fc00e1f08a56475d80ad5a7a601f6e8daf |
+
+## 34. General typed shallow copy and nominal Array upcasts
+
+Profile38 admits the general shallow-copy platform service through the same
+Producer, independent Verifier, public C03, Consumer/Babel and shared Runtime.
+The original managed Array.Clone and Delegate.Clone bodies execute unchanged.
+Public C03 remains **0.3**, and all sixteen declaration source files remain
+byte-identical. This resolves the preceding native object-copy boundary within
+the selected shared-BCL/platform-service split; it does not accept the complete
+HashSet or LINQ closure.
+
+### Exact physical service and typed storage
+
+[The public contract](public-contracts.md#12-exact-managed-heap-shallow-copy-platform-member)
+defines `korda.platform.bcl/object.memberwise-clone/1`, ABI 0.3, Managed boundary.
+Only original CoreLib Object TypeDef 0200006d and MemberwiseClone MethodDef
+06000633 qualify. The fixed PE hash/MVID remain those in section 33. The method
+has signature `20001c`, flags 0085, implementation flags zero and a 68-byte body
+with SHA256 `7a4fa6d4fe5435dab2f56b511dc446697ee58670aaf4fd809fe351e4962ea7b8`.
+Its two real method attributes, locals, allocation and two copy branches remain
+physical evidence. Public metadata stays FamilyOrAssembly/HideBySignature and
+ManagedIl/None, with Body null under the exact Runtime catalog. It does not gain
+an invented InternalCall bit or managed-body execution credit.
+
+The Runtime copies complete ordinary class/base field plans, validated arrays
+or supported boxes using existing typed storage operations. Fresh value storage
+is independent; reference fields and elements preserve aliases, referents and
+references back to the source. Arrays preserve actual type, covariance, rank,
+lengths, bounds and flat order; empty arrays remain distinct. Boxes receive a
+fresh ownerless cell and retain their exact descriptor. Copying RawFloat storage
+preserves existing bit authority without conferring it on numeric NaN.
+
+No constructor, cctor, property getter, user callback or recursive graph clone
+runs inside the service. Opaque/sidecar brands are refused before ordinary
+object fallback. Direct null reaches the existing managed null guard. Original
+Array.Clone 060001f6 and Delegate.Clone 06000412 each retain exactly
+`0228330600062a`: their original direct call at IL1 reaches the platform leaf.
+Producer and Verifier independently retain caller NRE TypeShape/RuntimeAbi
+dependencies, one receiver evaluation and conservative platform effects.
+
+### Actual failures and bounded corrections
+
+The first ordinary CLR calibration returned all 244 integers for twenty cases;
+nineteen cases matched. F1's signalling Single had already become `ffc12345`
+instead of the prewritten `ff812345` in both source and clone observations.
+A separate three-input diagnostic recorded 114 words without an expected-value
+oracle: dynamic input and direct raw storage preserved the original bits,
+whereas a literal-argument helper path quieted the value before the first read.
+The exact native JIT optimization was not traced. This did not establish that
+clone changed the source or justify emulating the literal construction path.
+
+Fresh ordinary fixture revision002 adds only a NoInlining SingleFromBits(Int32)
+wrapper around the original BitConverter call and routes F1's four inputs
+through it. Support DLL bytes and all twenty prewritten expected vectors stay
+unchanged. One fresh pinned CLR process matches **20 cases / 244 Int32 values**.
+The original failed fixture and diagnostic retain separate provenance.
+
+The first Producer success then exposed a real Verifier omission: Snapshot's
+original implicit System.Array-to-IEnumerable upcast failed CONVERSION_TYPE at
+NodeId 20. The original IL contains no castclass. The shared assignability rule
+now recognizes only the original nongeneric Array interfaces IEnumerable,
+ICollection and IList, with exact module identities and rank-zero reference
+definitions. Existing array-shape and unrelated conversion rules are unchanged;
+the admitted implicit upcast retains Read without Throw. A unified offline
+rebuild changes only Verify.cs and Verifier.dll within the already frozen
+152-file deployment inventory.
+
+The next ordinary target run matches its first seventeen cases and 228 integers,
+then stops in the natural temporary-box case at LOAD_COPY_BOUNDARY. That failed
+attempt is not successful box coverage, and compact/N0/L0 did not execute.
+The box clone had requested a noncopying load of a structured value. A one-line
+repair selects the existing `type.kind === 'value'` copy flag, exactly as the
+existing unbox path does. Load, box and unbox guards remain unchanged. This
+Runtime-only correction requires no additional C# build; it does require a
+fresh request, Producer, Verifier, Consumer and both target formats because the
+proof-bound Runtime source hash changes.
+
+### Complete finite executions
+
+That fresh positive003 chain passes all five stages. Its immutable matrix and
+CLR baseline are unchanged. The following counts are **per JavaScript output**;
+ordinary and compact each pass and have equal recorded final Runtime snapshots.
+
+| Gate | Root calls / cases | Complete Int32 values | Managed generated / invoked | Closed contexts | Runtime clone calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary cross-DLL clone matrix | 20 | 244 | 56 / 55 | 60 | 19 |
+| Nominal Array interface supplement | 3 | 31 | 3 / 3 | 3 | 0 |
+| Target-only null/opaque boundary | 4 | 10 | 7 / 7 | 7 | 2 |
+
+The main corpus covers inherited/readonly and closed generic fields, recursive
+value copies, reference aliases and self-cycles, native64 values, array actual
+types/covariance, vector and general-array shapes, empty extents, raw Single and
+Double storage, a natural temporary boxed struct, null callvirt and an ordinary
+same-name lookalike. Each output invokes original Array.Clone thirteen times,
+SingleFromBits four times, CopyBox once and the source lookalike once. Base and
+derived cctors each execute once. The two caught managed exceptions are
+witnessed by complete returned vectors; none escapes a root. The platform clone
+has zero managed calls. The sole generated but uninvoked managed definition is
+original System.ThrowHelper.ThrowNotSupportedException.
+
+The separately prewritten Array supplement passes one original CLR baseline
+and the entire target chain. Its vector, 2-by-2 array and 2-by-0 array verify
+all three interface identities, counts, rank, length and every enumerated
+element. Three actual managed methods execute; no clone service is involved.
+
+The boundary executes D0, O0, R0, O1 in one fresh Runtime per output. D0 is a
+fresh authored PE containing `ldnull; call Array.Clone; ret`; it enters the
+original managed body and observes the target's explicit NullReferenceException
+guard, HResult -2147467261. O0 returns `[1,23,0,7,1]`. R0 reaches original
+Delegate.Clone on the ordinary saved Func<Int32>, then refuses with plain
+OBJECT_CLONE_UNSUPPORTED_CARRIER. O1 returns `[1,23,1,7,2]`. Each output records
+one original Array.Clone, one original Delegate.Clone, two Runtime clone calls
+ending in the expected failures, two Seven calls and one cctor. All frame/EH
+state is clean after every step. The recorded ordinary/compact snapshots agree.
+Neither boundary target runs on CLR;
+native direct-null behavior is not an error oracle.
+
+### Independent semantic refusal controls
+
+All seven prewritten mutations start from the complete successful positive003
+canonical file. Each changes only its selected semantic cause; Canonicalize
+recomputes catalog/dependency hashes, and the independent Verifier produces the
+exact expected SEMANTIC_REJECTION. Invalid artifacts never reach Consumer or
+target execution.
+
+| Mutation | Actual Verifier rule |
+| --- | --- |
+| Invent InternalCall on the physical clone header | PHYSICAL_METHOD_EXECUTION_HEADER |
+| Replace the exact clone helper role | PLATFORM_MEMBER_SOURCE |
+| Omit Allocate from the original call effects | PLATFORM_CALL_EFFECTS |
+| Duplicate receiver evaluation | PLATFORM_CLONE_CALL_CONTEXT |
+| Remove the caller's exact NRE TypeShape edge | MISSING_DEPENDENCY |
+| Remove the caller's exact NRE RuntimeAbi edge | MISSING_DEPENDENCY |
+| Retarget the implicit Array upcast to the existing unrelated Node class | CONVERSION_TYPE |
+
+The two dependency controls require the exact missing kind/provider detail.
+The last control requires the original selected NodeId detail. Original PEs,
+origins, expectations and all other canonical semantics remain unchanged.
+
+### Complete-root frontier and scope
+
+The Profile38 initial deployment's complete-root probe keeps **1,084 original
+source MethodDefs, 184 PEs and five provider families** and verifies **891 pins**.
+One Producer process runs **28.115 seconds** and stops at
+DISPATCH / CONSTRAINED_INSTANCE_PROFILE, with diagnostic
+`Object/ValueType/Enum constrained boxing fallback is not implemented`.
+The actual chain is ICollectionToArray 0600012b IL20 → original grouping
+ICollection.CopyTo 0600018a IL17 → ThrowIfNegative<Int32> 06000bf1 IL16 →
+ThrowNegative<T> 06000be8 IL19 → SR.Format 06002040 IL67 → String.Format
+06000944 IL38 → String.FormatHelper 0600094d prefix analysis.
+
+Independent original-PE inspection identifies FormatHelper IL73 constrained
+ValueStringBuilder TypeDef 0200049f and IL79 callvirt Object.ToString 06000636.
+ValueStringBuilder has an actual virtual reuse-slot override, 060047ba. The
+diagnostic does not establish that this concrete dispatch requires boxing.
+The body also contains localloc and a pointer-based Span constructor before
+that call. General nonboxing override dispatch, complete borrow/lifetime
+admission and stack-storage semantics require separate work; deleting one
+guard would not establish full FormatHelper acceptance.
+
+This probe precedes the Array Verifier and boxed-copy corrections. Producer
+source and binary remain byte-identical afterward, but its request/Runtime
+hash is not relabeled as a final-deployment run. It executes no Verifier,
+Consumer, CLR or JavaScript target and creates no accepted combined publication.
+The historical partitioned 1,078 source/generated LINQ methods plus six adapters
+remain separate. Shared formatting, collection and LINQ algorithms retain their
+branches; no high-level host substitute is introduced to bypass this frontier.
+
+Bare Object and primitive/enum-box clone branches have no direct finite
+differential witness. Multidimensional cases cover default contents and shape,
+not nonzero multidimensional mutation. No new finalization, native header,
+GC/monitor or OOM behavior is claimed. Finite clone and upcast results do not
+establish complete Array, HashSet, LINQ, language, ecosystem or product acceptance.
+
+### Frozen acceptance and independent evidence
+
+Accepted38 freezes **152 implementation/tool files, sixteen unchanged C03 0.3
+declaration files and 58 evidence pins**, exactly matching tested frozen003.
+Its acceptance index joins eleven independent physical, source, contract,
+bounded-fix, actual-execution and frontier reviews. Static reviews retain their
+static scope; actual behavior comes from the separately recorded finite gates.
+No compiler or target is rerun to create this acceptance index or snapshot.
+
+The main independent audit verifies 623 distinct input pins, all 183 actual
+provider PEs and the proof/source/assembly/publication joins. It reconstructs
+the complete Runtime from the exact template/recipe/Babel inputs, regenerates
+all three compact modules byte-for-byte, and checks every registration:
+56 ManagedIl, nineteen Runtime and one Declaration. Five original direct clone
+call sites are preserved. All 488 main observation words across both formats,
+actual call/context counts and recorded snapshots agree.
+
+The supplement and boundary-input audit independently verifies its complete
+3/31 results and both freshly authored/compiled boundary PEs. The final actual
+controls/boundary audit rechecks 1,507 distinct files, the full seven single-cause
+mutations and every changed canonical digest. It reconstructs each mutation's
+canonical transport independently. Boundary Runtime bytes match the already
+independently reconstructed main Runtime except for one request hash and two
+recipe fingerprint substitutions. All three ordinary/compact module pairs
+preserve the complete token/registration structure: seven ManagedIl, two Runtime
+and one Declaration. Every saved D0/O0/R0/O1 before/after segment, delegate
+invocation, method/context sum, failure and integer agrees. The two boundary
+Runtime clone calls per output end in the expected failures; they produce zero
+successful clone returns. These audits execute no additional target or Verifier.
+
+| Decisive Profile38 evidence | SHA256 |
+| --- | --- |
+| Accepted38: 152 core/tool and 16 unchanged Contracts files | 594e67b41ffffda98aa9cb7d34783af82b6c97317a03d9a20c4ab657334047e9 |
+| Bounded acceptance index and actual gate joins | f18083965bb70aaa5cc0649464d672e998854638ce40ec2a2fe7d164352c6e87 |
+| Independent exact physical/Verifier source review | 20f688dc84d97471874fe69bcdfe3ef8e0b36f7dc821ba9130cd8a3fe1e6a0fe |
+| Independent final bounded semantic contract | f15505c5231cc3f33a366dd8c22955d4dd6963f3376c8516d49b5288705a2c85 |
+| Independent complete main proof/Runtime/AST/observations | bcf4cecace346e862e5dbca9d7816df036f06b0f9a8c91ee685ff73446d83c21 |
+| Independent supplement and boundary physical preflight | 95a1a2280fd3a460206cca9cef7c4e5b537cba3e780721b50bf88fab01777ffc |
+| Independent actual seven controls and complete target boundary | 86a7b82449f5fb003fb248965894839a65db728a43126acb37c623d4306e1be6 |
+| Seven canonical semantic controls | d7f45d2e0268252d0ce454f6330e404d354835ab5829cecca0bbb4a5c2a9866b |
+| Target-only boundary gate | d1b7c0bfd80d077f17af9d97f51f70d3522e259432eaffaa47b34267f23401ae |
+| Unchanged complete-root initial Profile38 retry | a56f28c0d7b16debdd1c88315e666d1d6642d63bef12e0d14c981292348251b9 |

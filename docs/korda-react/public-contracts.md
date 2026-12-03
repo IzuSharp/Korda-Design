@@ -1150,3 +1150,89 @@ does not authorize a high-level prime, collection or cloning replacement.
 Finite numeric differential cases, explicit NaN-bit refusals and exact physical
 identity controls are distinct acceptance gates; passing them does not certify
 every engine, CLR build, operating system or floating environment.
+
+## 12. Exact managed heap shallow-copy platform member
+
+The exact original CoreLib `Object.MemberwiseClone() -> Object` uses
+`korda.platform.bcl/object.memberwise-clone/1`, ABI 0.3, Managed boundary.
+Public C03 remains **0.3** with the same sixteen declaration files.
+[Profile38 evidence](platform-bcl-integration-round4.md#34-general-typed-shallow-copy-and-nominal-array-upcasts)
+defines the executed scope. This is a common typed heap service; original
+Array.Clone, Delegate.Clone, HashSet and LINQ algorithms retain their bodies.
+
+Producer and independent Verifier prove the fixed CoreLib PE hash/MVID,
+Object TypeDef 0200006d, MethodDef 06000633, signature `20001c`, original
+68-byte body hash, locals and attributes. The physical header remains
+**FamilyOrAssembly, HideBySignature, ManagedIl, Flags None, IsUnmanaged=false**,
+with no unknown bits. The original has neither an InternalCall flag nor a
+Runtime code kind. Its public Body is null only through the exact proof-bound
+platform catalog; Consumer's private dispatch classification does not alter
+that physical header. A same-name source method gains no platform identity.
+
+The pinned [CoreCLR implementation](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/System.Private.CoreLib/src/System/Object.CoreCLR.cs)
+allocates uninitialized storage and copies instance data through native layout
+and GC services. Its [array allocation path](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/vm/gchelpers.cpp)
+preserves the actual type, dimensions and bounds. The selected platform-BCL
+architecture supplies those observable typed-copy semantics without importing
+native object pointers, MethodTables, allocation headers or a CLR collector.
+
+The service accepts only registered private Runtime storage with complete
+closed descriptors and validated storage plans:
+
+| Receiver | Copy contract |
+| --- | --- |
+| Ordinary class | Fresh carrier and field Map; exact actual closed type; complete inherited and declared instance fields copied by their typed copy rules |
+| Exact primitive Object record | Fresh empty ordinary carrier with the same descriptor and no hidden state |
+| Array | Fresh carrier, metadata and element storage; same actual element/type identity, rank, vector/general-array shape, lengths, lower bounds and logical order |
+| Supported value/scalar/enum box | Fresh box and ownerless typed cell; exact nominal type; value copy without cell or enum-view-cache aliasing |
+
+Existing physical complete-field verification and Runtime class/base plans
+establish instance storage. Missing, extra, duplicate or inconsistent slots
+refuse. Nested value fields and value-array elements copy recursively through
+the existing copy operation; reference fields and elements retain their
+referents. Repeated aliases, references back to the source, jagged subarrays
+and references to opaque objects remain unchanged. Zero-length arrays still
+receive distinct carriers. Covariant arrays keep their actual element type
+and the existing incompatible-store exception. RawFloat copies retain their
+immutable width/bits authority; numeric NaN gains no raw-payload authority.
+
+The operation runs no constructor, field initializer, cctor, property getter,
+virtual hook or user callback. Static fields are excluded. Private initialization
+of fresh storage grants no new writable access to readonly fields. Identity
+hashes, monitor state, native wrappers and unrelated caches are not copied.
+There is no new finalization, resurrection, native-header, GC-pressure or OOM
+parity claim, and no claim that every finalizer-bearing class is statically
+excluded by this profile.
+
+Opaque/sidecar brands are checked before ordinary object storage. Strings,
+delegates, native views, adapters, runtime type objects, managed exceptions,
+host byte arrays, enumerators, pools, tasks and cancellation state remain
+outside this receiver domain. Unboxed values, locations and foreign objects
+are not implicitly boxed or reconstructed from JavaScript properties.
+`OBJECT_CLONE_UNSUPPORTED_CARRIER` and `OBJECT_CLONE_STORAGE_PROFILE` are
+plain profile refusals, not managed exceptions. They publish no partial clone;
+the common frame/EH machinery must remain usable by subsequent ordinary calls.
+
+Calls retain one receiver evaluation, zero explicit parameters and generic
+arguments, ordinary instance/result typing, RuntimeAbi and the existing
+conservative Read|Write|Allocate|Throw|TypeInitialization effects. Those effects
+do not claim a cctor invocation. The helper explicitly checks null before any
+storage access. Producer and Verifier require the caller's exact original
+NullReferenceException TypeShape and RuntimeAbi dependencies. Ordinary null
+callvirt and a direct call through original Array.Clone are separate paths.
+The authored direct-null gate is target-only; its explicit managed guard is
+not a claim about unestablished native direct-null behavior.
+
+The accompanying nominal Array upcast rule admits only the fixed original
+System.Array to its original nongeneric IEnumerable, ICollection and IList
+interfaces. Source and target are nongeneric rank-zero reference definitions
+in the same exact logical module; actual InterfaceImpl rows establish the
+relation. Implicit upcasts keep Read and no Throw. Existing vector/general-array
+rules and unrelated reference-conversion checks remain unchanged.
+
+Generated bodies, invoked MethodDefs, closed contexts and platform calls are
+reported separately. Bare Object and scalar/enum box branches lack direct
+finite differential coverage; the tested box uses a natural temporary boxed
+struct receiver. Multidimensional cases establish default contents and shape,
+not nonzero multidimensional element mutation. These limits do not authorize
+substituting host algorithms for later managed collection behavior.

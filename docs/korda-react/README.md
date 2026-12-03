@@ -32,51 +32,54 @@ managed BCL algorithms and ordinary assemblies use that same route. The user
 has authorized actual integration research and then the remaining research;
 product implementation remains unauthorized.
 
-The current bounded Profile37 admits exactly the original CoreLib
-Math.Sqrt(Double) platform leaf while preserving complete original GetPrime,
-IsPrime, HashSet and LINQ bodies. Public **C03 0.3** and its sixteen shared
-contract sources are unchanged. The exact physical InternalCall declaration
-keeps a null body and receives no managed-body execution credit. The Runtime
-uses correctly rounded binary64 Math.sqrt semantics, preserves signed zero,
-and returns numeric NaN without claiming its raw payload. See the
-[current integration evidence](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
-and [platform contract](public-contracts.md#11-exact-binary64-square-root-platform-member).
+The current bounded Profile38 admits exactly original CoreLib
+Object.MemberwiseClone as a general typed heap shallow-copy service. Original
+Array.Clone, Delegate.Clone, HashSet and LINQ algorithms retain their managed
+bodies. Public **C03 0.3** and its sixteen shared contract sources are unchanged.
+The original physical header stays FamilyOrAssembly/ManagedIl/None; a private
+Runtime binding neither invents InternalCall nor receives managed-body credit.
+See the [current integration evidence](platform-bcl-integration-round4.md#34-general-typed-shallow-copy-and-nominal-array-upcasts)
+and [platform contract](public-contracts.md#12-exact-managed-heap-shallow-copy-platform-member).
 
-| Actual Profile37 gate, per JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Runtime Sqrt calls |
+| Actual Profile38 gate, per JavaScript output | Root calls / cases | Complete Int32 observations | Managed generated / invoked | Runtime clone calls |
 | --- | ---: | ---: | ---: | ---: |
-| Ordinary cross-DLL scalar fixture | 20 | 280 | 8 / 7 | 20 |
-| Six original CoreLib/source prime entries | 58 | 342 plus four managed exceptions | 16 / 15 | 44 |
-| Source-owned System.Math.Sqrt lookalike | 2 | 2 | 2 / 2 | 0 |
+| Ordinary cross-DLL clone matrix | 20 | 244 | 56 / 55 | 19 |
+| Nominal Array interface supplement | 3 | 31 | 3 / 3 | 0 |
+| Target-only direct-null/opaque boundary | 4 | 10 | 7 / 7 | 2 |
 
-Both ordinary and compact outputs match the unchanged prewritten expectations
-and actual pinned CLR baselines. The prime gate preserves table search, the
-beyond-table prime-exclusion branch, upper search bounds and original negative
-exceptions. Each original module records fourteen getter calls, fourteen
-GetPrime calls and twenty-five IsPrime calls. All 58 individual call witnesses
-match, with four source managed definitions actually invoked. This establishes
-selected original algorithm behavior, not a branch-edge coverage percentage.
+Both ordinary and compact outputs match every prewritten integer and their
+recorded final Runtime snapshots agree. The two positive corpora have actual CLR
+baselines. A separately identified ordinary fixture revision fixes a literal
+Single construction path while preserving the original expected matrix; it
+does not alter the clone contract or emulate an untraced native optimization.
+The earlier implicit Array upcast and boxed-load failures, and their bounded
+shared fixes, remain explicit in the integration record.
 
-Two rehashed C03 controls reach exact independent semantic refusals. MathF.Sqrt
-remains an explicit Producer refusal. Three target-only NaN-bit probes per output
-refuse at FLOAT_NUMERIC_NAN_BITS_PROFILE and then complete three ordinary
-observations, comparing fifteen integers with clean managed-frame/EH state.
-The positive and boundary publications use the same complete reconstructed
-Runtime and exact Babel inventory. No boundary probe is run on CLR.
+Each main output invokes original Array.Clone thirteen times, the ordinary
+SingleFromBits wrapper four times, CopyBox once and a source-owned same-name
+lookalike once. The boundary instead reaches original Array.Clone and
+Delegate.Clone once each, observes the explicit managed null guard and one
+plain opaque-carrier refusal, and then proves continued ordinary execution.
+No boundary target runs on CLR. All frame/EH state is clean after every step.
+Seven single-cause rehashed C03 controls receive their exact independent
+semantic refusals without reaching Consumer or target execution.
 
-The prior [readonly RVA result](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
-retains its recorded physical/layout, numerical, readonly and lifetime scope.
-Its prior affected Profile35 regression remains 58 cases / 3,945 integers;
-those results are not relabeled as fresh Profile37 executions. The new original
-prime gate does exercise both original 288-byte tables through their distinct
-module/field identities and original managed Span reads.
+Complete field/value copying, reference aliasing, actual array shape/covariance
+and existing RawFloat bit authority are preserved. Opaque receiver sidecars,
+native headers, GC/finalization and monitor behavior gain no new guarantees.
+Direct bare-Object/scalar-box/enum-box differential cases and nonzero
+multidimensional mutation remain coverage gaps. Prior
+[Sqrt and original-prime executions](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
+and [readonly RVA results](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
+retain their original scope rather than becoming new Profile38 executions.
 
-The unchanged **1,084-root / 184-PE / five-family** whole-source request now
-passes the Sqrt frontier. Its next Producer attempt stops at
-Any → HashSet.ConstructFrom → Array.Clone → Object.MemberwiseClone →
-ObjectHandleOnStack.Create, on the unrepresented System.Object* field. That
-attempt creates no combined publication or target execution. The next work defines
-a general object-copy platform contract, preserving shared collection algorithms
-and avoiding unnecessary CoreCLR-specific pointer/GC machinery.
+The unchanged **1,084-root / 184-PE / five-family** whole-source request advances
+to String.FormatHelper's constrained ValueStringBuilder/Object.ToString call.
+The actual Producer refusal is CONSTRAINED_INSTANCE_PROFILE. Independent
+physical inspection finds a real override, so its boxing-fallback diagnostic
+does not prove boxing is required. General override dispatch, ref-struct borrow
+admission and the body's stack-storage dependencies are the next work. This
+attempt creates no accepted combined publication or target execution.
 
 The prior profile23/campaign014 partitioned inventory remains 1,078 eligible
 original/source-generated LINQ MethodDefs plus six resource adapters. It does
