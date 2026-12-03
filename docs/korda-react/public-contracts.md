@@ -1310,3 +1310,122 @@ Closed generic owners are part of the bounded admission predicate but are not a
 new directly executed generic corpus. This rule does not implement inherited
 boxing fallback, all Object slots, all ref-like dispatch, localloc, arbitrary
 native layout, complete formatting, or the complete LINQ/HashSet closure.
+
+## 14. Fixed frame-owned scalar storage
+
+Accepted bounded Profile40 adds a finite physical projection for original
+`localloc` consumed directly by the exact CoreLib Span or ReadOnlySpan pointer
+constructor. Public **C03 0.3** and all sixteen declaration sources remain
+unchanged. This contract uses the existing IntrinsicExpression, managed-reference
+representation, original managed Span bodies and common Runtime. Its finite
+positive and initialization-boundary results are recorded in
+[the integration evidence](platform-bcl-integration-round4.md#36-fixed-frame-owned-scalar-storage-and-original-span-bodies).
+Its immutable acceptance index and accepted40 snapshot bind the tested finite
+domain. The failed complete-root retry and unexecuted extensions retain their
+separate evidence states.
+
+The admitted original slice has exactly five consecutive instructions:
+`ldc.i4 byteCount; conv.u; localloc; ldc.i4 elementCount; newobj`. Both literals
+are positive Int32 values; byteCount is at most 16 MiB and equals elementCount
+times the exact element width without overflow. The constructor must be the
+physically pinned `Span<T>(void*, int)` or `ReadOnlySpan<T>(void*, int)`, with a
+closed supported scalar T. Supported primitives are SByte, Byte, Int16, UInt16,
+Char, Int32, UInt32, Single, Int64, UInt64, NativeInt, NativeUInt and Double in
+the retained little-endian native64 profile. Boolean, enums, arbitrary structs,
+vector elements, open parameters, references, pointers and function pointers
+receive no new storage permission.
+
+Both admission sides reconstruct the complete original method, constructor
+identity, signature, flags and body. The original allocation stack contains only
+its byte size. Its pointer has one proved constructor consumer, with no pointer
+local, duplicate, arithmetic, conversion, call, store or escape. The slice has
+one entry and one EH region; branches and EH entries cannot enter its interior.
+Allocation in filter, catch, finally or fault handlers is refused. Branches
+outside the complete slice remain ordinary control flow. A method name, observed
+input or successful target trace cannot substitute for this physical proof.
+
+The C03 intrinsic is `korda.il/frame-storage-reference/1`, with
+EmptyIntrinsicMetadata and exactly these operands in order:
+
+| Operand | Required value |
+| --- | --- |
+| ValueOperand | The actual captured NativeUInt size SSA value from the original allocation |
+| TypeOperand | The exact closed scalar element type T |
+| ConstantOperand | BooleanConstant equal to the allocating method's physical InitLocals bit |
+
+The result is a writable ManagedRef<T> in the existing C03 type/value-category
+convention. Allocation's own effects are Allocate and Throw. Reading the captured
+size contributes Read, so the actual transitive ExpressionInfo is exactly **Read,
+Allocate, Throw**. Ordinary SSA, once-only operand evaluation, origin, child
+effects and dependency checks remain mandatory. Consumer accepts that exact
+shape and emits one common Runtime allocation operation.
+
+At the original constructor offset the projection calls the real retained
+`Span<T>(ref T, int)` or `ReadOnlySpan<T>(ref T, int)` managed constructor with
+the produced location and original count. Its physical body, dependencies,
+borrow summary and execution still need ordinary admission. The closed scalar
+and positive count proof rules out the original pointer constructor's reference
+element and negative-length branches. The exact byte/count proof establishes
+the extent that the pointer constructor itself does not check. Neither a
+replacement Span algorithm nor an executable native-pointer carrier is added.
+The projected pointer constructor receives zero original managed-body execution
+credit; the retained ref constructor receives credit only when actually called.
+
+Storage belongs to the invocation executing localloc. Each dynamic allocation
+creates a fresh region and root, including repeated execution of the same IL
+site. Span copies, slices and embedded ref-struct fields retain region identity,
+offset, owner and permissions. A child may borrow live caller storage and return
+a view of that caller storage; it cannot extend its own region's lifetime.
+Current-frame regions enter the existing forbidden-escape domain for returns,
+heap/static stores and suspended or unproved external uses. Readonly views use
+the existing ABI and borrow restrictions. They do not remove permission from a
+separately valid mutable alias. An InitOnly reference field governs rebinding,
+not the referent's mutability.
+
+The Runtime reuses its existing byte-view source, scalar codecs and RawFloat
+storage. A private byte buffer and initialization mask provide frame-owned
+storage on the host heap. This is neither a native stack allocation nor a
+managed T[] representation. It exposes no numeric address or general pointer
+capability, and claims no native stack footprint, address or resource parity.
+Typed offsets, extents and codecs provide the supported scalar access rules;
+native alignment is not represented by an invented host address.
+
+The allocating method's actual InitLocals bit is authoritative. True produces
+initialized zero bytes. False produces Unknown bytes, even when the host buffer
+is physically zero-filled. A write initializes exactly the bytes it replaces.
+A read requires every covered byte initialized; writing one byte of an Int32
+does not initialize its remaining bytes. This state is separate from whether a
+managed reference is itself initialized or valid. Span formation, copying and
+slicing do not read the payload. Raw NaN payloads and signed zero use the existing
+byte codecs unchanged.
+
+An attempted Unknown-byte read raises the explicit Runtime profile diagnostic
+`FRAME_STORAGE_UNINITIALIZED_READ` before exposing a value. It is not a managed
+CLR exception or a zero-valued oracle. Static admission proves the reference,
+physical projection and masked-access contract; it does not assert a complete
+static definite-write proof for every arbitrary Span algorithm. The successful
+execution domain requires every actual read's bytes to have been initialized.
+
+The owner remains active through its original exception cleanup. Its common
+method-exit finally releases all owned regions on normal or exceptional return,
+including a Runtime profile refusal. Child returns release only child storage.
+Dead aliases remain subject to the existing dead-frame guard. Release removes
+active tracking and payload/mask references, while the ordinary frame restore
+and pop remain protected by their own finally.
+
+The explicit resource domain is at most 16 MiB per region, 64 MiB of live payload
+across active Runtime frames, and 65,536 active regions. Checks precede allocation.
+These limits bound payload and tiny-region bookkeeping without promising native
+StackOverflowException or OOM behavior. Snapshot counters distinguish allocations,
+releases, current and peak live storage, zero/Unknown initialization, exact byte
+writes and Unknown-read refusals. They expose no payload. A per-case delta of a
+peak counter is the increase of the Runtime-wide high-water mark, not that
+case's independent peak.
+
+Actual zero-byte localloc, dynamic extents, pointer locals or arithmetic, multiple
+pointer consumers, arbitrary native addresses and interop remain unsupported.
+A zero-length source stackalloc lowered to ordinary default Span needs no new
+allocation rule. Any later dynamic rule must preserve original count evaluation,
+checked arithmetic, zero and negative branches, extent equality and owner
+lifetime from actual IL. The current rule does not imply original FormatHelper,
+complete formatting, growth/rental paths or complete LINQ execution.

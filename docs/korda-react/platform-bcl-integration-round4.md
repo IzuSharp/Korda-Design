@@ -4525,13 +4525,13 @@ accepted combined publication. Its failed original body has no import credit.
 The historical profile23/campaign014 partitioned 1,078-method union remains
 unchanged and is not a new Profile39 whole-source generated result.
 
-The next research concerns common frame-owned stack storage and the original
-Span constructor, preserving allocation size, initialization, bounded typed
-access, lifetime, unwind cleanup and nonescape. Current frame-storage work is
-read-only research with no execution or acceptance. Original Span-to-string
-construction, formatting callback closure and other dependencies still need
-separate admission and tests. No stack-storage rule, high-level formatter,
-platform string replacement or pruned error path follows from this result.
+At this checkpoint the next research concerned common frame-owned storage and
+the original Span constructor, preserving allocation size, initialization,
+bounded typed access, lifetime, unwind cleanup and nonescape. The subsequent
+fixed projection is recorded in section 36. Original Span-to-string construction,
+formatting callback closure and other dependencies still need separate admission
+and tests. No high-level formatter, platform string replacement or pruned error
+path follows from this Profile39 result.
 
 ### Evidence and reproduction boundary
 
@@ -4558,3 +4558,316 @@ are inherited, not rerun for documentation.
 | Separate file-only reconstruction of all six controls | c360cbe6c036953673f0d3f038f707dffc01a4c10711401807f46d145f8f1609 |
 | Actual unchanged complete-root retry and first failure | 3ae3c3a3af140c66c5aa802b55091201422da9382a9cc8710e4005489ec4cc07 |
 | Independent unchanged whole-request/pins/failure file review | c1f84b3fa768ab694cb94109a5459a78d9690aa68da09d3c70c6dabb4388433f |
+
+## 36. Fixed frame-owned scalar storage and original Span bodies
+
+Accepted bounded Profile40 projects a finite original localloc/Span-constructor
+slice through the retained Producer, independent Verifier, public C03,
+Consumer/Babel and common Runtime. It preserves original Span operations and
+ordinary algorithms. Public **C03 0.3** and the sixteen declaration sources are
+unchanged; the mechanism/proof revision is **40-frame-storage**. The
+[storage contract](public-contracts.md#14-fixed-frame-owned-scalar-storage)
+defines the physical, initialization and lifetime boundaries.
+
+The complete fixed positive gate, separately admitted Unknown-byte Runtime
+boundaries and six independent canonical semantic controls have passed. The
+unchanged whole-root retry reaches a new default Comparer factory boundary.
+**Accepted40** freezes the exact tested source002/deployed002 implementation:
+157 implementation/tool files, sixteen unchanged declaration sources and 41
+evidence pins. Its bounded acceptance index binds these actual results; creating
+the index and snapshot executes no compiler or target. This acceptance does not
+extend to a complete compiler, formatting closure or combined source publication.
+
+### Original allocation and constructor proof
+
+The preceding whole-source failure was original String.FormatHelper 0600094d
+IL17 localloc. Its actual 85-byte body has fat header
+`0330040055000000e7010011`, max stack 4, no EH clauses and **InitLocals=false**.
+The relevant instructions are IL11 ldc.i4 512, IL16 conv.u, IL17 localloc,
+IL19 ldc.i4 256 and IL24 newobj 0a000009, resolving to Span<Char>(void*, Int32).
+The typed extent is exactly 512 = 256 * 2. The module's SkipLocalsInit attribute
+explains compiler intent; the original method-header flag determines byte state.
+The constructor's own header cannot initialize the caller's region.
+
+All constructor identities are checked against retained CoreLib SHA256
+44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974,
+MVID c12b3b25-0721-492f-92ae-ae6f3dce20c4. The static PE audit records complete
+headers, signatures, flags, parameter metadata, fields and original IL:
+
+| Original constructor | MethodDef | Signature | Actual body |
+| --- | --- | --- | --- |
+| Span<T>(void*, Int32) | 06001f58 | 2002010f0108 | 46 IL bytes, tiny header ba |
+| ReadOnlySpan<T>(void*, Int32) | 06001dac | 2002010f0108 | 46 IL bytes, tiny header ba |
+| Span<T>(ref T, Int32) | 06001f5a | 20020110130008 | 15 IL bytes, tiny header 3e |
+| ReadOnlySpan<T>(ref T, Int32) | 06001dae | 20020110130008 | 15 IL bytes, tiny header 3e |
+
+The pointer overloads reject reference-containing elements and negative counts,
+then store reference and length; they do not prove the allocation's extent.
+The ref overloads store those fields directly. The projection therefore requires
+a closed supported scalar, positive constant extent and exact byte/count/width
+equality, retaining the real ref constructor and its ordinary borrow summary.
+The pointer overload receives no generated or invoked managed-body credit.
+
+Producer and independent Verifier separately prove the complete five-instruction
+slice, single pointer consumer, size/count lineage, original origin, one entry,
+EH region and complete projection. Each accepts the same general physical shape,
+without recognizing FormatHelper's name. Pointer temporaries, arithmetic,
+multiple consumers, dynamic lengths, actual zero-byte localloc and handler
+allocations remain outside the initial domain. The existing public intrinsic
+representation carries the actual NativeUInt size, exact element type and actual
+InitLocals flag. Its transitive effects are Read, Allocate and Throw: the size
+Load contributes Read in addition to allocation's own effects. The ordinary
+child-effect rule is preserved.
+
+The physical audit agrees with the retained
+[official String source](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/String.Manipulation.cs)
+and [Span source](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Span.cs).
+Instruction initialization and owner lifetime follow the
+[localloc contract](https://learn.microsoft.com/en-us/dotnet/api/system.reflection.emit.opcodes.localloc?view=net-10.0).
+These sources explain the design; exact retained PE bytes remain the experiment's
+physical authority.
+
+### Common storage, aliases and initialization
+
+Runtime uses a private Byte source with the existing byte-view, scalar codecs,
+RawFloat and ownerFrame machinery. A separate per-byte mask distinguishes Unknown
+from initialized data. InitLocals=true starts with initialized zeros; false starts
+Unknown even though the underlying host buffer is zero-filled. Reads validate
+every byte, while full-byte writes need not read an old unknown cell. This is
+host heap storage with enforced frame lifetime, not a managed T[] or native
+stack allocation, and provides no numeric native address.
+
+Every allocation creates a fresh root. Copies, slices and ref-struct fields
+share the correct region and permissions. Original readonly views use existing
+borrow rules without freezing valid mutable aliases. A child can return a view
+of live caller storage, but cannot return its own new region. Existing escape
+analysis explicitly rejects current-frame storage escapes. Owner exit releases
+all regions after original finally/fault cleanup; a constructor or child return
+does not release parent storage. The common frame finally retains its protected
+restore/pop behavior on both managed exceptions and Runtime profile refusals.
+
+Per-allocation, active-payload and active-region limits are respectively 16 MiB,
+64 MiB and 65,536. They are explicit bounded-profile resources, checked before
+allocation, with no StackOverflowException or OOM equivalence claim. Snapshots
+record allocation/release totals, live/high-water storage, initialization state
+counts and byte writes without exposing payloads. Unknown-byte access is a
+separate Runtime diagnostic; static reference admission is not relabeled as a
+complete static byte-initialization proof.
+
+### Complete fixed ordinary execution
+
+The prewritten fixed matrix has fourteen cases and 64 Int32 observations in two
+ordinary assemblies. Two offline csc calls compile the immutable source once.
+Raw PE audit confirms 22 actual positive-length localloc sites, every exact
+constructor slice, legal scoped loop alias retention and the required header
+flags before the unique CLR run. The unwritten-zero case requires an actual
+InitLocals=true header; SkipLocalsInit cases require false. All 64 CLR values
+match the prewritten matrix, without regenerating expectations.
+
+The fixture covers scalar widths 1/2/4/8, char data, copied and sliced aliases,
+readonly views, nested caller borrows, exceptional child exit and finally writes,
+all-written SkipLocalsInit bytes, raw floating bit patterns, separate regions,
+repeated execution of one allocation site, branches outside the slice, a
+ref-struct field copy and unwritten initialized-zero reads. The loop keeps the
+first allocation's alias across the second write and still reads its old value;
+allocation counters alone would not establish that separation.
+
+The unchanged ordinary request, Producer, independent Verifier, Consumer/Babel
+and target runner complete in **27.366 seconds**. The positive coordinator adds
+zero compiler or CLR executions. All fourteen complete vectors match both the
+original CLR oracle and the prewritten expectations in each output format:
+
+| Actual result, per ordinary or compact output | Value |
+| --- | ---: |
+| Root invocations / complete Int32 observations | 14 / 64 |
+| Managed bodies imported / generated / actually invoked | 33 / 33 / 30 |
+| Executed closed contexts | 55 |
+| Dynamic allocations / releases | 23 / 23 |
+| Allocated / released payload bytes | 146 / 146 |
+| Peak active allocations / live payload bytes | 4 / 20 |
+| Zero-initialized allocations / bytes | 22 / 142 |
+| Initially Unknown allocations / bytes | 1 / 4 |
+| Explicitly initialized Unknown bytes / Unknown-read failures | 4 / 0 |
+| Final active allocations / live bytes | 0 / 0 |
+
+The three generated definitions not invoked are System.ThrowHelper's
+ThrowArgumentOutOfRangeException, ThrowIndexOutOfRangeException and
+ThrowNotSupportedException. Their retained error branches receive no invocation
+credit. Ordinary and compact final recorded states and complete observations match.
+Per-case before/after snapshots and deltas verify release after every root.
+Peak deltas mean increases in a shared Runtime high-water mark, not each case's
+separately measured peak. The complete positive review joins physical allocation
+sites, canonical/proof/publication identities, real managed calls and all vectors.
+The actual Span ref constructor has 25 calls and the ReadOnlySpan ref constructor
+has three; neither pointer constructor has a generated binding or call. The
+readonly cases use ordinary Span conversion and do not demonstrate an executed
+direct pointer-ReadOnlySpan projection. Method/context counters do not prove
+exhaustive branch coverage or original FormatHelper execution.
+
+The actual 173 explicit byte writes per variant also match a supplementary
+source-derived check. That metric was not part of the original frozen matrix.
+The reviewer initially wrote a total of 193 beside the correct per-case counts;
+the arithmetic was corrected to 173 before using any target result. This was a
+research-note correction, not a changed expectation or rerun. An independent
+retained-positive audit verifies 1,210 file pins and these physical, invocation,
+storage and build-lineage joins without another compiler or target execution.
+
+### Separately admitted Unknown-byte boundaries
+
+A third ordinary assembly is compiled once from two separately frozen legal
+SkipLocalsInit cases. Raw PE audit confirms two localloc sites with InitLocals=false
+and, in the second case, the byte write preceding the Int32 read. This assembly
+has no CLR run or value oracle. Its normal request, Producer and independent
+Verifier succeed before Consumer or JavaScript execution.
+
+Each of two inputs runs in a fresh Runtime for each output format, giving four
+actual target invocations. All four raise exact non-ManagedError
+`FRAME_STORAGE_UNINITIALIZED_READ` before any completed observation. The first
+case allocates one Unknown byte and reads it unwritten. The second allocates
+four bytes, explicitly writes exactly one byte through the existing typed view,
+then attempts an Int32 read. Its three remaining Unknown bytes prevent a value
+from being exposed. It does not pass by substituting zero data.
+
+Each invocation records one allocation and one release, one Unknown-read failure,
+zero active allocations/live bytes and passing managed/EH cleanup predicates. The target records
+the named error and counters only; it never reads a returned observation array or
+an unknown payload. These are declared Runtime-domain refusals after successful
+independent static admission, distinct from malformed-C03 controls and CLR
+differential observations. The final runner's physical-root join binds its entry
+to the request MethodDef and original ordinary fixture hash.
+
+Complete frameStorage objects are retained directly. Frame/EH cleanup is retained
+as the runner's checked predicate flags, not complete raw frame/EH arrays.
+
+Independent retained-result review checks 760 file pins, rereads both original
+PE sites and joins original headers, accepted proof, publication, installed
+modules and all four exact errors/counters. It reports no must-fix finding and
+starts no compiler, CLR, Producer, Verifier, Consumer or target.
+
+### Six independent semantic refusals
+
+Six single-factor mutations of the complete positive C03 have their rules and
+original physical witnesses frozen before execution. Each passes once through
+the canonicalizer and once through the independent Verifier. Complete affected
+content/dependency hashes are reconstructed, while physical PEs, original source,
+matrix and all original constructor bodies remain unchanged.
+
+| Canonical mutation | Actual independent Verifier rule |
+| --- | --- |
+| Forge InitLocals=true at the original false-header allocation | FRAME_STORAGE_ACTUAL_INIT_LOCALS |
+| Rebind the allocation size capture to an earlier SSA source | VALUE_CAPTURE_READ_AND_COPY |
+| Change the allocation's original scalar element type | FRAME_STORAGE_ORIGINAL_ELEMENT_TYPE |
+| Change the original constructor count constant | VALUE_CONSTANT_LINEAGE |
+| Duplicate allocation-related evaluation in the statement order | VALUE_STATEMENT_ORDER_AND_OWNER |
+| Omit the original ref constructor's MethodBody dependency | MISSING_DEPENDENCY |
+
+All six receive exact SEMANTIC_REJECTION rules, with six canonicalizer and six
+Verifier processes, zero compiler/CLR/Producer/Consumer/target executions and
+zero physical input mutations. The separate file-only audit reconstructs every
+single semantic change and complete canonical round trip, checks each retained
+rejection and verifies changed provider digests. The dependency omission leaves
+the original constructor body present; it tests the missing required edge and
+does not claim a removed body or a repaired dependency. This audit adds no
+canonicalizer, Verifier or target run. Legal Unknown-byte Runtime guards remain
+separate from these never-executed malformed canonical inputs.
+
+The independent retained-controls review verifies 772 pins and reconstructs all
+six changes and refusals separately, with no new canonicalizer or Verifier run.
+
+### One actual build and the observation-runner revision
+
+The actual common build001 succeeds in **20.989 seconds**, with zero warnings
+and errors, from source001 containing 122 implementation/tool sources and the
+sixteen unchanged declarations. A subsequent runner-only change preserves
+frame-storage snapshots, per-case deltas and cleanup checks in the existing
+ordinary target runner. Source002 changes only that JavaScript file and reuses
+the exact build001 binaries and five identical protocol copies; there is no
+second .NET build. Deployed002 contains **157 implementation/tool files and
+sixteen declaration files**. The independent source review and runner/build
+lineage review identify no must-fix issue and execute no target.
+
+### Unchanged complete-root retry and next dependency
+
+One new Producer attempt preserves all original **1,084 roots / 184 PEs / five
+families**, including the 1,078 eligible original/source-generated MethodDefs
+and six separately classified resource adapters. Preparation and post-run
+verification retain **1,283 input/tool/evidence pins**. Only Scope,
+MechanismRevision and the exact RuntimeSource pin change in the request; the
+root order, providers, original algorithms and exceptional paths are unchanged.
+
+After **27.603 seconds**, Producer exits 2 with UNKNOWN / PROFILE_REFUSED on
+the original default Comparer factory path. The retained dependency chain is
+TryGetLast 0600026c → GetComparer 06000287 → Comparer<T>.get_Default 0600a2b5 →
+.cctor 0600a2ba → Create 0600a2b4 → ComparerHelpers.CreateDefaultComparer
+0600a2c1, IL58 → RuntimeTypeHandle.CreateInstanceForAnotherGenericParameter
+06000658, IL19 → System.Runtime.CompilerServices.QCallTypeHandle..ctor(ref
+RuntimeType) 060082e2. Original QCallTypeHandle has `_ptr` with field signature
+060f01 (void*) and `_handle` with signature 0618 (native int). The pointer field
+does not satisfy ordinary typed value/reference storage. The actual declaring
+owner of CreateInstanceForAnotherGenericParameter is RuntimeTypeHandle.
+
+The independent whole-request review verifies 1,289 pins, including the attempt's
+1,283 frozen inputs and its retained results. It rereads the exact original
+constructor, factory call sites and QCallTypeHandle fields without running the
+compiler or target.
+
+The first failure has moved beyond the preceding localloc refusal. This remains
+a failed Producer closure attempt: its failed body has no import credit, and
+Verifier, Consumer, CLR and JavaScript executions are all zero. There is no
+accepted combined publication. Neither movement of the first failure nor the
+finite storage gate establishes complete FormatHelper, formatting, LINQ or
+thousand-method execution. The prior profile23/campaign014 partitioned inventory
+retains its own historical evidence.
+
+The next shared mechanism to research is the default Comparer generic factory
+and its platform provider. Any design must preserve logical closed-type identity,
+original dispatch and initialization obligations without copying native CLR
+handle structures into managed storage. That mechanism has no implementation
+or execution credit here. Accepted40 remains immutable while that subsequent
+mechanism is researched separately.
+
+Dynamic lengths, actual zero-byte localloc, general pointer carriers and native
+interop remain separate work. Deferred ordinary C# drafts and prewritten values
+are uncompiled and unexecuted; dynamic source syntax does not establish a fixed
+IL pattern. Any extension must prove single evaluation, overflow/negative/zero
+branches, exact typed extent and owner lifetime. Original formatting callbacks,
+Span-to-string, growth/rental paths and other complete-closure dependencies
+remain separate gates. Product task authorization is unchanged.
+
+### Evidence and reproduction boundary
+
+Current raw sources, physical inputs, offline commands and receipts live outside
+the documentation repository under checks/frame-storage-stage. The ordinary
+fixture, unique CLR oracle and successful gates are inherited without replay.
+Fresh execution requires a fresh output and matching explicit source/deployed
+and tool pins. Documentation review and evidence freezing start no compiler or
+target.
+
+| Decisive accepted Profile40 evidence | SHA256 |
+| --- | --- |
+| Original FormatHelper and four constructor physical audit | 78d7600f97009967ac4af5043f7d2246c5120e0379c19e9109c7048410a2f166 |
+| Frozen fixed/dynamic/Unknown prewritten matrix | 2ab4b80d5e6d8fae9371d95e49f7848eecf071e1ef64664871f109a0933504d1 |
+| Fixed original-PE/header review, 22 localloc sites | 73536f0581947017c73b1528c9cf47c520856a71508edc1e0c2ec21ce2fe77d3 |
+| Unique fixed CLR calibration manifest, 14 cases / 64 integers | 7078fa32d4115ba9763f468b5ef0ff71021a1a69a273c95c418ea08da69d6270 |
+| Complete original CLR observation vectors | 7348a393b953d3c22143a33eb76a79e4a7ba29bf320a15cfcaacfe16c46f64d7 |
+| Actual successful build001 | ca2be1ed31bff8c894a06e76290a0617f304d329be6002a913c295af125dcd56 |
+| Tested source002, 122 implementation/tool and 16 declaration sources | e5c293cb0f4dfc1c5fd7c375fc38e21ea4b037eb4f8c3d44a838623615f39ae7 |
+| Tested deployed002, 157 implementation/tool and 16 declaration files | 99b760479f2eaee6e8810d9fc6af7bde8f98d106fccc0944181e7086a5a7e882 |
+| Runner-only lineage, reusing actual build001 | 45dd295e188cac1910fba30f44e32d0b88fe5db05ef89d0b2cc0ef60b6c2d61e |
+| Independent complete core source review | e2c5e50703970908f8a394c40fb452effdd2f721dc98bc3dc7f31acd827fa735 |
+| Independent runner-source and build-lineage review | 4438af0b7ba79c1c71e0b111eed818a9daf42fe1fc191f811392cb94db6ffa4e |
+| Actual complete fixed positive chain | 9e7d1600d86f34a9113540c1ec4ff1a4ccc972d3675c5fa092b3582626362428 |
+| Complete positive physical/proof/publication/observation review | 58740634a02c38d6cd0cef29c33480da82e84fd490a385061a87fa2709f85e95 |
+| Independent retained-positive and build-lineage review | ffa0a8572ec1aeaf0de107a9bff7473403b2a97caae2dd1e0cbf6656e7a4c5a7 |
+| Supplementary source-derived byte-write counts and arithmetic correction | dd18e04c4f0050d3690e3b1b376b82bad5a3ea3b3188a25455c22bdc766b92b5 |
+| Unknown original-PE/header/partial-write review | 615c7549ccdbc5cbfcbdc04224f4aed623efd9be056d930c14da10de7d479ae0 |
+| Actual independently admitted four-guard Runtime gate, zero observations | d9c94c6591f81610eca4e72fc0b09b46191e0f4e6e68870fe103601a7123dbf9 |
+| Independent final Unknown coordinator and runner static review | 469cd499ffc36b954325d6f1e54a9f1971807d0c568daaf2b9f2652b9b277236 |
+| Independent retained Unknown original-PE/proof/publication/guard review | d9fff13ace1549a2942aa202f12af0098404f20449194b20c8613b2a39394cf0 |
+| Six prewritten canonical semantic controls | 140ff9ba10be97aab62fb4ecac38974894c9df9f9bfcee485d7f37d9c29062e4 |
+| Separate complete single-factor/hash/refusal file audit | 1b7b6d8f2f213488c87cdb26d0b32244d8d89b1296d7fbab761a616321a2fb12 |
+| Independent retained control reconstruction and review | 80214d60e426554cb639cda12527f968ce60b7cda786198ffe3d2261427dcb29 |
+| Actual unchanged whole-root retry and new physical frontier | c26524ace2dacb824d27f06914f46aba05f6e2f6e7ff0592917a76cb5933f97f |
+| Independent whole-root/physical frontier review | cd0e830c8a2e01babde42c610c98d0a5ff58f8a2e1e4ebad95528ccf19cf0c30 |
+| Bounded acceptance index | 81b3f6cf04b5e5e29a0bc34b6b760f93c6dec52e66c8456eee90694b758a99a1 |
+| Immutable accepted40, 157 implementation/tool files, 16 declarations, 41 evidence pins | b073fac25dc6e8cedea51c130a697a2d2815f8ce6d9414cf473e0e8564d4f665 |

@@ -32,65 +32,92 @@ managed BCL algorithms and ordinary assemblies use that same route. The user
 has authorized actual integration research and then the remaining research;
 product implementation remains unauthorized.
 
-The current accepted bounded Profile39 admits original constrained
-Object.ToString calls for concrete ordinary and ref-struct receivers with their
-own physically proved
-managed override. Producer and independent Verifier establish the exact original
-slot, receiver, implementation and borrow summary. Original receiver locations,
-readonly permissions, defensive copies, strict initialization and exception
-cleanup remain authoritative. Public **C03 0.3**, its sixteen shared declaration
-sources and the complete Runtime template are unchanged from accepted38. See the
-[current integration evidence](platform-bcl-integration-round4.md#35-concrete-ordinary-and-borrowed-object-slot-overrides)
-and [exact Object-slot contract](public-contracts.md#13-concrete-value-overrides-of-the-object-string-slot).
+The accepted bounded **Profile40** adds fixed frame-owned scalar storage
+for an original localloc consumed directly by the exact Span or ReadOnlySpan
+pointer constructor. Producer and independent Verifier prove the complete
+physical slice, positive byte/count/width equality, original initialization flag,
+single evaluation and lifetime. Public **C03 0.3** and its sixteen declaration
+sources remain unchanged. The same Consumer and Runtime reuse managed references,
+byte codecs and original ref-based Span constructors. See the
+[current integration evidence](platform-bcl-integration-round4.md#36-fixed-frame-owned-scalar-storage-and-original-span-bodies)
+and [frame-storage contract](public-contracts.md#14-fixed-frame-owned-scalar-storage).
 
-| Actual Profile39 gate, per ordinary or compact JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Closed contexts |
+| Actual Profile40 fixed gate, per ordinary or compact JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Closed contexts |
 | --- | ---: | ---: | ---: | ---: |
-| Ordinary mutable/in/readonly/throw, reference shadow, borrowed mutable/in/readonly/throw | 9 | 65 | 37 / 37 | 37 |
+| Scalar widths, aliases, readonly views, nested/unwound borrows, raw float bits, repeated allocation and header initialization | 14 | 64 | 33 / 30 | 55 |
 
-Both outputs match every prewritten integer and the same CLR oracle. All 37
-physical generated managed bodies execute. Eight original constrained sites,
-zero boxing instructions and two original defensive-copy paths retain their
-physical identities. Value mutations, shared ref-field referents, string
-contents, strict cctor count, catches and finally counts agree. The complete
-recorded final Runtime snapshots match with no active frame/EH state or host
-operation. The Object.ToString slot itself has no generated body and zero calls.
+Both outputs match every prewritten integer and the unique CLR oracle. Original
+PE review confirms 22 allocation sites before that CLR run. Each JavaScript
+output performs and releases 23 allocations totaling 146 payload bytes, with
+peaks of four live regions and 20 bytes. The retained first alias survives a
+second allocation at the same site. Caller storage remains valid across child
+returns and exceptions, while every root finishes with zero active/live storage
+and clean managed/EH state. The actual original Span and ReadOnlySpan ref
+constructors execute; projected pointer constructors receive no body credit.
 
-Accepted39 preserves all 155 tested implementation/tool files, sixteen unchanged
-declaration files and 26 evidence pins. The independent source and retained
-positive audit verifies 1,041 distinct pins without rerunning a compiler or
-target. Six canonical C03 controls receive their exact independent semantic
-refusals. A fourth-control coordinator enum-order
-check is corrected by reusing the original canonical bytes; the completed
-controls total six Canonicalize and six Verifier processes, with no target runs.
-A separate legal no-own-override source receives the prewritten Producer
-refusal; its Verifier and targets do not run. That bounded inherited fallback
-remains unsupported. Neither the finite gate nor static admission adds a
-complete generic/ref-like or formatting acceptance claim.
+Two separately compiled SkipLocalsInit cases are admitted by the independent
+Verifier and then run in four fresh Runtime instances across the two outputs.
+Every invocation produces exact FRAME_STORAGE_UNINITIALIZED_READ before any
+completed observation, and releases its region. Writing one byte before an
+Int32 read leaves the other three bytes Unknown. These boundaries have no CLR
+execution or value oracle. Unknown-byte state remains distinct from reference
+validity and is never silently replaced by host-buffer zeros.
 
-The unchanged **1,084-root / 184-PE / five-family** whole-source request now
-passes the old constrained precheck and stops after 29.334 seconds at original
-String.FormatHelper 0600094d **IL17 localloc**, with UNKNOWN / PROFILE_REFUSED.
-The same seven-method dependency chain and all 903 pinned inputs remain intact.
-This is progression into actual instruction inference, not target execution:
-the attempt has zero Verifier, Consumer, CLR or JavaScript runs and no accepted
-combined publication. Frame-owned stack storage, the original Span constructor
-and its initialization, lifetime, typed access and unwind obligations are now
-read-only research with zero execution. Formatting callback closure and
-Span-to-string dependencies remain open.
+Storage uses private host heap bytes with managed frame lifetime and existing
+borrow permissions. It claims no native stack address or footprint. The finite
+domain permits positive fixed scalar extents up to 16 MiB per region, with
+64 MiB active payload and 65,536 active regions. Dynamic extents, actual zero-byte
+localloc, general pointers and full formatting remain outside this result.
+Readonly source cases use ordinary Span conversion; direct pointer-ReadOnlySpan
+projection is physically specified but not newly demonstrated by those cases.
+
+Source002 and deployed002 retain the tested implementation and explicit build lineage.
+The single common build001 succeeds with zero warnings/errors; a later change
+only preserves allocation snapshots and deltas in the existing JavaScript runner.
+The .NET binaries are reused with no second build. Deployed002 has 157
+implementation/tool files and sixteen unchanged declaration files. Independent
+source and runner-lineage reviews identify no must-fix issue.
+
+Six prewritten C03 controls receive their exact independent semantic refusals,
+with no Consumer or target run and no physical input mutation. A separate file
+audit reconstructs the complete changed canonical hashes and retained refusals.
+The unchanged **1,084-root / 184-PE / five-family** retry advances to the default
+Comparer factory after **27.603 seconds**: the original path through
+RuntimeTypeHandle.CreateInstanceForAnotherGenericParameter requires the original
+QCallTypeHandle constructor's unsupported `Void* _ptr` storage. All 1,283 frozen
+input/tool pins and original roots/providers remain unchanged. This Producer refusal has no Verifier,
+Consumer, CLR or target execution and no accepted combined publication. Moving
+the first failure does not establish complete FormatHelper or formatting closure.
+The next mechanism to study is the default Comparer generic factory and its
+platform provider, preserving logical type identity without copying CLR handle
+internals.
+
+**Accepted40** freezes those 157 implementation/tool files, sixteen unchanged
+declaration sources and 41 evidence pins. The bounded index records the finite
+positive, Runtime-guard and semantic-refusal gates plus the failed whole-root
+attempt; freezing it adds no compiler or target execution. Accepted39 remains an
+unchanged historical base: its
+[concrete Object-slot override gate](platform-bcl-integration-round4.md#35-concrete-ordinary-and-borrowed-object-slot-overrides)
+matched nine cases and 65 integers, with all 37 generated managed bodies invoked,
+and retains its six independent refusals and separate inherited-fallback boundary.
+Its original String.FormatHelper IL17 localloc frontier motivated this finite
+storage rule. Complete formatting, callback closure and Span-to-string
+dependencies remain open.
 
 Prior [typed shallow-copy and nominal Array results](platform-bcl-integration-round4.md#34-general-typed-shallow-copy-and-nominal-array-upcasts),
 [Sqrt and original-prime executions](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
 and [readonly RVA results](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
 retain their original evidence and coverage limits. The profile23/campaign014
 partitioned inventory remains 1,078 eligible original/source-generated LINQ
-MethodDefs plus six resource adapters. It is not a new Profile39 whole-source
+MethodDefs plus six resource adapters. It is not a new Profile40 whole-source
 generated result or thousand-method execution. Complete LINQ, remaining
 BCL/language branches, full-stack and ecosystem research continue after this
 bounded checkpoint.
 
 At the user's request, old archives, campaigns and unused stages were deleted.
-The current standalone research package contains explicitly listed current
-sources, tools, physical inputs and evidence and needs no prior ZIP chain.
+Recovery requires one verified standalone current research package containing
+explicitly listed current sources, tools, physical inputs and evidence, with no
+prior ZIP chain. Document publication alone does not update an older archive.
 Historical hashes and conclusions retain their original meaning without a
 promise that deliberately deleted raw artifacts remain recoverable. Formal
 repositories retain concise decisions, contracts and task obligations.
