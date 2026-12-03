@@ -1020,8 +1020,8 @@ frontier belong to
 ## 10. Readonly RVA data and field identity amendment
 
 Profile36 has bounded research acceptance through actual independent admission
-and both JavaScript formats; the evidence and remaining Sqrt frontier are in
-[the current integration record](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution).
+and both JavaScript formats; its evidence and original Sqrt frontier are in
+[the Profile36 record](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution).
 Its contract is not complete BCL or product acceptance. Profile35's original
 observations retain C03 0.2; its affected regression in this increment explicitly
 uses the frozen C03 0.3 source, tools and unchanged original inputs.
@@ -1096,3 +1096,57 @@ source. Projected CreateSpan/GetSpanDataFrom receive no managed execution credit
 RVA materializations, generated managed bodies, dynamically invoked MethodDefs,
 closed contexts and Runtime method calls have separate counts. Rejected source
 domains are explicit admission/profile refusals, not invented CLR exceptions.
+
+## 11. Exact binary64 square-root platform member
+
+The retained platform catalog admits exactly the pinned CoreLib
+`System.Math.Sqrt(Double) -> Double` as
+`korda.platform.bcl/scalar.sqrt-f64/1`, ABI 0.3, Managed boundary. This adds no
+public IR node or schema change: C03 stays **0.3**, with the same sixteen shared
+declaration files. [Profile37 evidence](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
+defines the measured scope.
+
+Producer and Verifier independently prove the original PE SHA256, MVID,
+System.Math owner, MethodDef 06000596, signature `00010d0d`, Public/Static/
+HideBySig flags, InternalCall implementation flag, zero RVA, exact parameter
+and sole IntrinsicAttribute. They prove the absence of generics, interfaces,
+owner initialization, return parameter metadata and extra attributes. A facade
+MemberRef must resolve to that physical definition. A matching source name or
+signature grants no platform identity; MathF and other Math members are separate.
+
+Public execution metadata remains **ManagedIl, InternalCall, IsUnmanaged=false**,
+with no unknown bits and a null body. InternalCall does not change the code-kind
+mask. Consumer's private Runtime dispatch descriptor does not replace that
+public physical metadata, and the leaf receives zero managed-body credit.
+The catalog retains its exact Runtime source path/hash, `platformMember` symbol,
+no helper dependencies and the existing conservative Read|Write|Allocate|Throw|
+TypeInitialization effects. Consuming sites retain their ordinary signature,
+RuntimeAbi, argument order, call and initialization obligations.
+
+Runtime checks the common exact helper identity, zero type/method arguments,
+static/null receiver, one by-value Double argument and a by-value Double result.
+It validates that argument, decodes a RawFloat carrier once and evaluates
+`Math.sqrt` once. No Single widening, BigInt conversion, unbranded object
+coercion or alternative arithmetic path is admitted.
+
+[ECMAScript 2026 Math.sqrt](https://tc39.es/ecma262/2026/multipage/numbers-and-dates.html#sec-math.sqrt)
+returns the Number value of the real square root; the
+[Number conversion rule](https://tc39.es/ecma262/2026/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-language-types-number-type)
+is binary64 nearest rounding with even-significand ties. The stable 2025
+edition already specifies this finite behavior. Positive and negative zero
+and positive infinity retain their numeric values. Other negative inputs and
+NaNs produce numeric NaN without a managed arithmetic exception.
+
+The result is an ordinary Number. Arithmetic does not preserve an input
+RawFloat NaN carrier or confer authority over result NaN sign, payload or
+quiet/signalling bits. A later raw observation of numeric NaN retains
+`FLOAT_NUMERIC_NAN_BITS_PROFILE`. Original raw input bits and unrelated raw
+values remain intact; the refusal leaves the common managed-frame/EH machinery
+usable. This is a target profile limit, not an invented CLR error oracle.
+
+Original IsPrime, GetPrime, HashSet and LINQ bodies, exceptional branches,
+conversions and dependencies remain managed algorithms. This one scalar leaf
+does not authorize a high-level prime, collection or cloning replacement.
+Finite numeric differential cases, explicit NaN-bit refusals and exact physical
+identity controls are distinct acceptance gates; passing them does not certify
+every engine, CLR build, operating system or floating environment.

@@ -32,59 +32,64 @@ managed BCL algorithms and ordinary assemblies use that same route. The user
 has authorized actual integration research and then the remaining research;
 product implementation remains unauthorized.
 
-The current bounded Profile36 adds readonly FieldRVA data to **C03 0.3**, with
-an explicit non-evaluating FieldOperand, original PE byte/extent/alignment
-proof, a metadata-only blob declaration and a scoped readonly reference. The
-projection preserves the original managed ReadOnlySpan constructor and all
-GetPrime, IsPrime, HashSet and LINQ branches. The prior high-level numeric guard
-leaves are removed; their original managed bodies now participate in closure.
-See the [current integration evidence](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
-and [public amendment](public-contracts.md#10-readonly-rva-data-and-field-identity-amendment).
+The current bounded Profile37 admits exactly the original CoreLib
+Math.Sqrt(Double) platform leaf while preserving complete original GetPrime,
+IsPrime, HashSet and LINQ bodies. Public **C03 0.3** and its sixteen shared
+contract sources are unchanged. The exact physical InternalCall declaration
+keeps a null body and receives no managed-body execution credit. The Runtime
+uses correctly rounded binary64 Math.sqrt semantics, preserves signed zero,
+and returns numeric NaN without claiming its raw payload. See the
+[current integration evidence](platform-bcl-integration-round4.md#33-exact-scalar-square-root-and-original-prime-algorithms)
+and [platform contract](public-contracts.md#11-exact-binary64-square-root-platform-member).
 
-| Actual current gate, per JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked |
-| --- | ---: | ---: | ---: |
-| Ordinary exact-CreateSpan fixture | 36 | 1,000 | 51 / 48 |
-| Fresh authored PE for additional scalar and floor-count domains | 22 | 378 | 37 / 34 |
-| Original CoreLib and source prime-table getters | 4 | 292 | 6 / 5 |
-| Affected original Profile35 corpus | 58 | 3,945 | 148 / 30 |
+| Actual Profile37 gate, per JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked | Runtime Sqrt calls |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary cross-DLL scalar fixture | 20 | 280 | 8 / 7 | 20 |
+| Six original CoreLib/source prime entries | 58 | 342 plus four managed exceptions | 16 / 15 | 44 |
+| Source-owned System.Math.Sqrt lookalike | 2 | 2 | 2 / 2 | 0 |
 
-Ordinary and compact JavaScript both pass each row. The first two corpora have
-74 distinct generated physical managed MethodDefs and 71 actually invoked;
-three retained ThrowHelper bodies are uninvoked. Their 58 cases and 1,378
-observations are separate from the original-getter and affected-regression rows.
-Projected CreateSpan/GetSpanDataFrom have no managed execution credit.
+Both ordinary and compact outputs match the unchanged prewritten expectations
+and actual pinned CLR baselines. The prime gate preserves table search, the
+beyond-table prime-exclusion branch, upper search bounds and original negative
+exceptions. Each original module records fourteen getter calls, fourteen
+GetPrime calls and twenty-five IsPrime calls. All 58 individual call witnesses
+match, with four source managed definitions actually invoked. This establishes
+selected original algorithm behavior, not a branch-edge coverage percentage.
 
-Six rehashed canonical controls reach five exact semantic refusals and one
-explicit metadata-only-blob profile refusal. Two ordinary readonly-write
-controls stop in the Producer. Seven separate Runtime boundary scenarios each
-refuse at the intended operation and then complete an observation method;
-each output compares 224 integers and leaves clean managed-frame/EH state.
-These boundary scenarios are not executed on CLR. Independent audits join
-original PE instructions, prewritten expectations, canonical publications,
-complete Runtime/module reconstruction and recorded invocation counts.
+Two rehashed C03 controls reach exact independent semantic refusals. MathF.Sqrt
+remains an explicit Producer refusal. Three target-only NaN-bit probes per output
+refuse at FLOAT_NUMERIC_NAN_BITS_PROFILE and then complete three ordinary
+observations, comparing fifteen integers with clean managed-frame/EH state.
+The positive and boundary publications use the same complete reconstructed
+Runtime and exact Babel inventory. No boundary probe is run on CLR.
+
+The prior [readonly RVA result](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
+retains its recorded physical/layout, numerical, readonly and lifetime scope.
+Its prior affected Profile35 regression remains 58 cases / 3,945 integers;
+those results are not relabeled as fresh Profile37 executions. The new original
+prime gate does exercise both original 288-byte tables through their distinct
+module/field identities and original managed Span reads.
 
 The unchanged **1,084-root / 184-PE / five-family** whole-source request now
-passes the numeric guards and readonly prime-table projection. Its one latest
-Producer attempt stops at the original call chain
-Aggregate → HashSet.Initialize → GetPrime → IsPrime → **Math.Sqrt(Double)**.
-That exact InternalCall has no managed body and is the next platform contract
-under research. The attempt produces no combined publication or target run;
-full GetPrime/IsPrime execution is not claimed by the getter-only gate.
+passes the Sqrt frontier. Its next Producer attempt stops at
+Any → HashSet.ConstructFrom → Array.Clone → Object.MemberwiseClone →
+ObjectHandleOnStack.Create, on the unrepresented System.Object* field. That
+attempt creates no combined publication or target execution. The next work defines
+a general object-copy platform contract, preserving shared collection algorithms
+and avoiding unnecessary CoreCLR-specific pointer/GC machinery.
 
-The prior profile23/campaign014 partitioned result remains 1,078 eligible
-original or source-generated LINQ MethodDefs plus six resource adapters. It
-establishes neither a single whole-source publication nor thousand-method
-execution. Earlier accepted mechanisms retain their precise recorded scopes;
-only the affected Profile35 corpus is a fresh regression in this increment.
+The prior profile23/campaign014 partitioned inventory remains 1,078 eligible
+original/source-generated LINQ MethodDefs plus six resource adapters. It does
+not establish a single whole-source publication or thousand-method execution.
 Complete LINQ, remaining BCL/language branches, full-stack and ecosystem
 research continue after this bounded checkpoint.
 
 At the user's request, old archives, campaigns and unused stages were deleted.
 The current standalone research package contains explicitly listed current
-sources, tools, physical inputs and evidence; it does not require a prior ZIP
-chain. Historical hashes and conclusions in the records below remain honest
-historical references, not promises that deleted raw artifacts are recoverable.
-Formal repositories retain concise decisions, contracts and task obligations.
+sources, tools, physical inputs and evidence and needs no prior ZIP chain.
+Historical hashes and conclusions retain their original meaning without a
+promise that deliberately deleted raw artifacts remain recoverable. Formal
+repositories retain concise decisions, contracts and task obligations.
 All 75 product tasks remain planned_candidate with implementation_authorized=false.
 
 ## Retained research increments

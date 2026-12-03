@@ -3931,3 +3931,191 @@ meaning without a claim that deliberately deleted bytes remain available.
 | Independent original getter002 audit | 8e37e9ad24805c9993060371610427a6aa922dca6e0ee97c8e08ef68014eb151 |
 | Complete boundary/getter Runtime and output reconstruction | a55ce498c6a841a2071509d0174c4f8a1f77bd8d9ed70b15e5f6f4a6d8458aa9 |
 | Actual unchanged whole-source RVA retry | a4634293c9e5df0bd1eefc1df2a628797b82bbd9d5f0673b769a5284d446e75b |
+
+## 33. Exact scalar square root and original prime algorithms
+
+Profile37 resolves the preceding exact Sqrt boundary through the retained
+Producer, independent Verifier, public C03, Consumer/Babel and shared Runtime.
+The original CoreLib and source GetPrime/IsPrime bodies now execute, including
+their exceptional and beyond-table branches. Public C03 stays **0.3**; the
+sixteen shared declaration files are unchanged. This remains Linux research,
+with no product implementation authority.
+
+### Physical and numerical contract
+
+[The platform-member contract](public-contracts.md#11-exact-binary64-square-root-platform-member)
+admits only original CoreLib Math.Sqrt MethodDef 06000596, signature
+`00010d0d`, with exact owner, parameter, flags, IntrinsicAttribute and provider
+identity. CoreLib SHA256 is
+`44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974`, MVID
+`c12b3b25-0721-492f-92ae-ae6f3dce20c4`. CoreLib IsPrime 0600a05a calls it
+at IL7. Source IsPrime 060001bc resolves its MemberRef through the pinned
+System.Runtime forwarder to that same definition.
+
+The new role is `korda.platform.bcl/scalar.sqrt-f64/1`, ABI 0.3. Public
+execution metadata remains ManagedIl with InternalCall, IsUnmanaged=false and
+a null body. Producer and Verifier independently prove that shape; the private
+Runtime dispatch label supplies no managed-body credit. The common catalog
+retains its exact source path/hash, signature, conservative effects and ordinary
+call-site obligations. Runtime validates one by-value Double, decodes its raw
+carrier once and calls Math.sqrt once.
+
+ECMAScript 2025/2026 specifies the Number value of the real square root, with
+binary64 nearest rounding and even-significand ties. It preserves both zero
+signs and positive infinity; other negatives and NaNs produce numeric NaN.
+The [normative links](public-contracts.md#11-exact-binary64-square-root-platform-member)
+also identify the limit: numeric NaN carries no promised raw sign or payload.
+The implementation therefore returns an ordinary Number and retains the
+existing FLOAT_NUMERIC_NAN_BITS_PROFILE refusal on later raw NaN observation.
+Original raw inputs and unrelated raw values remain observable.
+
+The installed runtime package's VMR commit
+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f maps to runtime source commit
+deae2e32bf0e018e09d64597b7c59b62b73bb3ce. That source identifies the native
+sqrt fallback, while the actual CLR gate pins its installed Linux x64 runtime.
+No test claims which JIT/FCall route executed, native floating flags or raw
+NaN encoding. The CLR environment disables hardware intrinsics and runtime
+roll-forward; results are not generalized to other runtimes or host modes.
+
+### Actual finite executions
+
+Prewritten expectations remain byte-identical. The numeric matrix was derived
+with integer square root and exact rational midpoint comparisons before any
+CLR or target execution. It includes both zeros/infinities, negative one,
+exact squares, irrational roots, values adjacent to four, subnormal boundaries,
+the smallest normal, largest finite and both signs of quiet/signalling NaNs.
+Fourteen cases compare exact non-NaN result bits. Six classify numeric NaN
+without reading its result bits; their two literal zero words record the guarded
+control path, not a NaN payload. Every case also observes input bits before and
+after, argument evaluation, return and managed-exception state.
+
+All positive rows pass the complete retained pipeline and both JavaScript
+formats. Counts below are **per output**.
+
+| Gate | Root cases | Complete Int32 observations | Managed generated / invoked | Closed contexts | Runtime Sqrt calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary cross-DLL scalar fixture | 20 | 280 | 8 / 7 | 8 | 20 |
+| Six original CoreLib/source prime entries | 58 | 342, plus four ArgumentExceptions | 16 / 15 | 15 | 44 |
+| Source-owned System.Math.Sqrt lookalike | 2 | 2 | 2 / 2 | 2 | 0 |
+
+The scalar and prime corpora each have one actual pinned CLR baseline. The
+lookalike separately matches its unchanged CLR values and executes its own
+managed addition body twice. No helper is selected by its source name.
+Generated but uninvoked bodies retain their explicit status. The Sqrt leaf
+has zero managed calls in every gate.
+
+The original-prime request has 182 exact provider PEs and no provider families.
+Its six roots are CoreLib 0600a059/0600a05a/0600a05b and source
+060001bb/060001bc/060001bd: get_Primes, IsPrime and GetPrime in each module.
+Original managed ReadOnlySpan Length and Item bodies observe returned tables.
+Four getter cases compare 292 integers; fifty successful scalar cases compare
+fifty more, and four negative GetPrime cases observe ArgumentException with a
+null ParamName. Exception messages are not an oracle.
+
+Both modules retain their complete table and algorithm branches. Selected
+cases witness first/last table boundaries, exhausted-table search, rejection
+of the prime candidate 7200493 by `(candidate-1)%101`, eight following composite
+candidates and acceptance of 7200511. Upper-bound cases retain the original
+strict Int32.MaxValue search bound and return of the original minimum, even
+when that minimum is composite or even. IsPrime(1) preserves the original true
+result. No mathematical cleanup is substituted for the source algorithm.
+
+Each output records fourteen getter calls, fourteen GetPrime calls and twenty-five
+IsPrime calls **per original module**, and 44 shared Runtime Sqrt calls. Every
+one of the 58 case-specific call witnesses matches its prewritten expectation.
+Original managed Span observer calls are recorded separately from root/internal
+algorithm calls. Two distinct module/field regions each retain all 288 bytes
+and fourteen RVA materializations. Four source managed definitions are generated
+and invoked. These are selected behavioral witnesses, not a branch-edge coverage
+percentage or HashSet/full-LINQ execution claim.
+
+### Refusal boundaries and independent admission
+
+Two minimal C03 mutations are independently canonicalized with dependency and
+catalog hashes recomputed. Erasing the original InternalCall flag refuses at
+PHYSICAL_METHOD_EXECUTION_HEADER. Replacing the exact helper role refuses at
+PLATFORM_MEMBER_SOURCE. Both are SEMANTIC_REJECTION; neither reaches Consumer,
+CLR or target execution. The ordinary MathF.Sqrt control separately stops in
+Producer at HOST_CAPABILITY / INTERNAL_CALL_BODY_BOUNDARY.
+
+Three target-only probes try to observe raw bits after Sqrt of negative one,
+a quiet NaN and a signalling NaN. Each output records exactly three
+FLOAT_NUMERIC_NAN_BITS_PROFILE refusals and then three normal managed Observe
+returns, comparing fifteen complete integers. The same Runtime records six
+Sqrt calls, six ordinary wrapper calls, six argument evaluations and one
+original type initializer; ten managed bodies are generated, nine invoked in
+ten contexts. All managed-frame/EH state is clean after every step. Complete
+ordinary/compact final states agree. No boundary probe executes on CLR or uses
+a CLR NaN-bit error oracle.
+
+The observer reconstructs the complete emitted Runtime from the shared source,
+exact recipe and pinned Babel toolchain before importing either target. Positive
+and boundary Runtime files differ only by their request-derived recipe. Original
+adjacent support DLLs are byte-identical and selected by their actual physical
+load paths. The numerical matrix, original DLLs and expectations are unchanged.
+
+### Complete-root result and remaining mechanism
+
+The next complete-root attempt keeps **1,084 original source MethodDefs, 184 PEs
+and five provider families**, verifies **885 input pins**, and changes only
+request Scope, mechanism revision and the exact Runtime pin. One Producer
+process runs **31.218 seconds** and advances past the Sqrt frontier to:
+
+Any 0600000a IL49 → GetCount 06000229 IL15 → HashSet constructor
+0600a3c4 IL38 → ConstructFrom 0600a3c7 IL41 → Array.Clone 060001f6 IL1 →
+Object.MemberwiseClone 06000633 IL4 → ObjectHandleOnStack.Create 060082da.
+
+The actual failure is UNKNOWN / PROFILE_REFUSED, with the diagnostic
+`struct fields require ordinary typed value/reference storage System.Object* _ptr`.
+Do not relabel that recorded diagnostic as a more precise category. Original
+MemberwiseClone contains its allocation, raw-data/size queries and conditional
+GC-aware versus ordinary copy paths. The next research identifies the general
+object-copy platform contract while
+retaining shared Array, HashSet and LINQ algorithms. The platform-BCL decision
+permits a precise JS implementation of incompatible CoreCLR services; this
+failure does not require porting native pointers, MethodTables or the CLR GC.
+No cloning implementation has been admitted in Profile37.
+
+This failed attempt executes no Verifier, Consumer, CLR or JavaScript target and
+creates no accepted combined publication. The historical partitioned inventory
+of 1,078 source/generated LINQ methods plus six adapters remains separate.
+Continue the unchanged whole-root request after the next material mechanism
+and its finite gates; complete BCL, language, full-stack and ecosystem research
+remain open.
+
+### Frozen acceptance and independent review
+
+Accepted37 freezes **150 implementation/tool files, sixteen unchanged C03 0.3
+source files and 37 evidence pins**, exactly matching tested deployed001.
+The single unified compiler build passes in 22.042 seconds. All five independent
+reviews pass: Producer/Consumer/Runtime source, the separately authored Verifier
+slice, scalar/identity/semantic controls, the Runtime boundary and the original
+prime algorithms. Reviewers do not promote generated but uninvoked bodies or
+static inspection into executed coverage.
+
+The scalar/control audit rechecks 1,023 actual files, raw MethodDef/Param/
+Intrinsic rows, mathematical midpoint bounds and every complete observation.
+The Verifier review independently reconstructs its nine protocol and 43 Verifier
+source aggregates and checks both new hooks without finding relaxed old checks.
+The boundary audit checks 658 input pins and every saved before/after state,
+plus whole Runtime reconstruction and all six emitted module files.
+
+The original-prime audit rechecks 382 preparation pins and 245 Verifier artifact
+pins, all 23 physical retained methods and sixteen generated managed bodies.
+All 176 original instructions in the six roots have used C03 origins. All
+18 conditional targets, fallthroughs and comparisons, plus calls, arithmetic,
+conversions, returns, throws and unconditional branches, match the original IL.
+Saved per-case and observer segments independently sum to all final managed,
+context, Runtime and RVA counters. No additional compiler, CLR or target run
+is credited to these read-only audits.
+
+| Decisive Profile37 evidence | SHA256 |
+| --- | --- |
+| Accepted37: 150 core/tool and 16 unchanged Contracts files | 8f882f4ec0e05b0f29e0bc2bb1f0a24442f72c367e217582d41f0b5369e5c4cc |
+| Bounded acceptance index and all decisive gates | cc8882bf1d0d8d15aa4139607777bb40a5bb5f8a2fd8cf49282b5adf627bbe30 |
+| Independent Producer/Consumer/Runtime source review | aad730893a0ee45d4016911252b99f93b95c7cc49a859ac060fa1403d46cf5c2 |
+| Independent Verifier physical and call-site review | f54b8c43c57f1ddfda6e30b21aeb4b4470241033883ecd1319e25e6a1ccc9b3b |
+| Independent scalar and identity/control results | 481bd46da8e93b0e4fa9f825ec54b60289c701807a5c4e0e05fe36fbe8dff12d |
+| Independent NaN-boundary reconstruction and results | 4f54e6e7f5fdd8fb36c8c1c6ad9add692c7778868025f6ef2e37014339ceb0a8 |
+| Independent complete original-prime IL/C03/results | ffed8356c94169b7e4db0a0ae5c0698a1c2387f39f825035f063162f67d2ff73 |
+| Unchanged whole-source Sqrt retry | eb267b0c9625533fa7868021929d15fc00e1f08a56475d80ad5a7a601f6e8daf |
