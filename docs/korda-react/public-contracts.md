@@ -7,8 +7,9 @@ These complete candidate declarations supersede the first-round proposed 0.1.0
 snippets. Domain algorithms and the final Plan consume this single assembly layout.
 The service activation extension in section 7 introduced C10 wire 0.3. The
 clean-environment continuation adds the evidence-driven C07 generic-alias binder
-in section 8 and C07 wire 0.3. C03 wire remains 0.2; runtime, build and package
-protocol versions retain their independent values. Historical compilation and
+in section 8 and C07 wire 0.3. The bounded readonly RVA amendment in section 10 adds
+FieldOperand and requires C03 wire 0.3; runtime, build and package protocol
+versions retain their independent values. Historical compilation and
 execution observations below retain their original declaration and wire versions.
 
 ## 1. Complete declaration units
@@ -1015,3 +1016,83 @@ invoke them under the software hardware=false profile. Direct ordinary callers
 provide the offset-execution evidence. The bounded evidence and next source
 frontier belong to
 [the Profile35 integration](platform-bcl-integration-round4.md#31-owned-byte-address-formation-and-nominal-enum-indirect-access).
+
+## 10. Readonly RVA data and field identity amendment
+
+Profile36 has bounded research acceptance through actual independent admission
+and both JavaScript formats; the evidence and remaining Sqrt frontier are in
+[the current integration record](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution).
+Its contract is not complete BCL or product acceptance. Profile35's original
+observations retain C03 0.2; its affected regression in this increment explicitly
+uses the frozen C03 0.3 source, tools and unchanged original inputs.
+
+Add `FieldOperand(FieldReference Field)` to the public IntrinsicOperand union.
+It identifies a field without evaluating its value, forming an ordinary static
+field location or running its owner's initializer. C03 0.3 is mandatory for
+the changed union. A 0.2 reader rejects 0.3; disguising the operand as a 0.2
+module is invalid. The current profile requires every component module to
+declare 0.3, including modules without RVA data. There is no inferred migration
+or permissive fallback. C07, C10 and Runtime ABI versions are independent.
+
+The initial intrinsic is `korda.il/rva-data-reference/1`. Its operands are exactly
+FieldOperand followed by TypeOperand T, with EmptyIntrinsicMetadata and matching
+expression/call information `(T, ManagedRef, Unchecked, None)`. Its only admitted
+source is the adjacent original `ldtoken FieldDef; call CreateSpan<T>` pattern
+in one EH arm, with no control-flow entry into the eliminated call. The field
+belongs to the same original PE as the caller. The intrinsic origin is the
+original token instruction. Its typed readonly reference and independently
+derived `floor(byteCount / elementWidth)` Int32 constant feed the original
+managed `ReadOnlySpan<T>(ref T, int)` constructor at the original call origin.
+Argument zero retains Ref binding, argument one is by value, and their source
+and evaluation orders are preserved. The constructor's complete original body
+and effects remain ordinary managed code.
+
+Producer and Verifier separately pin the actual CoreLib helper and constructor
+definitions, signatures, generic/parameter flags and complete IL. They rebuild
+the exact provider SHA256, MVID, load scope, MethodSpec, field identity and source
+sequence from original PE bytes. They also retain all required field Signature,
+type/element TypeShape and constructor ManagedBody dependencies at the consuming
+site. A Producer ledger is evidence to compare, never admission authority.
+
+FieldDefinition.InitialData contains every original byte and its content hash.
+The storage field must be static, initonly and a real FieldRVA, with exact flags,
+modifiers and ownership. Its physical type is a fixed-width primitive or an
+empty, sealed, nongeneric explicit-layout blob deriving from ValueType, with
+a positive declared size of at most 16 MiB. A blob
+retains its real accessibility, nesting, legal packing and declared size; it has
+no fields, methods, MethodImpls, interfaces, initializer or ref-like/InlineArray
+marker. This is a metadata declaration. It grants no ordinary blob parameter,
+local, field-value access, new/default/copy, runtime descriptor or receiver slot.
+
+Every FieldRVA in the provider must have an independently known finite extent,
+including unreferenced rows. Reject shared or overlapping storage, unknown
+extents and incomplete PE sections. The selected data must lie completely in
+one readable, nonwritable section, within both virtual and raw extents and the
+actual image. Prove natural alignment from the actual RVA and element width;
+packing is not a substitute. The profile fixes little-endian, native64 storage.
+Trailing bytes are retained while the span count uses floor division. A field
+smaller than T still supplies a non-null reference and a zero-length span;
+dereference requires a separate full-width check.
+
+Runtime data belongs to the exact scoped module/field identity and module
+lifetime. Equal bytes or hashes never merge fields or modules. Private backing
+bytes are immutable and are not an ordinary managed array. References retain
+Writable=false and the readonly restriction. The exact projection carries a
+Ref ABI binding witness solely to satisfy the original constructor; it grants
+no write capability. RequiredWrites, store, readonly adaptation, lifetime and
+full-window checks remain authoritative across wrappers, copies and slices.
+
+The separate readonly codec covers the existing fourteen scalar domains and
+the eight integral enum representations while preserving nominal enum identity.
+Boolean bytes must be 0 or 1; native integers use exact 64-bit values; floating
+loads preserve the established RawFloat bit representation. This does not widen
+the ordinary Boolean/enum byte codec. General aggregates, pointers, reference
+elements, open T, Half, Decimal and Int128 remain outside this profile.
+Address identity/distance and cross-field movement receive no new contract.
+
+The projection replaces only static-data materialization. Original GetPrime,
+IsPrime, HashSet and LINQ algorithms and their complete branches remain managed
+source. Projected CreateSpan/GetSpanDataFrom receive no managed execution credit.
+RVA materializations, generated managed bodies, dynamically invoked MethodDefs,
+closed contexts and Runtime method calls have separate counts. Rejected source
+domains are explicit admission/profile refusals, not invented CLR exceptions.

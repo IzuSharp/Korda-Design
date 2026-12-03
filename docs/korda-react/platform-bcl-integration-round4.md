@@ -36,8 +36,9 @@ counts. Runtime execution and branch evidence remain separately reported.
 
 The retained source includes the original canonical importer, typed IR records,
 independent physical/signature/CFG/EH verifier, JavaScript consumer and shared
-runtime. Public C03 remains schema 0.2. No private opcode program is passed to a
-JavaScript interpreter. A new research transport profile describes component
+runtime. The initial integration uses public C03 schema 0.2; the current
+Profile36 amendment in section 32 explicitly advances it to 0.3. No private
+opcode program is passed to a JavaScript interpreter. A new research transport profile describes component
 providers without defining a second semantic IR.
 
 Existing runtime mechanisms include owner-aware descriptors, closed generic
@@ -3751,3 +3752,182 @@ Official repositories retain only this implementation-level conclusion and
 matching task/contract updates. Temporary projects, raw logs, generated output,
 upstream source and binary recovery material remain outside them. Document CI
 does not authorize product implementation, merge, release or deployment.
+
+## 32. Readonly RVA data and original prime-table execution
+
+Profile36 removes the high-level ThrowIfNegative/ThrowIfLessThan Runtime roles
+and retains those original managed bodies and complete exceptional branches.
+The unchanged whole-source request first reaches the original HashHelpers
+prime table. A general readonly static-data mechanism now admits that table
+through the same Producer, independent Verifier, Consumer and shared Runtime.
+This is bounded Linux research acceptance; no product implementation is authorized.
+
+### Public representation and physical proof
+
+C03 explicitly advances to **0.3**, adding the non-evaluating
+`FieldOperand(FieldReference Field)` union member. All current component modules
+use 0.3; no 0.2-compatible encoding or inferred migration is claimed. The sixteen
+actual shared-contract source files are frozen beside the tested implementation.
+[The public amendment](public-contracts.md#10-readonly-rva-data-and-field-identity-amendment)
+is the normative representation and domain boundary.
+
+Only an exact adjacent original `ldtoken FieldDef; call CreateSpan<T>` pair may
+project to `korda.il/rva-data-reference/1`, an independently derived floor count
+and the original managed `ReadOnlySpan<T>(ref T,int)` constructor. Both original
+origins and source argument/evaluation order remain explicit. The field token
+has same-PE ownership; the source helper/constructor metadata and full IL are
+separately matched by Producer and Verifier. Ordinary static field evaluation
+and initialization are not substitutes for this token operation.
+
+Every original FieldRVA byte is public InitialData with its exact hash. A finite
+primitive field or empty sealed explicit-layout blob of at most 16 MiB supplies
+metadata, never
+an ordinary blob runtime value. Both readers independently prove the selected
+readable/nonwritable PE section, virtual/raw/file extents, natural alignment,
+actual little-endian native64 element width and every FieldRVA interval in that
+provider. Unknown, shared or overlapping storage refuses admission. Trailing
+bytes remain present; a sub-element field produces a non-null, zero-count view.
+
+Runtime regions are cached by exact scoped module and field, with immutable
+private backing bytes and module lifetime. Equal content never merges identities.
+The constructor's restricted Ref ABI witness preserves Writable=false. The
+separate readonly codec supports fourteen scalar domains and eight nominal
+integral enum representations; Boolean bytes are canonical, native integers
+exact and floating loads preserve RawFloat bits. Ordinary Boolean/enum raw-byte
+permissions remain unchanged. Full-width bounds, lifetime, source readonly
+rights and RequiredWrites apply through ordinary wrappers and slices.
+
+### Actual differential and affected gates
+
+All rows below pass Producer, independent Verifier, Consumer and both ordinary
+and compact JavaScript. Counts are **per output**, not a sum across formats.
+
+| Gate | Root cases | Complete Int32 observations | Generated / invoked managed MethodDefs | Closed contexts |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary C# exact-CreateSpan view | 36 | 1,000 | 51 / 48 | 139 |
+| Fresh authored PE additional domains | 22 | 378 | 37 / 34 | 92 |
+| Two original prime-table getters | 4 | 292 | 6 / 5 | 5 |
+| Unchanged affected Profile35 corpus | 58 | 3,945 | 148 / 30 | 147 |
+
+The ordinary CLR corpus first passes all 50 cases and 1,390 integers. Original
+IL inspection then selects 18 exact-CreateSpan roots, retaining 36 of those
+cases and 1,000 observations without rewriting expectations or rerunning CLR.
+Five Boolean/byte/sbyte/byte-enum getters compile to pointer constructors and
+two native getters use ordinary arrays; they receive no RVA execution credit.
+The first C# compilation had rejected the original native span syntax. Its
+source-only repair preserved the complete prewritten expectation bytes.
+
+The additional PE is freshly authored with MetadataBuilder; it does not patch
+an original provider. Its eleven fields/getters cover the excluded scalar
+representations, nominal byte enums, quiet NaN payloads, signed zero/infinities,
+a seven-byte UInt16 field with one trailing byte, and a three-byte UInt64 field
+whose zero-count reference remains non-null. The last is not dereferenced on
+CLR. All 22 cases and 378 prewritten observations pass one CLR baseline.
+
+The two main corpora contain 29 distinct roots and **74 generated / 71 invoked**
+physical managed MethodDefs. Three original ThrowHelper bodies remain uninvoked.
+The ordinary corpus records 70 RVA materializations, 18 typed views and eleven
+regions totaling 262 bytes. The authored-PE corpus records 22 materializations,
+eleven views and eleven regions totaling 187 bytes. Original constructors,
+Slice and BitCast remain managed. Projected CreateSpan/GetSpanDataFrom and
+existing InitializeArray projections receive no managed-body credit.
+
+The getter gate executes original CoreLib get_Primes 0600a059 and unchanged
+source get_Primes 060001bb, then original managed Length and Item observers.
+Four returns match 292 integers, with four RVA materializations and two distinct
+288-byte regions despite identical contents. Exactly one source managed body
+is generated and invoked. This establishes getter execution only; GetPrime,
+IsPrime, HashSet and full LINQ are not covered by that execution count.
+
+The affected Profile35 gate reuses its original DLLs, cases and CLR oracle.
+Both outputs freshly match all 3,945 integers on C03 0.3 and record zero RVA
+materializations. No broader historical regression replay is claimed.
+
+### Independent controls and retained failures
+
+Six canonical controls retain the original request and providers, recompute
+required hashes and reach their intended independent Verifier diagnostic:
+
+| Minimal canonical mutation | Exact refusal |
+| --- | --- |
+| Change one InitialData byte and rehash content | RVA_PUBLIC_ORIGINAL_BYTES |
+| Change the FieldOperand scope | RVA_REFERENCE_FIELD_AND_ELEMENT |
+| Increase the derived floor count | VALUE_CONSTANT_LINEAGE |
+| Replace nominal enum element with Int32 | RVA_REFERENCE_FIELD_AND_ELEMENT |
+| Reorder constructor argument records | RVA_CONSTRUCTOR_ARGUMENT_ORDER |
+| Use the metadata-only blob as an ordinary field location | RVA_DATA_ONLY_RUNTIME_VALUE |
+
+The first five are semantic controls; the last is an explicit profile refusal.
+They execute six canonicalizations and six Verifiers, with no negative Consumer,
+CLR, JavaScript or publication. Two ordinary compiled write controls, direct
+and cross-DLL, separately stop in the Producer with MANAGED_MEMORY /
+BORROW_PROVENANCE. No invalid write executes on a target.
+
+Seven valid-source Runtime boundary scenarios have no CLR execution. Each
+ordinary/compact output records seven exact refusals followed by seven complete
+Observe returns, matching 224 integers with clean frames and EH state. The
+refusals are two RVA_VIEW_FORMATION_EXTENT, three RVA_VIEW_ACCESS_EXTENT and two
+EXACT_SOFTWARE_VECTOR_BYTE_LAYOUT. They distinguish outside-region formation,
+one-past/tail/zero-count reads and unchanged ordinary Boolean/enum byte-codec
+limits. Each output records 42 materializations and five exact regions;
+16 managed bodies are generated and fifteen invoked in 26 contexts.
+
+Independent reviews reconstruct original instructions, unchanged prewritten
+expectations, all minimal mutations and canonical hashes, complete generated
+Runtime/modules and every recorded observation/invocation delta. A separate
+late-change audit verifies that the Producer metadata repair admits scoped
+RVA field identity only: ordinary field opcodes still require their previous
+storage checks. Deployed005 changes only observer counter recording from004;
+the compiler tools, Consumer, Runtime and shared Contracts are identical.
+
+Actual unsuccessful attempts remain identified. The ordinary request initially
+referenced a deleted historical provider-list file; the replacement list is
+reconstructed from two unchanged current requests and verifies all 181 SDK PEs.
+The next attempt exposed a blanket RVA identity refusal, repaired in common
+Metadata while retaining ordinary access checks. The authored-PE and boundary
+initial runs exposed exact assembly load-path selection issues; colocated,
+byte-identical dependencies and explicit provider choices resolve them without
+relaxing Verifier checks. The first getter Consumer run exposed provider-plan
+JSON key ordering; canonical ordering plus a fresh run scope resolves it while
+all provider facts, DLLs and expectations stay equal. None is relabeled as a
+semantic or target success.
+
+### Frozen acceptance and unchanged whole-source frontier
+
+Accepted36 freezes 148 source/deployed files and sixteen exact C03 0.3 shared
+contract files and 43 evidence pins, matching tested deployed005. Its evidence
+includes the actual
+failed/successful gates, independent audits and the final whole-source attempt.
+The last compiler build is build004;005 is an explicitly recorded observer-only
+continuation with no new compiler execution. Freezing itself executes no target.
+
+The unchanged 1,084-root, 184-PE, five-family request verifies 879 immutable pins.
+Its one Producer attempt runs 28.767 seconds and stops at HOST_CAPABILITY /
+INTERNAL_CALL_BODY_BOUNDARY on:
+
+Aggregate 06000007 IL106 → MoveNext 06000225 IL81 → HashSet constructor
+0600a3c5 IL24 → Initialize 0600a3f0 IL1 → GetPrime 0600a05b IL62 →
+IsPrime 0600a05a IL7 → **Math.Sqrt(Double) 06000596**.
+
+The exact CoreLib Sqrt MethodDef has InternalCall flags and no IL. Its finite
+platform contract is the next research step. No roots or original branches are
+removed to bypass it. This Producer refusal is not a combined admission,
+publication or execution result. The 1,078-method partitioned historical union
+plus six adapters is unchanged; this increment adds no whole-LINQ acceptance.
+
+The user's cleanup instruction deletes old archives, campaign payloads and
+unused stages. The current package is standalone and contains an explicit
+current-file allowlist; old archive chains and historical raw comparisons are
+not recovery prerequisites. Historical document hashes retain their original
+meaning without a claim that deliberately deleted bytes remain available.
+
+| Decisive current evidence | SHA256 |
+| --- | --- |
+| Accepted36 manifest: 148 implementation/tool + 16 Contracts files | a2e7bfe2cc3a41a3f39df309cbf23810b8757dd7ac160ded8223c46472f6acc4 |
+| Independent main positive union, 58 cases / 1,378 integers | bc785ae1ae80aea6eac2f4ea8cfc6c70c3a5851924631790106686b032fafa06 |
+| Independent canonical and readonly controls | b759658b7d9f17b03e7133abe02cf88bb3f977171b7c8d8326bcc16990568faa |
+| Independent late metadata and deployed005 delta | ba6ef1c1fba5057eaab6bd5df915821d0405b0956fa62126389c8e44d88fd6af |
+| Independent Runtime boundary006 audit | 4d625f68d2934b9b1d3ca1e03d2b203d1bb36d56ba2a9e1daf54861b8d3d0532 |
+| Independent original getter002 audit | 8e37e9ad24805c9993060371610427a6aa922dca6e0ee97c8e08ef68014eb151 |
+| Complete boundary/getter Runtime and output reconstruction | a55ce498c6a841a2071509d0174c4f8a1f77bd8d9ed70b15e5f6f4a6d8458aa9 |
+| Actual unchanged whole-source RVA retry | a4634293c9e5df0bd1eefc1df2a628797b82bbd9d5f0673b769a5284d446e75b |

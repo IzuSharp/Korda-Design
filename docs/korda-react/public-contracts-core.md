@@ -1,6 +1,6 @@
 # Core semantic declarations
 
-Direction: Korda-React-01. Round-three declaration candidate, 0.4.0. C07 and C10 wire schemas are 0.3; C03 remains 0.2 and other protocol schemas retain their independent versions. These core declaration units are unchanged by the C07 alias amendment.
+Direction: Korda-React-01. Declaration candidate 0.4.0. The readonly RVA amendment requires C03 wire 0.3 with an explicit non-evaluating FieldOperand. C07 and C10 retain wire 0.3; other protocols retain independent versions. Historical execution evidence keeps its actual declaration and wire revision.
 
 Read [the compilation and ownership contract](public-contracts.md) first. The
 following complete declaration units were compiled together on Linux with C# 15
@@ -369,6 +369,7 @@ public abstract record IntrinsicOperand;
 public sealed record ValueOperand(NodeId Value) : IntrinsicOperand;
 public sealed record TypeOperand(TypeId Type) : IntrinsicOperand;
 public sealed record MethodOperand(MethodReference Method) : IntrinsicOperand;
+public sealed record FieldOperand(FieldReference Field) : IntrinsicOperand;
 public sealed record ConstantOperand(ConstantValue Value) : IntrinsicOperand;
 public abstract record IntrinsicMetadata;
 public sealed record EmptyIntrinsicMetadata : IntrinsicMetadata;

@@ -26,148 +26,66 @@ ports, manual models and unverified rows keep distinct evidence states.
 
 ## Current feasibility decision
 
-The user has accepted this architecture and separately requested
-[actual integration into the existing compiler and runtime](platform-bcl-integration-round4.md).
-The first complete Stack/Enumerator component now passes that retained pipeline:
-35/35 source-closure methods execute, and ordinary and compact output each match
-all 113 CLR observations. Continue to real thousand-method LINQ/Collections
-reuse through the same pipeline. Product work and mobile research remain outside
-this phase. The feasibility campaign's stop below is historical; it does not stop
-this newly authorized research integration.
+The accepted architecture continues through one retained Producer, independent
+Verifier, public C03, Consumer/Babel and shared JavaScript Runtime. Official
+managed BCL algorithms and ordinary assemblies use that same route. The user
+has authorized actual integration research and then the remaining research;
+product implementation remains unauthorized.
 
-The latest complete profile23 batch independently admits/emits **1,078** eligible
-official LINQ MethodDefs, excluding six resource adapters. All 1,436 roots and
-563 partitions run freshly with zero reused outcomes; independent auditing checks
-2,076 emitted module files. This is a partitioned same-compiler union. The further
-single-publication check retains all 1,084 source roots together. Shared repairs
-now cover typed Boolean indirect reads, per-site complete generic constraints,
-ordinary empty values and same-width IEEE unordered comparisons. Their ordinary
-and source execution gates pass independently. Profile27 now executes original
-Int32/Int64/Char instance hash bodies through typed managed This, exact Object
-slot selection and the original Object body with a precise identity-hash leaf.
-The two-DLL receiver corpus passes 45/45 and a separate array corpus 2/2 per
-output; independent original-PE/output auditing and five rehashed controls pass.
-Affected constrained28 and primitive-static221 also pass. Profile28 now retains
-original scalar static fields and initializers, strict value-instance/constructor
-triggers, and initialization at ordinary static field address formation. Its main
-22-case, reverse Boolean 2-case and original Boolean hash 2-case gates pass both
-outputs. Exact exception observation and ordinal String leaves pass separate
-4-case and 12-case gates; seven independent semantic controls reject. Affected
-receiver45, constrained28 and static-interface30 also pass on the final revision.
-Default/null exception messages remain actual Runtime refusals; default value
-hashing remains open. Profile29 fixes an explicit pure-JS software Vector query
-policy: 16-byte width, hardware acceleration false and fixed native64. Exact Count
-and hardware platform leaves pass 22/22 cases and 462 integer observations per
-output, while both original IsSupported bodies execute. All nine generated managed
-bodies execute in 135 contexts; the two platform leaves are counted separately.
-Four distinct rehashed semantic controls and independent original-PE/output/resource
-audits pass. Profile30 adds the exact SkipInit no-write platform contract while
-preserving typed writable/live Out checks and original argument evaluation.
-Both outputs pass 13/13 cases and 147 integer observations: 21 generated bodies,
-18 invoked bodies and 24 closed contexts; SkipInit has 44 separate Runtime calls.
-Four rehashed Verifier controls and three separate Producer readonly-permission
-refusals pass; the affected array/typed-null gate passes 21/21. The unchanged
-1,084-root retry advances through SkipInit to WriteUnaligned<Vector<T>> in original
-Vector<T>.CopyTo. Profile31 now integrates live owned byte views, exact software
-Vector storage and raw floating-bit carriers. Both outputs match primitive38 and
-Vector14 cases, totaling 3,389 integer observations; the corpora separately record
-38/38 and 136/52 generated/invoked methods. Four rehashed semantic controls and
-five ordinary readonly-write permission refusals pass. Six affected groups cover
-446 cases per output, with explicit byte-identical final-Producer reuse and a
-fresh floating344 rerun after a static-slot generic-owner metadata repair.
-A separate four-scenario numeric-NaN storage boundary passes seven calls per
-output, including three exact profile refusals and eighteen integer observations;
-it adds no CLR NaN-payload differential or canonical-control credit.
-Profile32 admits the existing sizeof operation over exact closed scalar, enum,
-reference-slot and software Vector descriptors, including original
-Unsafe.SizeOf<T> as a generated managed body. Its two-DLL gate passes 41 cases
-and 630 integer observations per output: ten generated/invoked bodies and 321
-closed contexts, including 571 original SizeOf calls over forty closed types.
-Four rehashed semantic controls, 74 affected regression cases and a separate
-six-domain Runtime layout-refusal gate pass. The final unchanged 1,084-root retry
-advances through generic sizeof to original Unsafe.BitCast<T,Byte>. That helper
-has a real managed fallback. At the Profile32 checkpoint its integration was the
-next step; general aggregate sizes remain open. Profile33 now uses one physical
-managed-body classification for original SizeOf and BitCast, with independent
-Producer/Verifier matching and unchanged
-Runtime bytes. Its 91-case gate matches 6,516 integers per output, with 116
-generated bodies, 25 invoked bodies and 409 closed contexts. Original BitCast
-executes 357 times over 84 closed type pairs; four rehashed controls and the
-41-case SizeOf regression pass. Its unchanged whole-source retry advances to
-the declared layout of Vector128<Byte> at Fill IL323. The exact bounded domain
-and remaining storage refusals are recorded in the integration evidence.
-Profile34 now certifies the exact recursive layouts of Vector64/128/256/512 and
-the existing sixteen-byte software Vector. It separates fixed UInt64 storage
-from lane support, retains original Count/Create/element/half algorithms and
-uses common owned byte views with actual writable permissions. Both outputs
-pass 137 cases and 12,771 integer observations, with 178 generated / 94 invoked
-managed bodies and 706 closed contexts. Four rehashed semantic controls, five
-ordinary readonly refusals and four affected corpora totaling 168 cases pass.
-The versioned BitCast boundary retains all eleven storage refusals; the SizeOf
-boundary retains four ordinary-layout refusals and now returns sixteen for
-Vector<Boolean> and Vector<Char>. Independent original-PE and complete-output
-audits pass. The original full C03 first reaches the Verifier time budget;
-an exact full-identity dependency membership index then passes that same C03
-at the unchanged budget, with the failed attempt retained. The final frozen
-145-file core advances all unchanged 1,084 roots to original Fill IL469 calling
-`Unsafe.AddByteOffset<Byte>(Byte&, UIntPtr)`. That was the next common mechanism
-at the Profile34 checkpoint.
+The current bounded Profile36 adds readonly FieldRVA data to **C03 0.3**, with
+an explicit non-evaluating FieldOperand, original PE byte/extent/alignment
+proof, a metadata-only blob declaration and a scoped readonly reference. The
+projection preserves the original managed ReadOnlySpan constructor and all
+GetPrime, IsPrime, HashSet and LINQ branches. The prior high-level numeric guard
+leaves are removed; their original managed bodies now participate in closure.
+See the [current integration evidence](platform-bcl-integration-round4.md#32-readonly-rva-data-and-original-prime-table-execution)
+and [public amendment](public-contracts.md#10-readonly-rva-data-and-field-identity-amendment).
 
-Profile35 adds exact signed/unsigned AddByteOffset platform entries over the
-existing owned locations. Exact native64 byte arithmetic preserves source,
-lifetime and write rights; zero keeps the original reference without requiring
-a codec, while nonzero formation stays inside the known region including
-one-past. Actual reads/writes retain complete-width checks. Normal enum indirect
-access uses its exact integral storage without granting a raw enum codec.
-Original wrappers and complete Fill bodies remain managed IL.
+| Actual current gate, per JavaScript output | Cases | Complete Int32 observations | Managed generated / invoked |
+| --- | ---: | ---: | ---: |
+| Ordinary exact-CreateSpan fixture | 36 | 1,000 | 51 / 48 |
+| Fresh authored PE for additional scalar and floor-count domains | 22 | 378 | 37 / 34 |
+| Original CoreLib and source prime-table getters | 4 | 292 | 6 / 5 |
+| Affected original Profile35 corpus | 58 | 3,945 | 148 / 30 |
 
-Both outputs match all 58 unchanged ordinary scenarios and 3,945 complete Int32
-observations, with 148 generated bodies, 30 invoked MethodDefs and 147 closed
-contexts. Independent original-PE and complete-output auditing verifies the
-four retained Fill sites and their zero dynamic offset calls; direct ordinary
-callers execute signed/unsigned leaves 35/34 times. Nine separate Runtime
-boundaries preserve each exact refusal and full following observation; each
-output executes 18 roots and compares 180 integers. Four rehashed semantic
-controls pass on source002. Four ordinary readonly/escape refusals retain their
-actual deployed001 execution and independent source002 impact review. Complete
-Runtime reconstruction and independent boundary/control auditing pass.
+Ordinary and compact JavaScript both pass each row. The first two corpora have
+74 distinct generated physical managed MethodDefs and 71 actually invoked;
+three retained ThrowHelper bodies are uninvoked. Their 58 cases and 1,378
+observations are separate from the original-getter and affected-regression rows.
+Projected CreateSpan/GetSpanDataFrom have no managed execution credit.
 
-The first Producer enum failure and first audit-script failure remain retained.
-Accepted35 freezes 145 tested source/deployed files and 50 evidence pins. One
-unchanged 1,084-root retry passes AddByteOffset and reaches the closed Int64
-numeric guard in `Random.NextInt64 → ThrowIfNegative<Int64>`. That guard is the
-next common contract frontier in this snapshot.
+Six rehashed canonical controls reach five exact semantic refusals and one
+explicit metadata-only-blob profile refusal. Two ordinary readonly-write
+controls stop in the Producer. Seven separate Runtime boundary scenarios each
+refuse at the intended operation and then complete an observation method;
+each output compares 224 integers and leaves clean managed-frame/EH state.
+These boundary scenarios are not executed on CLR. Independent audits join
+original PE instructions, prewritten expectations, canonical publications,
+complete Runtime/module reconstruction and recorded invocation counts.
 
-No combined publication, complete-LINQ or thousand-method execution claim follows.
-Original Span/InlineArray and the 780-case ordinary LINQ
-composition retain their precise prior execution scope. Platform array pooling
-now allows unchanged original ToArray to pass 27/27 observations per JS output,
-with 21 source bodies generated and 15 invoked. Fixed-64-bit native integers
-pass 863/863 ordinary observations, plus a separate 26/26 mixed-width raw-IL
-calibration, independent semantic controls and affected regression gates.
-A missing delegate type-to-Invoke metadata dependency is repaired in the common
-Producer and Verifier, preserving the unreferenced-helper rule. These are
-separate measurements, not an additive source-method total. Static-interface execution now passes 30 ordinary and 24 original InfiniteSequence
-observations per output, with twelve independent semantic controls. The source
-gate generates nine and invokes seven source methods in 21 contexts. Complete
-profile23 replay is complete, adds 55 distinct source bodies and loses none
-against the same prior partitions. Selector Sum has a real next boundary at
-checked floating-to-integral conversion. Comparer-factory
-and RVA integration remain open. The integration record preserves failures,
-exact pins, explicit closed domains and unexecuted work.
+The unchanged **1,084-root / 184-PE / five-family** whole-source request now
+passes the numeric guards and readonly prime-table projection. Its one latest
+Producer attempt stops at the original call chain
+Aggregate → HashSet.Initialize → GetPrime → IsPrime → **Math.Sqrt(Double)**.
+That exact InternalCall has no managed body and is the next platform contract
+under research. The attempt produces no combined publication or target run;
+full GetPrime/IsPrime execution is not claimed by the getter-only gate.
 
-The [platform BCL adjudication](platform-bcl-feasibility-round4.md) selects shared
-official algorithms, a JS platform runtime and the same static IL/IR route for
-libraries and ordinary C# assemblies. Whole-component LINQ source recompilation
-and an independently checked ordinary-assembly/official-Stack/static-JS experiment
-support a scalable route. The latter has ten roots and 4,104 equal CLR/JS calls;
-neither result establishes complete BCL coverage or canonical compiler integration.
+The prior profile23/campaign014 partitioned result remains 1,078 eligible
+original or source-generated LINQ MethodDefs plus six resource adapters. It
+establishes neither a single whole-source publication nor thousand-method
+execution. Earlier accepted mechanisms retain their precise recorded scopes;
+only the affected Profile35 corpus is a fresh regression in this increment.
+Complete LINQ, remaining BCL/language branches, full-stack and ecosystem
+research continue after this bounded checkpoint.
 
-The previous instruction ended the feasibility campaign at that route decision.
-The subsequent instruction resumes canonical integration and then remaining
-research; it does not authorize product implementation. Historical increments
-below retain their original evidence and limitations. Individual-member porting
-is not the scaling strategy.
+At the user's request, old archives, campaigns and unused stages were deleted.
+The current standalone research package contains explicitly listed current
+sources, tools, physical inputs and evidence; it does not require a prior ZIP
+chain. Historical hashes and conclusions in the records below remain honest
+historical references, not promises that deleted raw artifacts are recoverable.
+Formal repositories retain concise decisions, contracts and task obligations.
+All 75 product tasks remain planned_candidate with implementation_authorized=false.
 
 ## Retained research increments
 
