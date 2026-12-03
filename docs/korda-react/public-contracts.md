@@ -950,8 +950,68 @@ including unexecuted hardware branches. Catalog authority, version1, ABI0.3,
 source matching and conservative effects are unchanged. Original explicit
 unsupported-type message paths do not grant unknown default Exception.Message.
 
-The finite evidence establishes these certified layouts and exact contracts;
+The Profile34 evidence establishes these certified layouts and exact contracts;
 it does not accept address-order/byte-offset operations or the combined source
-closure. The actual remaining AddByteOffset frontier, versioned support-domain
+closure. Its then-remaining AddByteOffset frontier, versioned support-domain
 transition and separate generated/invoked/context counts are retained in
 [the profile34 integration](platform-bcl-integration-round4.md#30-certified-fixed-and-software-vector-layouts).
+
+### Owned byte-address formation and nominal enum indirect access
+
+Profile35 maps the exact CoreLib `AddByteOffset<T>(Ref T, IntPtr)` and
+`AddByteOffset<T>(Ref T, UIntPtr)` definitions to the shared
+`borrow.add-byte-offset` role, version 1 and ABI 0.3. Both actual CORECLR bodies are
+JIT placeholders. Original wrappers and Span.Fill algorithms retain their
+managed bodies and complete branch structure. Public C03 remains 0.2.
+
+Producer and independent Verifier separately check complete physical ownership,
+the distinct native signatures, original IL/headers, flags, Param identities,
+method-owned T with allows-ref-like flag 32 and exact source attributes. A call
+has one actual method argument, source Ref T, a by-value native displacement,
+two preserved evaluation-order entries and ManagedRef T result. Runtime catalog
+entries retain null public bodies and are counted separately from managed code.
+
+The new operation validates the branded typed reference, lifetime and original
+native ABI before exact BigInt arithmetic. Zero returns the same reference
+handle before any codec, layout, dereference or copy. Admitted Boolean, enum,
+reference, ordinary value, ref-like and typed-null locations keep zero identity
+without gaining byte-storage authority. Nonzero typed-null arithmetic refuses.
+
+For other nonzero values, derive the existing owned region and relative byte
+coordinate. Compute `unsigned64(origin+unsigned64(offset))`, then require the
+result within [0,ownedLength]. The unit is one byte, independent of T's size;
+UIntPtr.MaxValue and IntPtr −1 therefore express the same displacement bits
+while keeping distinct physical signatures. Formation admits one-past and an
+in-region retreat. Actual access separately requires the complete width. An
+intermediate out-of-region address is refused at formation.
+
+The result preserves root, path, original region, live accessors, owner frame,
+writability, readonly restriction and the exact AsRef ABI witness. Source
+provenance transfers without a memory-state write or new callee lifetime.
+RequiredWrites and current-frame escape checks still propagate through ordinary
+cross-DLL wrappers. Ref ABI bindability does not authorize a store. Source and
+displacement expressions retain original side effects, initialization and
+exception order. Pure formation adds no blanket referent-access exceptions.
+
+Every original call retains Signature/RuntimeAbi and actual generic-argument
+dependencies, including the complete recursive certified-layout TypeShape and
+field Signature closure at its own consuming IL site. A method-header or
+unrelated same-method edge is insufficient. Arrays use their original cell
+width; a field owns only its own extent. Existing complete-width checks, live
+replacement and atomic partial-write preflight remain authoritative.
+
+Scalar enum indirect/array opcodes use the independently validated `value__`
+integral type for opcode width and signedness while retaining the nominal enum
+location and typed value. Token-bearing operations still require exact nominal
+identity. Ordinary enum access does not grant a raw enum codec or nonzero enum
+byte movement. The byte-backed ordinary fixture does not establish execution
+coverage for all eight enum underlying types.
+
+Nonzero Boolean/reference/unsupported aggregate byte storage, temporary
+outside-region addresses, native pointers, address-to-integer conversion,
+SubtractByteOffset and ByteOffset remain separate domains. The complete original
+Fill hardware branches retain four byte-offset sites but do not dynamically
+invoke them under the software hardware=false profile. Direct ordinary callers
+provide the offset-execution evidence. The bounded evidence and next source
+frontier belong to
+[the Profile35 integration](platform-bcl-integration-round4.md#31-owned-byte-address-formation-and-nominal-enum-indirect-access).

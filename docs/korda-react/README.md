@@ -110,8 +110,34 @@ audits pass. The original full C03 first reaches the Verifier time budget;
 an exact full-identity dependency membership index then passes that same C03
 at the unchanged budget, with the failed attempt retained. The final frozen
 145-file core advances all unchanged 1,084 roots to original Fill IL469 calling
-Unsafe.AddByteOffset<Byte>(Byte&, UIntPtr). That common byte-address mechanism
-remains the next unimplemented frontier in this snapshot.
+`Unsafe.AddByteOffset<Byte>(Byte&, UIntPtr)`. That was the next common mechanism
+at the Profile34 checkpoint.
+
+Profile35 adds exact signed/unsigned AddByteOffset platform entries over the
+existing owned locations. Exact native64 byte arithmetic preserves source,
+lifetime and write rights; zero keeps the original reference without requiring
+a codec, while nonzero formation stays inside the known region including
+one-past. Actual reads/writes retain complete-width checks. Normal enum indirect
+access uses its exact integral storage without granting a raw enum codec.
+Original wrappers and complete Fill bodies remain managed IL.
+
+Both outputs match all 58 unchanged ordinary scenarios and 3,945 complete Int32
+observations, with 148 generated bodies, 30 invoked MethodDefs and 147 closed
+contexts. Independent original-PE and complete-output auditing verifies the
+four retained Fill sites and their zero dynamic offset calls; direct ordinary
+callers execute signed/unsigned leaves 35/34 times. Nine separate Runtime
+boundaries preserve each exact refusal and full following observation; each
+output executes 18 roots and compares 180 integers. Four rehashed semantic
+controls pass on source002. Four ordinary readonly/escape refusals retain their
+actual deployed001 execution and independent source002 impact review. Complete
+Runtime reconstruction and independent boundary/control auditing pass.
+
+The first Producer enum failure and first audit-script failure remain retained.
+Accepted35 freezes 145 tested source/deployed files and 50 evidence pins. One
+unchanged 1,084-root retry passes AddByteOffset and reaches the closed Int64
+numeric guard in `Random.NextInt64 → ThrowIfNegative<Int64>`. That guard is the
+next common contract frontier in this snapshot.
+
 No combined publication, complete-LINQ or thousand-method execution claim follows.
 Original Span/InlineArray and the 780-case ordinary LINQ
 composition retain their precise prior execution scope. Platform array pooling

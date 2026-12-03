@@ -3316,3 +3316,438 @@ Later byte-address research contributes no acceptance to this snapshot.
 | Whole-source profile34 retry | e14a08ebf0ba95533c7850905a095157245307d7d31782d4d32800a089af2633 |
 | Actual AddByteOffset frontier | 6f7c5a468c3f5f45c546b2467d9a98a65ea40ea07f72dbfc54aeaaed2f0c763f |
 | Accepted34 manifest,145 files/52 evidence pins | 8c775a10b8fd63ea0e83cfa2b9f2faf0683073ef51c0a594dfb866742623c63a |
+
+## 31. Owned byte-address formation and nominal enum indirect access
+
+Profile35 is accepted for the bounded owned-address contract below. The original
+58-case corpus passes CLR and both generated formats with unchanged expected
+records. Separate permission, semantic and Runtime-domain controls retain their
+actual tool revisions and exact outcomes. The complete 1,084-root retry passes
+the prior AddByteOffset frontier and stops at a closed Int64 numeric guard;
+it does not publish the combined source closure. Section 30 remains the accepted
+Profile34 checkpoint.
+
+Profile35 adds one byte-address operation to the retained Producer, independent
+Verifier, public C03 Consumer and shared Runtime. It does not introduce another
+compiler or change public C03 0.2. The private bundle/proof policy is
+`35-owned-byte-offset`. Two exact CoreLib definitions share the existing platform
+authority korda.platform.bcl, role `borrow.add-byte-offset`, version 1 and ABI 0.3.
+Their original ordinary callers and complete source Fill body remain managed IL.
+
+### Original source authority and exact platform entries
+
+The fixed CoreLib remains SHA256
+44c059630500c14dff53fea4d8f9fa7b52bc4a2311787ec04d9ec631cfdf1974,
+MVID c12b3b25-0721-492f-92ae-ae6f3dce20c4. The raw investigation reuses the
+retained 46-definition Unsafe census and decodes its original PE; it performs
+no target execution. The authoritative
+[Unsafe source](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/Unsafe.cs)
+and [JIT importer](https://github.com/dotnet/runtime/blob/deae2e32bf0e018e09d64597b7c59b62b73bb3ce/src/coreclr/jit/importercalls.cpp)
+retain Git blobs 9f53bc23e275852f7f965c1397d81da4a0e222c0 and
+19b001e5026bb2e52ffddcdc5125fc1e24ee868f. The existing source manifest
+independently joins those same blobs to actual VMR build commit
+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f. The compiled PE, including its
+CORECLR conditional bodies, remains the source of physical admission facts.
+
+| Original AddByteOffset overload | MethodDef | Raw signature | Method formal | Source / displacement Param tokens | Original body |
+| --- | --- | --- | --- | --- | --- |
+| Ref T, UIntPtr → Ref T | 0600826c | 100102101e00101e0019 | 2a001181 | 0800dcfc / 0800dcfd | 22-byte placeholder |
+| Ref T, IntPtr → Ref T | 06008281 | 100102101e00101e0018 | 2a00118f | 0800dd2c / 0800dd2d | 6-byte placeholder |
+
+Both methods belong to Unsafe 0200079f, whose actual flags are 00100181 and
+which has no initializer. Method flags 0096, implementation flags 0100,
+Standard calling convention, original names and exact owner identities are
+required. The method-owned T has ordinal 0, flags 32 (allows ref struct), no
+constraints and its original nullable attribute. Both named parameters have
+flags 0, no default, custom modifiers or parameter attributes; the first is Ref
+and the second is by value. The return is Ref T with no independent annotated
+Param row. Producer and Verifier independently reconstruct all of these facts,
+including the exact Intrinsic, NonVersionable and unsigned CLSCompliant(false)
+attribute constructor identities and values.
+
+The tiny headers require maxStack 8, no locals, InitLocals=false and no exception
+regions. The signed body's six bytes are 730f1d00067a. The unsigned body's
+22 bytes are d02d00001b28ea0900066f3606000626730f1d00067a. Both throw
+PlatformNotSupportedException; the longer body additionally evaluates typeof(T)
+and discards its ToString result. Neither implements address addition. The
+source's unsigned-to-signed forwarding return belongs to the non-CORECLR branch
+and is not the body in this PE.
+
+The fixed JIT importer implements AddByteOffset as byref GT_ADD without scaling
+by T. Its adjacent element Add operation multiplies by the element size. The
+shared JavaScript leaf therefore uses byte units and keeps the original native
+parameter identity; it cannot call existing `borrow.add` with an unchanged
+element count. The two placeholder bodies are retained as physical evidence
+but have null public executable bodies. They count as Runtime entries, never
+as generated or invoked managed algorithms.
+
+The neighboring SubtractByteOffset definitions 0600828e/0600828f and
+ByteOffset 06008286 are not mapped by this increment. ByteOffset additionally
+needs an exact same-region relation; two fields sharing an object root do not
+establish physical address distance. The new role does not admit native pointer
+overloads, address-to-integer conversion or arbitrary address comparison.
+
+### One owned-region address operation
+
+The Runtime uses the existing branded locations and live storage regions. A
+location carries its closed referent descriptor, root, path, ownerFrame,
+writable/restricted rights and any exact AsRef ABI witness. A byte view adds the
+owned byte source and exact byteOffset while keeping those capabilities. The
+source provides its complete extent, original cell width and live accessors;
+the operation does not construct a detached authoritative byte buffer.
+
+The implementation order is fixed:
+
+1. Require the original typed ManagedRef and a live owner frame. Ordinary Ref
+   adaptation must still satisfy Ref ABI binding. Validate the displacement
+   using the exact original NativeInt or NativeUInt descriptor.
+2. Compute `bits = unsigned64(offset)` with exact BigInt arithmetic. If bits is
+   zero, return the original location handle before obtaining any byte width,
+   layout certificate or storage codec. This performs no load, copy or store.
+3. Refuse a nonzero offset from a typed null. For every other nonzero request,
+   obtain the existing owned region and its current byte coordinate. The region
+   must have a supported scalar or certified vector storage width.
+4. Compute `next = unsigned64(origin + bits)`, then require `next<=ownedLength`. Both
+   unsigned64 operations mean modulo 2^64. Formation includes one-past; a first
+   out-of-region formation is refused even if a later operation would return.
+5. Form a branded byte-view reference of the original T, preserving all source
+   capabilities and live accessors. Actual loads and stores separately check the
+   complete access width, current permissions and owner lifetime.
+
+The target remains native64 and little endian. Coordinates and extents remain
+BigInt until an already bounded finite array index or byte slice needs a host
+Number. No Number-based native arithmetic or truncating round trip is allowed.
+
+| Existing origin | Original displacement | Exact coordinate and behavior |
+| --- | --- | --- |
+| Byte 4 of a twelve-byte array region | IntPtr −1 | Byte 3; T is unchanged and may now be unaligned |
+| Byte 4 of that region | UIntPtr ffffffffffffffff | Byte 3 by modulo64 addition, preserving the unsigned ABI |
+| Byte 1 of a Byte array | UIntPtr ffffffffffffffff | Byte 0; an observable wrap into the same live region |
+| Byte 0 of a region | IntPtr −1 | ffffffffffffffff; formation refuses the out-of-region result |
+| Byte 0 of an eight-byte cell | UIntPtr 8 | One-past at 8; no referent read occurs |
+| One-past at 8 of that cell | IntPtr −8 | Byte 0 of the original still-live cell |
+
+The nonzero domain reuses thirteen scalar codecs and all five certified vector
+families. Arrays use the original element width; a field owns only its own
+extent and cannot traverse a neighboring field. Existing byte views retain
+their underlying region and coordinate. A view created before whole-cell
+replacement observes the replacement. Existing partial stores preflight every
+affected cell before mutation and preserve all untouched bytes and raw-floating
+authority rules.
+
+Zero remains meaningful for admitted Boolean, enum, Object/String, ordinary
+value, ref-like and typed-null locations without granting those types a raw
+codec. The role therefore has no unconditional `Storage(T)` admission gate.
+Ordinary descriptor and generic constraints still apply. A zero operation also
+cannot resurrect a dead frame, upgrade readonly storage or turn explicit Ref
+ABI bindability into actual write permission.
+
+One-past is a nonnull reference to the same region. IsNullRef observes false;
+a writable SkipInit can validate it without dereference; an in-region retreat
+is allowed. `Remaining` is zero there. A real read/write still requires its whole
+window and refuses at one-past. A true null remains null after zero and keeps
+its prior IsNullRef/`Remaining` behavior.
+
+### Public metadata, dependencies and borrow permissions
+
+The public representation remains a normal exact CallExpression with one method
+argument, two ordered arguments and ManagedRef T result. The source argument is
+Ref; the original native displacement is by value. Both arguments keep their
+source order, parameter ordinals and physical descriptors. Defaulted/expanded
+arguments, a constrained receiver or a substituted element-add role are invalid
+for this exact call contract. Consumer emits only the independently proved role.
+
+Producer's exact MethodSpec normalization selects the original MethodDef before
+matching. Its ordinary MethodRef path retains Signature and RuntimeAbi edges.
+Actual generic arguments retain the complete original-site type dependencies,
+including every recursive certified vector TypeShape and field Signature. The
+independent generic-layout call-site check reconstructs that closure from the
+physical caller; a header-origin or unrelated same-method edge cannot replace
+the consuming IL-site obligation.
+
+The new leaf forms a reference without accessing its referent. Like exact
+SkipInit, it does not add blanket managed access-exception dependencies. Source
+and offset expressions retain their own real loads, stores, static-initializer
+triggers, exceptions and evaluation order. Existing conservative platform
+effects are retained rather than relabeled as a pure ordinary IL method.
+
+Producer and Verifier separately transfer the first argument's source provenance,
+lifetime, readonly rights, embedded-borrow facts and Ref ABI witness to the
+returned reference. They do not invent a callee-owned origin or memory-state
+write. Subsequent actual stores still propagate RequiredWrites through ordinary
+wrappers. In particular, in T → AsRef → AddByteOffset → cross-DLL Write cannot
+upgrade readonly capability. Returning a reference to a wrapper's local or
+by-value argument cell remains a current-frame escape. Returning caller-owned
+storage through a wrapper retains the caller's lifetime.
+
+The implementation touchpoints are ComponentBorrowPrimitives and
+ComponentPlatformContext for exact Producer admission/dependencies,
+ComponentBorrowAnalysis for source transfer, ComponentPlatformBorrows and
+ManagedBorrowVerifier for independent checking, the existing Consumer catalog,
+and Runtime borrowAddByteOffset. Protocol/profile identifiers and frozen tool
+pins change together; the managed API and public C03 record shapes do not.
+
+### Actual first failure and enum repair
+
+The first uniform build succeeds in 21.408 seconds. The first unchanged positive
+request then reaches Producer but stops before Verifier at
+MANAGED_MEMORY/BORROW_BYTE_REINTERPRETATION. The physical failure is
+ZeroViews 06000003 IL 191, a normal ldind.u1 from Tiny : Byte after zero offset.
+Producer's older Boolean/Byte rule had treated the nominal enum as a byte
+reinterpretation. The same original method also contains stind.i1 at 198 and
+ldind.u1 at 201/241. This failure and every original input remain preserved.
+
+The repair classifies scalar indirect opcodes through the enum's exact existing
+`value__` field contract while retaining the nominal location, typed load/store
+and normal evaluation-stack conversion. Independent Verifier uses its own
+validated `EnumUnderlying` physical fact for scalar array/indirect opcode width
+and signedness. Token-bearing ldobj/stobj/ldelem/stelem/ldelema still require the
+exact nominal type before any primitive classification. Invalid enum metadata
+cannot supply the independently required storage fact.
+
+This is a common ordinary enum access rule, not a Tiny-specific override. The
+Runtime's prior enum check/default/copy/load/store representation already
+supports these typed accesses. No enum byte codec, nonzero enum byte-offset
+domain, Unsafe.As permission or lifetime rule is widened. Execution coverage of
+this Byte-backed case does not establish an all-eight-underlying-enum test suite.
+
+### Complete ordinary inputs and evidence attribution
+
+Two ordinary SDK-reference DLLs freeze their complete expected Int32 records
+before either compilation. One x64/little-endian CLR process with
+DOTNET_EnableHWIntrinsic=0 matches 58 scenarios and 3,945 observations with no
+expectation changes. That oracle result is separate from all target acceptance.
+
+| Root | Cases | Complete Int32 observations | Main discrimination |
+| --- | ---: | ---: | --- |
+| ScalarViews | 26 | 1,142 | Thirteen storage types and both native overloads; unaligned retreat, live replacement and partial writes |
+| VectorViews | 10 | 2,406 | Five certified widths and both overloads; original cell/child crossings, copies and untouched bytes |
+| ZeroViews | 10 | 72 | Boolean, enum, object/null, String, ordinary value, Span and typed-null identity without codecs |
+| StorageAndOrder | 10 | 149 | Local/field storage, readonly reads, one-past retreat, caller lifetime, evaluation order and initialization |
+| OriginalFill | 2 | 176 | Original Byte/Int32 Span.Fill over initialized guarded slices |
+| Total | 58 | 3,945 | Full records, never a checksum substitute |
+
+The original fixture contains 25 ordinary MethodDefs/bodies and 240 original call
+sites. Two ordinary AddByteOffset call sites invoke the two exact definitions
+through generic cross-DLL wrappers. Original SpanHelpers.Fill 06001fa2 retains
+its unsigned sites 469/490/533/553 and every surrounding branch. Under the
+software hardware=false policy, those four sites are not reached by the two
+Fill cases; their dynamic AddByteOffset count must remain zero. Other roots
+directly test the leaf. Preserve metadata coverage and execution coverage as
+separate facts; do not manufacture hardware execution or replace Fill.
+
+The repaired source002/deployed002 revision builds in 17.886 seconds and passes
+request, Producer, independent Verifier, Consumer and both JavaScript outputs
+in gate002. The stage times are 0.415/14.160/35.960/3.280/5.028 seconds. The
+gate uses the original two DLLs, expected arrays and CLR record; CLR is not
+replayed after the repair. Independent artifact auditing confirms every complete
+record: 58 cases and 3,945 integers per output, 148 generated managed bodies,
+30 invoked MethodDefs and 147 closed contexts. Each output observes 34 EH events
+and clean final frame/EH state.
+
+The audit accounts for every one of the 240 original ordinary calls and joins
+all 593 canonical Call/New nodes, 104 existing TypeOf projections and four
+original RVA initializers. It reconstructs 25 recursive vector-layout obligations
+at 24 distinct original IL sites. All 183 registrations are physically joined:
+148 managed bodies and 35 Runtime declarations; 18 Runtime definitions execute.
+The 118 generated-but-uninvoked managed bodies include 83 SR getters, four SR
+support methods and 31 retained ThrowHelper, BitCast, vector and other algorithm
+bodies. No branch execution or whole-source MethodDef union credit follows from
+their presence.
+
+| Direct Runtime invocations per output | ScalarViews | VectorViews | ZeroViews | StorageAndOrder | OriginalFill | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Signed AddByteOffset 06008281 | 13 | 5 | 10 | 7 | 0 | 35 |
+| Unsigned AddByteOffset 0600826c | 13 | 5 | 10 | 6 | 0 | 34 |
+
+The per-root invocation deltas exactly sum to the aggregate. Both OriginalFill
+records independently show zero byte-offset calls and 88 complete observations
+each. Their four original sites remain statically verified. The first audit
+script used BitWidth where the current IntegerConstant wire field is Width;
+its correction changes no source, fixture or publication and performs no new
+pipeline or target execution. The failed audit and its original script remain
+preserved alongside the successful independent review.
+
+### Separate controls and explicit Runtime domain
+
+Nine ordinary valid-source boundary scenarios are compiled separately and are
+never executed on CLR. Their generated Probe/Observe pair records attempts,
+phase and all original storage after the actual target refusal. They distinguish
+unsupported target-address domains from invalid IL or fabricated CLR exceptions.
+Every target invocation must leave a clean frame/EH state.
+
+The frozen source002/deployed002 boundary chain actually passes request,
+Producer, independent Verifier, Consumer and both formats. Each output executes
+18 generated root calls: nine exact profile refusals and nine successful
+Observe returns, comparing 180 complete integers. All six generated managed
+bodies execute in ten closed contexts, and each final Runtime is clean. Signed
+and unsigned offset leaves execute four and five times respectively. No CLR
+boundary target, canonical mutation or ordinary permission control is included
+in those counts.
+
+| Target operation | Contract refusal |
+| --- | --- |
+| Nonzero signed null or unsigned-MaxValue null | NULL_REFERENCE_NONZERO_OFFSET_PROFILE |
+| Before-region, beyond-end or native high-bit out-of-region formation | BYTE_OFFSET_FORMATION_EXTENT |
+| Full-width read or write at one-past | BYTE_VIEW_ACCESS_EXTENT |
+| Nonzero Boolean or reference cell without a byte codec | EXACT_SOFTWARE_VECTOR_BYTE_LAYOUT |
+
+The last diagnostic is the retained width-domain guard name; it does not label
+the original Boolean/reference value as a vector. These wider legal Unsafe
+expressions remain unsupported by this bounded target. No temporary outside-
+region coordinate, nonzero-null arithmetic, arbitrary struct/GC layout or native
+address is silently admitted.
+
+Every boundary Observe returns twenty complete Int32 values: attempt and phase
+counters, completion/formation/null state, the untouched read sentinel, Boolean
+and reference identity, the original marker and all eight bytes. The one-past
+read/write cases record successful formation before refusing the access; none
+reaches the post-operation completion marker or partially changes storage.
+The nine Probe and nine Observe transitions join exactly, with zero live managed
+frames, EH activations, barriers, handlers or unresolved transfers before and
+after each call. Per output, the four refusal rows above occur 2/3/2/2 times.
+
+Independent review reconstructs both the positive and boundary Runtime files
+from the complete pinned template, recipe and Babel parser/generator. All 423
+reconstruction pins and both whole-file byte comparisons pass. It imports no
+generated Runtime or module. The combined boundary/control audit independently
+checks 866 unique input pins, all 36 retained Probe/Observe transitions, every
+full observation and each physical Runtime/managed/context delta. This review
+performs no new compiler, canonicalizer, Verifier or target execution.
+
+Four ordinary C# compile-only controls actually run against frozen
+initial-source-001/initial-deployed-001. Each request succeeds and its one
+Producer attempt refuses MANAGED_MEMORY/BORROW_PROVENANCE:
+
+| Original ordinary control | Actual Producer diagnostic |
+| --- | --- |
+| Readonly source through AsRef and direct zero-offset write | write through readonly managed reference |
+| Readonly source through the cross-DLL offset/write wrapper | write through readonly managed reference |
+| Return a zero-offset reference to a current-frame local | current-frame or unknown reference escapes |
+| Return a zero-offset reference to a by-value argument cell | current-frame or unknown reference escapes |
+
+These are four actual Producer refusals after successful ordinary compilation,
+with no Verifier, Consumer, CLR or target execution. Independent impact review
+compares source001 with source002: only the enum classification in Body and
+SwitchVerifier and the positive harness's new Runtime-call records change.
+The control PEs contain no affected enum access, and their borrow provenance,
+RequiredWrites, escape analysis and Runtime files remain byte-identical. The
+four results therefore remain attributed to deployed001; the current-source
+review is a justified reuse decision, not four fresh deployed002 executions.
+
+Four distinct canonical mutations then run against frozen source002/deployed002.
+They retain the original physical PEs and request, recompute all required
+content hashes and each reach its exact semantic refusal on the first attempt:
+
+| Mutation | Exact independent Verifier refusal |
+| --- | --- |
+| Reclassify the signed AddByteOffset helper as `borrow.add` | PLATFORM_MEMBER_SOURCE |
+| Change its native displacement from NativeInt to NativeUInt in both public signature occurrences | PHYSICAL_PARAMETER_SIGNATURE |
+| Delete AllowsRefStruct from its method-owned T in both public signature occurrences | PHYSICAL_GENERIC_PARAMETER |
+| Move the deepest Vector64._00 field Signature edge at the original VectorViews IL 82 generic call to that method's header | GENERIC_ARGUMENT_LAYOUT_SITE_DEPENDENCY |
+
+The last control targets Entry.VectorViews 06000002 IL 82, MethodSpec 2b000011,
+calling `Operations.Vector<Vector512<Byte>>`. It preserves the real call/body,
+the complete physical vector layouts and all three other same-method edges to
+the original Vector64._00 field 040010d3. Only the consuming-site Origin changes.
+It validates the preserved recursive generic-call obligation; it is not a
+direct AddByteOffset leaf-site mutation. Header availability cannot satisfy the
+original call's site requirement.
+
+Preparation performs no tool execution. The actual semantic gate records four
+successful canonicalizations and four independent Verifier refusals, with zero
+Producer, CLR, Consumer or target executions and no negative publication.
+Independent review reproduces the accepted baseline's complete canonical bytes,
+the four exact minimal mutations, every affected catalog/method/dependency
+digest and each final canonical byte stream. The failures are semantic checks,
+not stale hashes, transport errors or timeouts.
+
+Risk selection follows the actual source diff. Existing owned codecs,
+complete-width access, two-phase writes, vector certificates, size queries,
+element-add and raw floating operations retain their previous implementation.
+The new 58-case corpus exercises the changed byte-address composition with
+scalar/vector storage, live replacement, partial writes, zero types, ordinary
+enum access and original Fill. The separate controls cover its new refusal and
+permission edges. Earlier positive corpora retain their own profile evidence;
+this round does not label them as fresh Profile35 replays.
+
+### Reproduction, whole-source retry and acceptance boundary
+
+The retained stage is checks/owned-byte-offset-stage beneath the same
+platform-bcl-integration root. Its read-only-contract-001.md,
+physical-contract-001.json and verification-plan-001.json define the complete
+algorithm and discrimination matrix. fixture/positive contains the ordinary
+Entry/Ordinary source, pre-execution cases/expectations, two frozen input PEs,
+the original raw metadata/instruction audit and first CLR result. The separate
+fixture/controls and boundary directories retain their ordinary source and
+compile-only inputs. They are never sent to the CLR oracle.
+
+Restore a frozen source/deployed revision and its shared Contracts before a
+rerun. Execute the existing checks/rebuild-tools.py and checks/run-gate.py under
+the retained checks/offline/no-network wrapper. The positive handoff carries the
+exact fixture, extra ordinary DLL, cases and oracle paths. Use a fresh round
+directory and preserve every earlier failed result. Match each request and proof
+to its actual tool, module and Runtime hashes; no stale accepted proof may attest
+to changed artifacts. The independent audit joins original physical call sites,
+C03, current proof, both generated formats, full records and invocation deltas.
+
+The actual one post-gate whole-source retry keeps all 1,084 roots, 184 PEs,
+five provider families and 838 frozen pins. Only Scope, MechanismRevision and
+the exact RuntimeSource pin change. Producer runs 27.384 seconds, passes the
+prior AddByteOffset frontier, then stops at RUNTIME_PROTOCOL/
+NUMERIC_CONTRACT_CONTEXT:
+
+ElementAt 06000043 IL 53 → TryGetElementAt 060002f2 IL 112 →
+SampleToList 06000304 IL 223 → Random.NextInt64 06001d23 IL 6 →
+`ArgumentOutOfRangeException.ThrowIfNegative<Int64>` 06000bf1.
+
+The current numeric platform contract rejects that closed Int64 context. This
+is the actual next shared contract frontier; it is not an execution failure of
+the byte-offset fixture. No Verifier, Consumer, CLR, JavaScript or combined
+publication follows this Producer refusal. The roots are not reduced and the
+unchanged revision is not retried. The next research step must inspect the
+original generic numeric guard and its platform/body classification through the
+same pipeline.
+
+The profile23/campaign014 partitioned baseline remains 1,078 eligible original
+or source-generated LINQ MethodDefs plus six resource adapters. This increment
+adds no accepted whole-source union or complete-LINQ execution credit.
+
+The accepted35 snapshot freezes 145 source/deployed files and 50 evidence pins.
+Every file equals the final tested initial-deployed-002 revision. Both 110-file
+source revisions, both 145-file deployment revisions and the unchanged
+145-file accepted34 predecessor are checked before freezing. The accepted status
+is ACCEPTED_BOUNDED_PROFILE35_OWNED_BYTE_OFFSETS_WITH_EXPLICIT_ADDRESS_LIMITS.
+The evidence pins retain the first enum refusal, both real builds, corrected
+positive chain, independent source/output reviews, the explicitly older four
+ordinary refusals, current semantic/boundary gates and the actual next frontier.
+Freezing copies verified files and executes no compiler or target.
+
+| Decisive retained evidence | SHA256 |
+| --- | --- |
+| Original byte-offset contract handoff | 21676a568b502ba045208990687a2bfeca40bfd56a9c2dc811a2f12892597680 |
+| Original physical definitions and Fill sites | 5bee187a13cd9b020459ca1d71906a86853f3b9c8ce3108540fa784e7efbf028 |
+| Independent Producer/Verifier source review | a1bfd98d39a4d28f206b3cffbad7eed296fb5759b0c3100908557af4e74ec4da |
+| Independent Runtime/Consumer source review | 6be590a39fc57b6d29b5eaffe946c7b397afaa4cb1a63d47de47e16b2b51af86 |
+| Source002 manifest, 110 files | dd9b49ec1911a13b7f43fd4016f25b019a5db07186a527fdf3a2ecc1b27886f5 |
+| Deployed002 manifest, 145 files | 22bfb4e2d9ed9f01f8ab483c1670d632217c2790e7fa4e61e284f3664a2dc350 |
+| Frozen ordinary fixture and original CLR handoff | b4575542892c7c3688690c9492de8fd519b88892d0baf1f6d29b02f0e20d3c08 |
+| First positive gate with enum refusal | af8b8aba602f5daa23af8251a8e13bcfe730221d051d33e28eac5293521e99c8 |
+| Actual original enum failure | b6ab52dfc755a003be34e355c978e78c54f4607ca30f5b988c8b1cd3c0084674 |
+| Successful complete positive gate002 | f564a57db272f33b5384e8ffeb299e5daa78fea56aa75357519fab4bee222252 |
+| Independent complete primary artifact audit | 98fd53b8c3347621055854d3f4733e54bb5402ce42cd661723ee180a19decb51 |
+| Independent final enum/harness source-delta review | fc37bd6082123ccbc5dfc20ba7ac9925cd1e31d04e296fa7bfb1d2eacd7facd3 |
+| Four ordinary Producer refusals on deployed001 | 286afc9dc83f4e9cfad9b23ab618f7b5565ef76f2c03ad9b31e5ab6fe51ddce4 |
+| Independent ordinary-control reuse review for source002 | 36f91e1f9dfbadcfce7676a8682fb08e23c689225048cf7b10760f2b8b49ec98 |
+| Nine actual Runtime boundaries in both outputs | 5c43a7c6f3500c4dd3c01db14d5e6ff3bee49a35ef331b1cece1d47b34d853f5 |
+| Four rehashed semantic controls | 40a47ddcbe1f5eb2bff505557208c9e8d617434de6cf087709f81f96e7a971b3 |
+| Independent complete Runtime reconstruction | 5021f24bbe69737e9aee85a3f0c470e3cd4c056297f8f9f5a767bf8d82c213e2 |
+| Independent boundary and semantic-control audit | bb6ab7cb8e1248ff2942391228a23e714222d1ca03a4d8264ff179b699285101 |
+| Whole-source Profile35 retry | 42e648bfbe5f2ae79842c8dd30254edb5692a152aa97d99884956abce2fadc11 |
+| Actual closed-Int64 numeric-contract frontier | 2c6a3ce79e8f148765f0deda2ab0e28cfd3d986ca4f497795228c65d7a286305 |
+| Accepted35 manifest, 145 files / 50 evidence pins | b1bc11902148fae77511820e3113166d4932bd180ddb52e064c7c73f45d52004 |
+
+Official repositories retain only this implementation-level conclusion and
+matching task/contract updates. Temporary projects, raw logs, generated output,
+upstream source and binary recovery material remain outside them. Document CI
+does not authorize product implementation, merge, release or deployment.
