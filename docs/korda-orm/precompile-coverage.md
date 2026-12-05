@@ -1588,6 +1588,43 @@ work subject to the explicit source/profile dispositions.
 | N04 SQL type families, composites and generated schema | SQLDataType, DataType, UDT/UDTField/UDTConstructor, Sequence, EnumType; existing descriptors plus UDT/sequence nodes | Numeric/string/binary/Boolean/date-time/interval/JSON/XML/array/enum/domain/composite identity, facets and carrier are metadata; conversions are closed typed operations | Composite constructor/member access preserves member types; enum/domain binding keeps SQL identity; next sequence value occurs on execution; missing closed codec fails before dispatch |
 | N05 PostgreSQL extension types | `jOOQ-postgres-extensions` ranges, network types, Hstore, Ltree, Citext and bindings | Fixed provider type identity, bounds/empty/infinity/null semantics and immutable conversion metadata; no Java binding at runtime | Empty range differs from NULL; inclusive/exclusive bounds round-trip; CIDR/INET and case-insensitive text retain their declared type; unsupported profile/codec is explicit |
 
+#### E13 SQLite SQL/JSON temporal results and session context
+
+For SQLite 3.45, an emulation of `JSON_VALUE` or `JSON_QUERY` returning DATE,
+TIME, local TIMESTAMP or a UTC instant must preserve the selected item's temporal
+value, precision, wrapper and outcome policies. PostgreSQL 18 supplies the
+reference for these emulations. The baseline SQLite profile supplies the engine
+version, JSON capability and existing physical codecs. It supplies no PostgreSQL
+date field order, session time zone or timestamp for a transaction already
+started by the caller. ORM-C04 preserves that caller's transaction.
+
+| Selected input | Observable reference | SQLite capability decision |
+| --- | --- | --- |
+| A value proved independent of those three inputs | An unambiguous calendar date or local time keeps its fields. An explicit numeric UTC offset determines an instant. | Implement and test the applicable conversion, including declared precision, exact codec bounds, SQL NULL, missing, JSON null and errors. A missing conversion stays unimplemented. |
+| Text requiring a session date field order or zone | `01/02/03` as a date has three different results under MDY, DMY and YMD. The unzoned `2024-01-01T00:00:00` denotes different instants in UTC and Honolulu. Its local timestamp interpretation is identical in both. | When the selected operand and result require the absent setting, report the specific unsupported capability before execution. Use the logical result type to determine which setting it needs. |
+| Transaction-relative input | For each of the four result types, PostgreSQL resolves `now` relative to transaction start. Two statements in the same transaction see the same value. SQLite's `now` comes from the clock for each statement. | When a selected input requires the absent transaction origin, report the specific unsupported capability before execution. Reading the current application or statement clock, or starting another transaction, changes the result. |
+
+An opaque JSON parameter or column can contain both absolute and
+context-dependent inputs. Its lack of a known value does not establish that the
+selected input requires a missing setting. Keep the general availability row
+unimplemented while any required case lacks a verified lowering or a precise
+unsupported decision. A proven literal, constructor or constrained source can
+have its own availability. A Bind-phase validator must preserve path selection,
+null handling, evaluation order and lazy defaults. Ordinary invalid conversion
+still follows the SQL/JSON error policy. A supported conversion outside an exact
+physical carrier keeps the checked conversion failure. Neither policy can mask
+an unsupported profile operation.
+
+Verify both receivers on the two sides of each distinction, including a caller
+transaction opened before the first ORM operation and SQL/JSON defaults with
+observable evaluation. These rules determine the capability evidence needed
+for the generic RETURNING declarations. The normal coverage gate still requires
+every applicable profile entry and negative fixture.
+[PostgreSQL date/time inputs](https://www.postgresql.org/docs/18/datatype-datetime.html#DATATYPE-DATETIME-INPUT) ·
+[PostgreSQL current date/time](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT) ·
+[SQLite time values](https://sqlite.org/lang_datefunc.html#time_values) ·
+[SQLite transaction state](https://sqlite.org/c3ref/txn_state.html)
+
 #### E13 MariaDB 11.8 SQL/JSON aggregate integrity
 
 MariaDB 11.8.10 can truncate an input string in `JSON_ARRAYAGG` and still return
