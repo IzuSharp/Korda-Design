@@ -1468,12 +1468,20 @@ signatures supply no RETURNING shape.
   [Conflict-target selection](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/InsertQueryImpl.java#L498-L535)
 * For PostgreSQL 18 SELECT, use the pin's standard MERGE with a derived query
   source. Each explicit key compares the target column with its corresponding
-  projected source position. Omitted keys require a declared primary key in
-  the leading positions in its declared order, the positional mapping used by
-  the pinned implementation. The matched UPDATE uses non-key columns and the
+  projected source position. When keys are omitted, require a declared primary
+  key and compare its fields in key order with the first source fields in
+  projection order. The input target columns may have different names from the
+  key fields. Reject a source shorter than the key or an incompatible comparison
+  descriptor before emission. The matched UPDATE uses non-key columns and the
   absent-target INSERT uses every declared column. Reject an empty update
   payload before emission. Validate the derived aliases and scope as for an
   ordinary MERGE. Preserve the native duplicate-source cardinality error.
+  For input column `id`, omitted primary key `v` and source `201 AS input_id`,
+  compare target `v` to source position one and assign `id` on a match. A
+  target row `(id,v)=(41,201)` becomes `(201,201)`. An empty target with
+  `v DEFAULT 901` receives `(201,901)`. Explicit `KEY(v)` requires `v` in
+  the input target list. Explicit `KEY(id)` on the single `id` input leaves
+  the matched update empty. [Pinned positional comparison and assignments](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/MergeUpsert.java#L660-L714)
 * The SQLite rule is unsupported. Under the fixed MySQL and MariaDB contracts,
   an explicit key must be honored. Their source VALUES branch discards those
   keys and their SELECT branch has no executable lowering. Both return
