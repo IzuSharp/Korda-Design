@@ -200,24 +200,6 @@ names. The C# design keeps the semantic model but makes this boundary explicit.
 | [JavaGenerator][generator]: `generate0`, table/record/POJO/relation generation | Generate relation/type descriptors independently from materialized DTOs and tracking/CRUD record behavior. Korda does not inherit Java UpdatableRecord/JDBC coupling. |
 | [DDLDatabase][ddlmeta]: `export`, `load` | This upstream DDL path parses and executes statements through a database context; it is not proof of a database-free metadata parser. An offline Korda schema format is independently specified. |
 
-### MySQL-family catalog transaction admission
-
-Catalog acquisition requires an idle, borrowed connection. Verify transaction state
-on that connection before the first inventory pass. A transaction started through
-SQL has the same ownership and visibility rules as one started through ADO.NET.
-An active caller retains its reader, transaction, savepoints and ability to roll
-back after admission fails. An idle connection must still acquire metadata using
-the normal read-only catalog account.
-
-MariaDB supplies the session's `in_transaction` flag. For MySQL, use a documented
-read-only observation that distinguishes an explicit transaction from autocommit
-with normal catalog privileges and optional instrumentation disabled. A public
-connector API exposing the server's current transaction-status flags would meet
-that requirement after the approved driver version passes both states. Missing
-status evidence leaves the MySQL acquisition gate open. Savepoint probes mutate
-the caller's savepoint namespace, and an empty instrumentation table cannot
-establish that the session is idle.
-
 The maintained schema model contains catalog/schema/table identities, stable
 column order, SQL type identities and facets, nullability, defaults versus computed
 expressions, ordered keys and relationships, and source-profile/version metadata.
@@ -258,6 +240,24 @@ must be deterministic. Public declarations, XML documentation, examples, and
 diagnostic identifiers change together. The existing API standard's general C#
 clarity, naming, ownership, and AOT obligations apply; its historical native ABI
 and execution requirements do not apply to this independent managed direction.
+
+### MySQL-family catalog transaction admission
+
+Catalog acquisition requires an idle, borrowed connection. Verify transaction state
+on that connection before the first inventory pass. A transaction started through
+SQL has the same ownership and visibility rules as one started through ADO.NET.
+An active caller retains its reader, transaction, savepoints and ability to roll
+back after admission fails. An idle connection must still acquire metadata using
+the normal read-only catalog account.
+
+MariaDB supplies the session's `in_transaction` flag. For MySQL, use a documented
+read-only observation that distinguishes an explicit transaction from autocommit
+with normal catalog privileges and optional instrumentation disabled. A public
+connector API exposing the server's current transaction-status flags would meet
+that requirement after the approved driver version passes both states. Missing
+status evidence leaves the MySQL acquisition gate open. Savepoint probes mutate
+the caller's savepoint namespace, and an empty instrumentation table cannot
+establish that the session is idle.
 
 ## Verification layers and current evidence
 
