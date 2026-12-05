@@ -1670,6 +1670,12 @@ engine. [PostgreSQL temporal input](https://www.postgresql.org/docs/18/datatype-
 [MySQL temporal functions](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html) ·
 [MariaDB NOW](https://mariadb.com/docs/server/reference/sql-functions/date-time-functions/now)
 
+#### E13 SQL/JSON elapsed interval results and input style
+
+For `JSON_VALUE` and `JSON_QUERY` returning `DayToSecond`, PostgreSQL 18 parses the selected value as `interval day to second(p)`. Its `IntervalStyle` affects the interpretation of signs. For example, `-1 day 02:03:04` has an elapsed value of −79,016 seconds under `postgres`, `postgres_verbose` and `iso_8601`. Under `sql_standard` the same text yields −93,784 seconds. An explicit sign on the clock in `-1 day +02:03:04` fixes the elapsed value at −79,016 seconds in all four styles. PostgreSQL uses the caller's setting. The reviewed SQLite, MySQL and MariaDB profiles carry no reference interval input style. [PostgreSQL 18 interval input](https://www.postgresql.org/docs/18/datatype-datetime.html#DATATYPE-INTERVAL-INPUT)
+
+An emulation may admit a selection whose value and fractional precision are independent of the reference style. For a proven selected value that requires the absent setting, report the existing unsupported-profile diagnostic before execution and identify `interval-style` as the missing input. A stored column, captured document or captured path alone establishes no such dependency. Keep the general availability under implementation while an applicable selection lacks a verified decision. Preserve conditional evaluation and the selected default for an empty match or an ordinary conversion error. A successfully parsed interval with calendar months, infinity or a value outside the elapsed CLR carrier keeps its checked transport failure. Exercise nullable and required results, both SQL/JSON receivers and the indicated wrappers in the ordinary and compiled paths.
+
 #### E13 MariaDB 11.8 SQL/JSON aggregate integrity
 
 MariaDB 11.8.10 can truncate an input string in `JSON_ARRAYAGG` and still return
