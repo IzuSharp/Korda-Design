@@ -241,6 +241,24 @@ diagnostic identifiers change together. The existing API standard's general C#
 clarity, naming, ownership, and AOT obligations apply; its historical native ABI
 and execution requirements do not apply to this independent managed direction.
 
+### MySQL-family catalog transaction admission
+
+Catalog acquisition requires an idle, borrowed connection. Verify transaction state
+on that connection before the first inventory pass. A transaction started through
+SQL has the same ownership and visibility rules as one started through ADO.NET.
+An active caller retains its reader, transaction, savepoints and ability to roll
+back after admission fails. An idle connection must still acquire metadata using
+the normal read-only catalog account.
+
+MariaDB supplies the session's `in_transaction` flag. For MySQL, use a documented
+read-only observation that distinguishes an explicit transaction from autocommit
+with normal catalog privileges and optional instrumentation disabled. A public
+connector API exposing the server's current transaction-status flags would meet
+that requirement after the approved driver version passes both states. Missing
+status evidence leaves the MySQL acquisition gate open. Savepoint probes mutate
+the caller's savepoint namespace, and an empty instrumentation table cannot
+establish that the session is idle.
+
 ## Verification layers and current evidence
 
 ### Available upstream evidence
