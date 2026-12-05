@@ -1625,6 +1625,51 @@ every applicable profile entry and negative fixture.
 [SQLite time values](https://sqlite.org/lang_datefunc.html#time_values) ·
 [SQLite transaction state](https://sqlite.org/c3ref/txn_state.html)
 
+#### E13 MySQL and MariaDB SQL/JSON temporal results and session context
+
+For MySQL 8.4 and MariaDB 11.8, compare an emulated `JSON_VALUE` or
+`JSON_QUERY` temporal conversion with PostgreSQL 18. Preserve the receiver,
+path cardinality, wrapping, target precision and lazy outcome policies.
+Both profiles pin the target session to `time_zone=+00:00` for the UTC codec.
+This setting alone specifies neither PostgreSQL date field order nor a source
+session zone for an input that omits its offset. The ordinary profile has no
+PostgreSQL transaction start timestamp for a transaction already open at ORM
+entry.
+
+| Selected input | Capability decision |
+| --- | --- |
+| An unambiguous absolute value | Admit a proven input domain when its SQL value, typed wire and failing boundaries agree. A UTC instant with an explicit numerical offset can be independent of all three inputs. Normalize the instant before checking precision and the physical range. |
+| A value containing a date whose field order is ambiguous | DATE and local TIMESTAMP can require date field order. A UTC instant can still require field order when the string supplies an offset. TIME can have an independent clock result when all admissible date interpretations yield the same valid clock. Verify validity as well as the returned clock for MDY, DMY and YMD. |
+| A local timestamp or named zone interpreted as an instant | A zone-free instant needs the reference session zone. A named zone needs the applicable historical offset and daylight-saving rules for the input instant. The portable profiles guarantee neither a PostgreSQL zone configuration nor loaded server time-zone tables. A local DATE, TIME or TIMESTAMP that ignores a zone suffix retains the reference conversion's individual input rules. |
+| A word such as `now` that PostgreSQL interprets from transaction start | Preserve the caller's transaction and its reference instant, including when two statements execute at different wall-clock times. A statement timestamp, the local machine clock and the time the ORM first observes the transaction cannot establish that instant. Words invalid for a particular target remain ordinary conversion errors. |
+
+For a known site that demonstrably requires missing context, use the existing
+unsupported-profile diagnostic and identify the missing date order, zone or
+transaction clock. An unknown parameter, stored JSON column or captured path
+alone proves no such dependency. Keep the generic availability open until the
+applicable values, paths and profiles have verified lowering or a precise
+unsupported decision. Keep finite proofs under their scoped availability.
+
+Both drivers retain the portable UTC instant interval from
+`1970-01-01T00:00:01Z` through `2038-01-19T03:14:07.499999Z` and the
+existing local DATE, TIME and DATETIME limits. Compare the input and the
+rounded result at both ends. Ordinary SQL conversion errors use the declared
+`ON ERROR` policy, including the bounds of an existing scoped SQL conversion.
+A successfully converted reference value such as infinity is distinct from
+malformed input. Preserve the checked failure at the applicable physical
+binding or result-reading boundary. Unavailable context cannot be hidden by
+returning a default or SQL NULL. Preserve SQL NULL, a matched JSON null, no
+match and a conversion error as separate outcomes.
+
+Exercise both receivers on the supported and rejected sides, including
+session-independent TIME, two reference time zones, each date order and
+separate statements in a caller-started transaction. Check the values,
+database result type and actual invocation of the selected default on each
+engine. [PostgreSQL temporal input](https://www.postgresql.org/docs/18/datatype-datetime.html#DATATYPE-DATETIME-INPUT) ·
+[PostgreSQL transaction time](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT) ·
+[MySQL temporal functions](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html) ·
+[MariaDB NOW](https://mariadb.com/docs/server/reference/sql-functions/date-time-functions/now)
+
 #### E13 MariaDB 11.8 SQL/JSON aggregate integrity
 
 MariaDB 11.8.10 can truncate an input string in `JSON_ARRAYAGG` and still return
