@@ -1296,6 +1296,32 @@ be known to precompile literal WAIT syntax. A runtime seconds value is a dynamic
 SQL-shape input, distinct from an ordinary execution cancellation/timeout option.
 No bind overload is invented for grammar whose pinned renderer emits a literal.
 
+The three source-model operations on `ExtendedRelationalOperations` return a
+new `Query<T>` and model the pinned `SelectQuery` setters. Their signatures are:
+
+```csharp
+public static Query<T> SetForLockModeNoWait<T>(this Query<T> query);
+public static Query<T> SetForLockModeSkipLocked<T>(this Query<T> query);
+public static Query<T> SetForLockModeWait<T>(this Query<T> query, int seconds);
+```
+
+With no lock, these operations create an Update lock with no OF targets. With
+an existing lock they preserve its strength, ordered OF targets and query block.
+They replace the wait mode and its seconds together. NoWait and SkipLocked
+clear prior seconds. Wait validates nonnegative seconds under the same
+construction and precompilation rules as WaitFor. Earlier query values retain
+their complete prior lock. The deprecated upstream `setForUpdateNoWait`,
+`setForUpdateSkipLocked` and `setForUpdateWait` delegate to the corresponding
+setters and have the same source disposition as aliases.
+[SelectQueryImpl source](https://github.com/jOOQ/jOOQ/blob/3c58109e7ab69772de75e640852935ee7e284177/jOOQ/src/main/java/org/jooq/impl/SelectQueryImpl.java)
+
+The ordinary Fluent methods above keep their existing missing-lock and
+contradictory-selection errors. In a two-session fixture, compare setting NoWait
+on a query without a lock with an explicit Update/NoWait query. Replacing NoWait
+with SkipLocked must skip a held row while the previous query value still reports
+the lock error. Verify OF targets, strength and previous seconds independently.
+The profile-specific execution rules below apply to both construction surfaces.
+
 | Lock form | PostgreSQL 18 | SQLite | MySQL 8.4 | MariaDB 11.8 |
 | --- | --- | --- | --- | --- |
 | Update / Share, ordinary wait | Native | Unsupported | Native | Native FOR UPDATE / LOCK IN SHARE MODE |
